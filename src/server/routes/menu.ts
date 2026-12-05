@@ -16,10 +16,11 @@ menu.post('/post-create', async (c) => {
       navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id.slice(3)}`,
     });
   } catch (error) {
+    // 200, not 4xx: Reddit replaces a failed menu response with a generic "Something went wrong".
     console.error(`Error creating post: ${error}`);
     return c.json<UiResponse>(
       { showToast: `Couldn’t create today’s post: ${error}` },
-      400
+      200
     );
   }
 });
