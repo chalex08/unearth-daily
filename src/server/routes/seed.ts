@@ -12,7 +12,8 @@ import {
   startRun,
 } from '../../shared/game';
 import { LAYER_COUNT, normalise } from '../../shared/puzzle';
-import type { AnswerEntry, Commonness } from '../../shared/puzzle';
+import { COMMONNESS_LEVELS } from '../../shared/puzzle';
+import type { AnswerEntry } from '../../shared/puzzle';
 import { fakeCounts } from '../core/fakeCounts';
 import { keys, TTL_SECONDS } from '../core/keys';
 import { puzzleFor, puzzles } from '../core/puzzles';
@@ -103,15 +104,14 @@ const isDevApp = () =>
 
 /**
  * Rewrites the caller's run for today so `to - 1` layers are cleared with pool answers (11 = all
- * ten, the Uranium finish). Bands cycle Rubble, Nugget, Pocket through the commonness labels, as on a
- * cold start. Answer counts, the graveyard and the streak are not touched.
+ * ten, the Uranium finish). Bands cycle through all five commonness labels, as on a cold start. Answer counts, the graveyard and the streak are not touched.
  */
 export async function jumpRun(userId: string, to: number): Promise<string> {
   const day = dayKey(new Date());
   const puzzle = puzzleFor(day);
   if (!puzzle) return 'No puzzle today';
   let run = startRun(puzzleNumber(day));
-  const want: Commonness[] = ['common', 'uncommon', 'rare'];
+  const want = COMMONNESS_LEVELS;
   // Pools nest and shrink to a handful at layer 10, so choose from the deepest layer down: each
   // layer then takes its answer while the small deep pools are still unspent.
   const picks: AnswerEntry[] = [];
@@ -120,7 +120,8 @@ export async function jumpRun(userId: string, to: number): Promise<string> {
       (a) => !picks.some((p) => p.canonical === a.canonical)
     );
     const pick =
-      pool.find((a) => a.commonness === want[(layer - 1) % 3]) ?? pool[0];
+      pool.find((a) => a.commonness === want[(layer - 1) % want.length]) ??
+      pool[0];
     if (!pick) return `No unused answer for layer ${layer}`;
     picks[layer - 1] = pick;
   }

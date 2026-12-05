@@ -208,6 +208,18 @@ Players found the puzzles too hard: the old rule made answers nicher with depth 
 - **Bundle size:** the nine puzzle files are about 1.9 MB of JSON (every layer repeats its answers). Watch the Devvit server bundle; if it becomes a problem, store each answer once with its depth and expand at load.
 - **Dev jump** (`jumpRun`) now picks answers from the deepest layer down, so the small layer-10 pool isn't used up by earlier layers.
 
+## Rarity reachable at every layer (24 Nov 2026)
+
+Playtest: only Rubble and Pocket ever appeared, even for very rare answers. Cause: until a layer has 50 recorded answers the band comes from the answer's commonness label, and there were only three labels, so Vein and Mother Lode were unreachable early on.
+
+- **Five commonness labels** (`common`, `uncommon`, `rare`, `very-rare`, `rarest`), one per band; ladder marks `~`, `!`, `!!`, `!!!`. An answer nobody listed no longer gets a fixed band: **the AI judge rates its rarity** (see below).
+- **Easier cut-offs** once counts are real: Rubble over 30% (was 25), Nugget 12 to 30% (was 10 to 25), Pocket 5 to 12% (was 4 to 10), Vein 2 to 5% (was 1 to 4), Mother Lode under 2% (was under 1).
+- **Layer 10 is banded** like every layer (was unbanded), so "every rarity at every layer" holds. It keeps the Mother Lode treatment in the reveal. A Mother Lode finish scores 500 + 200% = 1,500.
+- **Guarantee:** `rarityCoverageErrors` requires every layer's pool to hold all five levels (the layer-10 group is hand-labelled one per level, and pools nest). It runs in `validate:puzzles`, `puzzle:build` and `review`; `tools/puzzle-files.test.ts` checks every bundled file, and an API test strikes all five bands at all ten layers.
+- **Relabelled all nine puzzles.** Outer groups were labelled by position in my lists (the most obscure entries come last), so the new very-rare and rarest labels are estimates for the reviewer.
+- **The judge rates rarity** (24 Nov 2026): its JSON gains a required `commonness` (enum of the five levels). The prompt gives an explicit rule, tied to the share cut-offs: imagine 100 typical adults, estimate how many would give this answer against the others that fit all the clues (30+ common, 12 to 29 uncommon, 5 to 11 rare, 2 to 4 very-rare, under 2 rarest), judge rarity not word length, ignore claims in the answer, pick the more common level when torn. A pool answer's label wins over the judge's. Old cached verdicts with no level count as `rare`. A reply without a valid level is an AI failure ("Couldn't check that", no pickaxe lost).
+- Measured bands (50+ answers) cannot be guaranteed, only made likelier: they depend on what players actually type.
+
 ## Step 9: end screen and community (22 Nov 2026)
 
 Checked against the installed `@devvit/reddit` 0.15.4 types, the config schema (`@devvit/shared-types/schemas/config-file.v1.json`) and `reddit/devvit-docs` `docs/capabilities/server/userActions.mdx` (developers.reddit.com refuses automated fetches).

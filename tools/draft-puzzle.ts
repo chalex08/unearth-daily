@@ -12,6 +12,7 @@ import path from 'node:path';
 import {
   LAYER_COUNT,
   poolShapeErrors,
+  rarityCoverageErrors,
   validatePuzzle,
 } from '../src/shared/puzzle.ts';
 import {
@@ -61,6 +62,7 @@ if (command === 'taken') {
   const errors = [
     ...validatePuzzle(puzzle),
     ...poolShapeErrors(puzzle),
+    ...rarityCoverageErrors(puzzle),
     ...badDepth.map((a) => `"${a.canonical}" depth must be 1..${LAYER_COUNT}`),
     ...noOpLayers(puzzle).map((n) => `clue ${n} removes nothing`),
   ];

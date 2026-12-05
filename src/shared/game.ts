@@ -51,43 +51,47 @@ export const BAND_RARITY: Record<RarityBand, string> = {
   'Mother Lode': 'Fabled',
 };
 
+/** Each commonness label is one band, so all five are reachable before a layer has real counts. */
 const COLD_START_BAND: Record<Commonness, RarityBand> = {
   common: 'Rubble',
   uncommon: 'Nugget',
   rare: 'Pocket',
+  'very-rare': 'Vein',
+  rarest: 'Mother Lode',
 };
 
 export const COLD_START_THRESHOLD = 50;
 
 /**
  * SPEC §3.2. `count` = valid answers at this layer with this canonical, `total` = all valid answers
- * at this layer, both including the answer being scored. `commonness` is null for non-pool answers.
+ * at this layer, both including the answer being scored. `commonness` is the pool entry's label, or the
+ * AI judge's estimate for an answer that is not in the pool; it decides the band until counts are real.
  */
 export function rarityBand(
   count: number,
   total: number,
-  commonness: Commonness | null
+  commonness: Commonness
 ): { band: RarityBand; estimated: boolean } {
   if (total < COLD_START_THRESHOLD)
     return {
-      band: commonness ? COLD_START_BAND[commonness] : 'Pocket',
+      band: COLD_START_BAND[commonness],
       estimated: true,
     };
-  // Integer comparisons so exact boundaries (25%, 10%, 4%, 1%) don't hit float error.
+  // Integer comparisons so exact boundaries (30%, 12%, 5%, 2%) don't hit float error.
   const band: RarityBand =
-    count * 100 > total * 25
+    count * 100 > total * 30
       ? 'Rubble'
-      : count * 100 >= total * 10
+      : count * 100 >= total * 12
         ? 'Nugget'
-        : count * 100 >= total * 4
+        : count * 100 >= total * 5
           ? 'Pocket'
-          : count * 100 >= total
+          : count * 100 >= total * 2
             ? 'Vein'
             : 'Mother Lode';
   return { band, estimated: false };
 }
 
-/** Base + rounded rarity bonus. Layer 10 gets no bonus (band is null there). */
+/** Base + rounded rarity bonus. `band` is null only for a layer with no band to apply. */
 export function layerPoints(layer: number, band: RarityBand | null): number {
   const base = mineral(layer).base;
   return base + (band ? Math.round((base * BONUS_PERCENT[band]) / 100) : 0);
@@ -204,7 +208,7 @@ export function applyAnswer(
     };
   }
   const layer = currentLayer(run);
-  const band = layer === LAYER_COUNT ? null : verdict.band;
+  const band = verdict.band;
   const result: ClearedLayer = {
     kind: 'valid',
     layer,

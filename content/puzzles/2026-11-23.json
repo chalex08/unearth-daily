@@ -13,27 +13,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -73,7 +73,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -108,12 +108,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -193,17 +193,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "spaghetti",
@@ -298,17 +298,17 @@
         {
           "canonical": "cappelletti",
           "aliases": ["cappellettis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mezzelune",
           "aliases": ["mezzelunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anolini",
           "aliases": ["anolinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cannelloni",
@@ -328,7 +328,7 @@
         {
           "canonical": "gnocchetti sardi",
           "aliases": ["gnocchetti sardis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "egg noodles",
@@ -433,22 +433,22 @@
         {
           "canonical": "shui jiao",
           "aliases": ["shui jiaos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tangyuan",
           "aliases": ["tangyuans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kreplach",
           "aliases": ["kreplaches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "maultasche",
           "aliases": ["maultasches"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "noodles",
@@ -593,47 +593,47 @@
         {
           "canonical": "onion rings",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corn dog",
           "aliases": ["corn dogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hush puppies",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fritters",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "croquettes",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pot pie",
           "aliases": ["chicken pot pie", "pot pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pork pie",
           "aliases": ["pork pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "steak and kidney pie",
           "aliases": ["steak and kidney pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "beef wellington",
           "aliases": ["beef wellingtons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chimichanga",
@@ -653,22 +653,22 @@
         {
           "canonical": "tostada",
           "aliases": ["tostadas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "arepa",
           "aliases": ["arepas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pupusa",
           "aliases": ["pupusas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamale",
           "aliases": ["tamales"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bread",
@@ -843,7 +843,7 @@
         {
           "canonical": "boule",
           "aliases": ["boules"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fougasse",
@@ -923,7 +923,7 @@
         {
           "canonical": "puri",
           "aliases": ["puris"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bhatura",
@@ -933,112 +933,112 @@
         {
           "canonical": "pandesal",
           "aliases": ["pandesals"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolillo",
           "aliases": ["bolillos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "telera",
           "aliases": ["teleras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuban bread",
           "aliases": ["cuban breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "french bread",
           "aliases": ["french breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "italian bread",
           "aliases": ["italian breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "texas toast",
           "aliases": ["texas toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garlic bread",
           "aliases": ["garlic breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toast",
           "aliases": ["toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "french toast",
           "aliases": ["french toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brioche",
           "aliases": ["brioches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "multigrain bread",
           "aliases": ["multigrain breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seeded bread",
           "aliases": ["seeded breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "potato bread",
           "aliases": ["potato breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "milk bread",
           "aliases": ["milk breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "shokupan",
           "aliases": ["shokupans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bao",
           "aliases": ["steamed bun", "baos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheese bread",
           "aliases": ["cheese breads"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "soft pretzel",
           "aliases": ["soft pretzels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pan de sal",
           "aliases": ["pan de sals"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tiger bread",
           "aliases": ["tiger breads"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rye roll",
           "aliases": ["rye rolls"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cake",
@@ -1378,12 +1378,12 @@
         {
           "canonical": "battenberg cake",
           "aliases": ["battenberg cakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "madeleine",
           "aliases": ["madeleines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "financier",
@@ -1403,12 +1403,12 @@
         {
           "canonical": "palmier",
           "aliases": ["palmiers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugelach",
           "aliases": ["rugelaches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hamantaschen",
@@ -1418,17 +1418,17 @@
         {
           "canonical": "stollen",
           "aliases": ["stollens"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "panettone",
           "aliases": ["panettones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "babka",
           "aliases": ["babkas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kugelhopf",
@@ -1438,42 +1438,42 @@
         {
           "canonical": "savoiardi",
           "aliases": ["ladyfinger", "savoiardis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pavlova",
           "aliases": ["pavlovas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lamington",
           "aliases": ["lamingtons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cream cake",
           "aliases": ["cream cakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cake pop",
           "aliases": ["cake pops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pie",
           "aliases": ["pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tart",
           "aliases": ["tarts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pastry",
           "aliases": ["pastries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "puff pastry",
@@ -1493,7 +1493,7 @@
         {
           "canonical": "vanilla slice",
           "aliases": ["vanilla slices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "custard slice",
@@ -1503,97 +1503,97 @@
         {
           "canonical": "cannoli",
           "aliases": ["cannolis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sfogliatella",
           "aliases": ["sfogliatellas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zeppole",
           "aliases": ["zeppoles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cassata",
           "aliases": ["cassatas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rum baba",
           "aliases": ["rum babas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fairy cake",
           "aliases": ["fairy cakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "whoopie pie",
           "aliases": ["whoopie pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "graham cracker",
           "aliases": ["graham crackers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "digestive biscuit",
           "aliases": ["digestive biscuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fig roll",
           "aliases": ["fig rolls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "flapjack",
           "aliases": ["flapjacks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rock cake",
           "aliases": ["rock cakes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "welsh cake",
           "aliases": ["welsh cakes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "eccles cake",
           "aliases": ["eccles cakes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chelsea bun",
           "aliases": ["chelsea buns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hot cross bun",
           "aliases": ["hot cross buns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "iced bun",
           "aliases": ["iced buns"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sticky bun",
           "aliases": ["sticky buns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "honey bun",
           "aliases": ["honey buns"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "apple",
@@ -2293,217 +2293,217 @@
         {
           "canonical": "cheese",
           "aliases": ["cheeses"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheddar",
           "aliases": ["cheddars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brie",
           "aliases": ["bries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mozzarella",
           "aliases": ["mozzarellas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "parmesan",
           "aliases": ["parmesans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "feta",
           "aliases": ["fetas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gouda",
           "aliases": ["goudas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "camembert",
           "aliases": ["camemberts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swiss cheese",
           "aliases": ["swiss cheeses"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "blue cheese",
           "aliases": ["blue cheeses"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cream cheese",
           "aliases": ["cream cheeses"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cottage cheese",
           "aliases": ["cottage cheeses"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yoghurt",
           "aliases": ["yogurt", "yoghurts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cream",
           "aliases": ["creams"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ice cream",
           "aliases": ["ice creams"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sorbet",
           "aliases": ["sorbets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chocolate",
           "aliases": ["chocolates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "honey",
           "aliases": ["honeys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jam",
           "aliases": ["jams"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "peanut butter",
           "aliases": ["peanut butters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "maple syrup",
           "aliases": ["maple syrups"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sushi",
           "aliases": ["sushis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sashimi",
           "aliases": ["sashimis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "risotto",
           "aliases": ["risottos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paella",
           "aliases": ["paellas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rice",
           "aliases": ["rices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fried rice",
           "aliases": ["fried rices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "curry",
           "aliases": ["curries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chicken curry",
           "aliases": ["chicken curries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hummus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "guacamole",
           "aliases": ["guacamoles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "salsa",
           "aliases": ["salsas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "salad",
           "aliases": ["salads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coleslaw",
           "aliases": ["coleslaws"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "porridge",
           "aliases": ["porridges"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "muesli",
           "aliases": ["mueslis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "popcorn",
           "aliases": ["popcorns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "french fries",
           "aliases": ["fries", "chips"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mashed potato",
           "aliases": ["mashed potatos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "baked potato",
           "aliases": ["baked potatos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kimchi",
           "aliases": ["kimchis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sauerkraut",
           "aliases": ["sauerkrauts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tofu",
           "aliases": ["tofus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tempeh",
@@ -2513,87 +2513,87 @@
         {
           "canonical": "almond",
           "aliases": ["almonds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "walnut",
           "aliases": ["walnuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "peanut",
           "aliases": ["peanuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cashew",
           "aliases": ["cashews"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pistachio",
           "aliases": ["pistachios"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hazelnut",
           "aliases": ["hazelnuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pecan",
           "aliases": ["pecans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brazil nut",
           "aliases": ["brazil nuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "macadamia",
           "aliases": ["macadamias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chestnut",
           "aliases": ["chestnuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sunflower seeds",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "olive oil",
           "aliases": ["olive oils"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kebab",
           "aliases": ["shish kebab", "kebabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barbecue ribs",
           "aliases": ["ribs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "roast chicken",
           "aliases": ["roast chickens"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pork chop",
           "aliases": ["pork chops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meatball",
           "aliases": ["meatballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -2608,27 +2608,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -2668,7 +2668,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -2703,12 +2703,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -2788,17 +2788,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "spaghetti",
@@ -2893,17 +2893,17 @@
         {
           "canonical": "cappelletti",
           "aliases": ["cappellettis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mezzelune",
           "aliases": ["mezzelunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anolini",
           "aliases": ["anolinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cannelloni",
@@ -2923,7 +2923,7 @@
         {
           "canonical": "gnocchetti sardi",
           "aliases": ["gnocchetti sardis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "egg noodles",
@@ -3028,22 +3028,22 @@
         {
           "canonical": "shui jiao",
           "aliases": ["shui jiaos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tangyuan",
           "aliases": ["tangyuans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kreplach",
           "aliases": ["kreplaches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "maultasche",
           "aliases": ["maultasches"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "noodles",
@@ -3188,47 +3188,47 @@
         {
           "canonical": "onion rings",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corn dog",
           "aliases": ["corn dogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hush puppies",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fritters",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "croquettes",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pot pie",
           "aliases": ["chicken pot pie", "pot pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pork pie",
           "aliases": ["pork pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "steak and kidney pie",
           "aliases": ["steak and kidney pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "beef wellington",
           "aliases": ["beef wellingtons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chimichanga",
@@ -3248,22 +3248,22 @@
         {
           "canonical": "tostada",
           "aliases": ["tostadas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "arepa",
           "aliases": ["arepas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pupusa",
           "aliases": ["pupusas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamale",
           "aliases": ["tamales"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bread",
@@ -3438,7 +3438,7 @@
         {
           "canonical": "boule",
           "aliases": ["boules"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fougasse",
@@ -3518,7 +3518,7 @@
         {
           "canonical": "puri",
           "aliases": ["puris"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bhatura",
@@ -3528,112 +3528,112 @@
         {
           "canonical": "pandesal",
           "aliases": ["pandesals"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolillo",
           "aliases": ["bolillos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "telera",
           "aliases": ["teleras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuban bread",
           "aliases": ["cuban breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "french bread",
           "aliases": ["french breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "italian bread",
           "aliases": ["italian breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "texas toast",
           "aliases": ["texas toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garlic bread",
           "aliases": ["garlic breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toast",
           "aliases": ["toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "french toast",
           "aliases": ["french toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brioche",
           "aliases": ["brioches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "multigrain bread",
           "aliases": ["multigrain breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seeded bread",
           "aliases": ["seeded breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "potato bread",
           "aliases": ["potato breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "milk bread",
           "aliases": ["milk breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "shokupan",
           "aliases": ["shokupans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bao",
           "aliases": ["steamed bun", "baos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheese bread",
           "aliases": ["cheese breads"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "soft pretzel",
           "aliases": ["soft pretzels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pan de sal",
           "aliases": ["pan de sals"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tiger bread",
           "aliases": ["tiger breads"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rye roll",
           "aliases": ["rye rolls"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cake",
@@ -3973,12 +3973,12 @@
         {
           "canonical": "battenberg cake",
           "aliases": ["battenberg cakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "madeleine",
           "aliases": ["madeleines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "financier",
@@ -3998,12 +3998,12 @@
         {
           "canonical": "palmier",
           "aliases": ["palmiers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugelach",
           "aliases": ["rugelaches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hamantaschen",
@@ -4013,17 +4013,17 @@
         {
           "canonical": "stollen",
           "aliases": ["stollens"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "panettone",
           "aliases": ["panettones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "babka",
           "aliases": ["babkas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kugelhopf",
@@ -4033,42 +4033,42 @@
         {
           "canonical": "savoiardi",
           "aliases": ["ladyfinger", "savoiardis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pavlova",
           "aliases": ["pavlovas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lamington",
           "aliases": ["lamingtons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cream cake",
           "aliases": ["cream cakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cake pop",
           "aliases": ["cake pops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pie",
           "aliases": ["pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tart",
           "aliases": ["tarts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pastry",
           "aliases": ["pastries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "puff pastry",
@@ -4088,7 +4088,7 @@
         {
           "canonical": "vanilla slice",
           "aliases": ["vanilla slices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "custard slice",
@@ -4098,97 +4098,97 @@
         {
           "canonical": "cannoli",
           "aliases": ["cannolis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sfogliatella",
           "aliases": ["sfogliatellas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zeppole",
           "aliases": ["zeppoles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cassata",
           "aliases": ["cassatas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rum baba",
           "aliases": ["rum babas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fairy cake",
           "aliases": ["fairy cakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "whoopie pie",
           "aliases": ["whoopie pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "graham cracker",
           "aliases": ["graham crackers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "digestive biscuit",
           "aliases": ["digestive biscuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fig roll",
           "aliases": ["fig rolls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "flapjack",
           "aliases": ["flapjacks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rock cake",
           "aliases": ["rock cakes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "welsh cake",
           "aliases": ["welsh cakes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "eccles cake",
           "aliases": ["eccles cakes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chelsea bun",
           "aliases": ["chelsea buns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hot cross bun",
           "aliases": ["hot cross buns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "iced bun",
           "aliases": ["iced buns"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sticky bun",
           "aliases": ["sticky buns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "honey bun",
           "aliases": ["honey buns"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -4203,27 +4203,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -4263,7 +4263,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -4298,12 +4298,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -4383,17 +4383,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "spaghetti",
@@ -4488,17 +4488,17 @@
         {
           "canonical": "cappelletti",
           "aliases": ["cappellettis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mezzelune",
           "aliases": ["mezzelunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anolini",
           "aliases": ["anolinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cannelloni",
@@ -4518,7 +4518,7 @@
         {
           "canonical": "gnocchetti sardi",
           "aliases": ["gnocchetti sardis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "egg noodles",
@@ -4623,22 +4623,22 @@
         {
           "canonical": "shui jiao",
           "aliases": ["shui jiaos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tangyuan",
           "aliases": ["tangyuans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kreplach",
           "aliases": ["kreplaches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "maultasche",
           "aliases": ["maultasches"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "noodles",
@@ -4783,47 +4783,47 @@
         {
           "canonical": "onion rings",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corn dog",
           "aliases": ["corn dogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hush puppies",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fritters",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "croquettes",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pot pie",
           "aliases": ["chicken pot pie", "pot pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pork pie",
           "aliases": ["pork pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "steak and kidney pie",
           "aliases": ["steak and kidney pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "beef wellington",
           "aliases": ["beef wellingtons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chimichanga",
@@ -4843,22 +4843,22 @@
         {
           "canonical": "tostada",
           "aliases": ["tostadas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "arepa",
           "aliases": ["arepas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pupusa",
           "aliases": ["pupusas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamale",
           "aliases": ["tamales"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bread",
@@ -5033,7 +5033,7 @@
         {
           "canonical": "boule",
           "aliases": ["boules"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fougasse",
@@ -5113,7 +5113,7 @@
         {
           "canonical": "puri",
           "aliases": ["puris"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bhatura",
@@ -5123,112 +5123,112 @@
         {
           "canonical": "pandesal",
           "aliases": ["pandesals"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolillo",
           "aliases": ["bolillos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "telera",
           "aliases": ["teleras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuban bread",
           "aliases": ["cuban breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "french bread",
           "aliases": ["french breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "italian bread",
           "aliases": ["italian breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "texas toast",
           "aliases": ["texas toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garlic bread",
           "aliases": ["garlic breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toast",
           "aliases": ["toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "french toast",
           "aliases": ["french toasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brioche",
           "aliases": ["brioches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "multigrain bread",
           "aliases": ["multigrain breads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seeded bread",
           "aliases": ["seeded breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "potato bread",
           "aliases": ["potato breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "milk bread",
           "aliases": ["milk breads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "shokupan",
           "aliases": ["shokupans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bao",
           "aliases": ["steamed bun", "baos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheese bread",
           "aliases": ["cheese breads"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "soft pretzel",
           "aliases": ["soft pretzels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pan de sal",
           "aliases": ["pan de sals"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tiger bread",
           "aliases": ["tiger breads"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rye roll",
           "aliases": ["rye rolls"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -5243,27 +5243,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -5303,7 +5303,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -5338,12 +5338,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -5423,17 +5423,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "spaghetti",
@@ -5528,17 +5528,17 @@
         {
           "canonical": "cappelletti",
           "aliases": ["cappellettis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mezzelune",
           "aliases": ["mezzelunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anolini",
           "aliases": ["anolinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cannelloni",
@@ -5558,7 +5558,7 @@
         {
           "canonical": "gnocchetti sardi",
           "aliases": ["gnocchetti sardis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "egg noodles",
@@ -5663,22 +5663,22 @@
         {
           "canonical": "shui jiao",
           "aliases": ["shui jiaos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tangyuan",
           "aliases": ["tangyuans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kreplach",
           "aliases": ["kreplaches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "maultasche",
           "aliases": ["maultasches"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "noodles",
@@ -5823,47 +5823,47 @@
         {
           "canonical": "onion rings",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corn dog",
           "aliases": ["corn dogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hush puppies",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fritters",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "croquettes",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pot pie",
           "aliases": ["chicken pot pie", "pot pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pork pie",
           "aliases": ["pork pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "steak and kidney pie",
           "aliases": ["steak and kidney pies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "beef wellington",
           "aliases": ["beef wellingtons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chimichanga",
@@ -5883,22 +5883,22 @@
         {
           "canonical": "tostada",
           "aliases": ["tostadas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "arepa",
           "aliases": ["arepas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pupusa",
           "aliases": ["pupusas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamale",
           "aliases": ["tamales"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -5913,27 +5913,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -5973,7 +5973,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -6008,12 +6008,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -6093,17 +6093,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "spaghetti",
@@ -6198,17 +6198,17 @@
         {
           "canonical": "cappelletti",
           "aliases": ["cappellettis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mezzelune",
           "aliases": ["mezzelunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anolini",
           "aliases": ["anolinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cannelloni",
@@ -6228,7 +6228,7 @@
         {
           "canonical": "gnocchetti sardi",
           "aliases": ["gnocchetti sardis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "egg noodles",
@@ -6333,22 +6333,22 @@
         {
           "canonical": "shui jiao",
           "aliases": ["shui jiaos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tangyuan",
           "aliases": ["tangyuans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kreplach",
           "aliases": ["kreplaches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "maultasche",
           "aliases": ["maultasches"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "noodles",
@@ -6368,27 +6368,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -6428,7 +6428,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -6463,12 +6463,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -6548,17 +6548,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "spaghetti",
@@ -6653,17 +6653,17 @@
         {
           "canonical": "cappelletti",
           "aliases": ["cappellettis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mezzelune",
           "aliases": ["mezzelunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anolini",
           "aliases": ["anolinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cannelloni",
@@ -6683,7 +6683,7 @@
         {
           "canonical": "gnocchetti sardi",
           "aliases": ["gnocchetti sardis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -6698,27 +6698,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -6758,7 +6758,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -6793,12 +6793,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "farfalle",
@@ -6878,17 +6878,17 @@
         {
           "canonical": "fregola",
           "aliases": ["fregolas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "anellini",
           "aliases": ["anellinis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stelline",
           "aliases": ["stellines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -6903,27 +6903,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -6963,7 +6963,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "elbow macaroni",
@@ -6998,12 +6998,12 @@
         {
           "canonical": "pipe rigate",
           "aliases": ["pipe rigates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "calamarata",
           "aliases": ["calamaratas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -7018,27 +7018,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         },
         {
           "canonical": "rigatoni",
@@ -7078,7 +7078,7 @@
         {
           "canonical": "mezzani",
           "aliases": ["mezzanis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -7093,27 +7093,27 @@
         {
           "canonical": "penne rigate",
           "aliases": ["penne rigates"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penne lisce",
           "aliases": ["penne lisces"],
-          "commonness": "uncommon"
+          "commonness": "rare"
         },
         {
           "canonical": "pennette",
           "aliases": ["pennettes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pennoni",
           "aliases": ["pennonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mostaccioli",
           "aliases": ["mostacciolis"],
-          "commonness": "uncommon"
+          "commonness": "rarest"
         }
       ]
     }

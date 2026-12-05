@@ -1,6 +1,14 @@
 // Daily puzzle file format (content/puzzles/*.json) and its validator. SPEC §2, §5.1.
 
-export type Commonness = 'common' | 'uncommon' | 'rare';
+/** How often players are expected to type an answer, most to least. Until a layer has real counts this picks the rarity band (SPEC §3.2). */
+export const COMMONNESS_LEVELS = [
+  'common',
+  'uncommon',
+  'rare',
+  'very-rare',
+  'rarest',
+] as const;
+export type Commonness = (typeof COMMONNESS_LEVELS)[number];
 
 export type AnswerEntry = {
   canonical: string;
@@ -23,7 +31,7 @@ export type Puzzle = {
 
 export const LAYER_COUNT = 10;
 
-const COMMONNESS: readonly unknown[] = ['common', 'uncommon', 'rare'];
+const COMMONNESS: readonly unknown[] = COMMONNESS_LEVELS;
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -59,7 +67,9 @@ export function validatePuzzle(data: unknown): string[] {
       if (!Array.isArray(entry.aliases) || !entry.aliases.every(isText))
         errors.push(`${where} aliases must be an array of strings`);
       if (!COMMONNESS.includes(entry.commonness))
-        errors.push(`${where} commonness must be common, uncommon or rare`);
+        errors.push(
+          `${where} commonness must be common, uncommon, rare, very-rare or rarest`
+        );
 
       const canonical = normalise(entry.canonical);
       if (canonicals.has(canonical))
@@ -141,5 +151,18 @@ export function matchAnswer(
     pool.find((e) =>
       [e.canonical, ...e.aliases].some((k) => normalise(k) === answer)
     ) ?? null
+  );
+}
+
+/**
+ * SPEC §3.2: every rarity must be reachable at every layer. While a layer has few real answers the band
+ * comes from the answer's commonness label, so every layer's pool needs at least one answer of each level.
+ * Pools nest, so the smallest pool (layer 10) holding all five covers every layer; each is checked anyway.
+ */
+export function rarityCoverageErrors(puzzle: Puzzle): string[] {
+  return puzzle.layers.flatMap((layer, i) =>
+    COMMONNESS_LEVELS.filter(
+      (level) => !layer.pool.some((a) => a.commonness === level)
+    ).map((level) => `layer ${i + 1} has no ${level} answer`)
   );
 }

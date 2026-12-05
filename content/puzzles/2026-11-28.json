@@ -13,22 +13,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -253,57 +253,57 @@
         {
           "canonical": "naypyidaw",
           "aliases": ["naypyidaws"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hanoi",
           "aliases": ["hanois"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phnom penh",
           "aliases": ["phnom penhs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kuala lumpur",
           "aliases": ["kuala lumpurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhaka",
           "aliases": ["dhakas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sanaa",
           "aliases": ["sanaas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nicosia",
           "aliases": ["nicosias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jerusalem",
           "aliases": ["jerusalems"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pyongyang",
           "aliases": ["pyongyangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vilnius",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ashgabat",
           "aliases": ["ashgabats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "london",
@@ -423,22 +423,22 @@
         {
           "canonical": "beirut",
           "aliases": ["beiruts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "baku",
           "aliases": ["bakus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tbilisi",
           "aliases": ["tbilisis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "taipei",
           "aliases": ["taipeis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "male",
@@ -448,37 +448,37 @@
         {
           "canonical": "bandar seri begawan",
           "aliases": ["bandar seri begawans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "edinburgh",
           "aliases": ["edinburghs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cardiff",
           "aliases": ["cardiffs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "belfast",
           "aliases": ["belfasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "douglas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st helier",
           "aliases": ["st heliers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st peter port",
           "aliases": ["st peter ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "washington",
@@ -713,7 +713,7 @@
         {
           "canonical": "abuja",
           "aliases": ["abujas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "porto-novo",
@@ -723,77 +723,77 @@
         {
           "canonical": "lome",
           "aliases": ["lomé", "lomes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "accra",
           "aliases": ["accras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yamoussoukro",
           "aliases": ["yamoussoukros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "monrovia",
           "aliases": ["monrovias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "freetown",
           "aliases": ["freetowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "conakry",
           "aliases": ["conakries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bissau",
           "aliases": ["bissaus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "banjul",
           "aliases": ["banjuls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dakar",
           "aliases": ["dakars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nouakchott",
           "aliases": ["nouakchotts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bamako",
           "aliases": ["bamakos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ouagadougou",
           "aliases": ["ouagadougous"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "praia",
           "aliases": ["praias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "san juan",
           "aliases": ["san juans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hamilton",
           "aliases": ["hamiltons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuuk",
@@ -803,37 +803,37 @@
         {
           "canonical": "charlotte amalie",
           "aliases": ["charlotte amalies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "willemstad",
           "aliases": ["willemstads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "oranjestad",
           "aliases": ["oranjestads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "philipsburg",
           "aliases": ["philipsburgs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cayenne",
           "aliases": ["cayennes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fort-de-france",
           "aliases": ["fort-de-frances"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "hagåtña",
           "aliases": ["hagatna", "agana", "hagåtñas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "canberra",
@@ -993,52 +993,52 @@
         {
           "canonical": "nuku'alofa",
           "aliases": ["nuku'alofas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "port vila",
           "aliases": ["port vilas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "honiara",
           "aliases": ["honiaras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dili",
           "aliases": ["dilis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "victoria",
           "aliases": ["victorias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moroni",
           "aliases": ["moronis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "port louis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mbabane",
           "aliases": ["mbabanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "maseru",
           "aliases": ["maserus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "funafuti",
           "aliases": ["funafutis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yaren",
@@ -1048,17 +1048,17 @@
         {
           "canonical": "jakarta",
           "aliases": ["jakartas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "papeete",
           "aliases": ["papeetes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "noumea",
           "aliases": ["nouméa", "noumeas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stanley",
@@ -1078,17 +1078,17 @@
         {
           "canonical": "avarua",
           "aliases": ["avaruas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "alofi",
           "aliases": ["alofis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mata-utu",
           "aliases": ["mata-utus"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "new york",
@@ -2018,7 +2018,7 @@
         {
           "canonical": "plovdiv",
           "aliases": ["plovdivs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "split",
@@ -2088,422 +2088,422 @@
         {
           "canonical": "casablanca",
           "aliases": ["casablancas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "marrakech",
           "aliases": ["marrakeches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fez",
           "aliases": ["fezes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tangier",
           "aliases": ["tangiers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lagos",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kano",
           "aliases": ["kanos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ibadan",
           "aliases": ["ibadans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "johannesburg",
           "aliases": ["johannesburgs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "durban",
           "aliases": ["durbans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "port elizabeth",
           "aliases": ["port elizabeths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mombasa",
           "aliases": ["mombasas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kisumu",
           "aliases": ["kisumus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zanzibar",
           "aliases": ["zanzibars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "arusha",
           "aliases": ["arushas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "timbuktu",
           "aliases": ["timbuktus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shanghai",
           "aliases": ["shanghais"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "guangzhou",
           "aliases": ["guangzhous"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shenzhen",
           "aliases": ["shenzhens"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chengdu",
           "aliases": ["chengdus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chongqing",
           "aliases": ["chongqings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wuhan",
           "aliases": ["wuhans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tianjin",
           "aliases": ["tianjins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "xian",
           "aliases": ["xi'an", "xians"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hangzhou",
           "aliases": ["hangzhous"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nanjing",
           "aliases": ["nanjings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "harbin",
           "aliases": ["harbins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shenyang",
           "aliases": ["shenyangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "qingdao",
           "aliases": ["qingdaos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kunming",
           "aliases": ["kunmings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "osaka",
           "aliases": ["osakas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kyoto",
           "aliases": ["kyotos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yokohama",
           "aliases": ["yokohamas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nagoya",
           "aliases": ["nagoyas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sapporo",
           "aliases": ["sapporos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kobe",
           "aliases": ["kobes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fukuoka",
           "aliases": ["fukuokas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hiroshima",
           "aliases": ["hiroshimas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nagasaki",
           "aliases": ["nagasakis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "busan",
           "aliases": ["busans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "incheon",
           "aliases": ["incheons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "daegu",
           "aliases": ["daegus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mumbai",
           "aliases": ["bombay", "mumbais"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kolkata",
           "aliases": ["calcutta", "kolkatas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chennai",
           "aliases": ["madras", "chennais"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bangalore",
           "aliases": ["bengaluru", "bangalores"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hyderabad",
           "aliases": ["hyderabads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ahmedabad",
           "aliases": ["ahmedabads"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pune",
           "aliases": ["punes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jaipur",
           "aliases": ["jaipurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lucknow",
           "aliases": ["lucknows"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "agra",
           "aliases": ["agras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "varanasi",
           "aliases": ["varanasis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "goa",
           "aliases": ["goas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "karachi",
           "aliases": ["karachis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lahore",
           "aliases": ["lahores"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rawalpindi",
           "aliases": ["rawalpindis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "peshawar",
           "aliases": ["peshawars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chittagong",
           "aliases": ["chittagongs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ho chi minh city",
           "aliases": ["saigon", "ho chi minh cities"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "da nang",
           "aliases": ["da nangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chiang mai",
           "aliases": ["chiang mais"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phuket",
           "aliases": ["phukets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pattaya",
           "aliases": ["pattayas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "surabaya",
           "aliases": ["surabayas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bandung",
           "aliases": ["bandungs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "medan",
           "aliases": ["medans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "denpasar",
           "aliases": ["denpasars"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cebu",
           "aliases": ["cebus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "davao",
           "aliases": ["davaos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "penang",
           "aliases": ["penangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "johor bahru",
           "aliases": ["johor bahrus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sydney",
           "aliases": ["sydneys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "melbourne",
           "aliases": ["melbournes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brisbane",
           "aliases": ["brisbanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "perth",
           "aliases": ["perths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "adelaide",
           "aliases": ["adelaides"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gold coast",
           "aliases": ["gold coasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "darwin",
           "aliases": ["darwins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hobart",
           "aliases": ["hobarts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cairns",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "auckland",
           "aliases": ["aucklands"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "christchurch",
           "aliases": ["christchurches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "queenstown",
           "aliases": ["queenstowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dunedin",
           "aliases": ["dunedins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seoul",
@@ -2538,7 +2538,7 @@
         {
           "canonical": "palikir",
           "aliases": ["palikirs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "yangon",
@@ -2578,22 +2578,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -2818,57 +2818,57 @@
         {
           "canonical": "naypyidaw",
           "aliases": ["naypyidaws"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hanoi",
           "aliases": ["hanois"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phnom penh",
           "aliases": ["phnom penhs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kuala lumpur",
           "aliases": ["kuala lumpurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhaka",
           "aliases": ["dhakas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sanaa",
           "aliases": ["sanaas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nicosia",
           "aliases": ["nicosias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jerusalem",
           "aliases": ["jerusalems"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pyongyang",
           "aliases": ["pyongyangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vilnius",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ashgabat",
           "aliases": ["ashgabats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "london",
@@ -2988,22 +2988,22 @@
         {
           "canonical": "beirut",
           "aliases": ["beiruts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "baku",
           "aliases": ["bakus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tbilisi",
           "aliases": ["tbilisis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "taipei",
           "aliases": ["taipeis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "male",
@@ -3013,37 +3013,37 @@
         {
           "canonical": "bandar seri begawan",
           "aliases": ["bandar seri begawans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "edinburgh",
           "aliases": ["edinburghs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cardiff",
           "aliases": ["cardiffs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "belfast",
           "aliases": ["belfasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "douglas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st helier",
           "aliases": ["st heliers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st peter port",
           "aliases": ["st peter ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "washington",
@@ -3278,7 +3278,7 @@
         {
           "canonical": "abuja",
           "aliases": ["abujas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "porto-novo",
@@ -3288,77 +3288,77 @@
         {
           "canonical": "lome",
           "aliases": ["lomé", "lomes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "accra",
           "aliases": ["accras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yamoussoukro",
           "aliases": ["yamoussoukros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "monrovia",
           "aliases": ["monrovias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "freetown",
           "aliases": ["freetowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "conakry",
           "aliases": ["conakries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bissau",
           "aliases": ["bissaus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "banjul",
           "aliases": ["banjuls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dakar",
           "aliases": ["dakars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nouakchott",
           "aliases": ["nouakchotts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bamako",
           "aliases": ["bamakos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ouagadougou",
           "aliases": ["ouagadougous"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "praia",
           "aliases": ["praias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "san juan",
           "aliases": ["san juans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hamilton",
           "aliases": ["hamiltons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuuk",
@@ -3368,37 +3368,37 @@
         {
           "canonical": "charlotte amalie",
           "aliases": ["charlotte amalies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "willemstad",
           "aliases": ["willemstads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "oranjestad",
           "aliases": ["oranjestads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "philipsburg",
           "aliases": ["philipsburgs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cayenne",
           "aliases": ["cayennes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fort-de-france",
           "aliases": ["fort-de-frances"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "hagåtña",
           "aliases": ["hagatna", "agana", "hagåtñas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "canberra",
@@ -3558,52 +3558,52 @@
         {
           "canonical": "nuku'alofa",
           "aliases": ["nuku'alofas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "port vila",
           "aliases": ["port vilas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "honiara",
           "aliases": ["honiaras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dili",
           "aliases": ["dilis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "victoria",
           "aliases": ["victorias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moroni",
           "aliases": ["moronis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "port louis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mbabane",
           "aliases": ["mbabanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "maseru",
           "aliases": ["maserus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "funafuti",
           "aliases": ["funafutis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yaren",
@@ -3613,17 +3613,17 @@
         {
           "canonical": "jakarta",
           "aliases": ["jakartas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "papeete",
           "aliases": ["papeetes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "noumea",
           "aliases": ["nouméa", "noumeas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stanley",
@@ -3643,17 +3643,17 @@
         {
           "canonical": "avarua",
           "aliases": ["avaruas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "alofi",
           "aliases": ["alofis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "mata-utu",
           "aliases": ["mata-utus"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "seoul",
@@ -3688,7 +3688,7 @@
         {
           "canonical": "palikir",
           "aliases": ["palikirs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -3703,22 +3703,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -3943,57 +3943,57 @@
         {
           "canonical": "naypyidaw",
           "aliases": ["naypyidaws"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hanoi",
           "aliases": ["hanois"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phnom penh",
           "aliases": ["phnom penhs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kuala lumpur",
           "aliases": ["kuala lumpurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhaka",
           "aliases": ["dhakas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sanaa",
           "aliases": ["sanaas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nicosia",
           "aliases": ["nicosias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jerusalem",
           "aliases": ["jerusalems"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pyongyang",
           "aliases": ["pyongyangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vilnius",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ashgabat",
           "aliases": ["ashgabats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "london",
@@ -4113,22 +4113,22 @@
         {
           "canonical": "beirut",
           "aliases": ["beiruts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "baku",
           "aliases": ["bakus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tbilisi",
           "aliases": ["tbilisis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "taipei",
           "aliases": ["taipeis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "male",
@@ -4138,37 +4138,37 @@
         {
           "canonical": "bandar seri begawan",
           "aliases": ["bandar seri begawans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "edinburgh",
           "aliases": ["edinburghs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cardiff",
           "aliases": ["cardiffs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "belfast",
           "aliases": ["belfasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "douglas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st helier",
           "aliases": ["st heliers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st peter port",
           "aliases": ["st peter ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "washington",
@@ -4403,7 +4403,7 @@
         {
           "canonical": "abuja",
           "aliases": ["abujas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "porto-novo",
@@ -4413,77 +4413,77 @@
         {
           "canonical": "lome",
           "aliases": ["lomé", "lomes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "accra",
           "aliases": ["accras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yamoussoukro",
           "aliases": ["yamoussoukros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "monrovia",
           "aliases": ["monrovias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "freetown",
           "aliases": ["freetowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "conakry",
           "aliases": ["conakries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bissau",
           "aliases": ["bissaus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "banjul",
           "aliases": ["banjuls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dakar",
           "aliases": ["dakars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nouakchott",
           "aliases": ["nouakchotts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bamako",
           "aliases": ["bamakos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ouagadougou",
           "aliases": ["ouagadougous"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "praia",
           "aliases": ["praias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "san juan",
           "aliases": ["san juans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hamilton",
           "aliases": ["hamiltons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuuk",
@@ -4493,37 +4493,37 @@
         {
           "canonical": "charlotte amalie",
           "aliases": ["charlotte amalies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "willemstad",
           "aliases": ["willemstads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "oranjestad",
           "aliases": ["oranjestads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "philipsburg",
           "aliases": ["philipsburgs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cayenne",
           "aliases": ["cayennes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fort-de-france",
           "aliases": ["fort-de-frances"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "hagåtña",
           "aliases": ["hagatna", "agana", "hagåtñas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "seoul",
@@ -4558,7 +4558,7 @@
         {
           "canonical": "palikir",
           "aliases": ["palikirs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -4573,22 +4573,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -4813,57 +4813,57 @@
         {
           "canonical": "naypyidaw",
           "aliases": ["naypyidaws"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hanoi",
           "aliases": ["hanois"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phnom penh",
           "aliases": ["phnom penhs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kuala lumpur",
           "aliases": ["kuala lumpurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhaka",
           "aliases": ["dhakas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sanaa",
           "aliases": ["sanaas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nicosia",
           "aliases": ["nicosias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jerusalem",
           "aliases": ["jerusalems"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pyongyang",
           "aliases": ["pyongyangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vilnius",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ashgabat",
           "aliases": ["ashgabats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "london",
@@ -4983,22 +4983,22 @@
         {
           "canonical": "beirut",
           "aliases": ["beiruts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "baku",
           "aliases": ["bakus"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tbilisi",
           "aliases": ["tbilisis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "taipei",
           "aliases": ["taipeis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "male",
@@ -5008,37 +5008,37 @@
         {
           "canonical": "bandar seri begawan",
           "aliases": ["bandar seri begawans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "edinburgh",
           "aliases": ["edinburghs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cardiff",
           "aliases": ["cardiffs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "belfast",
           "aliases": ["belfasts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "douglas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st helier",
           "aliases": ["st heliers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "st peter port",
           "aliases": ["st peter ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seoul",
@@ -5068,22 +5068,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -5308,57 +5308,57 @@
         {
           "canonical": "naypyidaw",
           "aliases": ["naypyidaws"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hanoi",
           "aliases": ["hanois"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phnom penh",
           "aliases": ["phnom penhs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kuala lumpur",
           "aliases": ["kuala lumpurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhaka",
           "aliases": ["dhakas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sanaa",
           "aliases": ["sanaas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nicosia",
           "aliases": ["nicosias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jerusalem",
           "aliases": ["jerusalems"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pyongyang",
           "aliases": ["pyongyangs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vilnius",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ashgabat",
           "aliases": ["ashgabats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -5373,22 +5373,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -5503,22 +5503,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -5583,22 +5583,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -5643,22 +5643,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         },
         {
           "canonical": "belgrade",
@@ -5693,22 +5693,22 @@
         {
           "canonical": "prague",
           "aliases": ["pragues"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bern",
           "aliases": ["berne", "berns"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "skopje",
-          "aliases": ["skopjes"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "minsk",
           "aliases": ["minsks"],
-          "commonness": "common"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "skopje",
+          "aliases": ["skopjes"],
+          "commonness": "rarest"
         }
       ]
     }

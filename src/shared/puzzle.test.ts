@@ -3,8 +3,11 @@ import { puzzle14 } from './fixtures/puzzle-14';
 import {
   matchAnswer,
   normalise,
+  COMMONNESS_LEVELS,
   poolShapeErrors,
+  rarityCoverageErrors,
   validatePuzzle,
+  type Commonness,
   type Puzzle,
 } from './puzzle';
 
@@ -92,7 +95,7 @@ describe('validatePuzzle', () => {
       'layer 2 pool[0] aliases must be an array of strings'
     );
     expect(errors).toContain(
-      'layer 2 pool[0] commonness must be common, uncommon or rare'
+      'layer 2 pool[0] commonness must be common, uncommon, rare, very-rare or rarest'
     );
   });
 });
@@ -149,5 +152,32 @@ describe('poolShapeErrors', () => {
     expect(poolShapeErrors(shaped(much))).toContain(
       'layer 4 keeps 21% of layer 3 (40 of 194); it needs 35% to 85%'
     );
+  });
+});
+
+describe('rarityCoverageErrors', () => {
+  /** Ten layers of the given labels, nested: every layer holds all of them. */
+  const labelled = (labels: Commonness[]): Puzzle => ({
+    number: 1,
+    date: '2026-11-08',
+    layers: Array.from({ length: 10 }, (_, i) => ({
+      clue: `clue ${i + 1}`,
+      pool: labels.map((commonness, j) => ({
+        canonical: `answer ${j}`,
+        aliases: [],
+        commonness,
+      })),
+    })),
+  });
+
+  it('accepts a puzzle with every level in every layer', () => {
+    expect(rarityCoverageErrors(labelled([...COMMONNESS_LEVELS]))).toEqual([]);
+  });
+
+  it('names each missing level at each layer', () => {
+    const errors = rarityCoverageErrors(labelled(['common', 'rare']));
+    expect(errors).toHaveLength(30); // 3 missing levels x 10 layers
+    expect(errors).toContain('layer 1 has no rarest answer');
+    expect(errors).toContain('layer 10 has no uncommon answer');
   });
 });

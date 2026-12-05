@@ -13,27 +13,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -57,7 +57,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -77,7 +77,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -122,12 +122,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -232,12 +232,12 @@
         {
           "canonical": "football boot",
           "aliases": ["soccer boot", "cleats", "football boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugby boot",
           "aliases": ["rugby boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mukluk",
@@ -247,7 +247,7 @@
         {
           "canonical": "platform boot",
           "aliases": ["platform boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "go-go boot",
@@ -262,32 +262,32 @@
         {
           "canonical": "trekking boot",
           "aliases": ["trekking boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paddock boot",
           "aliases": ["paddock boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dress boot",
           "aliases": ["dress boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wedge boot",
           "aliases": ["wedge boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kitten heel boot",
           "aliases": ["kitten heel boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "military boot",
           "aliases": ["military boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sneaker",
@@ -442,37 +442,37 @@
         {
           "canonical": "slip-on",
           "aliases": ["slip-ons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tennis shoe",
           "aliases": ["tennis shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "basketball shoe",
           "aliases": ["basketball shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf shoe",
           "aliases": ["golf shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dance shoe",
           "aliases": ["dance shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tap shoe",
           "aliases": ["tap shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballet shoe",
           "aliases": ["ballet shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pointe shoe",
@@ -487,42 +487,42 @@
         {
           "canonical": "gladiator sandal",
           "aliases": ["gladiator sandals"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "huarache",
           "aliases": ["huaraches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cycling shoe",
           "aliases": ["cycling shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "climbing shoe",
           "aliases": ["climbing shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water shoe",
           "aliases": ["water shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bowling shoe",
           "aliases": ["bowling shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "orthopedic shoe",
           "aliases": ["orthopedic shoes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "school shoe",
           "aliases": ["school shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sock",
@@ -602,7 +602,7 @@
         {
           "canonical": "slipper socks",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "compression socks",
@@ -917,7 +917,7 @@
         {
           "canonical": "hoop skirt",
           "aliases": ["hoop skirts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "petticoat",
@@ -932,7 +932,7 @@
         {
           "canonical": "gypsy skirt",
           "aliases": ["gypsy skirts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "poodle skirt",
@@ -1027,172 +1027,172 @@
         {
           "canonical": "bodycon dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "empire dress",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "babydoll dress",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sari",
           "aliases": ["saris"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheongsam",
           "aliases": ["qipao", "cheongsams"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kaftan",
           "aliases": ["caftan", "kaftans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "abaya",
           "aliases": ["abayas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dirndl",
           "aliases": ["dirndls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gown",
           "aliases": ["gowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tea dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boxers",
           "aliases": ["boxer shorts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "briefs",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trunks",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "panties",
           "aliases": ["knickers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "thong",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "g-string",
           "aliases": ["g-strings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bikini",
           "aliases": ["bikinis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swimsuit",
           "aliases": ["bathing suit", "swimming costume", "swimsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "one-piece swimsuit",
           "aliases": ["one-piece swimsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swim trunks",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "speedo",
           "aliases": ["speedos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wetsuit",
           "aliases": ["wetsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "leotard",
           "aliases": ["leotards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "unitard",
           "aliases": ["unitards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jumpsuit",
           "aliases": ["jumpsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "romper",
           "aliases": ["rompers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "playsuit",
           "aliases": ["playsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "onesie",
           "aliases": ["onesies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boiler suit",
           "aliases": ["coveralls", "boiler suits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "catsuit",
           "aliases": ["catsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pantsuit",
           "aliases": ["pantsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tracksuit",
           "aliases": ["tracksuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "long johns",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "t-shirt",
@@ -1532,147 +1532,147 @@
         {
           "canonical": "bonnet",
           "aliases": ["bonnets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "balaclava",
           "aliases": ["balaclavas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "headscarf",
           "aliases": ["headscarfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hijab",
           "aliases": ["hijabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "veil",
           "aliases": ["veils"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skullcap",
           "aliases": ["skullcaps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kippah",
           "aliases": ["yarmulke", "kippahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sombrero",
           "aliases": ["sombreros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "straw hat",
           "aliases": ["straw hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pillbox hat",
           "aliases": ["pillbox hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "deerstalker",
           "aliases": ["deerstalkers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ushanka",
           "aliases": ["ushankas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hat",
           "aliases": ["hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gloves",
           "aliases": ["glove"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mittens",
           "aliases": ["mitten"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "scarf",
           "aliases": ["scarfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tie",
           "aliases": ["necktie", "ties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bow tie",
           "aliases": ["bow ties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bandana",
           "aliases": ["bandanas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cravat",
           "aliases": ["cravats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "neckerchief",
           "aliases": ["neckerchiefs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snood",
           "aliases": ["snoods"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bra",
           "aliases": ["bras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sports bra",
           "aliases": ["sports bras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bustier",
           "aliases": ["bustiers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corset",
           "aliases": ["corsets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shirt",
           "aliases": ["shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coat",
           "aliases": ["coats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cloak",
           "aliases": ["cloaks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ring",
@@ -2042,67 +2042,67 @@
         {
           "canonical": "virtual reality headset",
           "aliases": ["vr headset", "virtual reality headsets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "eye patch",
           "aliases": ["eye patches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wings",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "belt",
           "aliases": ["belts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "suspenders",
           "aliases": ["braces"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bow",
           "aliases": ["bows"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sweatband",
           "aliases": ["sweatbands"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wristband",
           "aliases": ["wristbands"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armband",
           "aliases": ["armbands"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brace",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sling",
           "aliases": ["slings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nose ring",
           "aliases": ["nose rings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toe ring",
           "aliases": ["toe rings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "body chain",
@@ -2112,92 +2112,92 @@
         {
           "canonical": "fascinator",
           "aliases": ["fascinators"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hair extensions",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "false eyelashes",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "false nails",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "eyeshadow",
           "aliases": ["eyeshadows"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "blush",
           "aliases": ["blushes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "foundation",
           "aliases": ["foundations"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "eyeliner",
           "aliases": ["eyeliners"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lip gloss",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sunscreen",
           "aliases": ["sunscreens"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "earplugs",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swim cap",
           "aliases": ["swim caps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swim goggles",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snorkel mask",
           "aliases": ["snorkel masks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "diving mask",
           "aliases": ["diving masks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "flippers",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "apron",
           "aliases": ["aprons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bib",
           "aliases": ["bibs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "button-up shirt",
@@ -2422,7 +2422,7 @@
         {
           "canonical": "bicorne",
           "aliases": ["bicornes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pith helmet",
@@ -2432,112 +2432,112 @@
         {
           "canonical": "kepi",
           "aliases": ["kepis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "garrison cap",
           "aliases": ["garrison caps"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "peaked cap",
           "aliases": ["peaked caps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trapper hat",
           "aliases": ["trapper hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "earflap hat",
           "aliases": ["earflap hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toque",
           "aliases": ["tuque", "toques"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mantilla",
           "aliases": ["mantillas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gauntlets",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "opera gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fingerless gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "driving gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ski gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oven gloves",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wrap top",
           "aliases": ["wrap tops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "peplum top",
           "aliases": ["peplum tops"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bodice",
           "aliases": ["bodices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "waist cincher",
           "aliases": ["waist cinchers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "long-sleeve shirt",
           "aliases": ["long-sleeve shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "short-sleeve shirt",
           "aliases": ["short-sleeve shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleeveless top",
           "aliases": ["sleeveless tops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "raglan top",
           "aliases": ["raglan tops"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "muscle shirt",
           "aliases": ["muscle shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tie clip",
@@ -2667,7 +2667,7 @@
         {
           "canonical": "slap bracelet",
           "aliases": ["slap bracelets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hospital bracelet",
@@ -2732,72 +2732,72 @@
         {
           "canonical": "football helmet",
           "aliases": ["football helmets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hockey helmet",
           "aliases": ["hockey helmets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "riding helmet",
           "aliases": ["riding helmets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "headlamp",
           "aliases": ["head torch", "headlamps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shin pads",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jockstrap",
           "aliases": ["jockstraps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "party hat",
           "aliases": ["party hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paper crown",
           "aliases": ["paper crowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "costume",
           "aliases": ["costumes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fancy dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "halloween costume",
           "aliases": ["halloween costumes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fake moustache",
           "aliases": ["fake moustaches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "clown nose",
           "aliases": ["clown noses"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tinsel",
           "aliases": ["tinsels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bootie",
@@ -2847,27 +2847,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -2891,7 +2891,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -2911,7 +2911,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -2956,12 +2956,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -3066,12 +3066,12 @@
         {
           "canonical": "football boot",
           "aliases": ["soccer boot", "cleats", "football boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugby boot",
           "aliases": ["rugby boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mukluk",
@@ -3081,7 +3081,7 @@
         {
           "canonical": "platform boot",
           "aliases": ["platform boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "go-go boot",
@@ -3096,32 +3096,32 @@
         {
           "canonical": "trekking boot",
           "aliases": ["trekking boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paddock boot",
           "aliases": ["paddock boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dress boot",
           "aliases": ["dress boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wedge boot",
           "aliases": ["wedge boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kitten heel boot",
           "aliases": ["kitten heel boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "military boot",
           "aliases": ["military boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sneaker",
@@ -3276,37 +3276,37 @@
         {
           "canonical": "slip-on",
           "aliases": ["slip-ons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tennis shoe",
           "aliases": ["tennis shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "basketball shoe",
           "aliases": ["basketball shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf shoe",
           "aliases": ["golf shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dance shoe",
           "aliases": ["dance shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tap shoe",
           "aliases": ["tap shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballet shoe",
           "aliases": ["ballet shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pointe shoe",
@@ -3321,42 +3321,42 @@
         {
           "canonical": "gladiator sandal",
           "aliases": ["gladiator sandals"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "huarache",
           "aliases": ["huaraches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cycling shoe",
           "aliases": ["cycling shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "climbing shoe",
           "aliases": ["climbing shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water shoe",
           "aliases": ["water shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bowling shoe",
           "aliases": ["bowling shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "orthopedic shoe",
           "aliases": ["orthopedic shoes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "school shoe",
           "aliases": ["school shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sock",
@@ -3436,7 +3436,7 @@
         {
           "canonical": "slipper socks",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "compression socks",
@@ -3751,7 +3751,7 @@
         {
           "canonical": "hoop skirt",
           "aliases": ["hoop skirts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "petticoat",
@@ -3766,7 +3766,7 @@
         {
           "canonical": "gypsy skirt",
           "aliases": ["gypsy skirts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "poodle skirt",
@@ -3861,172 +3861,172 @@
         {
           "canonical": "bodycon dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "empire dress",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "babydoll dress",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sari",
           "aliases": ["saris"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheongsam",
           "aliases": ["qipao", "cheongsams"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kaftan",
           "aliases": ["caftan", "kaftans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "abaya",
           "aliases": ["abayas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dirndl",
           "aliases": ["dirndls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gown",
           "aliases": ["gowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tea dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boxers",
           "aliases": ["boxer shorts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "briefs",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trunks",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "panties",
           "aliases": ["knickers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "thong",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "g-string",
           "aliases": ["g-strings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bikini",
           "aliases": ["bikinis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swimsuit",
           "aliases": ["bathing suit", "swimming costume", "swimsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "one-piece swimsuit",
           "aliases": ["one-piece swimsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swim trunks",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "speedo",
           "aliases": ["speedos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wetsuit",
           "aliases": ["wetsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "leotard",
           "aliases": ["leotards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "unitard",
           "aliases": ["unitards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jumpsuit",
           "aliases": ["jumpsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "romper",
           "aliases": ["rompers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "playsuit",
           "aliases": ["playsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "onesie",
           "aliases": ["onesies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boiler suit",
           "aliases": ["coveralls", "boiler suits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "catsuit",
           "aliases": ["catsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pantsuit",
           "aliases": ["pantsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tracksuit",
           "aliases": ["tracksuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "long johns",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "t-shirt",
@@ -4366,147 +4366,147 @@
         {
           "canonical": "bonnet",
           "aliases": ["bonnets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "balaclava",
           "aliases": ["balaclavas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "headscarf",
           "aliases": ["headscarfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hijab",
           "aliases": ["hijabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "veil",
           "aliases": ["veils"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skullcap",
           "aliases": ["skullcaps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kippah",
           "aliases": ["yarmulke", "kippahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sombrero",
           "aliases": ["sombreros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "straw hat",
           "aliases": ["straw hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pillbox hat",
           "aliases": ["pillbox hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "deerstalker",
           "aliases": ["deerstalkers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ushanka",
           "aliases": ["ushankas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hat",
           "aliases": ["hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gloves",
           "aliases": ["glove"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mittens",
           "aliases": ["mitten"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "scarf",
           "aliases": ["scarfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tie",
           "aliases": ["necktie", "ties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bow tie",
           "aliases": ["bow ties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bandana",
           "aliases": ["bandanas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cravat",
           "aliases": ["cravats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "neckerchief",
           "aliases": ["neckerchiefs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snood",
           "aliases": ["snoods"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bra",
           "aliases": ["bras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sports bra",
           "aliases": ["sports bras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bustier",
           "aliases": ["bustiers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corset",
           "aliases": ["corsets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shirt",
           "aliases": ["shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coat",
           "aliases": ["coats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cloak",
           "aliases": ["cloaks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "button-up shirt",
@@ -4731,7 +4731,7 @@
         {
           "canonical": "bicorne",
           "aliases": ["bicornes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pith helmet",
@@ -4741,112 +4741,112 @@
         {
           "canonical": "kepi",
           "aliases": ["kepis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "garrison cap",
           "aliases": ["garrison caps"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "peaked cap",
           "aliases": ["peaked caps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trapper hat",
           "aliases": ["trapper hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "earflap hat",
           "aliases": ["earflap hats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toque",
           "aliases": ["tuque", "toques"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mantilla",
           "aliases": ["mantillas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gauntlets",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "opera gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fingerless gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "driving gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ski gloves",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oven gloves",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wrap top",
           "aliases": ["wrap tops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "peplum top",
           "aliases": ["peplum tops"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bodice",
           "aliases": ["bodices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "waist cincher",
           "aliases": ["waist cinchers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "long-sleeve shirt",
           "aliases": ["long-sleeve shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "short-sleeve shirt",
           "aliases": ["short-sleeve shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleeveless top",
           "aliases": ["sleeveless tops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "raglan top",
           "aliases": ["raglan tops"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "muscle shirt",
           "aliases": ["muscle shirts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bootie",
@@ -4891,27 +4891,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -4935,7 +4935,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -4955,7 +4955,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -5000,12 +5000,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -5110,12 +5110,12 @@
         {
           "canonical": "football boot",
           "aliases": ["soccer boot", "cleats", "football boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugby boot",
           "aliases": ["rugby boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mukluk",
@@ -5125,7 +5125,7 @@
         {
           "canonical": "platform boot",
           "aliases": ["platform boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "go-go boot",
@@ -5140,32 +5140,32 @@
         {
           "canonical": "trekking boot",
           "aliases": ["trekking boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paddock boot",
           "aliases": ["paddock boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dress boot",
           "aliases": ["dress boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wedge boot",
           "aliases": ["wedge boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kitten heel boot",
           "aliases": ["kitten heel boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "military boot",
           "aliases": ["military boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sneaker",
@@ -5320,37 +5320,37 @@
         {
           "canonical": "slip-on",
           "aliases": ["slip-ons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tennis shoe",
           "aliases": ["tennis shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "basketball shoe",
           "aliases": ["basketball shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf shoe",
           "aliases": ["golf shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dance shoe",
           "aliases": ["dance shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tap shoe",
           "aliases": ["tap shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballet shoe",
           "aliases": ["ballet shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pointe shoe",
@@ -5365,42 +5365,42 @@
         {
           "canonical": "gladiator sandal",
           "aliases": ["gladiator sandals"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "huarache",
           "aliases": ["huaraches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cycling shoe",
           "aliases": ["cycling shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "climbing shoe",
           "aliases": ["climbing shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water shoe",
           "aliases": ["water shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bowling shoe",
           "aliases": ["bowling shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "orthopedic shoe",
           "aliases": ["orthopedic shoes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "school shoe",
           "aliases": ["school shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sock",
@@ -5480,7 +5480,7 @@
         {
           "canonical": "slipper socks",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "compression socks",
@@ -5795,7 +5795,7 @@
         {
           "canonical": "hoop skirt",
           "aliases": ["hoop skirts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "petticoat",
@@ -5810,7 +5810,7 @@
         {
           "canonical": "gypsy skirt",
           "aliases": ["gypsy skirts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "poodle skirt",
@@ -5905,172 +5905,172 @@
         {
           "canonical": "bodycon dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "empire dress",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "babydoll dress",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sari",
           "aliases": ["saris"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheongsam",
           "aliases": ["qipao", "cheongsams"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kaftan",
           "aliases": ["caftan", "kaftans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "abaya",
           "aliases": ["abayas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dirndl",
           "aliases": ["dirndls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gown",
           "aliases": ["gowns"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tea dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dress",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boxers",
           "aliases": ["boxer shorts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "briefs",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trunks",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "panties",
           "aliases": ["knickers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "thong",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "g-string",
           "aliases": ["g-strings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bikini",
           "aliases": ["bikinis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swimsuit",
           "aliases": ["bathing suit", "swimming costume", "swimsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "one-piece swimsuit",
           "aliases": ["one-piece swimsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swim trunks",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "speedo",
           "aliases": ["speedos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wetsuit",
           "aliases": ["wetsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "leotard",
           "aliases": ["leotards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "unitard",
           "aliases": ["unitards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jumpsuit",
           "aliases": ["jumpsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "romper",
           "aliases": ["rompers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "playsuit",
           "aliases": ["playsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "onesie",
           "aliases": ["onesies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boiler suit",
           "aliases": ["coveralls", "boiler suits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "catsuit",
           "aliases": ["catsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pantsuit",
           "aliases": ["pantsuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tracksuit",
           "aliases": ["tracksuits"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "long johns",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bootie",
@@ -6115,27 +6115,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -6159,7 +6159,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -6179,7 +6179,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -6224,12 +6224,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -6334,12 +6334,12 @@
         {
           "canonical": "football boot",
           "aliases": ["soccer boot", "cleats", "football boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugby boot",
           "aliases": ["rugby boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mukluk",
@@ -6349,7 +6349,7 @@
         {
           "canonical": "platform boot",
           "aliases": ["platform boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "go-go boot",
@@ -6364,32 +6364,32 @@
         {
           "canonical": "trekking boot",
           "aliases": ["trekking boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paddock boot",
           "aliases": ["paddock boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dress boot",
           "aliases": ["dress boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wedge boot",
           "aliases": ["wedge boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kitten heel boot",
           "aliases": ["kitten heel boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "military boot",
           "aliases": ["military boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sneaker",
@@ -6544,37 +6544,37 @@
         {
           "canonical": "slip-on",
           "aliases": ["slip-ons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tennis shoe",
           "aliases": ["tennis shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "basketball shoe",
           "aliases": ["basketball shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf shoe",
           "aliases": ["golf shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dance shoe",
           "aliases": ["dance shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tap shoe",
           "aliases": ["tap shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballet shoe",
           "aliases": ["ballet shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pointe shoe",
@@ -6589,42 +6589,42 @@
         {
           "canonical": "gladiator sandal",
           "aliases": ["gladiator sandals"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "huarache",
           "aliases": ["huaraches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cycling shoe",
           "aliases": ["cycling shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "climbing shoe",
           "aliases": ["climbing shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water shoe",
           "aliases": ["water shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bowling shoe",
           "aliases": ["bowling shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "orthopedic shoe",
           "aliases": ["orthopedic shoes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "school shoe",
           "aliases": ["school shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sock",
@@ -6704,7 +6704,7 @@
         {
           "canonical": "slipper socks",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "compression socks",
@@ -6744,27 +6744,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -6788,7 +6788,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -6808,7 +6808,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -6853,12 +6853,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -6963,12 +6963,12 @@
         {
           "canonical": "football boot",
           "aliases": ["soccer boot", "cleats", "football boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugby boot",
           "aliases": ["rugby boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mukluk",
@@ -6978,7 +6978,7 @@
         {
           "canonical": "platform boot",
           "aliases": ["platform boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "go-go boot",
@@ -6993,32 +6993,32 @@
         {
           "canonical": "trekking boot",
           "aliases": ["trekking boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paddock boot",
           "aliases": ["paddock boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dress boot",
           "aliases": ["dress boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wedge boot",
           "aliases": ["wedge boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kitten heel boot",
           "aliases": ["kitten heel boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "military boot",
           "aliases": ["military boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sneaker",
@@ -7173,37 +7173,37 @@
         {
           "canonical": "slip-on",
           "aliases": ["slip-ons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tennis shoe",
           "aliases": ["tennis shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "basketball shoe",
           "aliases": ["basketball shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf shoe",
           "aliases": ["golf shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dance shoe",
           "aliases": ["dance shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tap shoe",
           "aliases": ["tap shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballet shoe",
           "aliases": ["ballet shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pointe shoe",
@@ -7218,42 +7218,42 @@
         {
           "canonical": "gladiator sandal",
           "aliases": ["gladiator sandals"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "huarache",
           "aliases": ["huaraches"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cycling shoe",
           "aliases": ["cycling shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "climbing shoe",
           "aliases": ["climbing shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water shoe",
           "aliases": ["water shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bowling shoe",
           "aliases": ["bowling shoes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "orthopedic shoe",
           "aliases": ["orthopedic shoes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "school shoe",
           "aliases": ["school shoes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bootie",
@@ -7273,27 +7273,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -7317,7 +7317,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -7337,7 +7337,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -7382,12 +7382,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -7492,12 +7492,12 @@
         {
           "canonical": "football boot",
           "aliases": ["soccer boot", "cleats", "football boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rugby boot",
           "aliases": ["rugby boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mukluk",
@@ -7507,7 +7507,7 @@
         {
           "canonical": "platform boot",
           "aliases": ["platform boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "go-go boot",
@@ -7522,32 +7522,32 @@
         {
           "canonical": "trekking boot",
           "aliases": ["trekking boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paddock boot",
           "aliases": ["paddock boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dress boot",
           "aliases": ["dress boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wedge boot",
           "aliases": ["wedge boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kitten heel boot",
           "aliases": ["kitten heel boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "military boot",
           "aliases": ["military boots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bootie",
@@ -7567,27 +7567,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -7611,7 +7611,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -7631,7 +7631,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "knee-high boot",
@@ -7676,12 +7676,12 @@
         {
           "canonical": "snake boot",
           "aliases": ["snake boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pirate boot",
           "aliases": ["pirate boots"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tall boot",
@@ -7701,27 +7701,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -7745,7 +7745,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hunting boot",
@@ -7765,7 +7765,7 @@
         {
           "canonical": "gaiter boot",
           "aliases": ["gaiter boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -7780,27 +7780,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wellington boot",
@@ -7824,7 +7824,7 @@
         {
           "canonical": "marsh boot",
           "aliases": ["marsh boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -7839,27 +7839,27 @@
         {
           "canonical": "chest wader",
           "aliases": ["chest waders"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "thigh wader",
-          "aliases": ["thigh waders"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing boot",
           "aliases": ["fishing boots"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "thigh wader",
+          "aliases": ["thigh waders"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "wading boot",
           "aliases": ["wading boots"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stocking-foot wader",
           "aliases": ["stocking-foot waders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     }

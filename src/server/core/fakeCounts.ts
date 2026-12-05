@@ -6,6 +6,8 @@ const WEIGHT: Record<Commonness, number> = {
   common: 12,
   uncommon: 3,
   rare: 0.6,
+  'very-rare': 0.2,
+  rarest: 0.08,
 };
 // Share of players who clear each layer after reaching it.
 const SURVIVAL = [0.97, 0.93, 0.9, 0.85, 0.8, 0.72, 0.65, 0.6, 0.5, 0.45];

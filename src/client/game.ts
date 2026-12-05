@@ -425,17 +425,19 @@ function scoreLabel(r: AnswerResult, layer: number): string[] {
 /** Strike reveal (SPEC §6.4): the world's choreography (feel.ts), then the hold; rarer bands linger longer. */
 async function reveal(r: AnswerResult, layer: number) {
   const band = r.band;
-  // Layer 10 has no band (SPEC §3.2) but gets the full Mother Lode treatment.
-  const look = band ?? 'Mother Lode';
+  // Layer 10 has a band like any layer, but reaching Uranium always gets the full Mother Lode treatment.
+  const look = layer === LAYER_COUNT ? 'Mother Lode' : (band ?? 'Mother Lode');
   world.strike(layer, r.answer, look, scoreLabel(r, layer));
   setTimeout(() => {
     play('strike');
     buzz(look === 'Rubble' ? 15 : [20, 30, 40]);
   }, STRIKE.impact);
   if (look === 'Mother Lode') setTimeout(() => play('chime'), STRIKE.ore);
-  // Layer 10 has no band (SPEC §3.2), but reaching Uranium is the biggest moment of the run.
   const rare =
-    !band || band === 'Pocket' || band === 'Vein' || band === 'Mother Lode';
+    layer === LAYER_COUNT ||
+    band === 'Pocket' ||
+    band === 'Vein' ||
+    band === 'Mother Lode';
   ui.reveal.classList.toggle('rubble', band === 'Rubble');
   ui.reveal.dataset.band = bandKey(band);
   ui.revealIcon.src = icon(layer);
@@ -446,8 +448,8 @@ async function reveal(r: AnswerResult, layer: number) {
   ui.revealBase.textContent = `+${r.base}`;
   ui.revealBonus.textContent = r.bonus ? `+${r.bonus} ${band}` : '';
   ui.revealBonus.style.setProperty('--slam', band ? SLAM[band] : '1');
-  // No percent at layer 10 (everyone gives the one final answer) or during cold start, where the
-  // band comes from the puzzle's commonness label and a small-sample percent would contradict it.
+  // No percent during cold start, where the band comes from the puzzle's commonness label and a
+  // small-sample percent would contradict it.
   const pct =
     r.percent === null || !band || r.estimated
       ? ''
@@ -455,7 +457,8 @@ async function reveal(r: AnswerResult, layer: number) {
   const est = r.estimated
     ? ` Estimated until ${COLD_START_THRESHOLD} diggers answer this layer.`
     : '';
-  ui.revealFlavour.textContent = `${band ? FLAVOUR[band] : 'You hit the core.'}${pct}${est}`;
+  const core = layer === LAYER_COUNT ? 'You hit the core. ' : '';
+  ui.revealFlavour.textContent = `${core}${band ? FLAVOUR[band] : ''}${pct}${est}`;
   announce(
     [
       ui.revealBand.textContent,

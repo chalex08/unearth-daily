@@ -16,6 +16,7 @@ import {
   updateStreak,
 } from './game';
 import type { RarityBand, RunState } from './game';
+import { COMMONNESS_LEVELS } from './puzzle';
 import { puzzle14 } from './fixtures/puzzle-14';
 
 const pool = (run: RunState) => puzzle14.layers[currentLayer(run) - 1]!.pool;
@@ -42,21 +43,22 @@ function play(run: RunState, raw: string, band: RarityBand | 'invalid') {
 
 describe('rarityBand', () => {
   const band = (count: number, total: number) =>
-    rarityBand(count, total, null).band;
+    rarityBand(count, total, 'common').band; // the label is ignored once counts are real
 
   it('uses the share once a layer has 50 answers, with inclusive boundaries', () => {
-    expect(rarityBand(14, 50, 'rare')).toEqual({
+    expect(rarityBand(16, 50, 'rare')).toEqual({
       band: 'Rubble',
       estimated: false,
-    });
-    expect(band(25, 100)).toBe('Nugget'); // exactly 25%
-    expect(band(10, 100)).toBe('Nugget'); // exactly 10%
-    expect(band(9, 100)).toBe('Pocket');
-    expect(band(4, 100)).toBe('Pocket'); // exactly 4%
-    expect(band(3, 100)).toBe('Vein');
-    expect(band(1, 100)).toBe('Vein'); // exactly 1%
-    expect(band(1, 101)).toBe('Mother Lode');
-    expect(rarityBand(1, 101, null).estimated).toBe(false);
+    }); // 32%
+    expect(band(30, 100)).toBe('Nugget'); // exactly 30%
+    expect(band(12, 100)).toBe('Nugget'); // exactly 12%
+    expect(band(11, 100)).toBe('Pocket');
+    expect(band(5, 100)).toBe('Pocket'); // exactly 5%
+    expect(band(4, 100)).toBe('Vein');
+    expect(band(2, 100)).toBe('Vein'); // exactly 2%
+    expect(band(1, 100)).toBe('Mother Lode');
+    expect(band(1, 51)).toBe('Mother Lode');
+    expect(rarityBand(1, 101, 'common').estimated).toBe(false);
   });
 
   it('falls back to the commonness label, estimated, under 50 answers', () => {
@@ -72,7 +74,23 @@ describe('rarityBand', () => {
       band: 'Pocket',
       estimated: true,
     });
-    expect(rarityBand(1, 1, null)).toEqual({ band: 'Pocket', estimated: true }); // AI-accepted
+    expect(rarityBand(1, 49, 'very-rare')).toEqual({
+      band: 'Vein',
+      estimated: true,
+    });
+    expect(rarityBand(1, 49, 'rarest')).toEqual({
+      band: 'Mother Lode',
+      estimated: true,
+    });
+  });
+
+  it('can reach every band, from the labels and from the share', () => {
+    expect(COMMONNESS_LEVELS.map((c) => rarityBand(1, 1, c).band)).toEqual([
+      ...BANDS,
+    ]);
+    expect([40, 20, 8, 3, 1].map((count) => band(count, 100))).toEqual([
+      ...BANDS,
+    ]);
   });
 });
 
@@ -151,7 +169,7 @@ describe('run state machine', () => {
     expect(out.run).toBe(run);
   });
 
-  it('clears all 10 layers with no bonus at layer 10, and refuses more answers', () => {
+  it('clears all 10 layers, banding layer 10 like any other, and refuses more answers', () => {
     let run = startRun(14);
     const answers = [
       'basketball',
@@ -169,13 +187,13 @@ describe('run state machine', () => {
     expect(last.result).toMatchObject({
       kind: 'valid',
       layer: 10,
-      band: null,
+      band: 'Vein',
       estimated: false,
-      points: 500,
+      points: 1000, // 500 base + 100%
     });
     expect(runStatus(last.run)).toBe('cleared');
     expect(scoreRun(last.run).hero.name).toBe('Uranium');
-    expect(scoreRun(last.run).total).toBe(1435 + 3 * 50); // all base points, no bonus, 3 pickaxes
+    expect(scoreRun(last.run).total).toBe(1435 + 500 + 3 * 50); // base points, +100% on layer 10, 3 pickaxes
     expect(() =>
       applyAnswer(last.run, { valid: false, answer: 'lime', reason: 'x' })
     ).toThrow('run is over');

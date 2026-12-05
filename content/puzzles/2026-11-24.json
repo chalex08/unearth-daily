@@ -13,32 +13,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -63,7 +63,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -93,7 +93,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -198,42 +198,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -243,17 +243,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "minibus",
@@ -298,7 +298,7 @@
         {
           "canonical": "dolmus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hearse",
@@ -403,22 +403,22 @@
         {
           "canonical": "electric scooter",
           "aliases": ["e-scooter", "electric scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobility scooter",
           "aliases": ["mobility scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "segway",
           "aliases": ["segways"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor tricycle",
           "aliases": ["motor tricycles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reliant robin",
@@ -433,27 +433,27 @@
         {
           "canonical": "three-wheeler",
           "aliases": ["three-wheelers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "quadricycle",
           "aliases": ["quadricycles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "minicab",
           "aliases": ["minicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shuttle bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "open-top bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "train",
@@ -558,27 +558,27 @@
         {
           "canonical": "commuter train",
           "aliases": ["commuter trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "express train",
           "aliases": ["express trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleeper train",
           "aliases": ["sleeper trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tram car",
           "aliases": ["tram cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trolley car",
           "aliases": ["trolley cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handcar",
@@ -588,17 +588,17 @@
         {
           "canonical": "railcar",
           "aliases": ["railcars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ghost train",
           "aliases": ["ghost trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rack railway",
           "aliases": ["rack railways"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "truck",
@@ -808,72 +808,72 @@
         {
           "canonical": "gritting truck",
           "aliases": ["gritting trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sweeper truck",
           "aliases": ["sweeper trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobile library",
           "aliases": ["mobile libraries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fuel tanker",
           "aliases": ["fuel tankers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water tanker",
           "aliases": ["water tankers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "concrete pump truck",
           "aliases": ["concrete pump trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "telehandler",
           "aliases": ["telehandlers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paver",
           "aliases": ["pavers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "scraper",
           "aliases": ["scrapers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "compactor",
           "aliases": ["compactors"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tipper truck",
           "aliases": ["tipper", "tipper trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tractor unit",
           "aliases": ["tractor units"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor grader",
           "aliases": ["motor graders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wheel loader",
           "aliases": ["wheel loaders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garbage compactor",
@@ -883,27 +883,27 @@
         {
           "canonical": "bobcat",
           "aliases": ["bobcats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "telescopic crane",
           "aliases": ["telescopic cranes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pallet truck",
           "aliases": ["pallet jack", "pallet trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reach truck",
           "aliases": ["reach trucks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "side loader",
           "aliases": ["side loaders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bicycle",
@@ -1113,77 +1113,77 @@
         {
           "canonical": "draisine",
           "aliases": ["draisines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fat bike",
           "aliases": ["fat bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gravel bike",
           "aliases": ["gravel bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fixie",
           "aliases": ["fixed gear bike", "fixies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tourer bike",
           "aliases": ["tourer bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hybrid bike",
           "aliases": ["hybrid bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "city bike",
           "aliases": ["city bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skate scooter",
           "aliases": ["skate scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stunt scooter",
           "aliases": ["stunt scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trailer",
           "aliases": ["trailers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "caravan",
           "aliases": ["camper trailer", "caravans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "horse trailer",
           "aliases": ["horse trailers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boat trailer",
           "aliases": ["boat trailers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barrow",
           "aliases": ["barrows"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pushcart",
           "aliases": ["push cart", "pushcarts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phaeton",
@@ -1213,32 +1213,32 @@
         {
           "canonical": "sedan chair",
           "aliases": ["sedan chairs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "travois sled",
           "aliases": ["travois sleds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dray",
           "aliases": ["drays"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tumbrel",
           "aliases": ["tumbrels"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "pedicab",
           "aliases": ["bicycle taxi", "pedicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf trolley",
           "aliases": ["golf pull cart", "golf trolleys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rowing boat",
@@ -1728,7 +1728,7 @@
         {
           "canonical": "bathyscaphe",
           "aliases": ["bathyscaphes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "airplane",
@@ -1773,257 +1773,257 @@
         {
           "canonical": "biplane",
           "aliases": ["biplanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seaplane",
           "aliases": ["floatplane", "seaplanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jumbo jet",
           "aliases": ["jumbo jets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fighter jet",
           "aliases": ["fighter plane", "fighter jets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bomber",
           "aliases": ["bombers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hang glider",
           "aliases": ["hang gliders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "microlight",
           "aliases": ["microlights"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gyrocopter",
           "aliases": ["gyrocopters"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "space shuttle",
           "aliases": ["space shuttles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rocket",
           "aliases": ["rockets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spaceship",
           "aliases": ["spacecraft", "spaceships"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lunar module",
           "aliases": ["lunar modules"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "space capsule",
           "aliases": ["space capsules"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "airliner",
           "aliases": ["airliners"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "passenger jet",
           "aliases": ["passenger jets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cargo plane",
           "aliases": ["cargo planes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "private jet",
           "aliases": ["private jets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "light aircraft",
           "aliases": ["light aircrafts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "crop duster",
           "aliases": ["crop dusters"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "water bomber",
           "aliases": ["water bombers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stealth bomber",
           "aliases": ["stealth bombers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paraglider",
           "aliases": ["paragliders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "parachute",
           "aliases": ["parachutes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "autogyro",
           "aliases": ["autogyros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tiltrotor",
           "aliases": ["tiltrotors"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vtol",
           "aliases": ["vtols"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "helium balloon",
           "aliases": ["helium balloons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "weather balloon",
           "aliases": ["weather balloons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sounding rocket",
           "aliases": ["sounding rockets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lunar rover",
           "aliases": ["lunar rovers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mars rover",
           "aliases": ["mars rovers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "space station",
           "aliases": ["space stations"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "satellite",
           "aliases": ["satellites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "space probe",
           "aliases": ["space probes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sled",
           "aliases": ["sledge", "sleds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleigh",
           "aliases": ["sleighs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toboggan",
           "aliases": ["toboggans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snowmobile",
           "aliases": ["ski-doo", "skidoo", "snowmobiles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dog sled",
           "aliases": ["dogsled", "dog sleds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bobsled",
           "aliases": ["bobsleigh", "bobsleds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "luge",
           "aliases": ["luges"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skeleton sled",
           "aliases": ["skeleton sleds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ice yacht",
           "aliases": ["ice yachts"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "snowcat",
           "aliases": ["snowcats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snow bike",
           "aliases": ["snow bikes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chairlift",
           "aliases": ["ski lift", "chairlifts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gondola lift",
           "aliases": ["gondola lifts"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rocket sled",
           "aliases": ["rocket sleds"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "jetpack",
           "aliases": ["jetpacks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hoverbike",
           "aliases": ["hoverbikes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "flying car",
           "aliases": ["flying cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tricycle",
@@ -2123,17 +2123,17 @@
         {
           "canonical": "knarr",
           "aliases": ["knarrs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cog",
           "aliases": ["cogs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "xebec",
           "aliases": ["xebecs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "barque",
@@ -2248,77 +2248,77 @@
         {
           "canonical": "flying boat",
           "aliases": ["flying boats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tanker aircraft",
           "aliases": ["tanker aircrafts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "passenger plane",
           "aliases": ["passenger planes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supersonic jet",
           "aliases": ["concorde", "supersonic jets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ultralight",
           "aliases": ["ultralights"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sport boat",
           "aliases": ["sport boats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bowrider",
           "aliases": ["bowriders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trawler yacht",
           "aliases": ["trawler yachts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lake steamer",
           "aliases": ["lake steamers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ice cutter",
           "aliases": ["ice cutters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tracked vehicle",
           "aliases": ["tracked vehicles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tank",
           "aliases": ["battle tank", "tanks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snow groomer",
           "aliases": ["snow groomers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "crawler tractor",
           "aliases": ["crawler tractors"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mini excavator",
           "aliases": ["mini excavators"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jetboat",
@@ -2448,17 +2448,17 @@
         {
           "canonical": "delta wing aircraft",
           "aliases": ["delta wing aircrafts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "paramotor",
           "aliases": ["paramotors"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "powered parachute",
           "aliases": ["powered parachutes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "space plane",
@@ -2483,72 +2483,72 @@
         {
           "canonical": "soyuz capsule",
           "aliases": ["soyuz capsules"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hot-air airship",
           "aliases": ["hot-air airships"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gas balloon",
           "aliases": ["gas balloons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rescue helicopter",
           "aliases": ["rescue helicopters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "military helicopter",
           "aliases": ["military helicopters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "attack helicopter",
           "aliases": ["attack helicopters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "medevac helicopter",
           "aliases": ["medevac helicopters"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "news helicopter",
           "aliases": ["news helicopters"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "police helicopter",
           "aliases": ["police helicopters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "firefighting aircraft",
           "aliases": ["firefighting aircrafts"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cropduster plane",
           "aliases": ["cropduster planes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "warplane",
           "aliases": ["warplanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "transport plane",
           "aliases": ["transport planes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "refuelling aircraft",
           "aliases": ["refuelling aircrafts"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -2563,32 +2563,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -2613,7 +2613,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -2643,7 +2643,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -2748,42 +2748,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -2793,17 +2793,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "minibus",
@@ -2848,7 +2848,7 @@
         {
           "canonical": "dolmus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hearse",
@@ -2953,22 +2953,22 @@
         {
           "canonical": "electric scooter",
           "aliases": ["e-scooter", "electric scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobility scooter",
           "aliases": ["mobility scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "segway",
           "aliases": ["segways"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor tricycle",
           "aliases": ["motor tricycles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reliant robin",
@@ -2983,27 +2983,27 @@
         {
           "canonical": "three-wheeler",
           "aliases": ["three-wheelers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "quadricycle",
           "aliases": ["quadricycles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "minicab",
           "aliases": ["minicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shuttle bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "open-top bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "train",
@@ -3108,27 +3108,27 @@
         {
           "canonical": "commuter train",
           "aliases": ["commuter trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "express train",
           "aliases": ["express trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleeper train",
           "aliases": ["sleeper trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tram car",
           "aliases": ["tram cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trolley car",
           "aliases": ["trolley cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handcar",
@@ -3138,17 +3138,17 @@
         {
           "canonical": "railcar",
           "aliases": ["railcars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ghost train",
           "aliases": ["ghost trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rack railway",
           "aliases": ["rack railways"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "truck",
@@ -3358,72 +3358,72 @@
         {
           "canonical": "gritting truck",
           "aliases": ["gritting trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sweeper truck",
           "aliases": ["sweeper trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobile library",
           "aliases": ["mobile libraries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fuel tanker",
           "aliases": ["fuel tankers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water tanker",
           "aliases": ["water tankers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "concrete pump truck",
           "aliases": ["concrete pump trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "telehandler",
           "aliases": ["telehandlers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paver",
           "aliases": ["pavers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "scraper",
           "aliases": ["scrapers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "compactor",
           "aliases": ["compactors"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tipper truck",
           "aliases": ["tipper", "tipper trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tractor unit",
           "aliases": ["tractor units"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor grader",
           "aliases": ["motor graders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wheel loader",
           "aliases": ["wheel loaders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garbage compactor",
@@ -3433,27 +3433,27 @@
         {
           "canonical": "bobcat",
           "aliases": ["bobcats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "telescopic crane",
           "aliases": ["telescopic cranes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pallet truck",
           "aliases": ["pallet jack", "pallet trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reach truck",
           "aliases": ["reach trucks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "side loader",
           "aliases": ["side loaders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bicycle",
@@ -3663,77 +3663,77 @@
         {
           "canonical": "draisine",
           "aliases": ["draisines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fat bike",
           "aliases": ["fat bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gravel bike",
           "aliases": ["gravel bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fixie",
           "aliases": ["fixed gear bike", "fixies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tourer bike",
           "aliases": ["tourer bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hybrid bike",
           "aliases": ["hybrid bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "city bike",
           "aliases": ["city bikes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skate scooter",
           "aliases": ["skate scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stunt scooter",
           "aliases": ["stunt scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trailer",
           "aliases": ["trailers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "caravan",
           "aliases": ["camper trailer", "caravans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "horse trailer",
           "aliases": ["horse trailers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boat trailer",
           "aliases": ["boat trailers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barrow",
           "aliases": ["barrows"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pushcart",
           "aliases": ["push cart", "pushcarts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "phaeton",
@@ -3763,32 +3763,32 @@
         {
           "canonical": "sedan chair",
           "aliases": ["sedan chairs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "travois sled",
           "aliases": ["travois sleds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dray",
           "aliases": ["drays"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tumbrel",
           "aliases": ["tumbrels"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "pedicab",
           "aliases": ["bicycle taxi", "pedicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "golf trolley",
           "aliases": ["golf pull cart", "golf trolleys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tricycle",
@@ -3813,32 +3813,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -3863,7 +3863,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -3893,7 +3893,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -3998,42 +3998,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -4043,17 +4043,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "minibus",
@@ -4098,7 +4098,7 @@
         {
           "canonical": "dolmus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hearse",
@@ -4203,22 +4203,22 @@
         {
           "canonical": "electric scooter",
           "aliases": ["e-scooter", "electric scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobility scooter",
           "aliases": ["mobility scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "segway",
           "aliases": ["segways"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor tricycle",
           "aliases": ["motor tricycles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reliant robin",
@@ -4233,27 +4233,27 @@
         {
           "canonical": "three-wheeler",
           "aliases": ["three-wheelers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "quadricycle",
           "aliases": ["quadricycles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "minicab",
           "aliases": ["minicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shuttle bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "open-top bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "train",
@@ -4358,27 +4358,27 @@
         {
           "canonical": "commuter train",
           "aliases": ["commuter trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "express train",
           "aliases": ["express trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleeper train",
           "aliases": ["sleeper trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tram car",
           "aliases": ["tram cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trolley car",
           "aliases": ["trolley cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handcar",
@@ -4388,17 +4388,17 @@
         {
           "canonical": "railcar",
           "aliases": ["railcars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ghost train",
           "aliases": ["ghost trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rack railway",
           "aliases": ["rack railways"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "truck",
@@ -4608,72 +4608,72 @@
         {
           "canonical": "gritting truck",
           "aliases": ["gritting trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sweeper truck",
           "aliases": ["sweeper trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobile library",
           "aliases": ["mobile libraries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fuel tanker",
           "aliases": ["fuel tankers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water tanker",
           "aliases": ["water tankers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "concrete pump truck",
           "aliases": ["concrete pump trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "telehandler",
           "aliases": ["telehandlers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paver",
           "aliases": ["pavers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "scraper",
           "aliases": ["scrapers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "compactor",
           "aliases": ["compactors"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tipper truck",
           "aliases": ["tipper", "tipper trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tractor unit",
           "aliases": ["tractor units"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor grader",
           "aliases": ["motor graders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wheel loader",
           "aliases": ["wheel loaders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garbage compactor",
@@ -4683,27 +4683,27 @@
         {
           "canonical": "bobcat",
           "aliases": ["bobcats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "telescopic crane",
           "aliases": ["telescopic cranes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pallet truck",
           "aliases": ["pallet jack", "pallet trucks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reach truck",
           "aliases": ["reach trucks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "side loader",
           "aliases": ["side loaders"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -4718,32 +4718,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -4768,7 +4768,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -4798,7 +4798,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -4903,42 +4903,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -4948,17 +4948,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "minibus",
@@ -5003,7 +5003,7 @@
         {
           "canonical": "dolmus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hearse",
@@ -5108,22 +5108,22 @@
         {
           "canonical": "electric scooter",
           "aliases": ["e-scooter", "electric scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobility scooter",
           "aliases": ["mobility scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "segway",
           "aliases": ["segways"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor tricycle",
           "aliases": ["motor tricycles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reliant robin",
@@ -5138,27 +5138,27 @@
         {
           "canonical": "three-wheeler",
           "aliases": ["three-wheelers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "quadricycle",
           "aliases": ["quadricycles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "minicab",
           "aliases": ["minicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shuttle bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "open-top bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "train",
@@ -5263,27 +5263,27 @@
         {
           "canonical": "commuter train",
           "aliases": ["commuter trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "express train",
           "aliases": ["express trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sleeper train",
           "aliases": ["sleeper trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tram car",
           "aliases": ["tram cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trolley car",
           "aliases": ["trolley cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handcar",
@@ -5293,17 +5293,17 @@
         {
           "canonical": "railcar",
           "aliases": ["railcars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ghost train",
           "aliases": ["ghost trains"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rack railway",
           "aliases": ["rack railways"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -5318,32 +5318,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -5368,7 +5368,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -5398,7 +5398,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -5503,42 +5503,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -5548,17 +5548,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "minibus",
@@ -5603,7 +5603,7 @@
         {
           "canonical": "dolmus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hearse",
@@ -5708,22 +5708,22 @@
         {
           "canonical": "electric scooter",
           "aliases": ["e-scooter", "electric scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mobility scooter",
           "aliases": ["mobility scooters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "segway",
           "aliases": ["segways"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motor tricycle",
           "aliases": ["motor tricycles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "reliant robin",
@@ -5738,27 +5738,27 @@
         {
           "canonical": "three-wheeler",
           "aliases": ["three-wheelers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "quadricycle",
           "aliases": ["quadricycles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "minicab",
           "aliases": ["minicabs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shuttle bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "open-top bus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -5773,32 +5773,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -5823,7 +5823,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -5853,7 +5853,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -5958,42 +5958,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -6003,17 +6003,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "minibus",
@@ -6058,7 +6058,7 @@
         {
           "canonical": "dolmus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hearse",
@@ -6088,32 +6088,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -6138,7 +6138,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -6168,7 +6168,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sedan",
@@ -6273,42 +6273,42 @@
         {
           "canonical": "race car",
           "aliases": ["race cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rally car",
           "aliases": ["rally cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage car",
           "aliases": ["vintage cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "classic car",
           "aliases": ["classic cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stretch limo",
           "aliases": ["stretch limos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "armored car",
           "aliases": ["armoured car", "armored cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "getaway car",
           "aliases": ["getaway cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "company car",
           "aliases": ["company cars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "smart car",
@@ -6318,17 +6318,17 @@
         {
           "canonical": "microcar",
           "aliases": ["microcars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lowrider",
           "aliases": ["lowriders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach buggy",
           "aliases": ["beach buggies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -6343,32 +6343,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -6393,7 +6393,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sports car",
@@ -6423,7 +6423,7 @@
         {
           "canonical": "kit car",
           "aliases": ["kit cars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6438,32 +6438,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         },
         {
           "canonical": "convertible",
@@ -6488,7 +6488,7 @@
         {
           "canonical": "berlinetta",
           "aliases": ["berlinettas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6503,32 +6503,32 @@
         {
           "canonical": "roadster",
           "aliases": ["roadsters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "supercar",
           "aliases": ["supercars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hypercar",
           "aliases": ["hypercars"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "spider",
           "aliases": ["spyder", "spiders"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "targa",
           "aliases": ["targas"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cabrio",
           "aliases": ["cabrios"],
-          "commonness": "common"
+          "commonness": "rarest"
         }
       ]
     }

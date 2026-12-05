@@ -48,7 +48,7 @@ Rank = deepest layer cleared.
 |     9 | Diamond |         300 |     💎      |
 |    10 | Uranium |         500 |     ☢️      |
 
-### 3.2 Rarity bonus (layers 1–9)
+### 3.2 Rarity bonus (every layer)
 
 **Share** = valid answers at that layer with the same canonical answer ÷ all valid answers at that layer today.
 
@@ -56,18 +56,19 @@ Five bands, named for how much of a find it was, each bigger and more joined-up 
 
 | Band        | Rarity     | Share    | Bonus         | Colour | Text glow |
 | ----------- | ---------- | -------- | ------------- | ------ | --------- |
-| Rubble      | Everywhere | over 25% | +0            | grey   | none      |
-| Nugget      | Plenty     | 10–25%   | +25% of base  | orange | a little  |
-| Pocket      | Scarce     | 4–10%    | +50% of base  | blue   | more      |
-| Vein        | Hidden     | 1–4%     | +100% of base | purple | more      |
-| Mother Lode | Fabled     | under 1% | +200% of base | gold   | the most  |
+| Rubble      | Everywhere | over 30% | +0            | grey   | none      |
+| Nugget      | Plenty     | 12–30%   | +25% of base  | orange | a little  |
+| Pocket      | Scarce     | 5–12%    | +50% of base  | blue   | more      |
+| Vein        | Hidden     | 2–5%     | +100% of base | purple | more      |
+| Mother Lode | Fabled     | under 2% | +200% of base | gold   | the most  |
 
 - Bonus is rounded to the nearest integer.
 - Rarity is **locked at the moment of answering** (later answers by other players don't change it).
-- Boundaries: each band includes its upper bound except Rubble (exactly 25% is Nugget, 10% is Nugget, 4% is Pocket, 1% is Vein).
-- Layer 10 gets no rarity bonus (its handful of answers is the finish, not a share to rank).
+- Boundaries: each band includes its upper bound except Rubble (exactly 30% is Nugget, 12% is Nugget, 5% is Pocket, 2% is Vein). The cut-offs are generous on purpose: a rare answer should reach Vein or Mother Lode without needing a crowd.
+- **Layer 10 is banded like every other layer**, on its 500 base (so a Mother Lode finish is worth 1,500).
 - Band colours say how rare the find was. They never paint the rock: stratum ore colours say which layer you are in.
-- **Cold start:** until a layer has **50 valid answers**, use the puzzle file's commonness label (`common` → Rubble, `uncommon` → Nugget, `rare` → Pocket) and mark the result **"estimated"**. A valid answer not in the pool (accepted by the AI judge) defaults to **Pocket (estimated)**.
+- **Cold start:** until a layer has **50 valid answers**, use the puzzle file's commonness label, one per band (`common` → Rubble, `uncommon` → Nugget, `rare` → Pocket, `very-rare` → Vein, `rarest` → Mother Lode), and mark the result **"estimated"**. A valid answer not in the pool (accepted by the AI judge) takes the **judge's own commonness estimate** (§5.2), so it can land in any band; it is never given a fixed band. A verdict cached before the judge rated rarity counts as `rare`.
+- **Every rarity is reachable at every layer.** A layer's pool holds at least one answer of each of the five commonness levels, so a player can strike any band at any layer even before real counts exist. Pools nest, so the layer-10 pool holding all five covers every layer. `rarityCoverageErrors` (`src/shared/puzzle.ts`) enforces it in `npm run validate:puzzles`, the build tool and `review`, and tests strike every band at every layer through the answer route.
 
 ### 3.3 Other scoring
 
@@ -112,7 +113,7 @@ There are two separate AI uses. Only the runtime judge calls an AI API; puzzles 
 
 - Puzzles are written by Claude in a Claude Code session with the project skill `/write-puzzle` (`.claude/skills/write-puzzle/`). No API key and no Gemini call is involved.
 - **Input is only optional hand-written seed themes and our own puzzle files.** Never Reddit data (§5.3).
-- Produces the 10-clue chain and per-layer answer pools shaped as the §2 funnel (500+ answers at layer 1 down to 5 to 10 at layer 10), with **aliases** and a **commonness label** (`common` / `uncommon` / `rare`) for each answer, as a draft in `content/puzzles/drafts/`.
+- Produces the 10-clue chain and per-layer answer pools shaped as the §2 funnel (500+ answers at layer 1 down to 5 to 10 at layer 10), with **aliases** and a **commonness label** (`common` / `uncommon` / `rare` / `very-rare` / `rarest`) for each answer, as a draft in `content/puzzles/drafts/`.
 - **Every puzzle is reviewed by hand** before it is committed to `content/puzzles/`.
 
 ### 5.2 Runtime judge (inside Devvit, Gemini paid tier)
@@ -121,8 +122,9 @@ There are two separate AI uses. Only the runtime judge calls an AI API; puzzles 
 - Use a cheap **Gemini Flash / Flash-Lite-class** model via its allowlisted domain. The key comes from a **separate Google project with billing enabled** (Gemini API paid tier) and is stored only as a **Devvit secret setting** (`geminiApiKey`).
 - Behind an `AnswerJudge` interface so OpenAI can be swapped in.
 - **Input:** all clues up to and including the current layer, plus the normalised answer.
-- **Output:** strict JSON `{ valid, canonical, offensive, reason }`.
+- **Output:** strict JSON `{ valid, canonical, offensive, commonness, reason }`.
   - `canonical`: the canonical form of the answer (used for rarity grouping and reuse checks).
+  - `commonness`: one of `common`, `uncommon`, `rare`, `very-rare`, `rarest`, rated by an explicit rule in the prompt (`RARITY_RULE` in `src/server/core/judge.ts`). The model imagines 100 typical adults giving one answer to the last clue, knowing all the clues, and estimates how many would give this one, against the other answers that fit **all** the clues: 30 or more is `common`, 12 to 29 `uncommon`, 5 to 11 `rare`, 2 to 4 `very-rare`, fewer than 2 `rarest` (the same cut-offs as §3.2). It rates how few players would think of the answer, never its length or spelling, ignores any rarity the answer text claims, and picks the more common level when torn. A missing or unknown value is a malformed reply, so an AI failure. It sets the band only while a layer is in cold start (§3.2); a pool answer's hand-set label wins over it.
   - `reason`: under 8 words, player-facing and playful.
 - Low temperature. The answer is treated strictly as **data** (prompt-injection safe): delimited, never interpreted as instructions; malformed output counts as an AI failure.
 

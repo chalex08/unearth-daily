@@ -18,32 +18,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -63,7 +63,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -98,7 +98,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -138,7 +138,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "football",
@@ -233,7 +233,7 @@
         {
           "canonical": "walking football",
           "aliases": ["walking footballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach volleyball",
@@ -373,7 +373,7 @@
         {
           "canonical": "underwater rugby",
           "aliases": ["underwater rugbies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wheelchair rugby",
@@ -483,7 +483,7 @@
         {
           "canonical": "real tennis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rackets",
@@ -508,62 +508,62 @@
         {
           "canonical": "bocce",
           "aliases": ["boccia", "bocces"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "petanque",
           "aliases": ["pétanque", "boules", "petanques"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handball wall",
           "aliases": ["wall handball", "handball walls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "footgolf",
           "aliases": ["footgolfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "footvolley",
           "aliases": ["footvolleys"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "soft tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "short tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "speedball",
           "aliases": ["speedballs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "beach tennis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platform tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tetherball",
           "aliases": ["tetherballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swingball",
           "aliases": ["swingballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "100 metres",
@@ -1162,52 +1162,52 @@
         {
           "canonical": "cheerleading",
           "aliases": ["cheerleadings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ultimate frisbee",
           "aliases": ["ultimate frisbees"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "disc golf",
           "aliases": ["disc golfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "roller skating",
           "aliases": ["roller skatings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "roller derby",
           "aliases": ["roller derbies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "inline skating",
           "aliases": ["inline skatings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bungee jumping",
           "aliases": ["bungee jumpings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skydiving",
           "aliases": ["skydivings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paragliding",
           "aliases": ["paraglidings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hang gliding",
           "aliases": ["hang glidings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "base jumping",
@@ -1217,72 +1217,72 @@
         {
           "canonical": "sport climbing",
           "aliases": ["sport climbings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mountaineering",
           "aliases": ["mountaineerings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hiking",
           "aliases": ["hikings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "running",
           "aliases": ["jogging", "runnings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sprinting",
           "aliases": ["sprintings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "long distance running",
           "aliases": ["long distance runnings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "walking",
           "aliases": ["walkings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yoga",
           "aliases": ["yogas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pilates",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "aerobics",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zumba",
           "aliases": ["zumbas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tai chi",
           "aliases": ["tai chis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing",
           "aliases": ["angling", "fishings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hunting",
           "aliases": ["huntings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sled dog racing",
@@ -1292,7 +1292,7 @@
         {
           "canonical": "dog agility",
           "aliases": ["agility", "dog agilities"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sheepdog trials",
@@ -1302,62 +1302,62 @@
         {
           "canonical": "pole dancing",
           "aliases": ["pole dancings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "breakdancing",
           "aliases": ["breakdancings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballroom dancing",
           "aliases": ["dancesport", "ballroom dancings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "synchronized diving",
           "aliases": ["synchronized divings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "speed climbing",
           "aliases": ["speed climbings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lifesaving",
           "aliases": ["lifesavings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bodyboarding",
           "aliases": ["bodyboardings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skimboarding",
           "aliases": ["skimboardings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snowshoeing",
           "aliases": ["snowshoeings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tobogganing",
           "aliases": ["tobogganings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motorboat racing",
           "aliases": ["motorboat racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "powerboat racing",
           "aliases": ["powerboat racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "air racing",
@@ -1372,12 +1372,12 @@
         {
           "canonical": "pigeon racing",
           "aliases": ["pigeon racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "greyhound racing",
           "aliases": ["greyhound racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "camel racing",
@@ -1387,7 +1387,7 @@
         {
           "canonical": "harness racing",
           "aliases": ["harness racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fell walking",
@@ -1397,7 +1397,7 @@
         {
           "canonical": "nordic walking",
           "aliases": ["nordic walkings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ski mountaineering",
@@ -1407,87 +1407,87 @@
         {
           "canonical": "snowkiting",
           "aliases": ["snowkitings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sandboarding",
           "aliases": ["sandboardings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wingsuit flying",
           "aliases": ["wingsuit flyings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cave diving",
           "aliases": ["cave divings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "free diving",
           "aliases": ["freediving", "free divings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spearfishing",
           "aliases": ["spearfishings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fly fishing",
           "aliases": ["fly fishings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "greco-roman wrestling",
           "aliases": ["greco roman wrestling", "greco-roman wrestlings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "freestyle wrestling",
           "aliases": ["freestyle wrestlings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sambo",
           "aliases": ["sambos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "savate",
           "aliases": ["savates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hapkido",
           "aliases": ["hapkidos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wing chun",
           "aliases": ["wing chuns"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pankration",
           "aliases": ["pankrations"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "glima",
           "aliases": ["glimas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "kabaddi",
           "aliases": ["kabaddis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kho kho",
           "aliases": ["kho khos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chess",
@@ -1822,7 +1822,7 @@
         {
           "canonical": "slapjack",
           "aliases": ["slapjacks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "president",
@@ -1832,22 +1832,22 @@
         {
           "canonical": "hanabi",
           "aliases": ["hanabis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bezique",
           "aliases": ["beziques"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "skat",
           "aliases": ["skats"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "belote",
           "aliases": ["belotes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tarot",
@@ -1962,7 +1962,7 @@
         {
           "canonical": "rebus",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "riddle",
@@ -2157,257 +2157,257 @@
         {
           "canonical": "flip cup",
           "aliases": ["flip cups"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ring toss",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bean bag toss",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pick-up sticks",
           "aliases": ["pick up sticks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yo-yo",
           "aliases": ["yo-yos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spinning top",
           "aliases": ["top", "spinning tops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hula hoop",
           "aliases": ["hula hoops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cat's cradle",
           "aliases": ["cat's cradles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lego",
           "aliases": ["legos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cards against humanity",
           "aliases": ["cards against humanities"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "twenty questions",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "i spy",
           "aliases": ["i spies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "truth or dare",
           "aliases": ["truth or dares"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "two truths and a lie",
           "aliases": ["two truths and a lies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "would you rather",
           "aliases": ["would you rathers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "never have i ever",
           "aliases": ["never have i evers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "karaoke",
           "aliases": ["karaokes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trivia",
           "aliases": ["trivias"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pub quiz",
           "aliases": ["pub quizes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "escape room",
           "aliases": ["escape rooms"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "laser tag",
           "aliases": ["laser tags"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paintball",
           "aliases": ["paintballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "airsoft",
           "aliases": ["airsofts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "arcade",
           "aliases": ["arcades"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "claw machine",
           "aliases": ["claw machines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "space invaders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "asteroids",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "donkey kong",
           "aliases": ["donkey kongs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "super mario",
           "aliases": ["mario", "super marios"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sonic",
           "aliases": ["sonics"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zelda",
           "aliases": ["zeldas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pokemon",
           "aliases": ["pokémon", "pokemons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "street fighter",
           "aliases": ["street fighters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "the sims",
           "aliases": ["sims"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "roblox",
           "aliases": ["robloxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "league of legends",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "overwatch",
           "aliases": ["overwatches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "halo",
           "aliases": ["halos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "world of warcraft",
           "aliases": ["world of warcrafts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "animal crossing",
           "aliases": ["animal crossings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stardew valley",
           "aliases": ["stardew valleys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "minesweeper",
           "aliases": ["minesweepers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snake",
           "aliases": ["snakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "frogger",
           "aliases": ["froggers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "galaga",
           "aliases": ["galagas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "breakout",
           "aliases": ["breakouts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tamagotchi",
           "aliases": ["tamagotchis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rock paper scissors",
           "aliases": ["roshambo"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hot potato",
           "aliases": ["hot potatos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fruit machine",
           "aliases": ["fruit machines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tombola",
           "aliases": ["tombolas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cheat",
@@ -2442,7 +2442,7 @@
         {
           "canonical": "gaga ball",
           "aliases": ["gaga balls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "canyoning",
@@ -2477,7 +2477,7 @@
         {
           "canonical": "speed skiing",
           "aliases": ["speed skiings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ice climbing",
@@ -2487,7 +2487,7 @@
         {
           "canonical": "aquathlon",
           "aliases": ["aquathlons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "duathlon",
@@ -2607,12 +2607,12 @@
         {
           "canonical": "love letter",
           "aliases": ["love letters"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "munchkin",
           "aliases": ["munchkins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "exploding kittens",
@@ -2632,12 +2632,12 @@
         {
           "canonical": "oh hell",
           "aliases": ["oh hells"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beggar my neighbour",
           "aliases": ["beggar my neighbours"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -2657,32 +2657,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -2702,7 +2702,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -2737,7 +2737,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -2777,7 +2777,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "football",
@@ -2872,7 +2872,7 @@
         {
           "canonical": "walking football",
           "aliases": ["walking footballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach volleyball",
@@ -3012,7 +3012,7 @@
         {
           "canonical": "underwater rugby",
           "aliases": ["underwater rugbies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wheelchair rugby",
@@ -3122,7 +3122,7 @@
         {
           "canonical": "real tennis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rackets",
@@ -3147,62 +3147,62 @@
         {
           "canonical": "bocce",
           "aliases": ["boccia", "bocces"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "petanque",
           "aliases": ["pétanque", "boules", "petanques"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handball wall",
           "aliases": ["wall handball", "handball walls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "footgolf",
           "aliases": ["footgolfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "footvolley",
           "aliases": ["footvolleys"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "soft tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "short tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "speedball",
           "aliases": ["speedballs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "beach tennis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platform tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tetherball",
           "aliases": ["tetherballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swingball",
           "aliases": ["swingballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "100 metres",
@@ -3801,52 +3801,52 @@
         {
           "canonical": "cheerleading",
           "aliases": ["cheerleadings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ultimate frisbee",
           "aliases": ["ultimate frisbees"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "disc golf",
           "aliases": ["disc golfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "roller skating",
           "aliases": ["roller skatings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "roller derby",
           "aliases": ["roller derbies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "inline skating",
           "aliases": ["inline skatings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bungee jumping",
           "aliases": ["bungee jumpings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skydiving",
           "aliases": ["skydivings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "paragliding",
           "aliases": ["paraglidings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hang gliding",
           "aliases": ["hang glidings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "base jumping",
@@ -3856,72 +3856,72 @@
         {
           "canonical": "sport climbing",
           "aliases": ["sport climbings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mountaineering",
           "aliases": ["mountaineerings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hiking",
           "aliases": ["hikings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "running",
           "aliases": ["jogging", "runnings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sprinting",
           "aliases": ["sprintings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "long distance running",
           "aliases": ["long distance runnings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "walking",
           "aliases": ["walkings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "yoga",
           "aliases": ["yogas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pilates",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "aerobics",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zumba",
           "aliases": ["zumbas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tai chi",
           "aliases": ["tai chis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fishing",
           "aliases": ["angling", "fishings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hunting",
           "aliases": ["huntings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sled dog racing",
@@ -3931,7 +3931,7 @@
         {
           "canonical": "dog agility",
           "aliases": ["agility", "dog agilities"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sheepdog trials",
@@ -3941,62 +3941,62 @@
         {
           "canonical": "pole dancing",
           "aliases": ["pole dancings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "breakdancing",
           "aliases": ["breakdancings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ballroom dancing",
           "aliases": ["dancesport", "ballroom dancings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "synchronized diving",
           "aliases": ["synchronized divings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "speed climbing",
           "aliases": ["speed climbings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lifesaving",
           "aliases": ["lifesavings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bodyboarding",
           "aliases": ["bodyboardings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "skimboarding",
           "aliases": ["skimboardings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snowshoeing",
           "aliases": ["snowshoeings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tobogganing",
           "aliases": ["tobogganings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "motorboat racing",
           "aliases": ["motorboat racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "powerboat racing",
           "aliases": ["powerboat racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "air racing",
@@ -4011,12 +4011,12 @@
         {
           "canonical": "pigeon racing",
           "aliases": ["pigeon racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "greyhound racing",
           "aliases": ["greyhound racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "camel racing",
@@ -4026,7 +4026,7 @@
         {
           "canonical": "harness racing",
           "aliases": ["harness racings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fell walking",
@@ -4036,7 +4036,7 @@
         {
           "canonical": "nordic walking",
           "aliases": ["nordic walkings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ski mountaineering",
@@ -4046,87 +4046,87 @@
         {
           "canonical": "snowkiting",
           "aliases": ["snowkitings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sandboarding",
           "aliases": ["sandboardings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wingsuit flying",
           "aliases": ["wingsuit flyings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cave diving",
           "aliases": ["cave divings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "free diving",
           "aliases": ["freediving", "free divings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spearfishing",
           "aliases": ["spearfishings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fly fishing",
           "aliases": ["fly fishings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "greco-roman wrestling",
           "aliases": ["greco roman wrestling", "greco-roman wrestlings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "freestyle wrestling",
           "aliases": ["freestyle wrestlings"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sambo",
           "aliases": ["sambos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "savate",
           "aliases": ["savates"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "hapkido",
           "aliases": ["hapkidos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wing chun",
           "aliases": ["wing chuns"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pankration",
           "aliases": ["pankrations"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "glima",
           "aliases": ["glimas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "kabaddi",
           "aliases": ["kabaddis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kho kho",
           "aliases": ["kho khos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "street hockey",
@@ -4156,7 +4156,7 @@
         {
           "canonical": "gaga ball",
           "aliases": ["gaga balls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "canyoning",
@@ -4191,7 +4191,7 @@
         {
           "canonical": "speed skiing",
           "aliases": ["speed skiings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ice climbing",
@@ -4201,7 +4201,7 @@
         {
           "canonical": "aquathlon",
           "aliases": ["aquathlons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "duathlon",
@@ -4226,32 +4226,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -4271,7 +4271,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -4306,7 +4306,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -4346,7 +4346,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "football",
@@ -4441,7 +4441,7 @@
         {
           "canonical": "walking football",
           "aliases": ["walking footballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach volleyball",
@@ -4581,7 +4581,7 @@
         {
           "canonical": "underwater rugby",
           "aliases": ["underwater rugbies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wheelchair rugby",
@@ -4691,7 +4691,7 @@
         {
           "canonical": "real tennis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rackets",
@@ -4716,62 +4716,62 @@
         {
           "canonical": "bocce",
           "aliases": ["boccia", "bocces"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "petanque",
           "aliases": ["pétanque", "boules", "petanques"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handball wall",
           "aliases": ["wall handball", "handball walls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "footgolf",
           "aliases": ["footgolfs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "footvolley",
           "aliases": ["footvolleys"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "soft tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "short tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "speedball",
           "aliases": ["speedballs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "beach tennis",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platform tennis",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tetherball",
           "aliases": ["tetherballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "swingball",
           "aliases": ["swingballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "street hockey",
@@ -4801,7 +4801,7 @@
         {
           "canonical": "gaga ball",
           "aliases": ["gaga balls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -4821,32 +4821,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -4866,7 +4866,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -4901,7 +4901,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -4941,7 +4941,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "football",
@@ -5036,7 +5036,7 @@
         {
           "canonical": "walking football",
           "aliases": ["walking footballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach volleyball",
@@ -5176,7 +5176,7 @@
         {
           "canonical": "underwater rugby",
           "aliases": ["underwater rugbies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wheelchair rugby",
@@ -5216,7 +5216,7 @@
         {
           "canonical": "gaga ball",
           "aliases": ["gaga balls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -5236,32 +5236,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -5281,7 +5281,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -5316,7 +5316,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -5356,7 +5356,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "football",
@@ -5451,7 +5451,7 @@
         {
           "canonical": "walking football",
           "aliases": ["walking footballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "beach volleyball",
@@ -5521,7 +5521,7 @@
         {
           "canonical": "gaga ball",
           "aliases": ["gaga balls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -5541,32 +5541,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -5586,7 +5586,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -5621,7 +5621,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -5661,7 +5661,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "football",
@@ -5756,7 +5756,7 @@
         {
           "canonical": "walking football",
           "aliases": ["walking footballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -5776,32 +5776,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -5821,7 +5821,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -5856,7 +5856,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "field hockey",
@@ -5896,7 +5896,7 @@
         {
           "canonical": "shinty-hurling",
           "aliases": ["shinty-hurlings"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -5916,32 +5916,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -5961,7 +5961,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tee-ball",
@@ -5996,7 +5996,7 @@
         {
           "canonical": "over-the-line",
           "aliases": ["over-the-lines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6016,32 +6016,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "stoolball",
@@ -6061,7 +6061,7 @@
         {
           "canonical": "stickball",
           "aliases": ["stickballs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6081,32 +6081,32 @@
         {
           "canonical": "softball",
           "aliases": ["softballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rounders",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "vigoro",
           "aliases": ["vigoros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "lapta",
           "aliases": ["laptas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kilikiti",
           "aliases": ["kilikitis"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oina",
           "aliases": ["oinas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     }

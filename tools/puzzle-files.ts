@@ -6,6 +6,7 @@ import {
   normalise,
   validatePuzzle,
   type AnswerEntry,
+  type Commonness,
   type Puzzle,
 } from '../src/shared/puzzle.ts';
 
@@ -79,11 +80,19 @@ const plural = (name: string): string | null =>
         ? `${name}es`
         : `${name}s`;
 
+/** The trailing mark on an answer line: how rarely players will type it. No mark is common. */
+const MARKS: Record<string, Commonness> = {
+  '~': 'uncommon',
+  '!': 'rare',
+  '!!': 'very-rare',
+  '!!!': 'rarest',
+};
+
 /**
  * Parses the compact depth list. Comment lines start with `#`; `N: clue` sets clue N (1-10); `== D`
  * starts the answers valid through layer D; each answer line is
- * `canonical [= alias, alias] [~|!]`, where a trailing `~` is uncommon and `!` is rare (no mark is
- * common). A plain plural of each canonical is added as an alias unless another answer already owns
+ * `canonical [= alias, alias] [~|!|!!|!!!]`, where a trailing `~` is uncommon, `!` rare, `!!` very rare
+ * and `!!!` the rarest (no mark is common). A plain plural of each canonical is added as an alias unless another answer already owns
  * that spelling, so only irregular plurals and real variants need writing out.
  */
 export function parseLadderText(text: string): Draft {
@@ -109,8 +118,8 @@ export function parseLadderText(text: string): Draft {
       return;
     }
     if (!depth) throw new Error(`${at}: answer before any "== depth" line`);
-    const mark = /\s([~!])$/.exec(line)?.[1];
-    const body = mark ? line.slice(0, -1).trim() : line;
+    const mark = /\s(~|!{1,3})$/.exec(line)?.[1];
+    const body = mark ? line.slice(0, -mark.length).trim() : line;
     const [canonical = '', rest = ''] = body.split(/\s=\s/);
     answers.push({
       canonical: canonical.trim(),
@@ -118,7 +127,7 @@ export function parseLadderText(text: string): Draft {
         .split(',')
         .map((a) => a.trim())
         .filter(Boolean),
-      commonness: mark === '~' ? 'uncommon' : mark === '!' ? 'rare' : 'common',
+      commonness: mark ? MARKS[mark]! : 'common',
       depth,
     });
   });

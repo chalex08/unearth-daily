@@ -13,22 +13,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -43,7 +43,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -83,12 +83,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "banjo",
@@ -133,17 +133,17 @@
         {
           "canonical": "prima balalaika",
           "aliases": ["prima balalaikas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tres cubano",
           "aliases": ["tres cubanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "charango",
           "aliases": ["charangos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "acoustic guitar",
@@ -291,52 +291,52 @@
         {
           "canonical": "tar",
           "aliases": ["tars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "setar",
           "aliases": ["setars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarra portuguesa",
           "aliases": ["guitarra portuguesas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "requinto",
           "aliases": ["requintos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tiple",
           "aliases": ["tiples"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jarana",
           "aliases": ["jaranas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cumbus",
           "aliases": ["cümbüş"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarron",
           "aliases": ["guitarrón", "guitarrons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sanxian",
           "aliases": ["sanxians"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oud",
           "aliases": ["ouds"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "harp",
@@ -471,52 +471,52 @@
         {
           "canonical": "gayageum",
           "aliases": ["gayageums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "geomungo",
           "aliases": ["geomungos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kacapi",
           "aliases": ["kacapis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "valiha",
           "aliases": ["valihas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ngoni",
           "aliases": ["ngonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolon",
           "aliases": ["bolons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "krar",
           "aliases": ["krars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "begena",
           "aliases": ["begenas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "guqin",
           "aliases": ["guqins"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "konghou",
           "aliases": ["konghous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "violin",
@@ -676,57 +676,57 @@
         {
           "canonical": "dilruba",
           "aliases": ["dilrubas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tarhu",
           "aliases": ["tarhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gaohu",
           "aliases": ["gaohus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jinghu",
           "aliases": ["jinghus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zhonghu",
           "aliases": ["zhonghus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banhu",
           "aliases": ["banhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gehu",
           "aliases": ["gehus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gudok",
           "aliases": ["gudoks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "crwth",
           "aliases": ["crwths"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "octobass",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "arpeggione",
           "aliases": ["arpeggiones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "berimbau",
@@ -736,12 +736,12 @@
         {
           "canonical": "one-string fiddle",
           "aliases": ["one-string fiddles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "monochord",
           "aliases": ["monochords"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "flute",
@@ -1336,17 +1336,17 @@
         {
           "canonical": "guiro",
           "aliases": ["güiro", "guiros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "castanets",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "woodblock",
           "aliases": ["wood block", "woodblocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "temple block",
@@ -1356,47 +1356,47 @@
         {
           "canonical": "xylophone",
           "aliases": ["xylophones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "marimba",
           "aliases": ["marimbas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vibraphone",
           "aliases": ["vibes", "vibraphones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "glockenspiel",
           "aliases": ["glockenspiels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tubular bells",
           "aliases": ["chimes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "steelpan",
           "aliases": ["steel drum", "steel pan", "steelpans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handpan",
           "aliases": ["hang drum", "handpans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kalimba",
           "aliases": ["thumb piano", "kalimbas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mbira",
           "aliases": ["mbiras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cabasa",
@@ -1406,12 +1406,12 @@
         {
           "canonical": "shaker",
           "aliases": ["shakers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rainstick",
           "aliases": ["rain stick", "rainsticks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vibraslap",
@@ -1421,27 +1421,27 @@
         {
           "canonical": "washboard",
           "aliases": ["washboards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spoons",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bones",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jaw harp",
           "aliases": ["jews harp", "jew's harp", "jaw harps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "musical saw",
           "aliases": ["musical saws"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "talking drum",
@@ -1451,12 +1451,12 @@
         {
           "canonical": "taiko",
           "aliases": ["taikos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhol",
           "aliases": ["dhols"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dholak",
@@ -1466,7 +1466,7 @@
         {
           "canonical": "darbuka",
           "aliases": ["doumbek", "goblet drum", "darbukas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "frame drum",
@@ -1506,237 +1506,237 @@
         {
           "canonical": "kpanlogo",
           "aliases": ["kpanlogos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ashiko",
           "aliases": ["ashikos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bata drum",
           "aliases": ["batá", "bata drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "timbales",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pandeiro",
           "aliases": ["pandeiros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "surdo",
           "aliases": ["surdos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamborim",
           "aliases": ["tamborims"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuica",
           "aliases": ["cuíca", "cuicas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "reco-reco",
           "aliases": ["reco-recos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "caxixi",
           "aliases": ["caxixis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "agogo",
           "aliases": ["agogo bells", "agogos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bombo",
           "aliases": ["bombos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bell tree",
           "aliases": ["bell trees"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sleigh bells",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jingle bells",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "handbells",
           "aliases": ["hand bells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "church bell",
           "aliases": ["church bells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "carillon",
           "aliases": ["carillons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tabor",
           "aliases": ["tabors"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rattle",
           "aliases": ["rattles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sistrum",
           "aliases": ["sistrums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tingsha",
           "aliases": ["tingshas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "singing bowl",
           "aliases": ["singing bowls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "finger cymbals",
           "aliases": ["zills"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gamelan",
           "aliases": ["gamelans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "saron",
           "aliases": ["sarons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gender",
           "aliases": ["genders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bonang",
           "aliases": ["bonangs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kenong",
           "aliases": ["kenongs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "balafon",
           "aliases": ["balafons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gyil",
           "aliases": ["gyils"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "log drum",
           "aliases": ["log drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "slit drum",
           "aliases": ["slit drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tongue drum",
           "aliases": ["tongue drums"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rav vast",
           "aliases": ["rav vasts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "glass harp",
           "aliases": ["glass harps"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "thunder sheet",
           "aliases": ["thunder sheets"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "anvil",
           "aliases": ["anvils"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "brake drum",
           "aliases": ["brake drums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "flexatone",
           "aliases": ["flexatones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ratchet",
           "aliases": ["ratchets"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "whip",
           "aliases": ["slapstick", "whips"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wind machine",
           "aliases": ["wind machines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "lithophone",
           "aliases": ["lithophones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor drum",
           "aliases": ["tenor drums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "quad drums",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rototoms",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "electric guitar",
@@ -1941,72 +1941,72 @@
         {
           "canonical": "chapman stick",
           "aliases": ["chapman sticks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "warr guitar",
           "aliases": ["warr guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "synth guitar",
           "aliases": ["synth guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "midi guitar",
           "aliases": ["midi guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "electronic wind instrument",
           "aliases": ["ewi", "electronic wind instruments"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wind controller",
           "aliases": ["wind controllers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "electric harp",
           "aliases": ["electric harps"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "electric sitar",
           "aliases": ["electric sitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "laser harp",
           "aliases": ["laser harps"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "otamatone",
           "aliases": ["otamatones"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "omnichord",
           "aliases": ["omnichords"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "loop station",
           "aliases": ["loop stations"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "fm synthesizer",
           "aliases": ["fm synthesizers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wavetable synthesizer",
           "aliases": ["wavetable synthesizers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cigar box guitar",
@@ -2016,7 +2016,7 @@
         {
           "canonical": "dan nguyet",
           "aliases": ["dan nguyets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musical bow",
@@ -2036,17 +2036,17 @@
         {
           "canonical": "tonkori",
           "aliases": ["tonkoris"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan bau",
           "aliases": ["dan baus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan tranh",
           "aliases": ["dan tranhs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rebab",
@@ -2061,7 +2061,7 @@
         {
           "canonical": "masenqo",
           "aliases": ["masenqos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wind chimes",
@@ -2256,27 +2256,27 @@
         {
           "canonical": "drum pad controller",
           "aliases": ["drum pad controllers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "launchpad",
           "aliases": ["launchpads"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "step sequencer",
           "aliases": ["step sequencers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "arpeggiator",
           "aliases": ["arpeggiators"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "string synthesizer",
           "aliases": ["string machine", "string synthesizers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "polyphonic synthesizer",
@@ -2291,57 +2291,57 @@
         {
           "canonical": "subtractive synthesizer",
           "aliases": ["subtractive synthesizers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "additive synthesizer",
           "aliases": ["additive synthesizers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "granular synthesizer",
           "aliases": ["granular synthesizers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vector synthesizer",
           "aliases": ["vector synthesizers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "virtual analog synthesizer",
           "aliases": ["virtual analog synthesizers"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "eurorack modular",
           "aliases": ["eurorack modulars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "semi-modular synthesizer",
           "aliases": ["semi-modular synthesizers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "desktop synthesizer",
           "aliases": ["desktop synthesizers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "synth module",
           "aliases": ["synth modules"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sound module",
           "aliases": ["sound modules"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rompler",
           "aliases": ["romplers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "concert flute",
@@ -2436,22 +2436,22 @@
         {
           "canonical": "carnyx",
           "aliases": ["carnyxes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cornu",
           "aliases": ["cornus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kulintang",
           "aliases": ["kulintangs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gandingan",
           "aliases": ["gandingans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "boomwhackers",
@@ -2461,27 +2461,27 @@
         {
           "canonical": "bell plates",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "almglocken",
           "aliases": ["almglockens"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuckoo call",
           "aliases": ["cuckoo calls"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bullroarer",
           "aliases": ["bullroarers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "thunder drum",
           "aliases": ["thunder drums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ocean drum",
@@ -2506,17 +2506,17 @@
         {
           "canonical": "electric guzheng",
           "aliases": ["electric guzhengs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "electric erhu",
           "aliases": ["electric erhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "baritone electric guitar",
           "aliases": ["baritone electric guitars"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chalumeau",
@@ -2561,32 +2561,32 @@
         {
           "canonical": "khene",
           "aliases": ["kaen", "khaen", "khenes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "waterphone",
           "aliases": ["waterphones"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "spring drum",
           "aliases": ["spring drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ganza",
           "aliases": ["ganzas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pandeirola",
           "aliases": ["pandeirolas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bongo bells",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -2601,22 +2601,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -2631,7 +2631,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -2671,12 +2671,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "banjo",
@@ -2721,17 +2721,17 @@
         {
           "canonical": "prima balalaika",
           "aliases": ["prima balalaikas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tres cubano",
           "aliases": ["tres cubanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "charango",
           "aliases": ["charangos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "acoustic guitar",
@@ -2879,52 +2879,52 @@
         {
           "canonical": "tar",
           "aliases": ["tars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "setar",
           "aliases": ["setars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarra portuguesa",
           "aliases": ["guitarra portuguesas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "requinto",
           "aliases": ["requintos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tiple",
           "aliases": ["tiples"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jarana",
           "aliases": ["jaranas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cumbus",
           "aliases": ["cümbüş"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarron",
           "aliases": ["guitarrón", "guitarrons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sanxian",
           "aliases": ["sanxians"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oud",
           "aliases": ["ouds"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "harp",
@@ -3059,52 +3059,52 @@
         {
           "canonical": "gayageum",
           "aliases": ["gayageums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "geomungo",
           "aliases": ["geomungos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kacapi",
           "aliases": ["kacapis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "valiha",
           "aliases": ["valihas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ngoni",
           "aliases": ["ngonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolon",
           "aliases": ["bolons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "krar",
           "aliases": ["krars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "begena",
           "aliases": ["begenas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "guqin",
           "aliases": ["guqins"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "konghou",
           "aliases": ["konghous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "violin",
@@ -3264,57 +3264,57 @@
         {
           "canonical": "dilruba",
           "aliases": ["dilrubas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tarhu",
           "aliases": ["tarhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gaohu",
           "aliases": ["gaohus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jinghu",
           "aliases": ["jinghus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zhonghu",
           "aliases": ["zhonghus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banhu",
           "aliases": ["banhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gehu",
           "aliases": ["gehus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gudok",
           "aliases": ["gudoks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "crwth",
           "aliases": ["crwths"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "octobass",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "arpeggione",
           "aliases": ["arpeggiones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "berimbau",
@@ -3324,12 +3324,12 @@
         {
           "canonical": "one-string fiddle",
           "aliases": ["one-string fiddles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "monochord",
           "aliases": ["monochords"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "flute",
@@ -3924,17 +3924,17 @@
         {
           "canonical": "guiro",
           "aliases": ["güiro", "guiros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "castanets",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "woodblock",
           "aliases": ["wood block", "woodblocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "temple block",
@@ -3944,47 +3944,47 @@
         {
           "canonical": "xylophone",
           "aliases": ["xylophones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "marimba",
           "aliases": ["marimbas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vibraphone",
           "aliases": ["vibes", "vibraphones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "glockenspiel",
           "aliases": ["glockenspiels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tubular bells",
           "aliases": ["chimes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "steelpan",
           "aliases": ["steel drum", "steel pan", "steelpans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "handpan",
           "aliases": ["hang drum", "handpans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kalimba",
           "aliases": ["thumb piano", "kalimbas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mbira",
           "aliases": ["mbiras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cabasa",
@@ -3994,12 +3994,12 @@
         {
           "canonical": "shaker",
           "aliases": ["shakers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rainstick",
           "aliases": ["rain stick", "rainsticks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vibraslap",
@@ -4009,27 +4009,27 @@
         {
           "canonical": "washboard",
           "aliases": ["washboards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spoons",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bones",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jaw harp",
           "aliases": ["jews harp", "jew's harp", "jaw harps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "musical saw",
           "aliases": ["musical saws"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "talking drum",
@@ -4039,12 +4039,12 @@
         {
           "canonical": "taiko",
           "aliases": ["taikos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dhol",
           "aliases": ["dhols"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dholak",
@@ -4054,7 +4054,7 @@
         {
           "canonical": "darbuka",
           "aliases": ["doumbek", "goblet drum", "darbukas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "frame drum",
@@ -4094,237 +4094,237 @@
         {
           "canonical": "kpanlogo",
           "aliases": ["kpanlogos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ashiko",
           "aliases": ["ashikos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bata drum",
           "aliases": ["batá", "bata drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "timbales",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pandeiro",
           "aliases": ["pandeiros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "surdo",
           "aliases": ["surdos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamborim",
           "aliases": ["tamborims"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuica",
           "aliases": ["cuíca", "cuicas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "reco-reco",
           "aliases": ["reco-recos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "caxixi",
           "aliases": ["caxixis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "agogo",
           "aliases": ["agogo bells", "agogos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bombo",
           "aliases": ["bombos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bell tree",
           "aliases": ["bell trees"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sleigh bells",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jingle bells",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "handbells",
           "aliases": ["hand bells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "church bell",
           "aliases": ["church bells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "carillon",
           "aliases": ["carillons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tabor",
           "aliases": ["tabors"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rattle",
           "aliases": ["rattles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sistrum",
           "aliases": ["sistrums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tingsha",
           "aliases": ["tingshas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "singing bowl",
           "aliases": ["singing bowls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "finger cymbals",
           "aliases": ["zills"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gamelan",
           "aliases": ["gamelans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "saron",
           "aliases": ["sarons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gender",
           "aliases": ["genders"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bonang",
           "aliases": ["bonangs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kenong",
           "aliases": ["kenongs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "balafon",
           "aliases": ["balafons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gyil",
           "aliases": ["gyils"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "log drum",
           "aliases": ["log drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "slit drum",
           "aliases": ["slit drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tongue drum",
           "aliases": ["tongue drums"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rav vast",
           "aliases": ["rav vasts"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "glass harp",
           "aliases": ["glass harps"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "thunder sheet",
           "aliases": ["thunder sheets"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "anvil",
           "aliases": ["anvils"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "brake drum",
           "aliases": ["brake drums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "flexatone",
           "aliases": ["flexatones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ratchet",
           "aliases": ["ratchets"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "whip",
           "aliases": ["slapstick", "whips"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "wind machine",
           "aliases": ["wind machines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "lithophone",
           "aliases": ["lithophones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor drum",
           "aliases": ["tenor drums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "quad drums",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rototoms",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cigar box guitar",
@@ -4334,7 +4334,7 @@
         {
           "canonical": "dan nguyet",
           "aliases": ["dan nguyets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musical bow",
@@ -4354,17 +4354,17 @@
         {
           "canonical": "tonkori",
           "aliases": ["tonkoris"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan bau",
           "aliases": ["dan baus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan tranh",
           "aliases": ["dan tranhs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rebab",
@@ -4379,7 +4379,7 @@
         {
           "canonical": "masenqo",
           "aliases": ["masenqos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wind chimes",
@@ -4484,22 +4484,22 @@
         {
           "canonical": "carnyx",
           "aliases": ["carnyxes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cornu",
           "aliases": ["cornus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kulintang",
           "aliases": ["kulintangs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gandingan",
           "aliases": ["gandingans"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "boomwhackers",
@@ -4509,27 +4509,27 @@
         {
           "canonical": "bell plates",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "almglocken",
           "aliases": ["almglockens"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cuckoo call",
           "aliases": ["cuckoo calls"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bullroarer",
           "aliases": ["bullroarers"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "thunder drum",
           "aliases": ["thunder drums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ocean drum",
@@ -4579,32 +4579,32 @@
         {
           "canonical": "khene",
           "aliases": ["kaen", "khaen", "khenes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "waterphone",
           "aliases": ["waterphones"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "spring drum",
           "aliases": ["spring drums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ganza",
           "aliases": ["ganzas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pandeirola",
           "aliases": ["pandeirolas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bongo bells",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -4619,22 +4619,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -4649,7 +4649,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -4689,12 +4689,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "banjo",
@@ -4739,17 +4739,17 @@
         {
           "canonical": "prima balalaika",
           "aliases": ["prima balalaikas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tres cubano",
           "aliases": ["tres cubanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "charango",
           "aliases": ["charangos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "acoustic guitar",
@@ -4897,52 +4897,52 @@
         {
           "canonical": "tar",
           "aliases": ["tars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "setar",
           "aliases": ["setars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarra portuguesa",
           "aliases": ["guitarra portuguesas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "requinto",
           "aliases": ["requintos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tiple",
           "aliases": ["tiples"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jarana",
           "aliases": ["jaranas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cumbus",
           "aliases": ["cümbüş"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarron",
           "aliases": ["guitarrón", "guitarrons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sanxian",
           "aliases": ["sanxians"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oud",
           "aliases": ["ouds"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "harp",
@@ -5077,52 +5077,52 @@
         {
           "canonical": "gayageum",
           "aliases": ["gayageums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "geomungo",
           "aliases": ["geomungos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kacapi",
           "aliases": ["kacapis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "valiha",
           "aliases": ["valihas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ngoni",
           "aliases": ["ngonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolon",
           "aliases": ["bolons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "krar",
           "aliases": ["krars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "begena",
           "aliases": ["begenas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "guqin",
           "aliases": ["guqins"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "konghou",
           "aliases": ["konghous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "violin",
@@ -5282,57 +5282,57 @@
         {
           "canonical": "dilruba",
           "aliases": ["dilrubas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tarhu",
           "aliases": ["tarhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gaohu",
           "aliases": ["gaohus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jinghu",
           "aliases": ["jinghus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zhonghu",
           "aliases": ["zhonghus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banhu",
           "aliases": ["banhus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gehu",
           "aliases": ["gehus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gudok",
           "aliases": ["gudoks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "crwth",
           "aliases": ["crwths"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "octobass",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "arpeggione",
           "aliases": ["arpeggiones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "berimbau",
@@ -5342,12 +5342,12 @@
         {
           "canonical": "one-string fiddle",
           "aliases": ["one-string fiddles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "monochord",
           "aliases": ["monochords"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cigar box guitar",
@@ -5357,7 +5357,7 @@
         {
           "canonical": "dan nguyet",
           "aliases": ["dan nguyets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musical bow",
@@ -5377,17 +5377,17 @@
         {
           "canonical": "tonkori",
           "aliases": ["tonkoris"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan bau",
           "aliases": ["dan baus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan tranh",
           "aliases": ["dan tranhs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "rebab",
@@ -5402,7 +5402,7 @@
         {
           "canonical": "masenqo",
           "aliases": ["masenqos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -5417,22 +5417,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -5447,7 +5447,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -5487,12 +5487,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "banjo",
@@ -5537,17 +5537,17 @@
         {
           "canonical": "prima balalaika",
           "aliases": ["prima balalaikas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tres cubano",
           "aliases": ["tres cubanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "charango",
           "aliases": ["charangos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "acoustic guitar",
@@ -5695,52 +5695,52 @@
         {
           "canonical": "tar",
           "aliases": ["tars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "setar",
           "aliases": ["setars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarra portuguesa",
           "aliases": ["guitarra portuguesas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "requinto",
           "aliases": ["requintos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tiple",
           "aliases": ["tiples"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jarana",
           "aliases": ["jaranas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cumbus",
           "aliases": ["cümbüş"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarron",
           "aliases": ["guitarrón", "guitarrons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sanxian",
           "aliases": ["sanxians"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oud",
           "aliases": ["ouds"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "harp",
@@ -5875,52 +5875,52 @@
         {
           "canonical": "gayageum",
           "aliases": ["gayageums"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "geomungo",
           "aliases": ["geomungos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kacapi",
           "aliases": ["kacapis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "valiha",
           "aliases": ["valihas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ngoni",
           "aliases": ["ngonis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bolon",
           "aliases": ["bolons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "krar",
           "aliases": ["krars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "begena",
           "aliases": ["begenas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "guqin",
           "aliases": ["guqins"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "konghou",
           "aliases": ["konghous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cigar box guitar",
@@ -5930,7 +5930,7 @@
         {
           "canonical": "dan nguyet",
           "aliases": ["dan nguyets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musical bow",
@@ -5950,17 +5950,17 @@
         {
           "canonical": "tonkori",
           "aliases": ["tonkoris"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan bau",
           "aliases": ["dan baus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dan tranh",
           "aliases": ["dan tranhs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -5975,22 +5975,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -6005,7 +6005,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -6045,12 +6045,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "banjo",
@@ -6095,17 +6095,17 @@
         {
           "canonical": "prima balalaika",
           "aliases": ["prima balalaikas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tres cubano",
           "aliases": ["tres cubanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "charango",
           "aliases": ["charangos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "acoustic guitar",
@@ -6253,52 +6253,52 @@
         {
           "canonical": "tar",
           "aliases": ["tars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "setar",
           "aliases": ["setars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarra portuguesa",
           "aliases": ["guitarra portuguesas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "requinto",
           "aliases": ["requintos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tiple",
           "aliases": ["tiples"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "jarana",
           "aliases": ["jaranas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cumbus",
           "aliases": ["cümbüş"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "guitarron",
           "aliases": ["guitarrón", "guitarrons"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sanxian",
           "aliases": ["sanxians"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "oud",
           "aliases": ["ouds"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cigar box guitar",
@@ -6308,7 +6308,7 @@
         {
           "canonical": "dan nguyet",
           "aliases": ["dan nguyets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6323,22 +6323,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -6353,7 +6353,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -6393,12 +6393,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "banjo",
@@ -6443,17 +6443,17 @@
         {
           "canonical": "prima balalaika",
           "aliases": ["prima balalaikas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tres cubano",
           "aliases": ["tres cubanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "charango",
           "aliases": ["charangos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cigar box guitar",
@@ -6463,7 +6463,7 @@
         {
           "canonical": "dan nguyet",
           "aliases": ["dan nguyets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6478,22 +6478,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -6508,7 +6508,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -6548,12 +6548,12 @@
         {
           "canonical": "yueqin",
           "aliases": ["yueqins"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "domra",
           "aliases": ["domras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -6568,22 +6568,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -6598,7 +6598,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "banjolele",
@@ -6623,22 +6623,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tenor banjo",
@@ -6653,7 +6653,7 @@
         {
           "canonical": "tenor guitar",
           "aliases": ["tenor guitars"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -6668,22 +6668,22 @@
         {
           "canonical": "concert ukulele",
           "aliases": ["concert ukuleles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tenor ukulele",
           "aliases": ["tenor ukuleles"],
-          "commonness": "common"
+          "commonness": "rare"
         },
         {
           "canonical": "baritone ukulele",
           "aliases": ["baritone ukuleles"],
-          "commonness": "common"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bass ukulele",
           "aliases": ["bass ukuleles"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     }

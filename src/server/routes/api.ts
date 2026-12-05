@@ -35,6 +35,7 @@ import type {
   Verdict,
 } from '../../shared/game';
 import { LAYER_COUNT, matchAnswer, normalise } from '../../shared/puzzle';
+import { COMMONNESS_LEVELS } from '../../shared/puzzle';
 import type { Commonness, Puzzle } from '../../shared/puzzle';
 import { judgeFor } from '../core/judge';
 import type { JudgeVerdict } from '../core/judge';
@@ -222,7 +223,7 @@ api.post('/answer', async (c) => {
     const { answer } = checked;
 
     let canonical: string;
-    let commonness: Commonness | null;
+    let commonness: Commonness;
     if (checked.match) {
       ({ canonical, commonness } = checked.match);
     } else {
@@ -243,7 +244,8 @@ api.post('/answer', async (c) => {
       // The AI may name a pool answer ("mandarin" for "mandarine"): count it as that entry.
       const m = matchAnswer(pool, v.canonical);
       canonical = m?.canonical ?? v.canonical;
-      commonness = m?.commonness ?? null;
+      // A pool entry's hand-set label wins; an unlisted answer gets the judge's estimate.
+      commonness = m?.commonness ?? v.commonness;
       if (run.used.includes(normalise(canonical)))
         return c.json(noMove(base, 'ignored', 'reused'));
     }
@@ -304,7 +306,13 @@ async function judged(
 ): Promise<JudgeVerdict | null> {
   const cacheKey = keys.verdicts(day, layer);
   const cached = await redis.hGet(cacheKey, answer);
-  if (cached) return JSON.parse(cached);
+  if (cached) {
+    const v: JudgeVerdict = JSON.parse(cached);
+    // Verdicts cached before the judge rated rarity have no level: treat them as rare.
+    return COMMONNESS_LEVELS.some((level) => level === v.commonness)
+      ? v
+      : { ...v, commonness: 'rare' };
+  }
   const clues = puzzle.layers.slice(0, layer).map((l) => l.clue);
   // The key is only ever the geminiApiKey secret setting (paid tier, SPEC §5.3); no key = no AI.
   const judge = judgeFor(await settings.get<string>('geminiApiKey'));

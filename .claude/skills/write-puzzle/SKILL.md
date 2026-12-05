@@ -66,14 +66,14 @@ sea star = starfish ~
 tardigrade = water bear !
 ```
 
-- One answer per line: `canonical [= alias, alias] [~|!]`. No mark means `common`, a trailing `~` is `uncommon`, `!` is `rare`.
+- One answer per line: `canonical [= alias, alias] [~|!|!!|!!!]`. No mark means `common` (the band Rubble), `~` is `uncommon` (Nugget), `!` is `rare` (Pocket), `!!` is `very-rare` (Vein) and `!!!` is `rarest` (Mother Lode). Until a layer has 50 real answers, the mark is the band a player gets, so it must say how rarely people will type the answer.
 - **Write the deepest group first and work outwards.** Order inside a group is free, except that the **first answer in `== 10` is shown as the example final answer**, so put the most recognisable one first.
 - **Don't write plain plurals.** `npm run puzzle:build` adds `s` / `es` / `ies` as an alias unless another answer already owns that spelling. Write only irregular plurals (`mouse = mice`), spelling variants (`ladybug = ladybird`), short forms people really type, and `&` / `and` variants.
 - **Variants of one thing are aliases, not separate answers** (`tennis ball` vs `tennis balls`). Genuinely different things stay separate. Never give an alias that is itself a different valid answer (the build reports a collision).
 - **Generic names belong at the deepest layer they are valid.** `elephant` is valid at "lives in Africa", so it goes there, and `asian elephant` is its own answer one group up. Otherwise the alias `elephant` would match two answers.
 - **Include the obvious answers at every layer.** Pool hits need no AI call and are the only answers shown to other players; when the AI judge is unavailable, anything not in the pool gets "Couldn't check that, try again". Brainstorm what ten different people would say in five seconds first, then the long tail.
 - **Don't pad.** Every entry must be a real thing a player could type. If you are short of 500 at layer 1, widen the category or add real answers; never invent variants to hit a number.
-- `commonness`: `common` for what many players type first, `uncommon` for reasonable but less obvious, `rare` for valid but surprising. It only matters until a layer has 50 answers, but keep it honest.
+- **Every rarity must be reachable at every layer.** Give the final group (`== 10`) at least one answer at each of the five levels. Pools nest, so that puts all five levels in every layer. The build fails with `layer N has no <level> answer` otherwise. In the big outer groups use all five levels too, roughly 60% common, 25% uncommon and 15% rare to rarest, with the most obscure answers marked `!!!`.
 
 ### 4. Self-check every layer
 

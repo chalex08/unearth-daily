@@ -13,22 +13,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -48,7 +48,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -73,7 +73,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -118,17 +118,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amethyst",
@@ -248,37 +248,37 @@
         {
           "canonical": "rubellite",
           "aliases": ["rubellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "indicolite",
           "aliases": ["indicolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "verdelite",
           "aliases": ["verdelites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "benitoite",
           "aliases": ["benitoites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "amblygonite",
           "aliases": ["amblygonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "axinite",
           "aliases": ["axinites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "zoisite",
           "aliases": ["zoisites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "opal",
@@ -398,7 +398,7 @@
         {
           "canonical": "bloodstone",
           "aliases": ["heliotrope", "bloodstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chrysoprase",
@@ -408,12 +408,12 @@
         {
           "canonical": "azurite",
           "aliases": ["azurites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hematite",
           "aliases": ["hematites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "howlite",
@@ -423,47 +423,47 @@
         {
           "canonical": "unakite",
           "aliases": ["unakites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "serpentine",
           "aliases": ["serpentines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rose quartz",
           "aliases": ["rose quartzes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star sapphire",
           "aliases": ["star sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star ruby",
           "aliases": ["star rubies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cat's eye",
           "aliases": ["cats eye", "cat's eyes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "variscite",
           "aliases": ["variscites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chrysocolla",
           "aliases": ["chrysocollas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chalcedony",
           "aliases": ["chalcedonies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "calcite",
@@ -843,7 +843,7 @@
         {
           "canonical": "lepidolite",
           "aliases": ["lepidolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "talc",
@@ -853,7 +853,7 @@
         {
           "canonical": "pyrophyllite",
           "aliases": ["pyrophyllites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kaolinite",
@@ -868,17 +868,17 @@
         {
           "canonical": "illite",
           "aliases": ["illites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montmorillonite",
           "aliases": ["montmorillonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vermiculite",
           "aliases": ["vermiculites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "feldspar",
@@ -888,197 +888,197 @@
         {
           "canonical": "orthoclase",
           "aliases": ["orthoclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "microcline",
           "aliases": ["microclines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "plagioclase",
           "aliases": ["plagioclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "albite",
           "aliases": ["albites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "anorthite",
           "aliases": ["anorthites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sanidine",
           "aliases": ["sanidines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "nepheline",
           "aliases": ["nephelines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zeolite",
           "aliases": ["zeolites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stilbite",
           "aliases": ["stilbites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "natrolite",
           "aliases": ["natrolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "heulandite",
           "aliases": ["heulandites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "analcime",
           "aliases": ["analcimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monazite",
           "aliases": ["monazites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "xenotime",
           "aliases": ["xenotimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wavellite",
           "aliases": ["wavellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vivianite",
           "aliases": ["vivianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kyanite",
           "aliases": ["kyanites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sillimanite",
           "aliases": ["sillimanites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "staurolite",
           "aliases": ["staurolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "epidote",
           "aliases": ["epidotes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vesuvianite",
           "aliases": ["vesuvianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "borax",
           "aliases": ["boraxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kernite",
           "aliases": ["kernites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "colemanite",
           "aliases": ["colemanites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ulexite",
           "aliases": ["ulexites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trona",
           "aliases": ["tronas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "nitratine",
           "aliases": ["nitratines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "graphite",
           "aliases": ["graphites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sulfur",
           "aliases": ["sulphur", "sulfurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native gold",
           "aliases": ["gold", "native golds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native silver",
           "aliases": ["silver", "native silvers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native copper",
           "aliases": ["copper", "native coppers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platinum",
           "aliases": ["platinums"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bismuth",
           "aliases": ["bismuths"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "native arsenic",
           "aliases": ["native arsenics"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "antimony",
           "aliases": ["antimonies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tellurium",
           "aliases": ["telluriums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tridymite",
           "aliases": ["tridymites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cristobalite",
           "aliases": ["cristobalites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "granite",
@@ -1263,12 +1263,12 @@
         {
           "canonical": "laterite",
           "aliases": ["laterites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tufa",
           "aliases": ["tufas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sand",
@@ -1298,7 +1298,7 @@
         {
           "canonical": "bentonite",
           "aliases": ["bentonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "boulder",
@@ -1308,87 +1308,87 @@
         {
           "canonical": "pebble",
           "aliases": ["pebbles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cobble",
           "aliases": ["cobbles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stone",
           "aliases": ["rock", "stones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bedrock",
           "aliases": ["bedrocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "flagstone",
           "aliases": ["flagstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meteorite",
           "aliases": ["meteorites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tektite",
           "aliases": ["tektites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fulgurite",
           "aliases": ["fulgurites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "geode",
           "aliases": ["geodes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "concretion",
           "aliases": ["concretions"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "volcanic rock",
           "aliases": ["lava rock", "volcanic rocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "volcanic ash",
           "aliases": ["volcanic ashes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lava",
           "aliases": ["lavas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "alabaster",
           "aliases": ["alabasters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stalactite",
           "aliases": ["stalactites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stalagmite",
           "aliases": ["stalagmites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ore",
           "aliases": ["metal ore", "ores"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coin",
@@ -1728,147 +1728,147 @@
         {
           "canonical": "sarcophagus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coffin",
           "aliases": ["coffins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "landfill",
           "aliases": ["landfills"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ancient bowl",
           "aliases": ["ancient bowls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chalice",
           "aliases": ["chalices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "goblet",
           "aliases": ["goblets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oil lamp",
           "aliases": ["oil lamps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "anchor",
           "aliases": ["anchors"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cannon",
           "aliases": ["cannons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "musket",
           "aliases": ["muskets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pistol",
           "aliases": ["pistols"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "revolver",
           "aliases": ["revolvers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dagger",
           "aliases": ["daggers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spur",
           "aliases": ["spurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stirrup",
           "aliases": ["stirrups"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shovel",
           "aliases": ["shovels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pickaxe",
           "aliases": ["pick axe", "pickaxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spade",
           "aliases": ["spades"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "viking hoard",
           "aliases": ["viking hoards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gold bar",
           "aliases": ["gold bars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "silver bar",
           "aliases": ["silver bars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cuneiform tablet",
           "aliases": ["cuneiform tablets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "clay tablet",
           "aliases": ["clay tablets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stone tablet",
           "aliases": ["stone tablets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rune stone",
           "aliases": ["rune stones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bomb",
           "aliases": ["bombs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shell",
           "aliases": ["shells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mortar",
           "aliases": ["mortars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "artillery shell",
           "aliases": ["artillery shells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "potato",
@@ -2203,17 +2203,17 @@
         {
           "canonical": "oil",
           "aliases": ["oils"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tar",
           "aliases": ["tars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "natural gas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coprolite",
@@ -2223,142 +2223,142 @@
         {
           "canonical": "fossil fish",
           "aliases": ["fossil fishes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fossil shark tooth",
           "aliases": ["fossil shark tooths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shark tooth",
           "aliases": ["shark tooths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "megalodon tooth",
           "aliases": ["megalodon tooths"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "dinosaur tooth",
           "aliases": ["dinosaur tooths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dinosaur fossil",
           "aliases": ["dinosaur fossils"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sea shell",
           "aliases": ["sea shells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "seashell",
           "aliases": ["seashells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coral fossil",
           "aliases": ["coral fossils"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fossil coral",
           "aliases": ["fossil corals"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fossil leaf",
           "aliases": ["fossil leafs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fossil fern",
           "aliases": ["fossil ferns"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fossil wood",
           "aliases": ["fossil woods"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cabbage",
           "aliases": ["cabbages"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "artichoke",
           "aliases": ["artichokes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jerusalem artichoke",
           "aliases": ["jerusalem artichokes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "taro",
           "aliases": ["taros"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lotus root",
           "aliases": ["lotus roots"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "daikon",
           "aliases": ["daikons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "water chestnut",
           "aliases": ["water chestnuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "jicama",
           "aliases": ["jicamas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wild onion",
           "aliases": ["wild onions"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wild garlic",
           "aliases": ["wild garlics"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "groundnut",
           "aliases": ["groundnuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "peanut",
           "aliases": ["peanuts"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "turmeric",
           "aliases": ["turmerics"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "galangal",
           "aliases": ["galangals"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "sugar beet",
           "aliases": ["sugar beets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "geoduck",
@@ -2418,22 +2418,22 @@
         {
           "canonical": "ichthyosaur fossil",
           "aliases": ["ichthyosaur fossils"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "plesiosaur fossil",
           "aliases": ["plesiosaur fossils"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "pterosaur fossil",
           "aliases": ["pterosaur fossils"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fossil insect",
           "aliases": ["fossil insects"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fossil tree",
@@ -2458,7 +2458,7 @@
         {
           "canonical": "neanderthal bone",
           "aliases": ["neanderthal bones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "t-rex skeleton",
@@ -2473,7 +2473,7 @@
         {
           "canonical": "stegosaurus plate",
           "aliases": ["stegosaurus plates"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "granodiorite",
@@ -2503,22 +2503,22 @@
         {
           "canonical": "pyroxenite",
           "aliases": ["pyroxenites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "porphyry",
           "aliases": ["porphyries"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "greenschist",
           "aliases": ["greenschists"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "blueschist",
           "aliases": ["blueschists"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ochre",
@@ -2598,17 +2598,17 @@
         {
           "canonical": "loom weight",
           "aliases": ["loom weights"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "spindle whorl",
           "aliases": ["spindle whorls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "quern stone",
           "aliases": ["quern stones"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "millstone",
@@ -2623,7 +2623,7 @@
         {
           "canonical": "whetstone",
           "aliases": ["whetstones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -2638,22 +2638,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -2673,7 +2673,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -2698,7 +2698,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -2743,17 +2743,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amethyst",
@@ -2873,37 +2873,37 @@
         {
           "canonical": "rubellite",
           "aliases": ["rubellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "indicolite",
           "aliases": ["indicolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "verdelite",
           "aliases": ["verdelites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "benitoite",
           "aliases": ["benitoites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "amblygonite",
           "aliases": ["amblygonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "axinite",
           "aliases": ["axinites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "zoisite",
           "aliases": ["zoisites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "opal",
@@ -3023,7 +3023,7 @@
         {
           "canonical": "bloodstone",
           "aliases": ["heliotrope", "bloodstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chrysoprase",
@@ -3033,12 +3033,12 @@
         {
           "canonical": "azurite",
           "aliases": ["azurites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hematite",
           "aliases": ["hematites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "howlite",
@@ -3048,47 +3048,47 @@
         {
           "canonical": "unakite",
           "aliases": ["unakites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "serpentine",
           "aliases": ["serpentines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rose quartz",
           "aliases": ["rose quartzes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star sapphire",
           "aliases": ["star sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star ruby",
           "aliases": ["star rubies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cat's eye",
           "aliases": ["cats eye", "cat's eyes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "variscite",
           "aliases": ["variscites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chrysocolla",
           "aliases": ["chrysocollas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chalcedony",
           "aliases": ["chalcedonies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "calcite",
@@ -3468,7 +3468,7 @@
         {
           "canonical": "lepidolite",
           "aliases": ["lepidolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "talc",
@@ -3478,7 +3478,7 @@
         {
           "canonical": "pyrophyllite",
           "aliases": ["pyrophyllites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kaolinite",
@@ -3493,17 +3493,17 @@
         {
           "canonical": "illite",
           "aliases": ["illites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montmorillonite",
           "aliases": ["montmorillonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vermiculite",
           "aliases": ["vermiculites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "feldspar",
@@ -3513,197 +3513,197 @@
         {
           "canonical": "orthoclase",
           "aliases": ["orthoclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "microcline",
           "aliases": ["microclines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "plagioclase",
           "aliases": ["plagioclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "albite",
           "aliases": ["albites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "anorthite",
           "aliases": ["anorthites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sanidine",
           "aliases": ["sanidines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "nepheline",
           "aliases": ["nephelines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zeolite",
           "aliases": ["zeolites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stilbite",
           "aliases": ["stilbites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "natrolite",
           "aliases": ["natrolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "heulandite",
           "aliases": ["heulandites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "analcime",
           "aliases": ["analcimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monazite",
           "aliases": ["monazites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "xenotime",
           "aliases": ["xenotimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wavellite",
           "aliases": ["wavellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vivianite",
           "aliases": ["vivianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kyanite",
           "aliases": ["kyanites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sillimanite",
           "aliases": ["sillimanites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "staurolite",
           "aliases": ["staurolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "epidote",
           "aliases": ["epidotes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vesuvianite",
           "aliases": ["vesuvianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "borax",
           "aliases": ["boraxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kernite",
           "aliases": ["kernites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "colemanite",
           "aliases": ["colemanites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ulexite",
           "aliases": ["ulexites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trona",
           "aliases": ["tronas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "nitratine",
           "aliases": ["nitratines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "graphite",
           "aliases": ["graphites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sulfur",
           "aliases": ["sulphur", "sulfurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native gold",
           "aliases": ["gold", "native golds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native silver",
           "aliases": ["silver", "native silvers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native copper",
           "aliases": ["copper", "native coppers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platinum",
           "aliases": ["platinums"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bismuth",
           "aliases": ["bismuths"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "native arsenic",
           "aliases": ["native arsenics"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "antimony",
           "aliases": ["antimonies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tellurium",
           "aliases": ["telluriums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tridymite",
           "aliases": ["tridymites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cristobalite",
           "aliases": ["cristobalites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "granite",
@@ -3888,12 +3888,12 @@
         {
           "canonical": "laterite",
           "aliases": ["laterites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tufa",
           "aliases": ["tufas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sand",
@@ -3923,7 +3923,7 @@
         {
           "canonical": "bentonite",
           "aliases": ["bentonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "boulder",
@@ -3933,87 +3933,87 @@
         {
           "canonical": "pebble",
           "aliases": ["pebbles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cobble",
           "aliases": ["cobbles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stone",
           "aliases": ["rock", "stones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bedrock",
           "aliases": ["bedrocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "flagstone",
           "aliases": ["flagstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meteorite",
           "aliases": ["meteorites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tektite",
           "aliases": ["tektites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fulgurite",
           "aliases": ["fulgurites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "geode",
           "aliases": ["geodes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "concretion",
           "aliases": ["concretions"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "volcanic rock",
           "aliases": ["lava rock", "volcanic rocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "volcanic ash",
           "aliases": ["volcanic ashes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lava",
           "aliases": ["lavas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "alabaster",
           "aliases": ["alabasters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stalactite",
           "aliases": ["stalactites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stalagmite",
           "aliases": ["stalagmites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ore",
           "aliases": ["metal ore", "ores"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coin",
@@ -4353,147 +4353,147 @@
         {
           "canonical": "sarcophagus",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "coffin",
           "aliases": ["coffins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "landfill",
           "aliases": ["landfills"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ancient bowl",
           "aliases": ["ancient bowls"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chalice",
           "aliases": ["chalices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "goblet",
           "aliases": ["goblets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oil lamp",
           "aliases": ["oil lamps"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "anchor",
           "aliases": ["anchors"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cannon",
           "aliases": ["cannons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "musket",
           "aliases": ["muskets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pistol",
           "aliases": ["pistols"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "revolver",
           "aliases": ["revolvers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "dagger",
           "aliases": ["daggers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spur",
           "aliases": ["spurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stirrup",
           "aliases": ["stirrups"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shovel",
           "aliases": ["shovels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pickaxe",
           "aliases": ["pick axe", "pickaxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "spade",
           "aliases": ["spades"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "viking hoard",
           "aliases": ["viking hoards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gold bar",
           "aliases": ["gold bars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "silver bar",
           "aliases": ["silver bars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cuneiform tablet",
           "aliases": ["cuneiform tablets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "clay tablet",
           "aliases": ["clay tablets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stone tablet",
           "aliases": ["stone tablets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rune stone",
           "aliases": ["rune stones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bomb",
           "aliases": ["bombs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shell",
           "aliases": ["shells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mortar",
           "aliases": ["mortars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "artillery shell",
           "aliases": ["artillery shells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "granodiorite",
@@ -4523,22 +4523,22 @@
         {
           "canonical": "pyroxenite",
           "aliases": ["pyroxenites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "porphyry",
           "aliases": ["porphyries"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "greenschist",
           "aliases": ["greenschists"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "blueschist",
           "aliases": ["blueschists"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ochre",
@@ -4618,17 +4618,17 @@
         {
           "canonical": "loom weight",
           "aliases": ["loom weights"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "spindle whorl",
           "aliases": ["spindle whorls"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "quern stone",
           "aliases": ["quern stones"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "millstone",
@@ -4643,7 +4643,7 @@
         {
           "canonical": "whetstone",
           "aliases": ["whetstones"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -4658,22 +4658,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -4693,7 +4693,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -4718,7 +4718,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -4763,17 +4763,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amethyst",
@@ -4893,37 +4893,37 @@
         {
           "canonical": "rubellite",
           "aliases": ["rubellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "indicolite",
           "aliases": ["indicolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "verdelite",
           "aliases": ["verdelites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "benitoite",
           "aliases": ["benitoites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "amblygonite",
           "aliases": ["amblygonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "axinite",
           "aliases": ["axinites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "zoisite",
           "aliases": ["zoisites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "opal",
@@ -5043,7 +5043,7 @@
         {
           "canonical": "bloodstone",
           "aliases": ["heliotrope", "bloodstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chrysoprase",
@@ -5053,12 +5053,12 @@
         {
           "canonical": "azurite",
           "aliases": ["azurites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hematite",
           "aliases": ["hematites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "howlite",
@@ -5068,47 +5068,47 @@
         {
           "canonical": "unakite",
           "aliases": ["unakites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "serpentine",
           "aliases": ["serpentines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rose quartz",
           "aliases": ["rose quartzes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star sapphire",
           "aliases": ["star sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star ruby",
           "aliases": ["star rubies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cat's eye",
           "aliases": ["cats eye", "cat's eyes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "variscite",
           "aliases": ["variscites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chrysocolla",
           "aliases": ["chrysocollas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chalcedony",
           "aliases": ["chalcedonies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "calcite",
@@ -5488,7 +5488,7 @@
         {
           "canonical": "lepidolite",
           "aliases": ["lepidolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "talc",
@@ -5498,7 +5498,7 @@
         {
           "canonical": "pyrophyllite",
           "aliases": ["pyrophyllites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kaolinite",
@@ -5513,17 +5513,17 @@
         {
           "canonical": "illite",
           "aliases": ["illites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montmorillonite",
           "aliases": ["montmorillonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vermiculite",
           "aliases": ["vermiculites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "feldspar",
@@ -5533,197 +5533,197 @@
         {
           "canonical": "orthoclase",
           "aliases": ["orthoclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "microcline",
           "aliases": ["microclines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "plagioclase",
           "aliases": ["plagioclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "albite",
           "aliases": ["albites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "anorthite",
           "aliases": ["anorthites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sanidine",
           "aliases": ["sanidines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "nepheline",
           "aliases": ["nephelines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zeolite",
           "aliases": ["zeolites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stilbite",
           "aliases": ["stilbites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "natrolite",
           "aliases": ["natrolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "heulandite",
           "aliases": ["heulandites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "analcime",
           "aliases": ["analcimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monazite",
           "aliases": ["monazites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "xenotime",
           "aliases": ["xenotimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wavellite",
           "aliases": ["wavellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vivianite",
           "aliases": ["vivianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kyanite",
           "aliases": ["kyanites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sillimanite",
           "aliases": ["sillimanites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "staurolite",
           "aliases": ["staurolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "epidote",
           "aliases": ["epidotes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vesuvianite",
           "aliases": ["vesuvianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "borax",
           "aliases": ["boraxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kernite",
           "aliases": ["kernites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "colemanite",
           "aliases": ["colemanites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ulexite",
           "aliases": ["ulexites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trona",
           "aliases": ["tronas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "nitratine",
           "aliases": ["nitratines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "graphite",
           "aliases": ["graphites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sulfur",
           "aliases": ["sulphur", "sulfurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native gold",
           "aliases": ["gold", "native golds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native silver",
           "aliases": ["silver", "native silvers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native copper",
           "aliases": ["copper", "native coppers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platinum",
           "aliases": ["platinums"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bismuth",
           "aliases": ["bismuths"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "native arsenic",
           "aliases": ["native arsenics"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "antimony",
           "aliases": ["antimonies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tellurium",
           "aliases": ["telluriums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tridymite",
           "aliases": ["tridymites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cristobalite",
           "aliases": ["cristobalites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "granite",
@@ -5908,12 +5908,12 @@
         {
           "canonical": "laterite",
           "aliases": ["laterites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tufa",
           "aliases": ["tufas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sand",
@@ -5943,7 +5943,7 @@
         {
           "canonical": "bentonite",
           "aliases": ["bentonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "boulder",
@@ -5953,87 +5953,87 @@
         {
           "canonical": "pebble",
           "aliases": ["pebbles"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cobble",
           "aliases": ["cobbles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "stone",
           "aliases": ["rock", "stones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bedrock",
           "aliases": ["bedrocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "flagstone",
           "aliases": ["flagstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meteorite",
           "aliases": ["meteorites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "tektite",
           "aliases": ["tektites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fulgurite",
           "aliases": ["fulgurites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "geode",
           "aliases": ["geodes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "concretion",
           "aliases": ["concretions"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "volcanic rock",
           "aliases": ["lava rock", "volcanic rocks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "volcanic ash",
           "aliases": ["volcanic ashes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lava",
           "aliases": ["lavas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "alabaster",
           "aliases": ["alabasters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stalactite",
           "aliases": ["stalactites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stalagmite",
           "aliases": ["stalagmites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ore",
           "aliases": ["metal ore", "ores"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "granodiorite",
@@ -6063,22 +6063,22 @@
         {
           "canonical": "pyroxenite",
           "aliases": ["pyroxenites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "porphyry",
           "aliases": ["porphyries"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "greenschist",
           "aliases": ["greenschists"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "blueschist",
           "aliases": ["blueschists"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ochre",
@@ -6098,22 +6098,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -6133,7 +6133,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -6158,7 +6158,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -6203,17 +6203,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amethyst",
@@ -6333,37 +6333,37 @@
         {
           "canonical": "rubellite",
           "aliases": ["rubellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "indicolite",
           "aliases": ["indicolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "verdelite",
           "aliases": ["verdelites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "benitoite",
           "aliases": ["benitoites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "amblygonite",
           "aliases": ["amblygonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "axinite",
           "aliases": ["axinites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "zoisite",
           "aliases": ["zoisites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "opal",
@@ -6483,7 +6483,7 @@
         {
           "canonical": "bloodstone",
           "aliases": ["heliotrope", "bloodstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chrysoprase",
@@ -6493,12 +6493,12 @@
         {
           "canonical": "azurite",
           "aliases": ["azurites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hematite",
           "aliases": ["hematites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "howlite",
@@ -6508,47 +6508,47 @@
         {
           "canonical": "unakite",
           "aliases": ["unakites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "serpentine",
           "aliases": ["serpentines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rose quartz",
           "aliases": ["rose quartzes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star sapphire",
           "aliases": ["star sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star ruby",
           "aliases": ["star rubies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cat's eye",
           "aliases": ["cats eye", "cat's eyes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "variscite",
           "aliases": ["variscites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chrysocolla",
           "aliases": ["chrysocollas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chalcedony",
           "aliases": ["chalcedonies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "calcite",
@@ -6928,7 +6928,7 @@
         {
           "canonical": "lepidolite",
           "aliases": ["lepidolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "talc",
@@ -6938,7 +6938,7 @@
         {
           "canonical": "pyrophyllite",
           "aliases": ["pyrophyllites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kaolinite",
@@ -6953,17 +6953,17 @@
         {
           "canonical": "illite",
           "aliases": ["illites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montmorillonite",
           "aliases": ["montmorillonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vermiculite",
           "aliases": ["vermiculites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "feldspar",
@@ -6973,197 +6973,197 @@
         {
           "canonical": "orthoclase",
           "aliases": ["orthoclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "microcline",
           "aliases": ["microclines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "plagioclase",
           "aliases": ["plagioclases"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "albite",
           "aliases": ["albites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "anorthite",
           "aliases": ["anorthites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sanidine",
           "aliases": ["sanidines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "nepheline",
           "aliases": ["nephelines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "zeolite",
           "aliases": ["zeolites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stilbite",
           "aliases": ["stilbites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "natrolite",
           "aliases": ["natrolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "heulandite",
           "aliases": ["heulandites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "analcime",
           "aliases": ["analcimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monazite",
           "aliases": ["monazites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "xenotime",
           "aliases": ["xenotimes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "wavellite",
           "aliases": ["wavellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vivianite",
           "aliases": ["vivianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "kyanite",
           "aliases": ["kyanites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sillimanite",
           "aliases": ["sillimanites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "staurolite",
           "aliases": ["staurolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "epidote",
           "aliases": ["epidotes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vesuvianite",
           "aliases": ["vesuvianites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "borax",
           "aliases": ["boraxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kernite",
           "aliases": ["kernites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "colemanite",
           "aliases": ["colemanites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "ulexite",
           "aliases": ["ulexites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "trona",
           "aliases": ["tronas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "nitratine",
           "aliases": ["nitratines"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "graphite",
           "aliases": ["graphites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sulfur",
           "aliases": ["sulphur", "sulfurs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native gold",
           "aliases": ["gold", "native golds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native silver",
           "aliases": ["silver", "native silvers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "native copper",
           "aliases": ["copper", "native coppers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "platinum",
           "aliases": ["platinums"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bismuth",
           "aliases": ["bismuths"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "native arsenic",
           "aliases": ["native arsenics"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "antimony",
           "aliases": ["antimonies"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tellurium",
           "aliases": ["telluriums"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tridymite",
           "aliases": ["tridymites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cristobalite",
           "aliases": ["cristobalites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -7178,22 +7178,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -7213,7 +7213,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -7238,7 +7238,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -7283,17 +7283,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amethyst",
@@ -7413,37 +7413,37 @@
         {
           "canonical": "rubellite",
           "aliases": ["rubellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "indicolite",
           "aliases": ["indicolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "verdelite",
           "aliases": ["verdelites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "benitoite",
           "aliases": ["benitoites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "amblygonite",
           "aliases": ["amblygonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "axinite",
           "aliases": ["axinites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "zoisite",
           "aliases": ["zoisites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "opal",
@@ -7563,7 +7563,7 @@
         {
           "canonical": "bloodstone",
           "aliases": ["heliotrope", "bloodstones"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chrysoprase",
@@ -7573,12 +7573,12 @@
         {
           "canonical": "azurite",
           "aliases": ["azurites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hematite",
           "aliases": ["hematites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "howlite",
@@ -7588,47 +7588,47 @@
         {
           "canonical": "unakite",
           "aliases": ["unakites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "serpentine",
           "aliases": ["serpentines"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rose quartz",
           "aliases": ["rose quartzes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star sapphire",
           "aliases": ["star sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "star ruby",
           "aliases": ["star rubies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cat's eye",
           "aliases": ["cats eye", "cat's eyes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "variscite",
           "aliases": ["variscites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "chrysocolla",
           "aliases": ["chrysocollas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chalcedony",
           "aliases": ["chalcedonies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -7643,22 +7643,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -7678,7 +7678,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -7703,7 +7703,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -7748,17 +7748,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amethyst",
@@ -7878,37 +7878,37 @@
         {
           "canonical": "rubellite",
           "aliases": ["rubellites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "indicolite",
           "aliases": ["indicolites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "verdelite",
           "aliases": ["verdelites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "benitoite",
           "aliases": ["benitoites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "amblygonite",
           "aliases": ["amblygonites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "axinite",
           "aliases": ["axinites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "zoisite",
           "aliases": ["zoisites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -7923,22 +7923,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -7958,7 +7958,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -7983,7 +7983,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "topaz",
@@ -8028,17 +8028,17 @@
         {
           "canonical": "sinhalite",
           "aliases": ["sinhalites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "grandidierite",
           "aliases": ["grandidierites"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "musgravite",
           "aliases": ["musgravites"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     },
@@ -8053,22 +8053,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -8088,7 +8088,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "red beryl",
@@ -8113,7 +8113,7 @@
         {
           "canonical": "pink diamond",
           "aliases": ["pink diamonds"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -8128,22 +8128,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "morganite",
@@ -8163,7 +8163,7 @@
         {
           "canonical": "padparadscha",
           "aliases": ["padparadschas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         }
       ]
     },
@@ -8178,22 +8178,22 @@
         {
           "canonical": "ruby",
           "aliases": ["rubies"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "sapphire",
-          "aliases": ["sapphires"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "emerald",
           "aliases": ["emeralds"],
-          "commonness": "common"
+          "commonness": "rare"
+        },
+        {
+          "canonical": "sapphire",
+          "aliases": ["sapphires"],
+          "commonness": "very-rare"
         },
         {
           "canonical": "heliodor",
           "aliases": ["heliodors"],
-          "commonness": "rare"
+          "commonness": "rarest"
         }
       ]
     }

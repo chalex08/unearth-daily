@@ -13,22 +13,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -93,17 +93,17 @@
         {
           "canonical": "mondeuse",
           "aliases": ["mondeuses"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "duras",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fer servadou",
           "aliases": ["fer servadous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bordeaux",
@@ -217,7 +217,7 @@
         {
           "canonical": "gigondas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corbieres",
@@ -242,62 +242,62 @@
         {
           "canonical": "volnay",
           "aliases": ["volnays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pommard",
           "aliases": ["pommards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuits-saint-georges",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gevrey-chambertin",
           "aliases": ["gevrey-chambertins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chambolle-musigny",
           "aliases": ["chambolle-musignies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "morgon",
           "aliases": ["morgons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fleurie",
           "aliases": ["fleuries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moulin-a-vent",
           "aliases": ["moulin-à-vent", "moulin-a-vents"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "brouilly",
           "aliases": ["brouillies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cote-rotie",
           "aliases": ["côte-rôtie", "cote-roties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "saint-joseph",
           "aliases": ["saint-josephs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cornas",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chianti",
@@ -412,7 +412,7 @@
         {
           "canonical": "monastrell",
           "aliases": ["monastrells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bobal",
@@ -427,7 +427,7 @@
         {
           "canonical": "lambrusco",
           "aliases": ["lambruscos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zweigelt",
@@ -487,7 +487,7 @@
         {
           "canonical": "petite sirah",
           "aliases": ["petite sirahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "norton",
@@ -497,7 +497,7 @@
         {
           "canonical": "chianti classico",
           "aliases": ["chianti classicos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vino nobile di montepulciano",
@@ -507,7 +507,7 @@
         {
           "canonical": "super tuscan",
           "aliases": ["super tuscans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bolgheri",
@@ -517,77 +517,77 @@
         {
           "canonical": "taurasi",
           "aliases": ["taurasis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "etna rosso",
           "aliases": ["etna rossos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "salice salentino",
           "aliases": ["salice salentinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rosso di montalcino",
           "aliases": ["rosso di montalcinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "carmignano",
           "aliases": ["carmignanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gattinara",
           "aliases": ["gattinaras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ghemme",
           "aliases": ["ghemmes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sagrantino",
           "aliases": ["sagrantinos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toro",
           "aliases": ["toros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bierzo",
           "aliases": ["bierzos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "navarra",
           "aliases": ["navarras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "la mancha",
           "aliases": ["la manchas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "dao",
           "aliases": ["dão", "daos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "red blend",
           "aliases": ["red blends"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meritage",
           "aliases": ["meritages"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chardonnay",
@@ -837,7 +837,7 @@
         {
           "canonical": "trebbiano",
           "aliases": ["trebbianos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garganega",
@@ -877,7 +877,7 @@
         {
           "canonical": "viura",
           "aliases": ["viuras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "macabeo",
@@ -927,7 +927,7 @@
         {
           "canonical": "sparkling wine",
           "aliases": ["sparkling wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "blanc de blancs",
@@ -937,152 +937,152 @@
         {
           "canonical": "blanc de noirs",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "franciacorta",
           "aliases": ["franciacortas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vin santo",
           "aliases": ["vin santos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barsac",
           "aliases": ["barsacs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monbazillac",
           "aliases": ["monbazillacs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vouvray",
           "aliases": ["vouvrays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "muscadelle",
           "aliases": ["muscadelles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "white burgundy",
           "aliases": ["white burgundies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "white bordeaux",
           "aliases": ["white bordeauxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meursault",
           "aliases": ["meursaults"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "puligny-montrachet",
           "aliases": ["puligny-montrachets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montrachet",
           "aliases": ["montrachets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "corton-charlemagne",
           "aliases": ["corton-charlemagnes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "alsace wine",
           "aliases": ["alsace", "alsace wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mosel",
           "aliases": ["moselle", "mosels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rheingau",
           "aliases": ["rheingaus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vin jaune",
           "aliases": ["vin jaunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "commandaria",
           "aliases": ["commandarias"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tawny port",
           "aliases": ["tawny ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ruby port",
           "aliases": ["ruby ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage port",
           "aliases": ["vintage ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fino sherry",
           "aliases": ["fino sherries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "manzanilla",
           "aliases": ["manzanillas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amontillado",
           "aliases": ["amontillados"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oloroso",
           "aliases": ["olorosos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pedro ximenez",
           "aliases": ["pedro ximénez", "pedro ximenezes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cream sherry",
           "aliases": ["cream sherries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malmsey",
           "aliases": ["malmseys"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "vermouth",
           "aliases": ["vermouths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wine",
           "aliases": ["vino", "wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "beer",
@@ -1237,7 +1237,7 @@
         {
           "canonical": "makgeolli",
           "aliases": ["makgeollis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "whisky",
@@ -1377,7 +1377,7 @@
         {
           "canonical": "palinka",
           "aliases": ["pálinka", "palinkas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "aquavit",
@@ -1387,7 +1387,7 @@
         {
           "canonical": "poitin",
           "aliases": ["poteen", "poitins"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "moonshine",
@@ -1617,212 +1617,212 @@
         {
           "canonical": "snowball",
           "aliases": ["snowballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "eggnog",
           "aliases": ["eggnogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "irish coffee",
           "aliases": ["irish coffees"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hot toddy",
           "aliases": ["hot toddies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "b-52",
           "aliases": ["b52 shot", "b-52s"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kamikaze",
           "aliases": ["kamikazes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lemon drop",
           "aliases": ["lemon drops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "appletini",
           "aliases": ["appletinis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "french 75",
           "aliases": ["french 75s"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "michelada",
           "aliases": ["micheladas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shandy",
           "aliases": ["shandies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "radler",
           "aliases": ["radlers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snakebite",
           "aliases": ["snakebites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "black velvet",
           "aliases": ["black velvets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zombie",
           "aliases": ["zombies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hurricane",
           "aliases": ["hurricanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "painkiller",
           "aliases": ["painkillers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sazerac",
           "aliases": ["sazeracs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vesper",
           "aliases": ["vespers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gibson",
           "aliases": ["gibsons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rob roy",
           "aliases": ["rob roys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rusty nail",
           "aliases": ["rusty nails"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "godfather",
           "aliases": ["godfathers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stinger",
           "aliases": ["stingers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "grasshopper",
           "aliases": ["grasshoppers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brandy alexander",
           "aliases": ["brandy alexanders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mudslide",
           "aliases": ["mudslides"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "amaretto sour",
           "aliases": ["amaretto sours"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pisco sour",
           "aliases": ["pisco sours"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "caesar",
           "aliases": ["bloody caesar", "caesars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sea breeze",
           "aliases": ["sea breezes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bay breeze",
           "aliases": ["bay breezes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cape codder",
           "aliases": ["cape codders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "greyhound",
           "aliases": ["greyhounds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "salty dog",
           "aliases": ["salty dogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boilermaker",
           "aliases": ["boilermakers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hard seltzer",
           "aliases": ["hard seltzers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hard cider",
           "aliases": ["hard ciders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rum punch",
           "aliases": ["rum punches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "punch",
           "aliases": ["punches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "grog",
           "aliases": ["grogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toddy",
           "aliases": ["toddies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "carmenere",
@@ -1852,7 +1852,7 @@
         {
           "canonical": "kir",
           "aliases": ["kirs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tequila shot",
@@ -2307,122 +2307,122 @@
         {
           "canonical": "lemon-lime soda",
           "aliases": ["sprite", "7up", "lemonade soda", "lemon-lime sodas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "root beer",
           "aliases": ["root beers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ginger ale",
           "aliases": ["ginger ales"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ginger beer",
           "aliases": ["ginger beers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cream soda",
           "aliases": ["cream sodas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "orange soda",
           "aliases": ["fanta", "orange sodas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "grape soda",
           "aliases": ["grape sodas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cherry cola",
           "aliases": ["cherry colas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "soda",
           "aliases": ["pop", "soft drink", "fizzy drink", "sodas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "energy drink",
           "aliases": ["red bull", "energy drinks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sports drink",
           "aliases": ["gatorade", "isotonic drink", "sports drinks"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kombucha",
           "aliases": ["kombuchas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "squash",
           "aliases": ["cordial", "fruit squash", "squashes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barley water",
           "aliases": ["barley waters"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "horchata",
           "aliases": ["horchatas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "agua fresca",
           "aliases": ["agua frescas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sweet tea",
           "aliases": ["sweet teas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "arnold palmer",
           "aliases": ["arnold palmers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shirley temple",
           "aliases": ["shirley temples"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "virgin mojito",
           "aliases": ["virgin mojitos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "virgin mary",
           "aliases": ["virgin maries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mocktail",
           "aliases": ["mocktails"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "iced latte",
           "aliases": ["iced lattes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chai latte",
           "aliases": ["chai lattes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nitro cold brew",
@@ -2432,42 +2432,42 @@
         {
           "canonical": "slush",
           "aliases": ["slushie", "slushes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chocolate shake",
           "aliases": ["chocolate shakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vanilla shake",
           "aliases": ["vanilla shakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "protein shake",
           "aliases": ["protein shakes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "apple cider",
           "aliases": ["apple ciders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sparkling cider",
           "aliases": ["sparkling ciders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "thai tea",
           "aliases": ["thai teas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barley tea",
           "aliases": ["barley teas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kvass",
@@ -2487,47 +2487,47 @@
         {
           "canonical": "jallab",
           "aliases": ["jallabs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tamarind drink",
           "aliases": ["tamarindo", "tamarind drinks"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sugarcane juice",
           "aliases": ["sugarcane juices"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nimbu pani",
           "aliases": ["nimbu panis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sahlab",
           "aliases": ["sahlabs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "turkish tea",
           "aliases": ["cay", "çay", "turkish teas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "mint tea",
           "aliases": ["moroccan mint tea", "mint teas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "butter tea",
           "aliases": ["butter teas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "float",
           "aliases": ["ice cream float", "root beer float", "floats"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "espresso martini",
@@ -2547,22 +2547,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -2627,17 +2627,17 @@
         {
           "canonical": "mondeuse",
           "aliases": ["mondeuses"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "duras",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fer servadou",
           "aliases": ["fer servadous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bordeaux",
@@ -2751,7 +2751,7 @@
         {
           "canonical": "gigondas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corbieres",
@@ -2776,62 +2776,62 @@
         {
           "canonical": "volnay",
           "aliases": ["volnays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pommard",
           "aliases": ["pommards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuits-saint-georges",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gevrey-chambertin",
           "aliases": ["gevrey-chambertins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chambolle-musigny",
           "aliases": ["chambolle-musignies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "morgon",
           "aliases": ["morgons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fleurie",
           "aliases": ["fleuries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moulin-a-vent",
           "aliases": ["moulin-à-vent", "moulin-a-vents"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "brouilly",
           "aliases": ["brouillies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cote-rotie",
           "aliases": ["côte-rôtie", "cote-roties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "saint-joseph",
           "aliases": ["saint-josephs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cornas",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chianti",
@@ -2946,7 +2946,7 @@
         {
           "canonical": "monastrell",
           "aliases": ["monastrells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bobal",
@@ -2961,7 +2961,7 @@
         {
           "canonical": "lambrusco",
           "aliases": ["lambruscos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zweigelt",
@@ -3021,7 +3021,7 @@
         {
           "canonical": "petite sirah",
           "aliases": ["petite sirahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "norton",
@@ -3031,7 +3031,7 @@
         {
           "canonical": "chianti classico",
           "aliases": ["chianti classicos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vino nobile di montepulciano",
@@ -3041,7 +3041,7 @@
         {
           "canonical": "super tuscan",
           "aliases": ["super tuscans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bolgheri",
@@ -3051,77 +3051,77 @@
         {
           "canonical": "taurasi",
           "aliases": ["taurasis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "etna rosso",
           "aliases": ["etna rossos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "salice salentino",
           "aliases": ["salice salentinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rosso di montalcino",
           "aliases": ["rosso di montalcinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "carmignano",
           "aliases": ["carmignanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gattinara",
           "aliases": ["gattinaras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ghemme",
           "aliases": ["ghemmes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sagrantino",
           "aliases": ["sagrantinos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toro",
           "aliases": ["toros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bierzo",
           "aliases": ["bierzos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "navarra",
           "aliases": ["navarras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "la mancha",
           "aliases": ["la manchas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "dao",
           "aliases": ["dão", "daos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "red blend",
           "aliases": ["red blends"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meritage",
           "aliases": ["meritages"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chardonnay",
@@ -3371,7 +3371,7 @@
         {
           "canonical": "trebbiano",
           "aliases": ["trebbianos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garganega",
@@ -3411,7 +3411,7 @@
         {
           "canonical": "viura",
           "aliases": ["viuras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "macabeo",
@@ -3461,7 +3461,7 @@
         {
           "canonical": "sparkling wine",
           "aliases": ["sparkling wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "blanc de blancs",
@@ -3471,152 +3471,152 @@
         {
           "canonical": "blanc de noirs",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "franciacorta",
           "aliases": ["franciacortas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vin santo",
           "aliases": ["vin santos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barsac",
           "aliases": ["barsacs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monbazillac",
           "aliases": ["monbazillacs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vouvray",
           "aliases": ["vouvrays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "muscadelle",
           "aliases": ["muscadelles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "white burgundy",
           "aliases": ["white burgundies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "white bordeaux",
           "aliases": ["white bordeauxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meursault",
           "aliases": ["meursaults"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "puligny-montrachet",
           "aliases": ["puligny-montrachets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montrachet",
           "aliases": ["montrachets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "corton-charlemagne",
           "aliases": ["corton-charlemagnes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "alsace wine",
           "aliases": ["alsace", "alsace wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mosel",
           "aliases": ["moselle", "mosels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rheingau",
           "aliases": ["rheingaus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vin jaune",
           "aliases": ["vin jaunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "commandaria",
           "aliases": ["commandarias"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tawny port",
           "aliases": ["tawny ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ruby port",
           "aliases": ["ruby ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage port",
           "aliases": ["vintage ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fino sherry",
           "aliases": ["fino sherries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "manzanilla",
           "aliases": ["manzanillas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amontillado",
           "aliases": ["amontillados"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oloroso",
           "aliases": ["olorosos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pedro ximenez",
           "aliases": ["pedro ximénez", "pedro ximenezes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cream sherry",
           "aliases": ["cream sherries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malmsey",
           "aliases": ["malmseys"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "vermouth",
           "aliases": ["vermouths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wine",
           "aliases": ["vino", "wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "beer",
@@ -3771,7 +3771,7 @@
         {
           "canonical": "makgeolli",
           "aliases": ["makgeollis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "whisky",
@@ -3911,7 +3911,7 @@
         {
           "canonical": "palinka",
           "aliases": ["pálinka", "palinkas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "aquavit",
@@ -3921,7 +3921,7 @@
         {
           "canonical": "poitin",
           "aliases": ["poteen", "poitins"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "moonshine",
@@ -4151,212 +4151,212 @@
         {
           "canonical": "snowball",
           "aliases": ["snowballs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "eggnog",
           "aliases": ["eggnogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "irish coffee",
           "aliases": ["irish coffees"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hot toddy",
           "aliases": ["hot toddies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "b-52",
           "aliases": ["b52 shot", "b-52s"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "kamikaze",
           "aliases": ["kamikazes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "lemon drop",
           "aliases": ["lemon drops"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "appletini",
           "aliases": ["appletinis"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "french 75",
           "aliases": ["french 75s"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "michelada",
           "aliases": ["micheladas"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "shandy",
           "aliases": ["shandies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "radler",
           "aliases": ["radlers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "snakebite",
           "aliases": ["snakebites"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "black velvet",
           "aliases": ["black velvets"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zombie",
           "aliases": ["zombies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hurricane",
           "aliases": ["hurricanes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "painkiller",
           "aliases": ["painkillers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sazerac",
           "aliases": ["sazeracs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vesper",
           "aliases": ["vespers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gibson",
           "aliases": ["gibsons"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rob roy",
           "aliases": ["rob roys"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rusty nail",
           "aliases": ["rusty nails"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "godfather",
           "aliases": ["godfathers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "stinger",
           "aliases": ["stingers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "grasshopper",
           "aliases": ["grasshoppers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "brandy alexander",
           "aliases": ["brandy alexanders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mudslide",
           "aliases": ["mudslides"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "amaretto sour",
           "aliases": ["amaretto sours"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pisco sour",
           "aliases": ["pisco sours"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "caesar",
           "aliases": ["bloody caesar", "caesars"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "sea breeze",
           "aliases": ["sea breezes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bay breeze",
           "aliases": ["bay breezes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "cape codder",
           "aliases": ["cape codders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "greyhound",
           "aliases": ["greyhounds"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "salty dog",
           "aliases": ["salty dogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "boilermaker",
           "aliases": ["boilermakers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hard seltzer",
           "aliases": ["hard seltzers"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "hard cider",
           "aliases": ["hard ciders"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rum punch",
           "aliases": ["rum punches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "punch",
           "aliases": ["punches"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "grog",
           "aliases": ["grogs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toddy",
           "aliases": ["toddies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "carmenere",
@@ -4386,7 +4386,7 @@
         {
           "canonical": "kir",
           "aliases": ["kirs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "tequila shot",
@@ -4411,22 +4411,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -4491,17 +4491,17 @@
         {
           "canonical": "mondeuse",
           "aliases": ["mondeuses"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "duras",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fer servadou",
           "aliases": ["fer servadous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bordeaux",
@@ -4615,7 +4615,7 @@
         {
           "canonical": "gigondas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corbieres",
@@ -4640,62 +4640,62 @@
         {
           "canonical": "volnay",
           "aliases": ["volnays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pommard",
           "aliases": ["pommards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuits-saint-georges",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gevrey-chambertin",
           "aliases": ["gevrey-chambertins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chambolle-musigny",
           "aliases": ["chambolle-musignies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "morgon",
           "aliases": ["morgons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fleurie",
           "aliases": ["fleuries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moulin-a-vent",
           "aliases": ["moulin-à-vent", "moulin-a-vents"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "brouilly",
           "aliases": ["brouillies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cote-rotie",
           "aliases": ["côte-rôtie", "cote-roties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "saint-joseph",
           "aliases": ["saint-josephs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cornas",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chianti",
@@ -4810,7 +4810,7 @@
         {
           "canonical": "monastrell",
           "aliases": ["monastrells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bobal",
@@ -4825,7 +4825,7 @@
         {
           "canonical": "lambrusco",
           "aliases": ["lambruscos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zweigelt",
@@ -4885,7 +4885,7 @@
         {
           "canonical": "petite sirah",
           "aliases": ["petite sirahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "norton",
@@ -4895,7 +4895,7 @@
         {
           "canonical": "chianti classico",
           "aliases": ["chianti classicos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vino nobile di montepulciano",
@@ -4905,7 +4905,7 @@
         {
           "canonical": "super tuscan",
           "aliases": ["super tuscans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bolgheri",
@@ -4915,77 +4915,77 @@
         {
           "canonical": "taurasi",
           "aliases": ["taurasis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "etna rosso",
           "aliases": ["etna rossos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "salice salentino",
           "aliases": ["salice salentinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rosso di montalcino",
           "aliases": ["rosso di montalcinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "carmignano",
           "aliases": ["carmignanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gattinara",
           "aliases": ["gattinaras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ghemme",
           "aliases": ["ghemmes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sagrantino",
           "aliases": ["sagrantinos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toro",
           "aliases": ["toros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bierzo",
           "aliases": ["bierzos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "navarra",
           "aliases": ["navarras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "la mancha",
           "aliases": ["la manchas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "dao",
           "aliases": ["dão", "daos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "red blend",
           "aliases": ["red blends"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meritage",
           "aliases": ["meritages"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chardonnay",
@@ -5235,7 +5235,7 @@
         {
           "canonical": "trebbiano",
           "aliases": ["trebbianos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "garganega",
@@ -5275,7 +5275,7 @@
         {
           "canonical": "viura",
           "aliases": ["viuras"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "macabeo",
@@ -5325,7 +5325,7 @@
         {
           "canonical": "sparkling wine",
           "aliases": ["sparkling wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "blanc de blancs",
@@ -5335,152 +5335,152 @@
         {
           "canonical": "blanc de noirs",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "franciacorta",
           "aliases": ["franciacortas"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vin santo",
           "aliases": ["vin santos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "barsac",
           "aliases": ["barsacs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "monbazillac",
           "aliases": ["monbazillacs"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vouvray",
           "aliases": ["vouvrays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "muscadelle",
           "aliases": ["muscadelles"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "white burgundy",
           "aliases": ["white burgundies"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "white bordeaux",
           "aliases": ["white bordeauxes"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meursault",
           "aliases": ["meursaults"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "puligny-montrachet",
           "aliases": ["puligny-montrachets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "montrachet",
           "aliases": ["montrachets"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "corton-charlemagne",
           "aliases": ["corton-charlemagnes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "alsace wine",
           "aliases": ["alsace", "alsace wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "mosel",
           "aliases": ["moselle", "mosels"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "rheingau",
           "aliases": ["rheingaus"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "vin jaune",
           "aliases": ["vin jaunes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "commandaria",
           "aliases": ["commandarias"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "tawny port",
           "aliases": ["tawny ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "ruby port",
           "aliases": ["ruby ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vintage port",
           "aliases": ["vintage ports"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "fino sherry",
           "aliases": ["fino sherries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "manzanilla",
           "aliases": ["manzanillas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "amontillado",
           "aliases": ["amontillados"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "oloroso",
           "aliases": ["olorosos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pedro ximenez",
           "aliases": ["pedro ximénez", "pedro ximenezes"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cream sherry",
           "aliases": ["cream sherries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malmsey",
           "aliases": ["malmseys"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "vermouth",
           "aliases": ["vermouths"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "wine",
           "aliases": ["vino", "wines"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "carmenere",
@@ -5505,22 +5505,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -5585,17 +5585,17 @@
         {
           "canonical": "mondeuse",
           "aliases": ["mondeuses"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "duras",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fer servadou",
           "aliases": ["fer servadous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bordeaux",
@@ -5709,7 +5709,7 @@
         {
           "canonical": "gigondas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corbieres",
@@ -5734,62 +5734,62 @@
         {
           "canonical": "volnay",
           "aliases": ["volnays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pommard",
           "aliases": ["pommards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuits-saint-georges",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gevrey-chambertin",
           "aliases": ["gevrey-chambertins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chambolle-musigny",
           "aliases": ["chambolle-musignies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "morgon",
           "aliases": ["morgons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fleurie",
           "aliases": ["fleuries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moulin-a-vent",
           "aliases": ["moulin-à-vent", "moulin-a-vents"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "brouilly",
           "aliases": ["brouillies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cote-rotie",
           "aliases": ["côte-rôtie", "cote-roties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "saint-joseph",
           "aliases": ["saint-josephs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cornas",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "chianti",
@@ -5904,7 +5904,7 @@
         {
           "canonical": "monastrell",
           "aliases": ["monastrells"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bobal",
@@ -5919,7 +5919,7 @@
         {
           "canonical": "lambrusco",
           "aliases": ["lambruscos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "zweigelt",
@@ -5979,7 +5979,7 @@
         {
           "canonical": "petite sirah",
           "aliases": ["petite sirahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "norton",
@@ -5989,7 +5989,7 @@
         {
           "canonical": "chianti classico",
           "aliases": ["chianti classicos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "vino nobile di montepulciano",
@@ -5999,7 +5999,7 @@
         {
           "canonical": "super tuscan",
           "aliases": ["super tuscans"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "bolgheri",
@@ -6009,77 +6009,77 @@
         {
           "canonical": "taurasi",
           "aliases": ["taurasis"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "etna rosso",
           "aliases": ["etna rossos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "salice salentino",
           "aliases": ["salice salentinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "rosso di montalcino",
           "aliases": ["rosso di montalcinos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "carmignano",
           "aliases": ["carmignanos"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "gattinara",
           "aliases": ["gattinaras"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "ghemme",
           "aliases": ["ghemmes"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "sagrantino",
           "aliases": ["sagrantinos"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "toro",
           "aliases": ["toros"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "bierzo",
           "aliases": ["bierzos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "navarra",
           "aliases": ["navarras"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "la mancha",
           "aliases": ["la manchas"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "dao",
           "aliases": ["dão", "daos"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "red blend",
           "aliases": ["red blends"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "meritage",
           "aliases": ["meritages"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "carmenere",
@@ -6104,22 +6104,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -6184,17 +6184,17 @@
         {
           "canonical": "mondeuse",
           "aliases": ["mondeuses"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "duras",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fer servadou",
           "aliases": ["fer servadous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "bordeaux",
@@ -6308,7 +6308,7 @@
         {
           "canonical": "gigondas",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "corbieres",
@@ -6333,62 +6333,62 @@
         {
           "canonical": "volnay",
           "aliases": ["volnays"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pommard",
           "aliases": ["pommards"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "nuits-saint-georges",
           "aliases": [],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "gevrey-chambertin",
           "aliases": ["gevrey-chambertins"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "chambolle-musigny",
           "aliases": ["chambolle-musignies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "morgon",
           "aliases": ["morgons"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fleurie",
           "aliases": ["fleuries"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "moulin-a-vent",
           "aliases": ["moulin-à-vent", "moulin-a-vents"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "brouilly",
           "aliases": ["brouillies"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "cote-rotie",
           "aliases": ["côte-rôtie", "cote-roties"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "saint-joseph",
           "aliases": ["saint-josephs"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "cornas",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "carmenere",
@@ -6408,22 +6408,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -6488,17 +6488,17 @@
         {
           "canonical": "mondeuse",
           "aliases": ["mondeuses"],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "duras",
           "aliases": [],
-          "commonness": "rare"
+          "commonness": "very-rare"
         },
         {
           "canonical": "fer servadou",
           "aliases": ["fer servadous"],
-          "commonness": "rare"
+          "commonness": "rarest"
         },
         {
           "canonical": "carmenere",
@@ -6518,22 +6518,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -6588,22 +6588,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -6638,22 +6638,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         },
         {
           "canonical": "grenache",
@@ -6678,22 +6678,22 @@
         {
           "canonical": "syrah",
           "aliases": ["shiraz", "syrahs"],
-          "commonness": "common"
+          "commonness": "uncommon"
         },
         {
           "canonical": "malbec",
           "aliases": ["malbecs"],
-          "commonness": "common"
-        },
-        {
-          "canonical": "tannat",
-          "aliases": ["tannats"],
           "commonness": "rare"
         },
         {
           "canonical": "gamay",
           "aliases": ["gamays"],
-          "commonness": "uncommon"
+          "commonness": "very-rare"
+        },
+        {
+          "canonical": "tannat",
+          "aliases": ["tannats"],
+          "commonness": "rarest"
         }
       ]
     }

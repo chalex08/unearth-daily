@@ -6,7 +6,9 @@ import type {
   RunResponse,
   StatsResponse,
 } from '../../shared/api';
-import { puzzleNumber } from '../../shared/game';
+import { BANDS, puzzleNumber } from '../../shared/game';
+import { COMMONNESS_LEVELS, LAYER_COUNT } from '../../shared/puzzle';
+import type { Commonness } from '../../shared/puzzle';
 import { puzzles } from '../core/puzzles';
 
 // In-memory stand-in for the few Devvit Redis calls the routes use.
@@ -174,8 +176,15 @@ const gemini = (text: string) =>
     JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }),
     { status: 200 }
   );
-const verdict = (valid: boolean, canonical: string, reason = '') =>
-  gemini(JSON.stringify({ valid, canonical, offensive: false, reason }));
+const verdict = (
+  valid: boolean,
+  canonical: string,
+  reason = '',
+  commonness: Commonness = 'rare'
+) =>
+  gemini(
+    JSON.stringify({ valid, canonical, offensive: false, commonness, reason })
+  );
 
 // The tests play whatever puzzle #14 (content/puzzles/2026-11-21.json) holds, so rewriting that
 // puzzle doesn't break them. Pools nest, so a winning path is picked from the deepest layer up.
@@ -362,7 +371,7 @@ describe('POST /answer', () => {
     expect(r).toMatchObject({
       outcome: 'valid',
       canonical: 'orange kazoo',
-      band: 'Pocket',
+      band: 'Pocket', // the judge's "rare", not a fixed default
       estimated: true,
       bonus: 5,
     });
@@ -376,6 +385,54 @@ describe('POST /answer', () => {
       { answer: 'something else', count: 2, percent: 100 },
     ]);
     expect(JSON.stringify(stats)).not.toContain('kazoo');
+  });
+
+  it.each(COMMONNESS_LEVELS.map((level, i) => [level, BANDS[i]!] as const))(
+    'an unlisted answer the judge rates %s earns %s',
+    async (level, band) => {
+      env.state.key = 'test-key';
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => verdict(true, 'orange kazoo', '', level))
+      );
+      expect(await answer('orange kazoo', 1)).toMatchObject({
+        outcome: 'valid',
+        band,
+        estimated: true,
+      });
+    }
+  );
+
+  it('a listed answer keeps its hand-set label over the judge', async () => {
+    env.state.key = 'test-key';
+    const fetchSpy = vi.fn(async () =>
+      verdict(true, FIRST.canonical, '', 'rarest')
+    );
+    vi.stubGlobal('fetch', fetchSpy);
+    // The text is not in the pool, but the judge names a pool answer: that entry's label counts.
+    const r = await answer('not an alias of anything', 1);
+    expect(r).toMatchObject({ outcome: 'valid', canonical: FIRST.canonical });
+    expect(r.band).toBe('Rubble'); // FIRST is labelled common in the puzzle
+  });
+
+  it('a verdict cached before the judge rated rarity counts as rare', async () => {
+    env.state.key = 'test-key';
+    vi.stubGlobal('fetch', vi.fn());
+    env.hashes.set(
+      'verdicts:2026-11-21:1',
+      new Map([
+        [
+          'orange kazoo',
+          JSON.stringify({
+            valid: true,
+            canonical: 'orange kazoo',
+            offensive: false,
+            reason: '',
+          }),
+        ],
+      ])
+    );
+    expect(await answer('orange kazoo', 1)).toMatchObject({ band: 'Pocket' });
   });
 
   it('an AI rejection breaks a pickaxe and is cached', async () => {
@@ -473,6 +530,41 @@ describe('a full run', () => {
       clue: LAYER(1),
       cleared: null,
     });
+  });
+});
+
+describe('rarity at every layer', () => {
+  // Fresh run to `layer`, with every earlier layer answered from other pool entries.
+  const pathTo = (layer: number, avoid: string) => {
+    const used = new Set([avoid]);
+    const path: string[] = [];
+    for (let l = layer - 1; l >= 1; l--) {
+      const pick = P.layers[l - 1]!.pool.find((a) => !used.has(a.canonical))!;
+      used.add(pick.canonical);
+      path[l - 1] = pick.canonical;
+    }
+    return path;
+  };
+
+  it('can strike every one of the five rarities at every one of the ten layers', async () => {
+    for (let layer = 1; layer <= LAYER_COUNT; layer++) {
+      for (const [i, level] of COMMONNESS_LEVELS.entries()) {
+        const target = P.layers[layer - 1]!.pool.find(
+          (a) => a.commonness === level
+        );
+        expect(target, `layer ${layer} needs a ${level} answer`).toBeDefined();
+        env.reset();
+        await start();
+        for (const [j, text] of pathTo(layer, target!.canonical).entries())
+          await answer(text, j + 1);
+        const r = await answer(target!.canonical, layer);
+        expect(r, `layer ${layer}, ${level}`).toMatchObject({
+          outcome: 'valid',
+          band: BANDS[i],
+          estimated: true,
+        });
+      }
+    }
   });
 });
 

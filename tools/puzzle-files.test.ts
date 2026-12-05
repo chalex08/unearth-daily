@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { poolShapeErrors, validatePuzzle } from '../src/shared/puzzle.ts';
+import {
+  poolShapeErrors,
+  rarityCoverageErrors,
+  validatePuzzle,
+  type Puzzle,
+} from '../src/shared/puzzle.ts';
+import { BANDS, rarityBand } from '../src/shared/game.ts';
 import { puzzle14 } from '../src/shared/fixtures/puzzle-14.ts';
 import {
   noOpLayers,
@@ -69,6 +75,7 @@ describe('parseLadderText', () => {
     'zebra',
     'mouse = mice',
     'okapi !',
+    'aye-aye !!!',
     '== 1',
     'sea star = starfish ~',
     'jeans',
@@ -92,6 +99,16 @@ describe('parseLadderText', () => {
       depth: 2,
       commonness: 'common',
     });
+  });
+
+  it('reads ~ ! !! !!! as uncommon, rare, very rare and rarest', () => {
+    const by = (name: string) =>
+      parseLadderText(text).answers.find((a) => a.canonical === name)!;
+    expect(by('okapi')).toMatchObject({ commonness: 'rare' });
+    expect(by('aye-aye')).toMatchObject({ commonness: 'rarest' });
+    expect(
+      parseLadderText('== 3\nx !!\ny !!!\nz ~').answers.map((a) => a.commonness)
+    ).toEqual(['very-rare', 'rarest', 'uncommon']);
   });
 
   it('adds a plain plural unless the name ends in s or another answer owns it', () => {
@@ -122,6 +139,20 @@ describe('bundled puzzles', () => {
       expect(
         poolShapeErrors(data as Parameters<typeof poolShapeErrors>[0])
       ).toEqual([]);
+    });
+
+    it(`${file} can reach every rarity band at every layer (SPEC §3.2)`, () => {
+      const puzzle = data as Puzzle;
+      expect(rarityCoverageErrors(puzzle)).toEqual([]);
+      puzzle.layers.forEach((layer, i) => {
+        const reachable = new Set(
+          layer.pool.map((a) => rarityBand(1, 1, a.commonness).band)
+        );
+        expect(
+          BANDS.filter((b) => !reachable.has(b)),
+          `layer ${i + 1} cannot reach`
+        ).toEqual([]);
+      });
     });
   }
 });

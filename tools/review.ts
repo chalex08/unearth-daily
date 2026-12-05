@@ -5,7 +5,9 @@ import { existsSync, readFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import {
+  COMMONNESS_LEVELS,
   poolShapeErrors,
+  rarityCoverageErrors,
   validatePuzzle,
   type AnswerEntry,
 } from '../src/shared/puzzle.ts';
@@ -35,9 +37,11 @@ if (!isPuzzle(data)) {
   process.exit(1);
 }
 
-const shape = poolShapeErrors(data);
+const shape = [...poolShapeErrors(data), ...rarityCoverageErrors(data)];
 if (shape.length) {
-  console.error(`✖ Draft pool sizes are wrong:\n  ${shape.join('\n  ')}`);
+  console.error(
+    `✖ Draft pool shape or rarity coverage is wrong:\n  ${shape.join('\n  ')}`
+  );
   process.exit(1);
 }
 
@@ -54,7 +58,7 @@ data.layers.forEach((layer, i) => {
   console.log(
     `── Layer ${i + 1}: ${layer.clue}   [${layer.pool.length} answers]`
   );
-  for (const c of ['common', 'uncommon', 'rare'] as const) {
+  for (const c of COMMONNESS_LEVELS) {
     const list = layer.pool.filter((a) => a.commonness === c);
     if (list.length)
       console.log(`   ${c.padEnd(9)} ${list.map(show).join(', ')}`);
