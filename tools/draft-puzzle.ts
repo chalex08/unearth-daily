@@ -10,6 +10,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
+  COMMONNESS_LEVELS,
   LAYER_COUNT,
   poolShapeErrors,
   rarityCoverageErrors,
@@ -54,9 +55,10 @@ if (command === 'taken') {
   const puzzle = toPuzzle(draft, numberFor(date, known), date);
   writeFileSync(to, JSON.stringify(puzzle, null, 2) + '\n');
 
+  // [common/uncommon/rare/very-rare/rarest] per layer, for the skill's per-layer targets.
   puzzle.layers.forEach((l, i) =>
     console.log(
-      `${String(i + 1).padStart(2)}  ${String(l.pool.length).padStart(3)}  ${l.clue}`
+      `${String(i + 1).padStart(2)}  ${String(l.pool.length).padStart(3)}  [${COMMONNESS_LEVELS.map((c) => l.pool.filter((a) => a.commonness === c).length).join('/')}]  ${l.clue}`
     )
   );
   const errors = [
