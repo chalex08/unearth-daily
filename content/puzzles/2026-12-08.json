@@ -33,7 +33,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -68,12 +68,12 @@
         {
           "canonical": "cinsault",
           "aliases": ["cinsaults"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pinot meunier",
           "aliases": ["pinot meuniers"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "negrette",
@@ -1827,7 +1827,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "red wine",
@@ -2567,7 +2567,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -2602,12 +2602,12 @@
         {
           "canonical": "cinsault",
           "aliases": ["cinsaults"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pinot meunier",
           "aliases": ["pinot meuniers"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "negrette",
@@ -4361,7 +4361,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "red wine",
@@ -4431,7 +4431,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -4466,12 +4466,12 @@
         {
           "canonical": "cinsault",
           "aliases": ["cinsaults"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pinot meunier",
           "aliases": ["pinot meuniers"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "negrette",
@@ -5485,7 +5485,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "red wine",
@@ -5525,7 +5525,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -5560,12 +5560,12 @@
         {
           "canonical": "cinsault",
           "aliases": ["cinsaults"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pinot meunier",
           "aliases": ["pinot meuniers"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "negrette",
@@ -6084,7 +6084,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "red wine",
@@ -6124,7 +6124,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -6159,12 +6159,12 @@
         {
           "canonical": "cinsault",
           "aliases": ["cinsaults"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pinot meunier",
           "aliases": ["pinot meuniers"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "negrette",
@@ -6393,7 +6393,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -6428,7 +6428,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -6463,12 +6463,12 @@
         {
           "canonical": "cinsault",
           "aliases": ["cinsaults"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "pinot meunier",
           "aliases": ["pinot meuniers"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         },
         {
           "canonical": "negrette",
@@ -6503,7 +6503,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -6538,7 +6538,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -6573,7 +6573,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -6608,7 +6608,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
@@ -6623,7 +6623,7 @@
         {
           "canonical": "carmenere",
           "aliases": ["carménère", "carmeneres"],
-          "commonness": "rare"
+          "commonness": "uncommon"
         }
       ]
     },
@@ -6658,7 +6658,7 @@
         {
           "canonical": "grenache",
           "aliases": ["garnacha", "grenaches"],
-          "commonness": "uncommon"
+          "commonness": "common"
         },
         {
           "canonical": "carignan",
