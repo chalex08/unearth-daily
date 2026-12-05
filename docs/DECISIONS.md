@@ -263,3 +263,7 @@ Checked against `reddit/devvit-docs` `docs/devvit_rules.md`, `docs/capabilities/
 - **Dig keeps the keyboard open:** `pointerdown` on Dig is cancelled while the input is focused, so a phone tap doesn't blur the input (QA.md).
 - **Typography:** player-facing strings and puzzle clues use typographic apostrophes (Hallmark F1). `/write-puzzle` drafts may still use straight ones; check clue text at review.
 - **Canonical upload:** `npm run deploy:prod` uploaded v0.0.1 (not published) and it is installed in r/UnearthDaily. The dev app `unearth-dev-alex` is installed there too; both run the midnight job, so remove the dev install from the demo subreddit.
+
+## Puzzle re-date (5 Dec 2026)
+
+- The nine puzzles (first dated 21–29 Nov, so none covered today) now run one per day from 5 to 13 Dec (#28 to #36), worst first and best last, so the strongest puzzles are live when judging starts. Order: animal, instrument, food, drink, vehicle, sport, wear (the hand-seeded puzzle, was #14, now #34), city, dig up. Each file's `date`, `number`, file name and `.review.md` moved together; the launch day (2026-11-08) is unchanged. The route tests follow the wear puzzle to 2026-12-11.

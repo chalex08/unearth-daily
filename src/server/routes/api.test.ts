@@ -186,9 +186,9 @@ const verdict = (
     JSON.stringify({ valid, canonical, offensive: false, commonness, reason })
   );
 
-// The tests play whatever puzzle #14 (content/puzzles/2026-11-21.json) holds, so rewriting that
+// The tests play whatever puzzle #34 (content/puzzles/2026-12-11.json) holds, so rewriting that
 // puzzle doesn't break them. Pools nest, so a winning path is picked from the deepest layer up.
-const P = puzzles.find((p) => p.date === '2026-11-21')!;
+const P = puzzles.find((p) => p.date === '2026-12-11')!;
 const inPool = (layer: number, canonical: string) =>
   P.layers[layer - 1]!.pool.some((a) => a.canonical === canonical);
 const LAYER = (n: number) => P.layers[n - 1]!.clue;
@@ -213,7 +213,7 @@ const SHARED = P.layers[0]!.pool.find(
 beforeEach(() => {
   env.reset();
   vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date('2026-11-21T12:00:00Z'));
+  vi.setSystemTime(new Date('2026-12-11T12:00:00Z'));
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -230,8 +230,8 @@ describe('POST /start', () => {
   it('starts a run with only the first clue, then resumes it', async () => {
     const run = await start();
     expect(run).toMatchObject({
-      puzzleNumber: 14,
-      date: '2026-11-21',
+      puzzleNumber: 34,
+      date: '2026-12-11',
       status: 'playing',
       layer: 1,
       clue: LAYER(1),
@@ -244,7 +244,7 @@ describe('POST /start', () => {
     const again = await start();
     expect(again.layer).toBe(2);
     expect(again.chain.map((c) => c.answer)).toEqual([FIRST.canonical]);
-    expect(env.hashes.get('reached:2026-11-21')?.get('0')).toBe('1');
+    expect(env.hashes.get('reached:2026-12-11')?.get('0')).toBe('1');
   });
 
   it('never sends future clues or pools', async () => {
@@ -286,7 +286,7 @@ describe('POST /answer', () => {
       ended: false,
     });
     expect(fetchSpy).not.toHaveBeenCalled();
-    expect(env.zsets.get('answers:2026-11-21:1')?.get(FIRST.canonical)).toBe(1);
+    expect(env.zsets.get('answers:2026-12-11:1')?.get(FIRST.canonical)).toBe(1);
   });
 
   it('ignores empty, too-long and reused answers at no cost', async () => {
@@ -324,7 +324,7 @@ describe('POST /answer', () => {
       reason: 'Couldn’t check that, try again',
       lives: 3,
     });
-    expect(env.hashes.get('verdicts:2026-11-21:1')?.size ?? 0).toBe(0);
+    expect(env.hashes.get('verdicts:2026-12-11:1')?.size ?? 0).toBe(0);
     expect((await start()).layer).toBe(1);
   });
 
@@ -343,7 +343,7 @@ describe('POST /answer', () => {
       vi.stubGlobal('fetch', vi.fn(impl));
       const r = await answer('ripe persimmon slice', 1);
       expect(r).toMatchObject({ outcome: 'unchecked', lives: 3 });
-      expect(env.hashes.get('verdicts:2026-11-21:1')?.size ?? 0).toBe(0);
+      expect(env.hashes.get('verdicts:2026-12-11:1')?.size ?? 0).toBe(0);
     }
   );
 
@@ -419,7 +419,7 @@ describe('POST /answer', () => {
     env.state.key = 'test-key';
     vi.stubGlobal('fetch', vi.fn());
     env.hashes.set(
-      'verdicts:2026-11-21:1',
+      'verdicts:2026-12-11:1',
       new Map([
         [
           'orange kazoo',
@@ -448,7 +448,7 @@ describe('POST /answer', () => {
       reason: 'Whales are blue',
       lives: 2,
     });
-    expect(env.hashes.get('verdicts:2026-11-21:1')?.has('blue whale')).toBe(
+    expect(env.hashes.get('verdicts:2026-12-11:1')?.has('blue whale')).toBe(
       true
     );
   });
@@ -602,7 +602,7 @@ describe('end screen and community', () => {
   it('says how many other players this run out-dug', async () => {
     // Two earlier runs ended at Dirt and Uranium; alice ends at Surface (0), so she beat nobody.
     env.hashes.set(
-      'ends:2026-11-21',
+      'ends:2026-12-11',
       new Map([
         ['1', '1'],
         ['10', '1'],
@@ -613,7 +613,7 @@ describe('end screen and community', () => {
     expect(stats.deeperThan).toBe(0);
     // Bob's Dirt run joins Surface, Dirt and Uranium: only the Surface run is shallower, 1 of 3 others.
     env.hashes.set(
-      'ends:2026-11-21',
+      'ends:2026-12-11',
       new Map([
         ['0', '1'],
         ['1', '1'],
@@ -642,7 +642,7 @@ describe('end screen and community', () => {
       ['t3_post', 'APP'],
       ['t1_c1', 'USER'],
     ]);
-    expect(env.comments[1]!.text).toContain('Unearth #14');
+    expect(env.comments[1]!.text).toContain('Unearth #34');
     expect((await post('/comment')).status).toBe(409);
     expect((await json<ResultResponse>(api.request('/result'))).commented).toBe(
       true
@@ -679,20 +679,20 @@ describe('end screen and community', () => {
 
 describe('daily post', () => {
   it('makes one post per UTC day, titled with clue 1, pinned, with its day in postData', async () => {
-    const first = await dailyPost(new Date('2026-11-21T00:00:05Z'));
-    const again = await dailyPost(new Date('2026-11-21T23:59:00Z'));
+    const first = await dailyPost(new Date('2026-12-11T00:00:05Z'));
+    const again = await dailyPost(new Date('2026-12-11T23:59:00Z'));
     expect(first).toEqual({ id: 't3_p1', created: true });
     expect(again).toEqual({ id: 't3_p1', created: false });
     expect(env.posts).toEqual([
       {
-        title: `Unearth #14 — ${LAYER(1)}`,
-        postData: { day: '2026-11-21' },
+        title: `Unearth #34 — ${LAYER(1)}`,
+        postData: { day: '2026-12-11' },
         stickied: true,
       },
     ]);
     // The sticky comment that shared results reply to is made with the post.
     expect(env.comments).toMatchObject([{ id: 't3_p1', runAs: 'APP' }]);
-    expect((await dailyPost(new Date('2026-11-22T00:00:01Z'))).created).toBe(
+    expect((await dailyPost(new Date('2026-12-12T00:00:01Z'))).created).toBe(
       true
     );
   });
@@ -705,11 +705,11 @@ describe('daily post', () => {
     env.reddit.submitCustomPost = async () => {
       throw new Error('down');
     };
-    await expect(dailyPost(new Date('2026-11-21T00:00:00Z'))).rejects.toThrow(
+    await expect(dailyPost(new Date('2026-12-11T00:00:00Z'))).rejects.toThrow(
       'down'
     );
     env.reddit.submitCustomPost = submit;
-    expect((await dailyPost(new Date('2026-11-21T00:01:00Z'))).created).toBe(
+    expect((await dailyPost(new Date('2026-12-11T00:01:00Z'))).created).toBe(
       true
     );
   });
@@ -717,25 +717,25 @@ describe('daily post', () => {
 
 describe('UTC midnight', () => {
   it('a run going at 00:00 finishes on its own post and puzzle', async () => {
-    env.state.postData = { day: '2026-11-21' };
-    vi.setSystemTime(new Date('2026-11-21T23:59:30Z'));
+    env.state.postData = { day: '2026-12-11' };
+    vi.setSystemTime(new Date('2026-12-11T23:59:30Z'));
     await start();
     await answer(FIRST.canonical, 1);
-    vi.setSystemTime(new Date('2026-11-22T00:00:30Z'));
-    expect(await start()).toMatchObject({ puzzleNumber: 14, layer: 2 });
+    vi.setSystemTime(new Date('2026-12-12T00:00:30Z'));
+    expect(await start()).toMatchObject({ puzzleNumber: 34, layer: 2 });
     for (const [i, a] of WIN.entries()) if (i > 0) await answer(a, i + 1);
     const result = await json<ResultResponse>(api.request('/result'));
-    expect(result).toMatchObject({ status: 'cleared', puzzleNumber: 14 });
-    expect(env.hashes.get('ends:2026-11-21')?.get('10')).toBe('1');
+    expect(result).toMatchObject({ status: 'cleared', puzzleNumber: 34 });
+    expect(env.hashes.get('ends:2026-12-11')?.get('10')).toBe('1');
   });
 
   it("a past day's post makes no new runs", async () => {
-    env.state.postData = { day: '2026-11-21' };
-    vi.setSystemTime(new Date('2026-11-22T08:00:00Z'));
+    env.state.postData = { day: '2026-12-11' };
+    vi.setSystemTime(new Date('2026-12-12T08:00:00Z'));
     expect((await api.request('/start', { method: 'POST' })).status).toBe(410);
-    expect(env.hashes.get('reached:2026-11-21')).toBeUndefined();
+    expect(env.hashes.get('reached:2026-12-11')).toBeUndefined();
     const feed = await json<FeedResponse>(api.request('/feed'));
-    expect(feed).toMatchObject({ puzzleNumber: 14, closed: true });
+    expect(feed).toMatchObject({ puzzleNumber: 34, closed: true });
   });
 });
 
@@ -744,8 +744,8 @@ describe('feed and onboarding', () => {
     await start();
     const body = await (await api.request('/feed')).text();
     expect(JSON.parse(body)).toEqual({
-      puzzleNumber: 14,
-      date: '2026-11-21',
+      puzzleNumber: 34,
+      date: '2026-12-11',
       clue: LAYER(1),
       players: 1,
       closed: false,

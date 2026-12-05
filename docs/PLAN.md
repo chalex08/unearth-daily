@@ -33,7 +33,7 @@ Pure TypeScript in `src/shared/`, no Devvit imports.
 
 - [x] Puzzle drafting: the `/write-puzzle` Claude Code skill (replaced the Gemini free-tier script on 21 Nov) writes a puzzle from an optional hand-written seed theme into `content/puzzles/drafts/` for review, checked by an independent critic subagent. Its only inputs are seed themes and our own puzzle files: no Reddit data (SPEC §5.3).
 - [x] Validator: 10 clues, a pool for each layer with aliases and commonness, and every answer at layer N also valid for layers 1..N−1.
-- [ ] Puzzle #14 seeded by hand (done: `content/puzzles/2026-11-21.json`), plus at least 6 more reviewed puzzles written with `/write-puzzle`. The five Gemini drafts (22–26 Nov) have long, multi-constraint clues; rewrite them with the skill.
+- [ ] Puzzle #14 seeded by hand (done: now `content/puzzles/2026-12-11.json`, #34, after the 5 Dec re-date), plus at least 6 more reviewed puzzles written with `/write-puzzle`. The five Gemini drafts (22–26 Nov) have long, multi-constraint clues; rewrite them with the skill.
 - [x] Dev-only fake answer counts (mod menu item), see [CONTENT.md](CONTENT.md).
 - **Done when:** the validator passes on every committed puzzle in CI, nothing in `src/` references a free-tier key (the `GEMINI_FREE` check in CI), and no `tools/` script or content skill reads Redis, the Reddit API or the answer log.
 
