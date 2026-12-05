@@ -67,7 +67,7 @@ Focus returned to the input after every case. If `/api/start` itself fails (netw
 ### Empty-data cold start
 
 - Empty Redis: the feed card reads "Be the first digger today"; the first run shows the Surface opening and the two first-run hints; no errors.
-- **No puzzle for the day:** `/api/feed` 404 → the card shows its tagline and Play; `/api/start` 404 → "No puzzle today" with Try again; the 00:00 UTC job throws "No puzzle for <day>" and makes no post. Nothing crashes, but there's nothing to play. **Puzzle files currently end on 2026-11-29.** See "By hand".
+- **No puzzle for the day:** `/api/feed` 404 → the card shows its tagline and Play; `/api/start` 404 → "No puzzle today" with Try again; the 00:00 UTC job throws "No puzzle for <day>" and makes no post. Nothing crashes, but there's nothing to play. **Puzzle files currently end on 2026-12-13.** See "By hand".
 
 ### Accessibility
 

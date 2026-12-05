@@ -26,14 +26,14 @@ describe('reset-my-run', () => {
     env.ctx.appSlug = 'unearth-dev';
     env.ctx.userId = 't2_alice';
     vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-11-22T23:30:00Z'));
+    vi.setSystemTime(new Date('2026-12-05T23:30:00Z'));
   });
 
   it("deletes only the caller's run and lock for today", async () => {
     await reset();
     expect(env.del).toHaveBeenCalledWith(
-      'run:2026-11-22:t2_alice',
-      'lock:2026-11-22:t2_alice'
+      'run:2026-12-05:t2_alice',
+      'lock:2026-12-05:t2_alice'
     );
   });
 
@@ -66,7 +66,7 @@ describe('dev jump', () => {
     env.ctx.appSlug = 'unearth-dev';
     env.ctx.userId = 't2_alice';
     vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-11-21T12:00:00Z'));
+    vi.setSystemTime(new Date('2026-12-11T12:00:00Z'));
   });
 
   it('clears the layers above the target with pool answers', async () => {
