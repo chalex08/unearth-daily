@@ -88,7 +88,7 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
     const checked = checkAnswer(run, body.answer ?? '', pool);
     const base = { answer: normalise(body.answer ?? ''), total: total(), lives: run.pickaxes, canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, nextClue: null, ended: false };
     if (checked.kind === 'ignored') return json(res, { ...base, outcome: 'ignored', valid: false, reason: checked.reason });
-    if (NEUTRAL.has(checked.answer)) return json(res, { ...base, outcome: 'ignored', valid: false, reason: 'Couldn’t check that, try again' });
+    if (NEUTRAL.has(checked.answer)) return json(res, { ...base, outcome: 'unchecked', valid: false, reason: 'Couldn’t check that, try again' });
     let verdict: Verdict; let percent: number | null = null;
     if (checked.match) {
       const m = checked.match; const c = counts.answers[layer - 1]!;

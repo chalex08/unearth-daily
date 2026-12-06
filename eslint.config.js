@@ -94,7 +94,8 @@ export default defineConfig([
   {
     // Plain Node scripts (Playwright capture, compare): no type information to lint with.
     files: ['tools/**/*.mjs'],
-    languageOptions: { globals: globals.node },
+    // Browser globals too: Playwright's page.evaluate callbacks run in the page.
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
     rules: { '@typescript-eslint/no-floating-promises': 'off' },
   },
 ]);
