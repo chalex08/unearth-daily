@@ -18,3 +18,4 @@ content/puzzles/drafts/*.ladder.txt
 
 # Hallmark lint screenshots and cache
 .hallmark/
+docs/redesign/capture/

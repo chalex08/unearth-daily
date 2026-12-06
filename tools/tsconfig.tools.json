@@ -3,17 +3,25 @@
   "compilerOptions": {
     "outDir": "../dist/types/tools-scripts",
     "tsBuildInfoFile": "../dist/types/tools-scripts/tsconfig.tsbuildinfo",
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["ES2023"],
+    "lib": [
+      "ES2023"
+    ],
     "emitDeclarationOnly": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "rootDir": "."
   },
-  "include": ["./**/*.ts"],
-  "exclude": [],
+  "include": [
+    "./**/*.ts"
+  ],
+  "exclude": [
+    "./preview/**"
+  ],
   "references": [
     {
       "path": "./tsconfig.shared.json"

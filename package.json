@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "devvit playtest",
+    "preview:local": "vite --config tools/preview/vite.config.ts",
     "build": "vite build",
     "typecheck": "tsc --build",
     "lint": "eslint src tools",

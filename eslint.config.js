@@ -45,11 +45,24 @@ export default defineConfig([
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['tools/**/*.ts'],
+    ignores: ['tools/preview/**'],
     languageOptions: {
       ecmaVersion: 2023,
       globals: globals.node,
       parserOptions: {
         project: ['./tools/tsconfig.tools.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    // Local preview only (never in the Devvit build): Vite middleware and browser-run scripts.
+    files: ['tools/preview/**/*.ts'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      globals: { ...globals.node, ...globals.browser },
+      parserOptions: {
+        project: ['./tools/tsconfig.preview.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -77,5 +90,11 @@ export default defineConfig([
     },
     plugins: { js },
     extends: ['js/recommended'],
+  },
+  {
+    // Plain Node scripts (Playwright capture, compare): no type information to lint with.
+    files: ['tools/**/*.mjs'],
+    languageOptions: { globals: globals.node },
+    rules: { '@typescript-eslint/no-floating-promises': 'off' },
   },
 ]);
