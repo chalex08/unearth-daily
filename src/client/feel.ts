@@ -28,9 +28,6 @@ export const STRIKE = {
     Vein: 0.006,
     'Mother Lode': 0.008,
   },
-  /** The in-world score label shows from the end of the ore reveal and fades over `labelOut`. */
-  labelIn: 120,
-  labelOut: 150,
   /** Strike start to the camera descending (or a tap). */
   hold: {
     Rubble: 1000,
@@ -44,6 +41,3 @@ export const STRIKE = {
 /** A wrong answer: the word flies at the rock, clinks, bounces off. Typing never waits for it. */
 export const WRONG = { hit: 120, bounce: 300 } as const;
 export const WRONG_MS = WRONG.hit + WRONG.bounce;
-
-/** When the score label appears: once the ore has settled. */
-export const labelAt = (look: Look) => STRIKE.ore + STRIKE.oreMs[look];

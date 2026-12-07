@@ -33,6 +33,7 @@ const $ = (id: string) => el(id, HTMLElement);
 
 const ui = {
   hud: $('hud'),
+  level: $('level'),
   pickaxes: $('pickaxes'),
   pips: el('pips', HTMLOListElement),
   score: $('score'),
@@ -42,21 +43,28 @@ const ui = {
   statusText: $('status-text'),
   retry: el('retry', HTMLButtonElement),
   play: $('play'),
-  chain: el('chain', HTMLOListElement),
-  current: $('current'),
-  layer: $('layer'),
+  stage: $('stage'),
+  panel: $('panel'),
+  plate: $('plate'),
+  stratum: $('stratum'),
   clue: $('clue'),
+  chainBox: $('chain-box'),
+  chainToggle: el('chain-toggle', HTMLButtonElement),
+  chainSummary: $('chain-summary'),
+  chainDashes: $('chain-dashes'),
+  chainOne: $('chain-one'),
+  chain: el('chain', HTMLOListElement),
+  strip: $('strip'),
+  shareLine: $('share-line'),
+  layer: $('layer'),
   helper: $('helper'),
   hints: $('hints'),
   hintsOk: el('hints-ok', HTMLButtonElement),
   reveal: $('reveal'),
   revealIcon: el('reveal-icon', HTMLImageElement),
   revealBand: $('reveal-band'),
-  revealRarity: $('reveal-rarity'),
-  revealPts: $('reveal-pts'),
   revealAnswer: $('reveal-answer'),
-  revealBase: $('reveal-base'),
-  revealBonus: $('reveal-bonus'),
+  revealSub: $('reveal-sub'),
   revealFlavour: $('reveal-flavour'),
   form: el('answer-form', HTMLFormElement),
   input: el('answer', HTMLInputElement),
@@ -90,16 +98,20 @@ const ui = {
 };
 
 const world = new World();
-// The recess grows with the chain, so aim the camera at whatever rock is left showing.
-// Wide screens put the HUD and the panel in a side column, so the whole canvas is rock.
+// Aim the camera at the rock left showing: the world window in play (an open chain drawer lies over
+// it and changes nothing), above the end panel after. Wide screens put the HUD and the panel in a
+// side column, so the whole canvas is rock.
 const sideColumn = window.matchMedia('(min-width: 56rem)');
 world.gap = () => {
   const box = el('world', HTMLElement).getBoundingClientRect();
   if (sideColumn.matches) return [0, box.height];
-  const panel = ui.play.hidden ? ui.end : ui.play;
+  if (!ui.play.hidden) {
+    const stage = ui.stage.getBoundingClientRect();
+    return [stage.top, stage.bottom];
+  }
   return [
     ui.hud.hidden ? 0 : ui.hud.getBoundingClientRect().bottom,
-    panel.hidden ? box.height : panel.getBoundingClientRect().top,
+    ui.end.hidden ? box.height : ui.end.getBoundingClientRect().top,
   ];
 };
 // Phaser letters the rock in the bundled faces, so wait for them (or their failure) first.
@@ -128,10 +140,10 @@ void Promise.allSettled([
     render: { antialiasGL: false },
   });
 });
-// The world only re-measures on its own resize; the panels change height on their own too (a wrong
-// answer line wrapping, the strike reveal, the end screen), which changes how much rock shows.
+// The world only re-measures on its own resize; the panels change height on their own too (the
+// keyboard and minimum layouts, the end screen), which changes how much rock shows.
 const panels = new ResizeObserver(() => world.relayout());
-for (const panel of [ui.hud, ui.play, ui.end]) panels.observe(panel);
+for (const panel of [ui.hud, ui.stage, ui.end]) panels.observe(panel);
 
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -186,25 +198,29 @@ let run: {
 } | null = null;
 let busy = false;
 
-const PICK =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g transform="rotate(-35 12 12)"><path d="M4 9c4-5 12-5 16 0"/><path d="M12 6v15"/></g></svg>';
-let lastLives = PICKAXES;
+/** The layer each broken pickaxe broke at, first break first (0: before this page load). A pickaxe
+ *  broken on the layer in view shows snapping; older breaks show broken (frames 26, 27, 30). */
+let brokenAt: number[] = [];
 let shownScore = 0;
 
 function hud(lives: number, score: number, cleared: number, here: number) {
   ui.hud.hidden = false;
-  ui.pickaxes.innerHTML = PICK.repeat(PICKAXES);
+  while (brokenAt.length < PICKAXES - lives) brokenAt.push(here);
   ui.pickaxes.setAttribute(
     'aria-label',
     `${lives} of ${PICKAXES} pickaxes left`
   );
-  [...ui.pickaxes.children].forEach((svg, i) => {
-    if (i < lives) return;
-    svg.classList.add('broken');
-    // The pickaxe that just broke snaps; older breaks stay quietly broken.
-    if (i < lastLives) svg.classList.add('snap');
-  });
-  lastLives = lives;
+  // Pickaxes break from the right.
+  ui.pickaxes.replaceChildren(
+    ...Array.from({ length: PICKAXES }, (_, i) => {
+      const at = brokenAt[PICKAXES - 1 - i];
+      const img = document.createElement('img');
+      img.className = 'pickaxe';
+      img.alt = '';
+      img.src = `icons/pickaxe-${at === undefined ? 'whole' : at === here ? 'snapping' : 'broken'}.svg`;
+      return img;
+    })
+  );
   ui.pips.setAttribute(
     'aria-label',
     `${cleared} of ${LAYER_COUNT} layers cleared`
@@ -212,10 +228,11 @@ function hud(lives: number, score: number, cleared: number, here: number) {
   ui.pips.replaceChildren(
     ...Array.from({ length: LAYER_COUNT }, (_, i) => {
       const li = document.createElement('li');
+      li.className = 'pip';
       if (i < cleared) {
-        li.className = 'done';
-        li.style.setProperty('--pip', STRATA[i + 1]!.ore);
-      } else if (i + 1 === here) li.className = 'here';
+        li.dataset.state = 'cleared';
+        setOre(li, i + 1);
+      } else if (i + 1 === here) li.dataset.state = 'current';
       return li;
     })
   );
@@ -226,15 +243,7 @@ function hud(lives: number, score: number, cleared: number, here: number) {
 function countTo(target: number) {
   const from = shownScore;
   shownScore = target;
-  const show = (n: number) => {
-    const small = document.createElement('small');
-    small.textContent = ' pts';
-    small.setAttribute('aria-hidden', 'true');
-    const said = document.createElement('span');
-    said.className = 'visually-hidden';
-    said.textContent = ' points';
-    ui.score.replaceChildren(String(n), small, said);
-  };
+  const show = (n: number) => (ui.score.textContent = `${n} pts`);
   if (from === target || reducedMotion()) return show(target);
   const t0 = performance.now();
   const step = (t: number) => {
@@ -253,7 +262,7 @@ function showStatus(message: string, retry = false) {
 
 ui.hintsOk.addEventListener('click', () => {
   ui.hints.hidden = true;
-  ui.helper.hidden = !run?.chain.length;
+  showLayer();
   ui.input.focus();
   // Remembered on the server; if this fails the hints simply show once more next time.
   void api('POST', 'onboarded').catch(() => undefined);
@@ -263,7 +272,7 @@ async function start() {
   showStatus('Loading…');
   try {
     const r = await api<RunResponse>('POST', 'start');
-    lastLives = r.lives;
+    brokenAt = Array<number>(PICKAXES - r.lives).fill(0);
     hud(r.lives, r.score, r.chain.length, r.layer);
     if (r.status !== 'playing' || r.clue === null) return await end();
     run = {
@@ -320,46 +329,124 @@ function bandNote(points: number, band: RarityBand | null, estimated: boolean) {
   return `+${points}${named}${estimated && named ? ', estimated' : ''}`;
 }
 
+/** "+13 Nugget": a cleared layer's points and band, as the chain shows them. */
+const linkPoints = (c: ChainLink) => `+${c.points}${c.band ? ` ${c.band}` : ''}`;
+
+/** One ore dash for a cleared layer. */
+function dash(layer: number) {
+  const i = document.createElement('i');
+  setOre(i, layer);
+  return i;
+}
+
+/** The chain under the world: the newest link and a dash per layer (collapsed), or every link. */
+function paintChain() {
+  const links = run?.chain ?? [];
+  const last = links.at(-1);
+  ui.panel.dataset.chain =
+    links.length === 0 ? 'none' : links.length === 1 ? 'one' : 'many';
+  ui.chainBox.hidden = !last || !ui.hints.hidden;
+  ui.chainToggle.hidden = links.length < 2;
+  ui.chainOne.hidden = links.length !== 1;
+  if (!last) return;
+  const chevron = Object.assign(document.createElement('span'), {
+    textContent: '⌄',
+  });
+  chevron.setAttribute('aria-hidden', 'true');
+  ui.chainSummary.replaceChildren(
+    `${links.length} / ${LAYER_COUNT}  ·  ${last.answer}   ${linkPoints(last)}   `,
+    chevron
+  );
+  ui.chainDashes.replaceChildren(...links.map((c) => dash(c.layer)));
+  const line = (cls: string, text: string) =>
+    Object.assign(document.createElement('span'), { className: cls, textContent: text });
+  ui.chainOne.replaceChildren(
+    line('one-clue', last.clue),
+    line('one-answer', `${last.answer}  ${linkPoints(last)}`),
+    dash(last.layer)
+  );
+  ui.chain.replaceChildren(
+    ...links.map((c) => {
+      const li = document.createElement('li');
+      li.className = 'chain-row';
+      setOre(li, c.layer);
+      if (c.band) li.dataset.band = bandKey(c.band);
+      const p = (cls: string, ...text: (string | Node)[]) => {
+        const e = document.createElement('p');
+        e.className = cls;
+        e.append(...text);
+        return e;
+      };
+      li.append(
+        p('chain-row-clue', c.clue),
+        p('chain-row-answer', c.answer, line('pts', ` +${c.points}`)),
+        p('chain-row-points', linkPoints(c))
+      );
+      return li;
+    })
+  );
+}
+
+// Compact drawer metrics, as in game.css (#panel.drawer-compact): a row, the drawer's padding and
+// rule, and the space from its foot to the foot of the panel.
+const ROW = 42;
+const DRAWER_EXTRA = 14;
+const DRAWER_FOOT = 104;
+
+/** Opens or closes the chain. Open, the compact rows show when they all fit with the world still at
+ *  half the height (frame 06); otherwise the link cards scroll in the panel (frame 32). */
+function openChain(open: boolean) {
+  const n = run?.chain.length ?? 0;
+  ui.chainToggle.setAttribute('aria-expanded', String(open));
+  if (open) ui.chainToggle.setAttribute('aria-label', 'Hide your core sample');
+  else ui.chainToggle.removeAttribute('aria-label');
+  ui.chain.hidden = !open && !sideColumn.matches;
+  ui.panel.classList.remove('drawer-compact', 'drawer-cards');
+  if (!open) return;
+  const top =
+    ui.panel.getBoundingClientRect().bottom - DRAWER_FOOT - DRAWER_EXTRA - ROW * n;
+  const shown = top - ui.stage.getBoundingClientRect().top;
+  const height = window.visualViewport?.height ?? window.innerHeight;
+  ui.panel.classList.add(shown >= height / 2 ? 'drawer-compact' : 'drawer-cards');
+}
+
+ui.chainToggle.addEventListener('click', () =>
+  openChain(ui.chainToggle.getAttribute('aria-expanded') !== 'true')
+);
+ui.chainBox.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || ui.chainToggle.getAttribute('aria-expanded') !== 'true') return;
+  openChain(false);
+  ui.chainToggle.focus();
+});
+
 function showLayer(opening = false) {
   if (!run) return;
   ui.play.hidden = false;
   setOre(ui.play, run.layer);
-  ui.chain.replaceChildren(
-    ...run.chain.map((c) => {
-      const li = document.createElement('li');
-      setOre(li, c.layer);
-      const clue = document.createElement('span');
-      clue.className = 'link-clue';
-      clue.textContent = c.clue;
-      const answer = document.createElement('span');
-      answer.className = 'link-answer';
-      const note = document.createElement('small');
-      note.className = 'link-note';
-      // "estimated" is said in the reveal and on the end screen; here every line counts.
-      note.textContent = bandNote(c.points, c.band, false);
-      if (c.band) note.dataset.band = bandKey(c.band);
-      answer.append(c.answer, note);
-      li.append(clue, answer);
-      return li;
-    })
-  );
-  // The newest links sit right above the current clue.
-  ui.chain.scrollTop = ui.chain.scrollHeight;
-  ui.layer.textContent = `Layer ${run.layer} of ${LAYER_COUNT}, ${mineral(run.layer).name}`;
+  const name = mineral(run.layer).name;
+  ui.level.textContent = `${run.layer} / ${LAYER_COUNT}`;
+  ui.level.setAttribute('aria-label', `Layer ${run.layer} of ${LAYER_COUNT}`);
+  ui.plate.className = 'clue-plate';
+  ui.stratum.textContent = `${run.layer} ${name}`;
   ui.clue.textContent = run.clue;
+  paintChain();
+  openChain(false);
+  ui.strip.hidden = true;
+  ui.shareLine.hidden = true;
+  ui.layer.textContent = `Layer ${run.layer} of ${LAYER_COUNT}, ${name}`;
+  // First-run hints (SPEC §6.2) take the layer and helper lines' place until dismissed.
+  ui.layer.hidden = !ui.hints.hidden;
   ui.helper.hidden = run.chain.length === 0 || !ui.hints.hidden;
   ui.input.disabled = false;
   ui.dig.disabled = false;
   ui.reveal.hidden = true;
-  ui.current.hidden = false;
   setHum(run.layer === LAYER_COUNT);
-  world.dig(
-    run.layer,
-    run.chain.map((c) => ({ clue: c.clue, answer: c.answer })),
-    run.clue,
-    true,
-    opening
-  );
+  // The opening descent comes down from the Surface; the plate waits in the shaft until it lands.
+  if (opening) {
+    ui.plate.hidden = true;
+    world.onOpened = () => (ui.plate.hidden = false);
+  }
+  world.dig(run.layer, true, opening);
   announce(`${ui.layer.textContent}. ${run.clue}`);
 }
 
@@ -371,26 +458,22 @@ function announce(text: string) {
 const IGNORED: Record<string, string> = {
   empty: 'Type an answer first.',
   'too-long': 'Too long: 40 characters at most.',
-  reused: 'Already used this run. Try another.',
+  reused: 'Already used',
 };
 
+// The lockup's dry line, as the approved frames set it (none for Rubble and Pocket).
 const FLAVOUR: Record<RarityBand, string> = {
-  Rubble: 'The answer most diggers hit first.',
+  Rubble: '',
   Nugget: 'A solid chunk most diggers walked past.',
-  Pocket: 'A little cluster few found.',
-  Vein: 'Few swung their pick this way.',
+  Pocket: '',
+  Vein: 'Almost nobody dug here.',
   'Mother Lode': 'Almost nobody dug here.',
 };
 
-const SLAM: Record<RarityBand, string> = {
-  Rubble: '1',
-  Nugget: '1.25',
-  Pocket: '1.5',
-  Vein: '1.75',
-  'Mother Lode': '2',
-};
+/** How long the "Caved in" plate holds before the end screen (SPEC §6.5). */
+const CAVED_MS = 1500;
 
-/** Band name as a CSS key: the colour and glow in game.css hang off data-band. */
+/** Band name as a CSS key: the band ink in game.css hangs off data-band. */
 const bandKey = (band: RarityBand | null) =>
   band ? band.toLowerCase().replace(' ', '-') : 'core';
 
@@ -408,26 +491,12 @@ const hold = (ms: number) =>
   });
 ui.reveal.addEventListener('click', () => skipReveal?.());
 
-/** The in-world score label's lines (SPEC §6.4). No percent while estimated or at layer 10, as in the reveal. */
-function scoreLabel(r: AnswerResult, layer: number): string[] {
-  const name = mineral(layer).name;
-  const pct =
-    r.percent === null || !r.band || r.estimated
-      ? ''
-      : `${r.percent}% of players, `;
-  return [
-    r.band ? `${name}, ${r.band}${r.estimated ? ' est.' : ''}` : name,
-    `+${r.base} base${r.bonus ? `, +${r.bonus} bonus` : ''}`,
-    `${pct}total ${r.total}`,
-  ];
-}
-
 /** Strike reveal (SPEC §6.4): the world's choreography (feel.ts), then the hold; rarer bands linger longer. */
 async function reveal(r: AnswerResult, layer: number) {
   const band = r.band;
   // Layer 10 has a band like any layer, but reaching Uranium always gets the full Mother Lode treatment.
   const look = layer === LAYER_COUNT ? 'Mother Lode' : (band ?? 'Mother Lode');
-  world.strike(layer, r.answer, look, scoreLabel(r, layer));
+  world.strike(layer, r.answer, look);
   setTimeout(() => {
     play('strike');
     buzz(look === 'Rubble' ? 15 : [20, 30, 40]);
@@ -438,36 +507,52 @@ async function reveal(r: AnswerResult, layer: number) {
     band === 'Pocket' ||
     band === 'Vein' ||
     band === 'Mother Lode';
-  ui.reveal.classList.toggle('rubble', band === 'Rubble');
+  const points = (r.base ?? 0) + (r.bonus ?? 0);
+  // The lockup above the plate.
   ui.reveal.dataset.band = bandKey(band);
   ui.revealIcon.src = icon(layer);
   ui.revealBand.textContent = band ?? r.mineral ?? '';
-  ui.revealRarity.textContent = band ? BAND_RARITY[band] : 'Final layer';
-  ui.revealPts.textContent = `+${(r.base ?? 0) + (r.bonus ?? 0)} pts`;
-  ui.revealAnswer.textContent = `“${r.canonical}”`;
-  ui.revealBase.textContent = `+${r.base}`;
-  ui.revealBonus.textContent = r.bonus ? `+${r.bonus} ${band}` : '';
-  ui.revealBonus.style.setProperty('--slam', band ? SLAM[band] : '1');
-  // No percent during cold start, where the band comes from the puzzle's commonness label and a
-  // small-sample percent would contradict it.
+  ui.revealAnswer.textContent = `“${r.answer}”`;
+  ui.revealSub.textContent = `${band ? BAND_RARITY[band] : 'Final layer'}  +${points} pts`;
+  const core = layer === LAYER_COUNT ? 'You hit the core. ' : '';
+  ui.revealFlavour.textContent = `${core}${band ? FLAVOUR[band] : ''}`.trim();
+  // The clue plate becomes the engraved answer plate.
+  ui.plate.className = `clue-plate engraved${r.answer.length > 10 ? ' long' : ''}`;
+  ui.clue.textContent = r.answer;
+  // Under the world: base and bonus, then the share and the new total. No percent during cold
+  // start, where the band comes from the puzzle's commonness label and a small-sample percent
+  // would contradict it.
   const pct =
     r.percent === null || !band || r.estimated
-      ? ''
-      : ` ${r.percent}% of diggers found it.`;
-  const est = r.estimated
-    ? ` Estimated until ${COLD_START_THRESHOLD} diggers answer this layer.`
-    : '';
-  const core = layer === LAYER_COUNT ? 'You hit the core. ' : '';
-  ui.revealFlavour.textContent = `${core}${band ? FLAVOUR[band] : ''}${pct}${est}`;
+      ? 'Estimated'
+      : `${r.percent}% of players`;
+  ui.chainBox.hidden = true;
+  ui.layer.hidden = true;
+  ui.helper.hidden = true;
+  ui.strip.hidden = false;
+  // The points, then a dash for each layer cleared before this one (frames 12 to 19).
+  const dashes = document.createElement('span');
+  dashes.className = 'dashes';
+  dashes.setAttribute('aria-hidden', 'true');
+  dashes.append(...(run?.chain ?? []).filter((c) => c.layer < layer).map((c) => dash(c.layer)));
+  ui.strip.replaceChildren(
+    `+${r.base} base   +${r.bonus ?? 0}${band ? ` ${band}` : ''}`,
+    dashes
+  );
+  ui.shareLine.hidden = false;
+  ui.shareLine.textContent = `${pct} · ${r.total} total`;
   announce(
     [
       ui.revealBand.textContent,
       ui.revealAnswer.textContent,
-      `${ui.revealBase.textContent} ${ui.revealBonus.textContent}`.trim(),
+      ui.revealSub.textContent,
       ui.revealFlavour.textContent,
-    ].join('. ')
+      ui.strip.textContent,
+      ui.shareLine.textContent,
+    ]
+      .filter(Boolean)
+      .join('. ')
   );
-  ui.current.hidden = true;
   ui.reveal.hidden = false;
   if (rare) {
     setOre(ui.flash, layer);
@@ -543,6 +628,8 @@ async function submit() {
       setOre(ui.play, run.layer - 1);
       await reveal(r, run.layer - 1);
     }
+    // The last pickaxe broke: the plate says so in the shaft (frame 30) before the end screen.
+    if (r.ended && !struck) await cavedIn();
     if (r.ended) return await end();
     if (r.nextClue) {
       run.clue = r.nextClue;
@@ -553,12 +640,22 @@ async function submit() {
     // 409: another tab or a stale layer; reload the real state.
     if (e instanceof ApiError && e.status === 409) return void (await start());
     ui.result.className = 'shimmer';
-    ui.result.textContent = 'Couldn’t check that, try again.';
+    ui.result.textContent = 'Couldn’t check that, try again';
   } finally {
     busy = false;
     ui.form.removeAttribute('aria-busy');
     if (!ui.play.hidden) ui.input.focus();
   }
+}
+
+/** Caved in: the plate keeps only "Caved in", input and Dig stay disabled, then the end screen. */
+async function cavedIn() {
+  ui.stratum.textContent = 'Caved in';
+  ui.plate.classList.add('caved');
+  ui.result.className = '';
+  ui.result.textContent = '';
+  announce('Caved in.');
+  await new Promise((done) => setTimeout(done, CAVED_MS));
 }
 
 function resultLine(r: AnswerResult): string {
@@ -573,7 +670,7 @@ function resultLine(r: AnswerResult): string {
     case 'ignored':
       return IGNORED[r.reason ?? ''] ?? 'Try another answer.';
     case 'unchecked':
-      return r.reason ?? 'Couldn’t check that, try again.';
+      return r.reason ?? 'Couldn’t check that, try again';
   }
 }
 
@@ -590,6 +687,8 @@ async function end() {
   showStatus('');
   const cleared = r.chain.flatMap((l) => (l.cleared ? [l.cleared] : []));
   hud(r.lives, r.total, cleared.length, 0);
+  ui.level.textContent = `${cleared.length} / ${LAYER_COUNT}`;
+  ui.level.setAttribute('aria-label', `${cleared.length} of ${LAYER_COUNT} layers cleared`);
   void loadFossils().then((stats) => paintGraveyard(stats, cleared.length));
   setOre(ui.end, cleared.length);
   ui.endIcon.src = icon(cleared.length);
@@ -812,8 +911,6 @@ if (vv) {
   const fit = () => {
     document.documentElement.style.setProperty('--vh', `${vv.height}px`);
     window.scrollTo(0, 0);
-    // The keyboard shrinks the chain; keep the newest links, the ones the clue builds on, in view.
-    ui.chain.scrollTop = ui.chain.scrollHeight;
   };
   vv.addEventListener('resize', fit);
   // iOS can pan the visual viewport when the keyboard opens; keep the fixed layers in view.

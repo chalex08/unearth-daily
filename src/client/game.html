@@ -19,34 +19,33 @@
     <div id="flash" class="keep-motion" aria-hidden="true"></div>
     <div id="app">
       <header id="hud" hidden>
-        <span id="pickaxes" role="img"></span>
-        <ol id="pips" role="img"></ol>
-        <div id="hud-end">
-          <span id="score" class="num"></span>
-          <button
-            id="mute"
-            type="button"
-            aria-pressed="false"
-            aria-label="Mute sound"
+        <span id="level" class="plate num"></span>
+        <span id="score" class="plate num"></span>
+        <button
+          id="mute"
+          type="button"
+          aria-pressed="false"
+          aria-label="Mute sound"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 9v6h4l5 4V5L8 9z" />
-              <path
-                class="on"
-                d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"
-              />
-              <path class="off" d="M17 9l5 6M22 9l-5 6" />
-            </svg>
-          </button>
-        </div>
+            <path d="M4 9v6h4l5 4V5L8 9z" />
+            <path
+              class="on"
+              d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"
+            />
+            <path class="off" d="M17 9l5 6M22 9l-5 6" />
+          </svg>
+        </button>
+        <span id="pickaxes" role="img"></span>
+        <ol id="pips" class="pips" role="img"></ol>
       </header>
 
       <div id="status" class="recess" hidden>
@@ -54,55 +53,63 @@
         <button id="retry" type="button" hidden>Try again</button>
       </div>
 
-      <main id="play" class="recess" hidden>
-        <ol id="chain" aria-label="Your core sample so far" tabindex="0"></ol>
-        <div id="current">
-          <p id="layer"></p>
-          <p id="clue"></p>
-          <p id="helper">Every clue above still applies.</p>
-          <div id="hints" hidden>
-            <p>Every clue builds on the last.</p>
-            <p>Each answer can only be used once.</p>
-            <button id="hints-ok" type="button" class="quiet">Got it</button>
+      <main id="play" hidden>
+        <!-- The world window: the plates sit in the shaft, over the canvas. -->
+        <div id="stage">
+          <div id="reveal" hidden>
+            <img id="reveal-icon" src="icons/00-surface.svg" alt="" />
+            <p id="reveal-band"></p>
+            <p id="reveal-answer"></p>
+            <p id="reveal-sub" class="num"></p>
+            <p id="reveal-flavour"></p>
           </div>
+          <section id="plate" class="clue-plate" aria-labelledby="stratum">
+            <h2 id="stratum"></h2>
+            <p id="clue"></p>
+          </section>
         </div>
-        <div id="reveal" hidden>
-          <img
-            id="reveal-icon"
-            src="icons/00-surface.svg"
-            alt=""
-            width="32"
-            height="32"
-          />
-          <p id="reveal-band"></p>
-          <p id="reveal-sub">
-            <span id="reveal-rarity"></span>
-            <span id="reveal-pts" class="num"></span>
-          </p>
-          <p id="reveal-answer"></p>
-          <p id="reveal-points">
-            <span id="reveal-base" class="block num"></span>
-            <span id="reveal-bonus" class="block num"></span>
-          </p>
-          <p id="reveal-flavour"></p>
-        </div>
-        <form id="answer-form" autocomplete="off">
+
+        <div id="panel">
+          <div id="hints" hidden>
+            <p>Every clue builds on the last.<br />Each answer can only be used once.</p>
+            <button id="hints-ok" type="button" class="btn quiet">Got it</button>
+          </div>
+          <div id="chain-box">
+            <button
+              id="chain-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="chain"
+            >
+              <span id="chain-summary"></span>
+              <span id="chain-dashes" aria-hidden="true"></span>
+            </button>
+            <div id="chain-one"></div>
+            <ol id="chain" aria-label="Your core sample so far" hidden></ol>
+          </div>
+          <p id="strip" class="num" hidden></p>
+          <p id="share-line" class="num" hidden></p>
+          <p id="layer"></p>
+          <p id="helper">Every clue above still applies.</p>
           <p id="result" role="status"></p>
-          <label for="answer" class="visually-hidden">Your answer</label>
-          <input
-            id="answer"
-            aria-describedby="layer clue"
-            name="answer"
-            type="text"
-            maxlength="40"
-            autocapitalize="none"
-            autocorrect="off"
-            spellcheck="false"
-            enterkeyhint="go"
-            placeholder="One answer"
-          />
-          <button id="dig" type="submit">Dig</button>
-        </form>
+          <form id="answer-form" class="dig-form" autocomplete="off">
+            <label for="answer" class="visually-hidden">Your answer</label>
+            <input
+              id="answer"
+              class="field"
+              aria-describedby="stratum clue"
+              name="answer"
+              type="text"
+              maxlength="40"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              placeholder="One answer"
+            />
+            <button id="dig" class="btn" type="submit">Dig</button>
+          </form>
+        </div>
       </main>
 
       <main id="end" class="recess" hidden>
