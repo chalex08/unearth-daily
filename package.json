@@ -43,7 +43,7 @@
     "@types/howler": "2.2.13",
     "@types/node": "^24.13.3",
     "eslint": "10.14.0",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "pixelmatch": "8.0.0",
     "playwright": "1.65.2",
     "pngjs": "7.0.0",
