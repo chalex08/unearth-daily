@@ -56,6 +56,8 @@
       <main id="play" hidden>
         <!-- The world window: the plates sit in the shaft, over the canvas. -->
         <div id="stage">
+          <!-- The depth ruler on the world's right edge; world.ts moves YOU and shows it. -->
+          <div id="ruler" aria-hidden="true" hidden><span id="ruler-you">YOU</span></div>
           <div id="reveal" hidden>
             <img id="reveal-icon" src="icons/00-surface.svg" alt="" />
             <p id="reveal-band"></p>

@@ -1,24 +1,25 @@
-// The Phaser world: one continuous vertical cross-section of earth, Surface to Uranium. Ten strata,
-// each with its own printed texture, with a shaft cut through them that narrows one notch per layer.
-// During play the clue and answers are DOM plates over the world (game.html); at the end of a run the
-// whole core sample is embedded in the shaft. Other players' answers sit in the walls as fossils. Everything is dark except the headlamp cone and
-// the Uranium glow. Look and rules: docs/DESIGN.md.
+// The Phaser world: one continuous vertical cross-section of earth, Surface to Uranium, drawn from the
+// exported Figma art (docs/redesign/figma/assets, copied to public/world/). Each stratum is the style
+// frame's shaft (480 × 720 units) recoloured with that stratum's palette: boulder walls either side of a
+// dark shaft, the stratum's rock specimen in each wall and a lamp pool on the floor. The Surface is the
+// surface panorama with its headframe; Uranium ends in the core chamber. During play the clue and
+// answers are DOM plates over the world (game.html); at the end of a run the whole core sample is
+// embedded in the shaft. Specimen tags pin the player's first two answers to the upper walls, and the
+// depth ruler on the right edge (a DOM element, #ruler) marks YOU.
 //
-// Performance: strata textures are drawn only when the camera is near them (the rest while idle),
-// light is one sprite plus four rectangles (no per-pixel lighting), nothing is recomputed while the
-// camera is still, Phaser renders at 30fps when nothing moves (60 during camera and light moves), and
-// the only particles are a capped handful of dust motes.
+// Scale: one world unit is a style-frame unit, and the camera scales the 480-unit width to the canvas.
+// Things the frames place against the world window (rock specimens, finds, tags) are measured in CSS px
+// on the phone (390 px) and desktop (864 px) frames and fitted between the two (geometry.ts `fit`).
+//
+// Performance: every SVG is rasterised once, at the canvas's own pixel size (no scaling blur, no SVG
+// work per frame). A stratum's walls are two canvas strips made when the camera comes near it; the
+// shaft between them is a stretched 1 × 64 gradient. Phaser renders at 30fps when nothing moves (60
+// during camera moves and strikes), and the only particles are a capped handful of dust motes.
 import * as Phaser from 'phaser';
-import type { Fossil } from '../shared/api';
+import type { ChainLink, Fossil } from '../shared/api';
 import { BANDS, MINERALS } from '../shared/game';
-import {
-  darkness,
-  mix,
-  shaftWidth,
-  STRATA_COUNT,
-  STRATUM as S,
-} from './geometry';
-import { drawStratum, STRATA } from './strata';
+import { fit, mix, STRATA_COUNT, STRATUM as S, WIDTH as W } from './geometry';
+import { STRATA } from './strata';
 import { STRIKE, WRONG, type Look } from './feel';
 
 export const DISPLAY = '"EB Garamond Variable", Georgia, serif';
@@ -31,56 +32,105 @@ export const K = Math.min(window.devicePixelRatio || 1, 2);
 /** One link of the core sample: a clue, and the player's answer once cleared. */
 export type CoreLink = { clue: string; answer: string | null };
 
-const TILE = 512;
-const SKY = 900;
-/** Rock and sky run this far past each side so a pulled-back camera never shows void. */
-const BLEED = 4000;
-/** Strata this close to the current layer are drawn at once; the rest wait for idle prefetch. */
+/** Fossils listed per layer for screen readers (game.ts). */
+export const FOSSILS_SHOWN = 4;
+
+/** Strata this close to the current layer get their walls at once; the rest wait for idle prefetch. */
 const EAGER = 1;
 /** Strata further than this from the current layer are hidden. */
-const NEAR = 4;
-/** Radius, in lamp-texture px, of the lit hole in the darkness sprite. */
-const HOLE = 120;
+const NEAR = 2;
+/** The walls keep within this many units of each side; the shaft between them is a flat gradient. */
+const STRIP = 140;
 const PULSE_MS = 1800;
-const DEPOSIT_H = 56;
 const MAX_MOTES = 14;
-/** Fossils per stratum (the four spots on the walls); game.ts lists the same ones as text. */
-export const FOSSILS_SHOWN = 4;
-/** Room the core segment leaves between itself and each wall, which fossils may use. */
-const MARGIN = 14;
 const BONE = '#efe6d2';
+const RED = '#be2320';
+const TAG_INK = '#231b1a';
+const PIN = 0xb29a73;
 const URANIUM = 0x3fd08f;
+/** The style frame is drawn in Iron: these are its boulder colours (body, ink edge, lit face, rim light). */
+const IRON = { tint: '#3A2E2C', edge: '#231B1A', face: '#574039', rim: '#AC8B76' };
+/** The frames show the boulders this much darker than the board's tint. */
+const SHADE = 0.26;
+/**
+ * Each band's find in the shaft (README: Rubble = gravel … Mother Lode = lode), with its width and
+ * centre in the world window, CSS px [phone, desktop], from frames 11–19. Vein sits in the walls (AT).
+ */
+const FIND = {
+  Rubble: { file: 'gravel', w: [92, 201], y: [461, 632] },
+  Nugget: { file: 'nugget', w: [62, 131], y: [470, 636] },
+  Pocket: { file: 'geode', w: [160, 390], y: [468, 720] },
+  'Mother Lode': { file: 'lode', w: [138, 258], y: [465, 703] },
+} as const;
+/** Board units of the surface panorama (surface-art-master): x from -2, 784 wide, rock bottom at 402. */
+const PANO = { x: -2, top: -2, w: 784, bottom: 402 };
+
+/** In-window positions and sizes, CSS px: [phone frame, desktop frame]. */
+const AT = {
+  /** The stratum-local y (units) at the middle of the world window; the desktop frames sit higher. */
+  centre: [360, 299],
+  rockX: [18, 55],
+  rockRight: [25, 59],
+  rockY: [394, 600],
+  rockH: [65, 95],
+  /** Where the pickaxe strikes and a wrong word lands. */
+  findY: [466, 660],
+  veinX: [66, 85],
+  veinY: [463, 600],
+  veinW: [92, 200],
+  lodeVeinX: [30, 55],
+  lodeVeinRight: [35, 84],
+  lodeVeinY: [388, 390],
+  lodeVeinY2: [436, 446],
+  lodeVeinW: [60, 90],
+  chamberY: [420, 690],
+  chamberW: [140, 270],
+  /** Where the Surface's rock meets Dirt while the opening waits (frame 22). */
+  surfaceLine: [328, 440],
+  /** The wall's inner edge, where a wrong word hits. */
+  wall: [85, 185],
+  fossil1: [43.5, 60.5, 85, 152],
+  fossil1W: [37, 70],
+  tag1: [57, 80, 90, 140],
+  fossil2: [296, 119.5, 767, 252],
+  fossil2H: [30, 60],
+  tag2: [207, 133, 620, 193],
+  pin: [11, 0],
+} as const;
+/** The core chamber rises this long after the descent to Uranium starts, over CHAMBER_MS (frames 10, 31). */
+const CHAMBER_DELAY = 1700;
+const CHAMBER_MS = 900;
+/** Specimen tags appear from this layer on (frames 06–10; 02–05 show none). */
+const TAGS_FROM = 6;
 
 const Z = {
   back: -10,
-  rock: 0,
-  edge: 2,
+  wall: 0,
+  deco: 2,
   core: 5,
   text: 6,
-  fossil: 7,
-  dark: 50,
-  // Fossils sit above the darkness, or they'd be all but invisible: the rows of cleared layers are
-  // outside the headlamp. Drawn faint instead, so they still read as embedded in the rock.
-  fossilLit: 54,
+  find: 8,
+  fossil: 10,
   motes: 52,
   glow: 60,
   tag: 70,
 };
 
 const hex = (s: string) => Phaser.Display.Color.HexStringToColor(s).color;
+const css6 = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v: number, lo: number, hi: number) =>
-  Math.min(hi, Math.max(lo, v));
 
-// Small string hash, so a fossil keeps the same shape on every device and every reload.
+// Small string hash, so a word lands on the same wall on every device and every reload.
 const hash = (s: string) =>
   [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
 
-type Rock = {
-  left: Phaser.GameObjects.TileSprite;
-  right: Phaser.GameObjects.TileSprite;
-};
+/** A rasterised SVG: its Phaser texture and its box in board units. */
+type Art = { key: string; x: number; y: number; w: number; h: number };
+/** Canvas px per board unit, or a target width or height in canvas px. */
+type Box = { px?: number; w?: number; h?: number };
+type Raster = { img: HTMLImageElement; x: number; y: number; w: number; h: number };
+type Specimen = { layer: number; answer: string; percent: number | null };
 
 type Seg = {
   label: Phaser.GameObjects.Text;
@@ -89,62 +139,70 @@ type Seg = {
 };
 
 export class World extends Phaser.Scene {
-  private rocks: (Rock | undefined)[] = [];
+  /** Each stratum's two wall strips and its shaft, once made; `null` while being made. */
+  private walls: (Phaser.GameObjects.Image[] | null | undefined)[] = [];
+  private surface: Phaser.GameObjects.GameObject[] = [];
+  /** Per layer: its rock specimens, lamp pool and (Uranium) chamber. */
+  private decos = new Map<number, Phaser.GameObjects.GameObject[]>();
+  private tags: (
+    | Phaser.GameObjects.Image
+    | Phaser.GameObjects.Text
+    | Phaser.GameObjects.Rectangle
+  )[] = [];
+  private chamber: Phaser.GameObjects.Image | null = null;
+  private chamberOn = false;
+  /** What the tags were last drawn for, so a layout that changes nothing keeps them. */
+  private tagKey = '';
+  /** The scale and window height the layer art was placed for. */
+  private decoKey = '';
   private segs: Seg[] = [];
-  private edges!: Phaser.GameObjects.Graphics;
   private core!: Phaser.GameObjects.Graphics;
-  private back!: Phaser.GameObjects.TileSprite;
-  private sky!: Phaser.GameObjects.Image;
-  private bedrock!: Phaser.GameObjects.Rectangle;
-  private dark!: Phaser.GameObjects.Container;
-  private lamp!: Phaser.GameObjects.Image;
-  private lampRects: Phaser.GameObjects.Image[] = [];
-  private warm!: Phaser.GameObjects.Image;
   private glow!: Phaser.GameObjects.Image;
-  private glowCore!: Phaser.GameObjects.Image;
-  private deposit: Phaser.GameObjects.Image | null = null;
   private motes: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
-  private fossilObjs: Phaser.GameObjects.GameObject[] = [];
-  private fossils: Fossil[][] = [];
+  private ruler = document.getElementById('ruler');
+  private specimens: Specimen[] = [];
+  private fossilData = '';
   private links: CoreLink[] = [];
   private layer = 1;
   private whole = false;
   private ready = false;
-  private lift = 0;
-  private dirty = true;
   private placed = false;
   private digs = 0;
   private camZ = 1;
   private camT = 0;
   private gapC = 0;
-  private lastY = Number.NaN;
+  /** CSS px per world unit at zoom 1, the world width and the world window height, in CSS px. */
+  private u = 1;
+  private vw = 390;
+  private winH = 526;
+  /** The scale the textures were rasterised for; a width change remakes them. */
+  private builtFor = 0;
   private move: Phaser.Tweens.Tween | null = null;
-  private liftTween: Phaser.Tweens.Tween | null = null;
+  /** When the running camera move ends (scene clock), so a resize mid-move keeps its pace. */
+  private moveEnd = 0;
   private intro: Phaser.Time.TimerEvent | null = null;
-  private resizeTimer: ReturnType<typeof setTimeout> | undefined;
-  /** What each text last rendered, so a layout only re-renders text that actually changed. */
-  private painted = new Map<Phaser.GameObjects.Text, string>();
-  /** World width and data the fossils were last drawn for. */
-  private fossilKey = '';
-  private prefetching = false;
-  /** Whether the first placement should open on the Surface (a fresh run, from game.ts). */
+  /** True from the opening's start until its descent lands (the ruler waits for it). */
   private opening = false;
+  private dropping = false;
+  private resizeTimer: ReturnType<typeof setTimeout> | undefined;
+  private painted = new Map<Phaser.GameObjects.Text, string>();
+  private prefetching = false;
   private pulse: Phaser.Tweens.Tween | null = null;
-  /** Whether the loop currently runs at 60fps (something moving) rather than 30. */
   private fast = true;
-  /** The gap the last layout aimed at, so a panel resize that doesn't change it costs nothing. */
   private gapKey = '';
-  private fossilData = '';
   /** Transient strike and wrong-answer objects and timers, cleared when the next layer or answer comes. */
   private temp: Phaser.GameObjects.GameObject[] = [];
   private timers: Phaser.Time.TimerEvent[] = [];
-  /** Ore marks stay in the rock for the run. shortcut: not re-laid out if the width changes, fine for a phone run. */
+  /** Finds stay in the rock for the run. shortcut: not re-laid out if the width changes, fine for a phone run. */
   private marks: Phaser.GameObjects.GameObject[] = [];
-  /** The loop runs at 60fps until this time (ms, scene clock) while a strike or bounce plays. */
   private busyUntil = 0;
+  private texts = new Map<string, Promise<string>>();
+  private arts = new Map<string, Promise<Art | null>>();
+  /** Bumped by every rebuild, so an SVG that finishes late doesn't place stale objects. */
+  private gen = 0;
 
   /** The rock left showing on screen, [top, bottom] in CSS px: between the HUD and the panel (game.ts). */
-  gap = (): [number, number] => [0, (this.scale.height / K) * 0.4];
+  gap = (): [number, number] => [0, (this.scale.height / K) * 0.6];
   /** Called once the camera is at the first layer: at once, or when the opening descent lands. */
   onOpened = () => {};
 
@@ -154,63 +212,20 @@ export class World extends Phaser.Scene {
 
   create() {
     this.makeTextures();
-    this.sky = this.add
-      .image(0, 0, 'sky')
-      .setOrigin(0.5, 1)
-      // In front of the back wall, which runs up past the ground line because it scrolls slower.
-      .setDepth(Z.back + 1);
-    this.back = this.add
-      .tileSprite(0, -1200, 1, 1, 'back')
-      .setOrigin(0)
-      .setTileScale(1 / K)
-      .setScrollFactor(1, 0.86)
-      .setDepth(Z.back);
-    this.bedrock = this.add
-      .rectangle(
-        0,
-        STRATA_COUNT * S,
-        1,
-        S * 8,
-        mix(hex(STRATA.at(-1)!.edge), 0, 0.4)
-      )
-      .setOrigin(0)
-      .setDepth(Z.rock);
-    this.edges = this.add.graphics().setDepth(Z.edge);
     this.core = this.add.graphics().setDepth(Z.core);
-
     const text = (style: Phaser.Types.GameObjects.Text.TextStyle) =>
       this.add
-        .text(0, 0, '', { resolution: K, ...style })
+        .text(0, 0, '', style)
         .setOrigin(0.5, 0)
         .setDepth(Z.text)
         .setVisible(false);
     for (let j = 1; j < STRATA_COUNT; j++)
       this.segs[j] = {
-        label: text({
-          fontFamily: DISPLAY,
-          fontStyle: 'italic',
-          fontSize: '17px',
-          color: STRATA[j]!.ore,
-        }),
-        clue: text({
-          fontFamily: BODY,
-          fontSize: '14px',
-          color: BONE,
-          align: 'center',
-        }),
-        answer: text({
-          fontFamily: DISPLAY,
-          fontSize: '26px',
-          color: BONE,
-          align: 'center',
-        }),
+        label: text({ fontFamily: DISPLAY, fontStyle: 'italic', color: STRATA[j]!.ore }),
+        clue: text({ fontFamily: BODY, color: BONE, align: 'center' }),
+        answer: text({ fontFamily: DISPLAY, color: BONE, align: 'center' }),
       };
-
-    this.makeLight();
-    // A tap on empty rock closes an open fossil label.
-    this.input.on('pointerdown', (_p: unknown, hit: unknown[]) => {
-      if (hit.length === 0) this.drawFossils();
-    });
+    this.makeGlow();
     // Phaser also fires this from its own window resize listener, so a keyboard opening mid-descent
     // lands here: a running move retargets from where it is instead of snapping to its end.
     this.scale.on('resize', () => this.layout(this.animating()));
@@ -252,17 +267,25 @@ export class World extends Phaser.Scene {
 
   /**
    * A fresh run (game.ts says which) opens in daylight on the Surface, then the camera sinks into
-   * layer 1, so the change from daylight to headlamp is seen once. Resumed runs and reduced motion go
-   * straight to the layer. While the opening waits, layout() keeps the camera on the Surface, so a
-   * resize (or the ResizeObserver's first call) doesn't cut it short.
+   * layer 1. Resumed runs and reduced motion go straight to the layer. While the opening waits,
+   * layout() keeps the camera on the Surface, so a resize doesn't cut it short.
    */
   private startIntro() {
-    if (!this.opening || reducedMotion()) return this.onOpened();
+    if (!this.opening || reducedMotion()) {
+      this.opening = false;
+      this.showRuler();
+      return this.onOpened();
+    }
     this.opening = false;
+    this.dropping = true;
     this.intro = this.time.delayedCall(450, () => {
       this.intro = null;
       this.layout(true, 1600);
-      this.time.delayedCall(1600, () => this.onOpened());
+      this.time.delayedCall(1600, () => {
+        this.dropping = false;
+        this.showRuler();
+        this.onOpened();
+      });
     });
     this.layout(false);
   }
@@ -274,10 +297,10 @@ export class World extends Phaser.Scene {
   }
 
   private animating() {
-    return Boolean(this.move?.isPlaying() || this.liftTween?.isPlaying());
+    return Boolean(this.move?.isPlaying());
   }
 
-  /** End of run: light up and pull back to show the whole core sample (SPEC §6.6). `links` is all ten. */
+  /** End of run: pull back to show the whole core sample (SPEC §6.6). `links` is all ten. */
   pullBack(links: CoreLink[]) {
     this.clearTemp();
     this.links = links;
@@ -288,20 +311,94 @@ export class World extends Phaser.Scene {
     if (this.ready) this.layout(true);
   }
 
-  /** Other players' answers at cleared layers, most found first (GET /api/stats). */
-  setFossils(fossils: Fossil[][]) {
-    // Stats are fetched after every strike; most of the time nothing a player can see has changed.
-    const data = JSON.stringify(fossils);
+  /**
+   * Other players' answers at cleared layers (GET /api/stats), and the player's chain: the specimen
+   * tags carry the player's own first two answers with their share, read from the fossils.
+   */
+  setFossils(fossils: Fossil[][], chain: ChainLink[]) {
+    const specimens = chain.slice(0, 2).map((c) => ({
+      layer: c.layer,
+      answer: c.answer,
+      percent: fossils[c.layer - 1]?.find((f) => f.answer === c.canonical)?.percent ?? null,
+    }));
+    const data = JSON.stringify(specimens);
     if (data === this.fossilData) return;
     this.fossilData = data;
-    this.fossils = fossils;
-    this.fossilKey = '';
-    if (this.ready) this.drawFossils();
+    this.specimens = specimens;
+    if (this.ready) this.drawTags();
   }
 
-  // ---- textures, all drawn in code ----
+  // ---- art: the exported SVGs, rasterised once at the canvas's pixel size ----
 
-  /** A canvas texture drawn at `k` px per world px (K by default; 1 for smooth gradients). */
+  private svgText(path: string) {
+    let p = this.texts.get(path);
+    if (!p) {
+      p = fetch(path).then((r) => {
+        if (!r.ok) throw new Error(`${path}: ${r.status}`);
+        return r.text();
+      });
+      this.texts.set(path, p);
+    }
+    return p;
+  }
+
+  /**
+   * Rasterises an SVG with colours swapped first: at `box.px` canvas pixels per board unit, or to
+   * `box.w` (or `box.h`) canvas pixels.
+   */
+  private async raster(
+    path: string,
+    box: Box,
+    swap: readonly (readonly [string, string])[] = []
+  ): Promise<Raster> {
+    let svg = await this.svgText(path);
+    for (const [a, b] of swap) svg = svg.replaceAll(a, b);
+    const m = /width="([\d.]+)" height="([\d.]+)" viewBox="([-\d.]+) ([-\d.]+)/.exec(svg);
+    if (!m) throw new Error(`${path}: no size`);
+    const [w, h, x, y] = m.slice(1).map(Number) as [number, number, number, number];
+    const px = box.px ?? (box.w ? box.w / w : (box.h ?? h) / h);
+    const size = `width="${Math.ceil(w * px)}" height="${Math.ceil(h * px)}" viewBox="${x} ${y}`;
+    const url = URL.createObjectURL(
+      new Blob([svg.replace(m[0], size)], { type: 'image/svg+xml' })
+    );
+    const img = new Image();
+    img.src = url;
+    try {
+      await img.decode();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    return { img, x, y, w, h };
+  }
+
+  /** An SVG from public/ as a texture, sized as `raster` says. Null if it can't load. */
+  private art(path: string, box: Box) {
+    const key = `${path}@${JSON.stringify(box)}`;
+    let p = this.arts.get(key);
+    if (!p) {
+      p = this.raster(path, box).then(
+        ({ img, x, y, w, h }) => {
+          if (!this.textures.exists(key)) this.textures.addImage(key, img);
+          return { key, x, y, w, h };
+        },
+        (e: unknown) => {
+          // The art is decoration: a missing file leaves the shaft plain and play goes on.
+          console.warn('world art', e);
+          return null;
+        }
+      );
+      this.arts.set(key, p);
+    }
+    return p;
+  }
+
+  /** Places `a` centred at (x, y), `w` units wide (height from its aspect), or `h` units tall. */
+  private sprite(a: Art, x: number, y: number, size: { w?: number; h?: number }) {
+    const w = size.w ?? ((size.h ?? a.h) * a.w) / a.h;
+    return this.add.image(x, y, a.key).setDisplaySize(w, (w * a.h) / a.w);
+  }
+
+  /** Small textures drawn in code: the glow, rock chips, the pickaxe, dust. `k` px per CSS px. */
   private canvas(key: string, w: number, h: number, draw: DrawFn, k = K) {
     const tex = this.textures.createCanvas(key, w * k, h * k);
     if (!tex) return;
@@ -312,75 +409,12 @@ export class World extends Phaser.Scene {
   }
 
   private makeTextures() {
-    // Daylight above the Surface: pale paper up high, warm at the horizon.
-    this.canvas(
-      'sky',
-      4,
-      256,
-      (ctx, w, h) => {
-        const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#d9d2b6');
-        g.addColorStop(1, '#f2c47e');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-      },
-      1
-    );
-    // The back wall of the shaft, seen through the opening and moving slower than the walls
-    // (parallax). Grey on purpose: it is tinted with the stratum colour as the camera descends.
-    this.canvas('back', 256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#8a857e';
-      ctx.fillRect(0, 0, w, h);
-      let seed = 12345;
-      const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      // Every mark is drawn again one tile over each way, so the tile has no seam.
-      const wrap = (draw: (dx: number, dy: number) => void) => {
-        for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) draw(dx, dy);
-      };
-      for (let i = 0; i < 46; i++) {
-        ctx.globalAlpha = 0.08 + r() * 0.12;
-        ctx.fillStyle = r() < 0.5 ? '#000' : '#fff';
-        const [x, y, rx, ry, a] = [
-          r() * w,
-          r() * h,
-          10 + r() * 30,
-          6 + r() * 18,
-          r() * 3,
-        ];
-        wrap((dx, dy) => {
-          ctx.beginPath();
-          ctx.ellipse(x + dx, y + dy, rx, ry, a, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
-      ctx.globalAlpha = 0.25;
-      ctx.strokeStyle = '#000';
-      for (let i = 0; i < 12; i++) {
-        const pts: [number, number][] = [[r() * w, r() * h]];
-        for (let k = 0; k < 4; k++) {
-          const [px, py] = pts.at(-1)!;
-          pts.push([px + r() * 22 - 11, py + 6 + r() * 14]);
-        }
-        wrap((dx, dy) => {
-          ctx.beginPath();
-          pts.forEach(([px, py]) => ctx.lineTo(px + dx, py + dy));
-          ctx.stroke();
-        });
-      }
-    });
     this.canvas(
       'glow',
       256,
       256,
       (ctx, w, h) => {
-        const g = ctx.createRadialGradient(
-          w / 2,
-          h / 2,
-          0,
-          w / 2,
-          h / 2,
-          w / 2
-        );
+        const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
         g.addColorStop(0, 'rgba(255,255,255,1)');
         g.addColorStop(0.35, 'rgba(255,255,255,0.45)');
         g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -389,36 +423,7 @@ export class World extends Phaser.Scene {
       },
       1
     );
-    // Black everywhere except a soft round hole: stretched to an ellipse it is the headlamp cone.
-    this.canvas(
-      'lamp',
-      512,
-      512,
-      (ctx, w, h) => {
-        ctx.fillStyle = '#070605';
-        ctx.fillRect(0, 0, w, h);
-        ctx.globalCompositeOperation = 'destination-out';
-        const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, HOLE);
-        g.addColorStop(0, 'rgba(0,0,0,1)');
-        g.addColorStop(0.4, 'rgba(0,0,0,0.92)');
-        g.addColorStop(0.75, 'rgba(0,0,0,0.4)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-      },
-      1
-    );
-    this.canvas(
-      'solid',
-      4,
-      4,
-      (ctx, w, h) => {
-        ctx.fillStyle = '#070605';
-        ctx.fillRect(0, 0, w, h);
-      },
-      1
-    );
-    // A rock chip for debris and rubble: a rough white polygon, tinted per use.
+    // A rock chip for debris: a rough white polygon, tinted per use.
     this.canvas('chip', 6, 6, (ctx) => {
       ctx.fillStyle = '#fff';
       ctx.beginPath();
@@ -455,57 +460,28 @@ export class World extends Phaser.Scene {
     });
   }
 
-  private makeLight() {
-    this.lamp = this.add.image(0, 0, 'lamp');
-    // Same texture pipeline as the lamp sprite, so the fill matches it exactly at any alpha.
-    this.lampRects = [0, 1, 2, 3].map(() => this.add.image(0, 0, 'solid'));
-    this.dark = this.add
-      .container(0, 0, [this.lamp, ...this.lampRects])
-      .setDepth(Z.dark);
-    this.warm = this.add
-      .image(0, 0, 'glow')
-      .setTint(0xffc27a)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setDepth(Z.dark + 1);
-    // The Uranium glow: additive, above the darkness, so it lights the rock around it.
+  private makeGlow() {
+    // The Uranium glow behind the core chamber: additive, pulsing 50–85% over 1,800ms (README).
     this.glow = this.add
       .image(0, 0, 'glow')
       .setTint(URANIUM)
       .setBlendMode(Phaser.BlendModes.ADD)
-      .setDepth(Z.glow);
-    this.glowCore = this.add
-      .image(0, 0, 'glow')
-      .setTint(0x8ff5cf)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setDepth(Z.glow);
+      .setDepth(Z.deco)
+      .setVisible(false);
     this.pulse = this.tweens.add({
-      targets: [this.glow, this.glowCore],
+      targets: this.glow,
       alpha: { from: 0.5, to: 0.85 },
       duration: PULSE_MS,
       ease: 'Sine.easeInOut',
       yoyo: true,
       repeat: -1,
     });
-    this.motes = this.add
-      .particles(0, 0, 'mote', {
-        lifespan: 4500,
-        frequency: 380,
-        maxAliveParticles: MAX_MOTES,
-        speed: { min: 2, max: 9 },
-        angle: { min: 200, max: 340 },
-        scale: { start: 0.7 / K, end: 0.2 / K },
-        alpha: { start: 0.5, end: 0 },
-        x: { min: -150, max: 150 },
-        y: { min: -110, max: 110 },
-      })
-      .setDepth(Z.motes);
     // Reduced motion: a steady glow and no dust. Followed live, if the setting changes mid-run.
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const apply = () => {
       if (query.matches) {
         this.pulse?.pause();
         this.glow.setAlpha(0.7);
-        this.glowCore.setAlpha(0.8);
         this.motes?.stop(true);
       } else {
         this.pulse?.resume();
@@ -516,147 +492,442 @@ export class World extends Phaser.Scene {
     apply();
   }
 
-  /** Draws a stratum's texture the first time the camera comes near it (or idle prefetch reaches it). */
+  /** Dust motes in the lamp light, sized for the current scale. */
+  private makeMotes() {
+    this.motes?.destroy();
+    const c = this.css(1);
+    this.motes = this.add
+      .particles(0, 0, 'mote', {
+        lifespan: 4500,
+        frequency: 380,
+        maxAliveParticles: MAX_MOTES,
+        speed: { min: 2 * c, max: 9 * c },
+        angle: { min: 200, max: 340 },
+        scale: { start: 0.7 / (K * this.u), end: 0.2 / (K * this.u) },
+        alpha: { start: 0.5, end: 0 },
+        x: { min: -150 * c, max: 150 * c },
+        y: { min: -110 * c, max: 110 * c },
+      })
+      .setDepth(Z.motes);
+    if (reducedMotion()) this.motes.stop(true);
+  }
+
+  /** Canvas px per board unit for art drawn at `k` world units per board unit. */
+  private px(k = 1) {
+    return k * this.u * K;
+  }
+
+  /** CSS px to world units. */
+  private css(n: number) {
+    return n / this.u;
+  }
+
+  /** A [phone, desktop] measurement at this world's width. */
+  private at(v: readonly [number, number]) {
+    return fit(v[0], v[1], this.vw);
+  }
+
+  /** The world y of a point `y` CSS px down the world window while the camera rests on `layer`. */
+  private wy(layer: number, y: number) {
+    return layer * S + this.at(AT.centre) + (y - this.winH / 2) / this.u;
+  }
+
+  // ---- strata ----
+
+  /** Makes stratum `i`'s walls the first time the camera comes near it (or idle prefetch reaches it). */
   private ensure(i: number) {
-    if (this.rocks[i] || i < 0 || i >= STRATA_COUNT) return;
-    this.canvas(`stratum-${i}`, TILE, S, (ctx, w, h) =>
-      drawStratum(ctx, i, w, h)
+    if (i < 0 || i >= STRATA_COUNT || this.walls[i] !== undefined) return;
+    if (i === 0) return void this.makeSurface();
+    this.walls[i] = null;
+    const gen = this.gen;
+    const s = STRATA[i]!;
+    const px = this.px();
+    const dk = (c: string) => css6(mix(hex(c), 0, SHADE));
+    const face = css6(mix(hex(s.tint), hex(s.ore), 0.18));
+    const boulders = [
+      [IRON.tint, dk(s.tint)],
+      [IRON.edge, dk(s.edge)],
+      [IRON.face, dk(face)],
+      [IRON.rim, dk(IRON.rim)],
+    ] as const;
+    void Promise.all([
+      // Only the rock behind the boulders takes the edge colour; the shaft gradient stays as exported.
+      this.raster('world/background-wall.svg', { px }, [[`fill="${IRON.edge}"`, `fill="${s.edge}"`]]),
+      this.raster('world/rock.svg', { px }, boulders),
+      this.raster('world/rock-brushwork.svg', { px }, boulders),
+    ])
+      .then((layers) => {
+        if (gen !== this.gen) return;
+        const strip = (side: number) => {
+          const key = `wall-${i}-${side}@${px.toFixed(3)}`;
+          const x0 = side ? W - STRIP : 0;
+          if (!this.textures.exists(key)) {
+            const tex = this.textures.createCanvas(key, Math.ceil(STRIP * px), Math.ceil(S * px));
+            const ctx = tex?.getContext();
+            // The style frame's world starts at board (32, 176).
+            for (const l of layers)
+              ctx?.drawImage(l.img, (l.x - 32 - x0) * px, (l.y - 176) * px);
+            tex?.refresh();
+          }
+          return this.add
+            .image(x0, i * S, key)
+            .setOrigin(0)
+            .setDisplaySize(STRIP, S)
+            .setDepth(Z.wall);
+        };
+        this.walls[i] = [
+          this.add
+            .image(STRIP, i * S, this.shaftTexture())
+            .setOrigin(0)
+            .setDisplaySize(W - STRIP * 2, S)
+            .setDepth(Z.back),
+          strip(0),
+          strip(1),
+        ];
+        this.placeWalls();
+      })
+      .catch((e: unknown) => {
+        console.warn('world walls', e);
+        if (gen === this.gen) this.walls[i] = undefined;
+      });
+  }
+
+  /** The style frame's shaft gradient (background-wall), the same in every stratum. */
+  private shaftTexture() {
+    const key = 'shaft';
+    if (!this.textures.exists(key))
+      this.canvas(
+        key,
+        1,
+        64,
+        (ctx, w, h) => {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#110e0d');
+          g.addColorStop(0.65, '#171211');
+          g.addColorStop(1, '#231b1a');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        },
+        1
+      );
+    return key;
+  }
+
+  /** The Surface: sky, horizon, rock, roots, shaft lip and headframe, the panorama across the width. */
+  private makeSurface() {
+    this.walls[0] = null;
+    const gen = this.gen;
+    const k = W / PANO.w;
+    const px = this.px(k);
+    const files = ['sky', 'horizon', 'rock', 'roots', 'shaft-lip', 'headframe'];
+    void Promise.all(files.map((f) => this.art(`world/surface-${f}.svg`, { px }))).then(
+      (arts) => {
+        if (gen !== this.gen) return;
+        // Daylight above the panorama's sky, in the frames' flat sky colour.
+        const top = S - (PANO.bottom - PANO.top) * k;
+        this.surface = [
+          this.add.rectangle(0, 0, W, top + 1, 0xead1ad).setOrigin(0).setDepth(Z.back),
+          ...arts.flatMap((a) =>
+            a
+              ? [
+                  this.add
+                    .image((a.x - PANO.x) * k, S - (PANO.bottom - a.y) * k, a.key)
+                    .setOrigin(0)
+                    .setDisplaySize(a.w * k, a.h * k)
+                    .setDepth(Z.wall),
+                ]
+              : []
+          ),
+        ];
+        this.walls[0] = [];
+      }
     );
-    const tile = () =>
-      this.add
-        .tileSprite(0, i * S, 1, S, `stratum-${i}`)
-        .setOrigin(0)
-        .setTileScale(1 / K)
-        .setDepth(Z.rock);
-    this.rocks[i] = { left: tile(), right: tile() };
-    this.placeRock(i, this.scale.width / K);
-    if (i === STRATA_COUNT - 1) {
-      this.makeDeposit();
-      this.drawCore(this.scale.width / K);
-    }
   }
 
-  /** Sizes stratum `i`'s two walls either side of the shaft, and shows them only near the camera. */
-  private placeRock(i: number, vw: number) {
-    const rock = this.rocks[i];
-    if (!rock) return;
-    const near = this.whole || Math.abs(i - this.layer) <= NEAR;
-    const s = shaftWidth(i, vw);
-    const l = (vw - s) / 2;
-    rock.left
-      .setVisible(near)
-      .setPosition(-BLEED, i * S)
-      .setSize(l + BLEED, S)
-      .setTilePosition(-BLEED * K, 0);
-    rock.right
-      .setVisible(near)
-      .setPosition(l + s, i * S)
-      .setSize(vw - l - s + BLEED, S)
-      .setTilePosition((l + s) * K, 0);
+  /** Shows only the strata near the camera (all of them when pulled back). */
+  private placeWalls() {
+    this.walls.forEach((w, i) => {
+      const near = this.whole || Math.abs(i - this.layer) <= NEAR;
+      w?.forEach((o) => o.setVisible(near));
+    });
   }
 
-  /**
-   * Draws the strata the player hasn't reached yet, one at a time with gaps between, while the camera
-   * is still. So no descent waits on a texture, and the end-of-run pull-back doesn't draw seven at once.
-   */
+  /** Makes the strata not yet near, one at a time while the camera is still. */
   private prefetch() {
     if (this.move?.isPlaying() || this.intro) {
       this.time.delayedCall(400, () => this.prefetch());
       return;
     }
-    // Nearest first, deeper before shallower.
     const missing = [...Array(STRATA_COUNT).keys()]
-      .filter((i) => !this.rocks[i])
-      .sort(
-        (a, b) => Math.abs(a - this.layer) - Math.abs(b - this.layer) || b - a
-      );
-    if (missing.length === 0) return;
+      .filter((i) => this.walls[i] === undefined)
+      .sort((a, b) => Math.abs(a - this.layer) - Math.abs(b - this.layer) || b - a);
+    if (missing.length === 0) {
+      this.prefetching = false;
+      return;
+    }
     this.ensure(missing[0]!);
     this.time.delayedCall(250, () => this.prefetch());
   }
 
-  /** Stacked tabular plates of Uranium at the foot of the last shaft (REFERENCES §7, torbernite). */
-  private makeDeposit() {
-    this.canvas('uranium', 260, DEPOSIT_H, (ctx, w, h) => {
-      const rows = 5;
-      const rh = h / rows;
-      for (let r = 0; r < rows; r++) {
-        const inset = (rows - 1 - r) * 22 + (r % 2) * 8;
-        const y = h - (r + 1) * rh;
-        const shear = 10;
-        ctx.beginPath();
-        ctx.moveTo(inset + shear, y);
-        ctx.lineTo(w - inset, y);
-        ctx.lineTo(w - inset - shear, y + rh - 2);
-        ctx.lineTo(inset, y + rh - 2);
-        ctx.closePath();
-        const g = ctx.createLinearGradient(0, y, 0, y + rh);
-        g.addColorStop(0, '#6fe8b4');
-        g.addColorStop(1, '#14805a');
-        ctx.fillStyle = g;
-        ctx.fill();
-        ctx.strokeStyle = '#0a3a2a';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.fillRect(inset + shear + 4, y + 1, 26, 2);
+  /** Drops every texture-backed object so the next layout remakes them at the new scale. */
+  private rebuild() {
+    this.gen++;
+    this.walls.forEach((w) => w?.forEach((o) => o.destroy()));
+    this.walls = [];
+    this.surface.forEach((o) => o.destroy());
+    this.surface = [];
+    this.decos.forEach((d) => d.forEach((o) => o.destroy()));
+    this.decos.clear();
+    this.chamber = null;
+    this.tagKey = '';
+    this.makeMotes();
+  }
+
+  // ---- the layer in view: rock specimens, lamp pool, core chamber, specimen tags ----
+
+  private decorate(layer: number) {
+    if (this.decos.has(layer) || layer < 1 || layer >= STRATA_COUNT) return;
+    const objs: Phaser.GameObjects.GameObject[] = [];
+    this.decos.set(layer, objs);
+    const gen = this.gen;
+    const s = STRATA[layer]!;
+    void Promise.all([
+      this.art(`world/${s.art}-rock.svg`, { h: this.at(AT.rockH) * K }),
+      this.art('world/light.svg', { px: this.px() }),
+      layer === STRATA_COUNT - 1
+        ? this.art('world/uranium-prop.svg', { w: this.at(AT.chamberW) * K })
+        : null,
+    ]).then(([rock, lamp, prop]) => {
+      if (gen !== this.gen || this.decos.get(layer) !== objs) return;
+      // The lamp pool keeps its place in the style frame, so the desktop window (taller in units)
+      // ends above it, as the desktop frames show.
+      if (lamp)
+        objs.push(
+          this.add
+            .image(lamp.x - 32, layer * S + lamp.y - 176, lamp.key)
+            .setOrigin(0)
+            .setDisplaySize(lamp.w, lamp.h)
+            .setDepth(Z.deco)
+        );
+      if (rock) {
+        const h = this.css(this.at(AT.rockH));
+        const y = this.wy(layer, this.at(AT.rockY));
+        objs.push(
+          this.sprite(rock, this.css(this.at(AT.rockX)), y, { h }).setDepth(Z.deco),
+          this.sprite(rock, this.css(this.vw - this.at(AT.rockRight)), y, { h }).setDepth(
+            Z.deco
+          )
+        );
+      }
+      if (prop) {
+        const y = this.wy(layer, this.at(AT.chamberY));
+        this.chamber = this.sprite(prop, W / 2, y, {
+          w: this.css(this.at(AT.chamberW)),
+        }).setDepth(Z.find);
+        objs.push(this.chamber);
+        this.glow
+          .setPosition(W / 2, y)
+          .setDisplaySize(this.css(this.at(AT.chamberW) * 1.35), this.css(this.at(AT.chamberW)));
+        this.chamberOn = false;
+        this.showChamber();
       }
     });
-    this.deposit = this.add
-      .image(0, 0, 'uranium')
-      .setOrigin(0.5, 1)
-      .setDepth(Z.fossil);
+    // Only this layer and the one the camera is leaving keep theirs.
+    for (const [n, d] of this.decos)
+      if (Math.abs(n - layer) > 1) {
+        d.forEach((o) => o.destroy());
+        this.decos.delete(n);
+      }
+  }
+
+  /** The core chamber's plates and glow come up over 1,800ms once the camera rests on Uranium. */
+  private showChamber() {
+    const show = this.layer === STRATA_COUNT - 1 && !this.whole;
+    if (!this.chamber || show === this.chamberOn) {
+      if (!show) this.glow.setVisible(false);
+      return;
+    }
+    this.chamberOn = show;
+    this.tweens.killTweensOf(this.chamber);
+    this.glow.setVisible(false);
+    if (!show) return void this.chamber.setAlpha(0);
+    // Frame 10 is the arrival (no chamber yet); frame 31, 1.8s on, has the plates up and glowing and
+    // the specimen tags gone. So the chamber rises once the camera has landed.
+    this.chamber.setAlpha(0);
+    this.tweens.add({
+      targets: this.chamber,
+      alpha: 1,
+      delay: CHAMBER_DELAY,
+      duration: CHAMBER_MS,
+      ease: 'Cubic.easeIn',
+      onComplete: () => this.glow.setVisible(this.chamberOn),
+    });
+  }
+
+  /** The player's first two answers as specimen tags pinned to fossils in the upper walls. */
+  private drawTags() {
+    const layer = this.layer;
+    const key = [layer, this.whole, this.decoKey, this.fossilData].join('|');
+    if (key === this.tagKey) return;
+    this.tagKey = key;
+    this.tags.forEach((o) => o.destroy());
+    this.tags = [];
+    if (this.whole || layer < TAGS_FROM) return;
+    const gen = this.gen;
+    const shown = this.specimens.slice(0, 2);
+    const files = ['ammonite', 'trilobite'];
+    void Promise.all(
+      shown.map((_, i) =>
+        this.art(
+          `fossils/${files[i]}.svg`,
+          i ? { h: this.at(AT.fossil2H) * K } : { w: this.at(AT.fossil1W) * K }
+        )
+      )
+    ).then((arts) => {
+      if (gen !== this.gen || layer !== this.layer || this.whole) return;
+      shown.forEach((sp, i) => {
+        const f = i ? AT.fossil2 : AT.fossil1;
+        const t = i ? AT.tag2 : AT.tag1;
+        const a = arts[i];
+        if (a) {
+          const pos = [this.css(this.at([f[0], f[2]])), this.wy(layer, this.at([f[1], f[3]]))] as const;
+          this.tags.push(
+            this.sprite(
+              a,
+              ...pos,
+              i ? { h: this.css(this.at(AT.fossil2H)) } : { w: this.css(this.at(AT.fossil1W)) }
+            ).setDepth(Z.fossil)
+          );
+        }
+        const tx = this.at([t[0], t[2]]);
+        const ty = this.at([t[1], t[3]]);
+        const pin = this.at(AT.pin);
+        if (pin > 0.5)
+          this.tags.push(
+            this.add
+              .rectangle(this.css(i ? tx + 70 : tx - 3), this.wy(layer, ty - pin), this.css(1), this.css(pin), PIN)
+              .setOrigin(0)
+              .setDepth(Z.tag)
+          );
+        this.tags.push(
+          ...this.tag(
+            String(sp.layer).padStart(2, '0'),
+            sp.percent === null ? sp.answer : `${sp.answer} · ${sp.percent}%`,
+            tx,
+            this.wy(layer, ty)
+          )
+        );
+      });
+      // On Uranium the tags give way to the rising core chamber (frame 31).
+      if (layer === STRATA_COUNT - 1)
+        this.tweens.add({
+          targets: this.tags,
+          alpha: 0,
+          delay: CHAMBER_DELAY,
+          duration: CHAMBER_MS,
+          ease: 'Cubic.easeIn',
+        });
+    });
+  }
+
+  /** Once the layer is answered (the lockup, a wrong word) the tags step aside until the next layer:
+   *  frames 15, 27 and 30 show none where 06 does. */
+  private hideTags() {
+    this.tags.forEach((o) => o.setVisible(false));
+  }
+
+  /** A specimen tag (kit .specimen-tag): bone card, layer number in survey red, answer and share. */
+  private tag(no: string, text: string, xCss: number, y: number) {
+    const res = K * this.u;
+    const x = this.css(xCss);
+    const pad = this.css(6);
+    const num = this.add
+      .text(x + pad, y + this.css(3), no, {
+        fontFamily: BODY,
+        fontStyle: 'bold',
+        fontSize: `${this.css(13)}px`,
+        color: RED,
+        resolution: res,
+      })
+      .setDepth(Z.tag + 1);
+    const line = this.add
+      .text(x + pad, y + this.css(20), text, {
+        fontFamily: BODY,
+        fontSize: `${this.css(14)}px`,
+        color: TAG_INK,
+        resolution: res,
+      })
+      .setDepth(Z.tag + 1);
+    const plate = this.add
+      .rectangle(x, y, Math.max(this.css(126), line.width + pad * 2), this.css(40), 0xefe6d2)
+      .setOrigin(0)
+      .setDepth(Z.tag);
+    return [plate, num, line];
+  }
+
+  private showRuler() {
+    if (!this.ruler) return;
+    this.ruler.hidden = this.whole || this.opening || this.dropping || this.intro !== null;
+    this.ruler.style.setProperty('--you', String(this.layer - 1));
+    this.ruler.style.setProperty('--ore', STRATA[this.layer]?.ore ?? BONE);
   }
 
   // ---- layout: size, state, camera ----
 
-  private layout(animate: boolean, duration = 600) {
-    const vw = this.scale.width / K;
+  private layout(animate: boolean, duration = Math.max(0, this.moveEnd - this.time.now) || 600) {
+    this.vw = this.scale.width / K;
     const vh = this.scale.height / K;
-    // RESIZE-less scaling resizes the canvas but not the camera viewport.
     this.cameras.resize(this.scale.width, this.scale.height);
-
-    for (let i = 0; i < STRATA_COUNT; i++) {
-      if (this.whole || Math.abs(i - this.layer) <= EAGER) this.ensure(i);
-      this.placeRock(i, vw);
-    }
-    this.drawCore(vw);
     const [top, bottom] = this.gap();
+    this.winH = bottom - top;
     this.gapC = (top + bottom) / 2;
     this.gapKey = [top, bottom].join();
+    this.u = this.vw / W;
+    if (this.u !== this.builtFor) {
+      // shortcut: a width change remakes every texture at the new scale; widths only change on desktop resizes.
+      this.builtFor = this.u;
+      this.rebuild();
+    }
+    const decoKey = `${this.u}|${this.winH}`;
+    if (decoKey !== this.decoKey) {
+      this.decoKey = decoKey;
+      this.decos.forEach((d) => d.forEach((o) => o.destroy()));
+      this.decos.clear();
+      this.chamber = null;
+      this.chamberOn = false;
+    }
+
+    for (let i = 0; i < STRATA_COUNT; i++)
+      if (this.whole || Math.abs(i - this.layer) <= EAGER) this.ensure(i);
+    // While the opening waits on the Surface, layer 1 is still dressed below it.
+    if (!this.whole) this.decorate(this.layer);
+    this.placeWalls();
+    this.drawTags();
+    this.drawCore();
+    this.showRuler();
     if (!this.prefetching) {
       this.prefetching = true;
       this.time.delayedCall(700, () => this.prefetch());
     }
+    if (!this.whole) this.showChamber();
+    else this.glow.setVisible(false);
 
-    this.sky.setPosition(vw / 2, 0).setDisplaySize(BLEED * 2 + vw, SKY);
-    this.back.setSize(BLEED * 2 + vw, STRATA_COUNT * S + 3600);
-    this.back.setPosition(-BLEED, -1200);
-    this.bedrock
-      .setPosition(-BLEED, STRATA_COUNT * S)
-      .setSize(vw + BLEED * 2, S * 8);
-    this.drawEdges(vw);
-    this.aimLight(vw);
-    this.drawFossils();
-
-    // Pulled back: the whole column fits the rock left showing, lit. Waiting to open a fresh run:
-    // the Surface. Otherwise the current stratum is centred in the rock left showing.
+    // Pulled back: the whole column fits the rock left showing. Waiting to open a fresh run: the
+    // Surface. Otherwise the current stratum fills the world window as the frames frame it.
     const total = STRATA_COUNT * S;
-    const zoom = this.whole ? Math.min(1, ((bottom - top) * 0.92) / total) : 1;
+    const zoom = this.whole ? Math.min(this.u, ((bottom - top) * 0.92) / total) : this.u;
     const target = this.whole
       ? total / 2
       : this.intro
-        ? -S * 0.15
-        : this.layer * S + S / 2;
-    this.moveCamera(zoom, target, vw, vh, animate, duration);
-    this.setLift(this.whole ? 1 : 0, animate);
+        ? S + (this.winH / 2 - this.at(AT.surfaceLine)) / this.u
+        : this.layer * S + this.at(AT.centre);
+    this.moveCamera(zoom, target, vh, animate, duration);
+    this.motes
+      ?.setPosition(W / 2, this.layer * S + S / 2)
+      .setVisible(!this.whole);
   }
 
-
-  /**
-   * Sets a text's content and style. Renders once when only one of them changed (the usual case),
-   * twice when both did, and not at all when neither did.
-   */
+  /** Sets a text's content and style, re-rendering only what changed. */
   private paint(
     t: Phaser.GameObjects.Text,
     text: string,
@@ -666,37 +937,25 @@ export class World extends Phaser.Scene {
     const key = JSON.stringify(style);
     if (this.painted.get(t) === key) return;
     this.painted.set(t, key);
-    // With updateText on, setStyle recomputes the font metrics before it renders; with it off, a
-    // font-size change would lay out with the old size's line height.
     t.style.setStyle(style, true);
   }
 
-  /**
-   * One tween moves zoom and centre together, so a pull-back never shows bedrock mid-way. Plain lerps of
-   * (zoom, target); the screen offset to the middle of the gap is recomputed from the zoom each frame.
-   */
-  private moveCamera(
-    z: number,
-    target: number,
-    vw: number,
-    vh: number,
-    animate: boolean,
-    duration = 600
-  ) {
+  /** One tween moves zoom and centre together, so a pull-back never shows past the column mid-way. */
+  private moveCamera(z: number, target: number, vh: number, animate: boolean, duration = 600) {
     this.move?.stop();
     const cam = this.cameras.main;
     const apply = (zz: number, tt: number) => {
       this.camZ = zz;
       this.camT = tt;
       cam.setZoom(K * zz);
-      cam.centerOn(vw / 2, tt + (vh / 2 - this.gapC) / zz);
-      this.dirty = true;
+      cam.centerOn(W / 2, tt + (vh / 2 - this.gapC) / zz);
     };
     const [z0, t0] = [this.camZ, this.camT];
     if (!animate || !this.placed || reducedMotion()) {
       this.placed = true;
       return apply(z, target);
     }
+    this.moveEnd = this.time.now + duration;
     this.move = this.tweens.addCounter({
       from: 0,
       to: 1,
@@ -709,179 +968,60 @@ export class World extends Phaser.Scene {
     });
   }
 
-  private setLift(to: number, animate: boolean) {
-    this.liftTween?.stop();
-    if (!animate || reducedMotion()) {
-      this.lift = to;
-      this.dirty = true;
-      return;
-    }
-    const from = this.lift;
-    this.liftTween = this.tweens.addCounter({
-      from: 0,
-      to: 1,
-      duration: 900,
-      ease: 'Sine.easeInOut',
-      onUpdate: (tw) => {
-        this.lift = from + (to - from) * (tw.getValue() ?? 1);
-        this.dirty = true;
-      },
-    });
-  }
-
-  /** Shaft edges: a darker carved lip and an inner shadow, and a lit ledge where the shaft steps in. */
-  private drawEdges(vw: number) {
-    const g = this.edges.clear();
-    for (let i = 0; i < STRATA_COUNT; i++) {
-      const st = STRATA[i]!;
-      const y = i * S;
-      const s = shaftWidth(i, vw);
-      const l = (vw - s) / 2;
-      g.fillStyle(0x000000, 0.32)
-        .fillRect(l, y, 14, S)
-        .fillRect(l + s - 14, y, 14, S);
-      g.fillStyle(hex(st.edge), 1)
-        .fillRect(l - 3, y, 3, S)
-        .fillRect(l + s, y, 3, S);
-      if (i > 0) {
-        const prev = (vw - shaftWidth(i - 1, vw)) / 2;
-        g.fillStyle(mix(hex(st.tint), 0xffffff, 0.3), 0.6)
-          .fillRect(prev - 3, y, l - prev + 3, 2)
-          .fillRect(vw - l, y, l - prev + 3, 2);
-      }
-    }
-  }
-
-  /** The whole core sample in the shaft at the end of a run: a segment per layer, joined. During play
-   *  the DOM clue and answer plates carry it, so nothing is lettered on the rock. */
-  private drawCore(vw: number) {
+  /** The whole core sample in the shaft at the end of a run: a segment per layer. During play the DOM
+   *  clue and answer plates carry it, so nothing is lettered on the rock. */
+  private drawCore() {
     const g = this.core.clear();
     for (let j = 1; j < STRATA_COUNT; j++) {
-      const seg = this.segs[j]!;
+      const seg = this.segs[j];
+      if (!seg) continue;
       const link = this.links[j - 1];
-      const state = !this.whole
-        ? 'none'
-        : link?.answer
-          ? 'cleared'
-          : link
-            ? 'unreached'
-            : 'none';
-      for (const t of [seg.label, seg.clue, seg.answer])
-        t.setVisible(state !== 'none');
+      const state = !this.whole ? 'none' : link?.answer ? 'cleared' : link ? 'unreached' : 'none';
+      for (const t of [seg.label, seg.clue, seg.answer]) t.setVisible(state !== 'none');
       if (state === 'none') continue;
 
       const st = STRATA[j]!;
-      const s = shaftWidth(j, vw);
-      const cw = Math.min(s - MARGIN * 2, 380);
-      const x = (vw - cw) / 2;
-      const h = j === STRATA_COUNT - 1 ? S - DEPOSIT_H : S;
-      const y = j * S;
-      const ore = hex(st.ore);
-      const tw = cw - 26;
+      const cw = 240;
+      const x = (W - cw) / 2;
+      const h = S * 0.8;
+      const y = j * S + S * 0.1;
+      const tw = cw - 40;
       if (state === 'cleared') {
         g.fillStyle(mix(hex(st.tint), 0x000000, 0.5), 1).fillRect(x, y, cw, h);
-        g.fillStyle(ore, 1).fillRect(x, y, 5, h);
-        g.fillStyle(0xefe6d2, 0.2).fillRect(x + 5, y, cw - 5, 1);
+        g.fillStyle(hex(st.ore), 1).fillRect(x, y, 12, h);
       } else {
-        g.lineStyle(2, 0xefe6d2, 0.3).strokeRect(x + 1, y + 1, cw - 2, h - 2);
+        g.lineStyle(5, 0xefe6d2, 0.3).strokeRect(x, y, cw, h);
       }
-
-      this.paint(seg.label, `${j}  ${MINERALS[j]!.name}`, {});
+      this.paint(seg.label, `${j}  ${MINERALS[j]!.name}`, { fontSize: '56px' });
       this.paint(seg.clue, link?.clue ?? '', {
+        fontSize: '46px',
         color: state === 'unreached' ? '#b8ae98' : BONE,
         wordWrap: { width: tw },
-        shadow: { offsetX: 0, offsetY: 2, color: '#000000', blur: 0 },
       });
       this.paint(seg.answer, state === 'cleared' ? (link?.answer ?? '') : '', {
+        fontSize: '84px',
         wordWrap: { width: tw },
       });
-      seg.clue.setAlpha(state === 'cleared' ? 0.85 : 1);
-      const gapPx = 8;
-
-      // Stack label, clue, answer; shrink the stack to fit the segment's height, and its width
-      // too, since word wrap never breaks a long single word ("pomegranate" on a 320px phone).
       const parts = [seg.label, seg.clue, ...(seg.answer.text ? [seg.answer] : [])];
+      const gapPx = 26;
       const stack = parts.reduce((n, t) => n + t.height + gapPx, -gapPx);
-      const f = Math.min(
-        1,
-        (h - 20) / stack,
-        tw / Math.max(...parts.map((t) => t.width))
-      );
+      const f = Math.min(1, (h - 60) / stack, tw / Math.max(...parts.map((t) => t.width)));
       let cy = y + (h - stack * f) / 2;
       for (const t of parts) {
-        t.setScale(f).setPosition(x + 5 + (cw - 5) / 2, cy);
+        t.setScale(f).setPosition(W / 2 + 6, cy);
         cy += (t.height + gapPx) * f;
       }
     }
-    this.deposit
-      ?.setPosition(vw / 2, STRATA_COUNT * S - 2)
-      .setDisplaySize(
-        Math.min(shaftWidth(STRATA_COUNT - 1, vw) * 0.92, 260),
-        DEPOSIT_H
-      );
   }
 
-  /** Sizes the headlamp cone to the current shaft and puts the Uranium glow at the foot of the last. */
-  private aimLight(vw: number) {
-    const rx = shaftWidth(this.layer, vw) * 0.5 + 140;
-    const ry = S * 1.05;
-    const [sx, sy] = [rx / HOLE, ry / HOLE];
-    this.lamp.setDisplaySize(512 * sx, 512 * sy);
-    const [hw, hh] = [256 * sx, 256 * sy];
-    const far = 6000;
-    const rects: [number, number, number, number][] = [
-      [0, -hh - far / 2, far * 6, far],
-      [0, hh + far / 2, far * 6, far],
-      [-hw - far / 2, 0, far, hh * 2],
-      [hw + far / 2, 0, far, hh * 2],
-    ];
-    this.lampRects.forEach((r, i) => {
-      const [x, y, w, h] = rects[i]!;
-      r.setPosition(x, y).setDisplaySize(w, h);
-    });
-    this.warm.setDisplaySize(rx * 2.4, ry * 2.4);
-    const base = STRATA_COUNT * S;
-    this.glow.setPosition(vw / 2, base - 20).setDisplaySize(1100, 900);
-    this.glowCore.setPosition(vw / 2, base - 24).setDisplaySize(300, 220);
-    this.dirty = true;
-  }
-
-  /** Every frame the camera moves: the lamp follows the gap, and darkness, back-wall colour and dust follow depth. */
   override update() {
     if (!this.ready) return;
-    // Half the frames (and GPU energy) while nothing moves: most of a run is spent typing. The
-    // glow pulse and the dust still read fine at 30. Checked here so no path can forget to switch.
-    const fast =
-      this.animating() || this.intro !== null || this.time.now < this.busyUntil;
+    // Half the frames (and GPU energy) while nothing moves: most of a run is spent typing.
+    const fast = this.animating() || this.intro !== null || this.time.now < this.busyUntil;
     if (fast !== this.fast) {
       this.fast = fast;
       this.game.loop.setFPSLimit(fast ? 60 : 30);
     }
-    const cam = this.cameras.main;
-    if (!this.dirty && cam.scrollY === this.lastY) return;
-    this.dirty = false;
-    this.lastY = cam.scrollY;
-    const vw = this.scale.width / K;
-    const vh = this.scale.height / K;
-    const z = cam.zoom / K;
-    const lampY = cam.scrollY + cam.height / 2 + (this.gapC - vh / 2) / z;
-    const t = lampY / S;
-    const d = darkness(t) * (1 - 0.92 * this.lift);
-    this.dark
-      .setPosition(vw / 2, lampY)
-      .setAlpha(d)
-      .setVisible(d > 0.08);
-    this.warm
-      .setPosition(vw / 2, lampY)
-      .setAlpha(0.14 * (d / 0.96))
-      .setVisible(d > 0.08);
-    this.motes?.setPosition(vw / 2, lampY).setVisible(this.lift < 0.5);
-    // The back wall takes the colour of the stratum the camera is passing through.
-    const p = clamp(t, 0, STRATA_COUNT - 1.001);
-    const i = Math.floor(p);
-    this.back.setTint(
-      mix(hex(STRATA[i]!.tint), hex(STRATA[i + 1]!.tint), p - i)
-    );
   }
 
   // ---- feel: strike and wrong answer (timings in feel.ts, written up in DESIGN §13) ----
@@ -906,49 +1046,52 @@ export class World extends Phaser.Scene {
   }
 
   /** Fades `o` from 0 to `to` and does nothing else: the reduced-motion version of every pop and slide. */
-  private fadeIn(
-    o: Phaser.GameObjects.Components.AlphaSingle,
-    to: number,
-    ms: number
-  ) {
+  private fadeIn(o: Phaser.GameObjects.Components.AlphaSingle, to: number, ms: number) {
     o.setAlpha(0);
     this.tweens.add({ targets: o, alpha: to, duration: ms });
   }
 
   /**
    * A correct answer at `layer`: the pickaxe swings in and hits, the screen shakes, chips fly, the
-   * band shows as ore in the rock (the DOM plates show the answer and points).
+   * band's find appears in the shaft (the DOM plates show the answer and points).
    * The camera descends when game.ts calls dig() after STRIKE.hold.
    */
-  strike(layer: number, answer: string, look: Look) {
+  strike(layer: number, look: Look) {
     if (!this.ready) return;
     this.clearTemp();
     const reduce = reducedMotion();
-    const vw = this.scale.width / K;
-    const [cx, top] = [vw / 2, layer * S];
-    const cy = top + S / 2;
+    const cx = W / 2;
+    const cy = this.wy(layer, this.at(AT.findY));
     const st = STRATA[layer]!;
     const ore = hex(st.ore);
     const rank = BANDS.indexOf(look);
-    const hold = STRIKE.hold[look];
-    this.busyUntil = this.time.now + hold;
+    this.busyUntil = this.time.now + STRIKE.hold[look];
+    this.hideTags();
+    // The chamber steps aside for the find (frame 19).
+    if (this.chamber) {
+      this.tweens.killTweensOf(this.chamber);
+      this.tweens.add({ targets: this.chamber, alpha: 0, duration: 150 });
+      this.chamberOn = false;
+      this.glow.setVisible(false);
+    }
 
     // The pickaxe swings in from the upper right.
+    const c = this.css(1);
     const pick = this.keep(
       this.add
-        .image(cx + 70, cy - 70, 'pick')
-        .setDisplaySize(56, 56)
+        .image(cx + 70 * c, cy - 70 * c, 'pick')
+        .setDisplaySize(56 * c, 56 * c)
         .setDepth(Z.tag)
     );
     if (reduce) {
-      pick.setPosition(cx + 8, cy - 6).setRotation(0.2);
+      pick.setPosition(cx + 8 * c, cy - 6 * c).setRotation(0.2);
       this.fadeIn(pick, 1, STRIKE.impact);
     } else {
       pick.setRotation(-1.2);
       this.tweens.add({
         targets: pick,
-        x: cx + 8,
-        y: cy - 6,
+        x: cx + 8 * c,
+        y: cy - 6 * c,
         rotation: 0.2,
         duration: STRIKE.impact,
         ease: 'Cubic.easeIn',
@@ -957,179 +1100,101 @@ export class World extends Phaser.Scene {
 
     this.after(STRIKE.impact, () => {
       this.tweens.add({ targets: pick, alpha: 0, duration: 150 });
-      if (!reduce) {
-        this.cameras.main.shake(STRIKE.shake, STRIKE.shakeBy[look]);
-        const spark = this.keep(
-          this.add
-            .image(cx, cy, 'glow')
-            .setTint(0xfff2cf)
-            .setBlendMode(Phaser.BlendModes.ADD)
-            .setDisplaySize(40, 40)
-            .setDepth(Z.tag)
-        );
-        this.tweens.add({
-          targets: spark,
-          alpha: { from: 1, to: 0 },
-          displayWidth: 120,
-          displayHeight: 120,
-          duration: 170,
-        });
-        // Rock chips in the stratum's colours, with ore among them once there is any.
-        const chips = this.keep(
-          this.add
-            .particles(cx, cy, 'chip', {
-              emitting: false,
-              lifespan: 480,
-              speed: { min: 90, max: 240 },
-              angle: { min: 200, max: 340 },
-              gravityY: 700,
-              rotate: { min: 0, max: 360 },
-              scale: { start: 1.3 / K, end: 0.4 / K },
-              alpha: { start: 1, end: 0 },
-              tint: [
-                mix(hex(st.tint), 0xffffff, 0.25),
-                hex(st.edge),
-                ...(rank ? [ore, ore] : []),
-              ],
-            })
-            .setDepth(Z.tag)
-        );
-        chips.explode(10 + rank * 5);
-      }
+      if (reduce) return;
+      this.cameras.main.shake(STRIKE.shake, STRIKE.shakeBy[look]);
+      const spark = this.keep(
+        this.add
+          .image(cx, cy, 'glow')
+          .setTint(0xfff2cf)
+          .setBlendMode(Phaser.BlendModes.ADD)
+          .setDisplaySize(40 * c, 40 * c)
+          .setDepth(Z.tag)
+      );
+      this.tweens.add({
+        targets: spark,
+        alpha: { from: 1, to: 0 },
+        displayWidth: 120 * c,
+        displayHeight: 120 * c,
+        duration: 170,
+      });
+      // Rock chips in the stratum's colours, with ore among them once there is any.
+      const chips = this.keep(
+        this.add
+          .particles(cx, cy, 'chip', {
+            emitting: false,
+            lifespan: 480,
+            speed: { min: 90 * c, max: 240 * c },
+            angle: { min: 200, max: 340 },
+            gravityY: 700 * c,
+            rotate: { min: 0, max: 360 },
+            scale: { start: 1.3 / (K * this.u), end: 0.4 / (K * this.u) },
+            alpha: { start: 1, end: 0 },
+            tint: [mix(hex(st.tint), 0xffffff, 0.25), hex(st.edge), ...(rank ? [ore, ore] : [])],
+          })
+          .setDepth(Z.tag)
+      );
+      chips.explode(10 + rank * 5);
     });
 
-    this.after(STRIKE.ore, () => this.showOre(layer, answer, look, cx, vw));
+    this.after(STRIKE.ore, () => this.showOre(layer, look));
   }
 
-  /** The band, as ore in the rock: rubble, one nugget, a pocket of them, a cracked vein, or glowing ore that lights the walls. */
-  private showOre(
-    layer: number,
-    answer: string,
-    look: Look,
-    cx: number,
-    vw: number
-  ) {
+  /** The band's find, in this stratum's version: gravel, a nugget, a geode pair, veins in the walls, the lode. */
+  private showOre(layer: number, look: Look) {
     const st = STRATA[layer]!;
     const ore = hex(st.ore);
     const ms = STRIKE.oreMs[look];
-    const s = shaftWidth(layer, vw);
-    const half = s / 2 + 90;
-    const y = layer * S + S * 0.8;
-    let seed = Math.abs(hash(answer)) || 1;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const mark = <T extends Phaser.GameObjects.GameObject>(o: T) => {
-      this.marks.push(o);
-      return o;
-    };
-
-    if (look === 'Rubble') {
-      // Dull rubble on the floor of the segment.
-      for (let i = 0; i < 8; i++) {
-        const size = 4 + rnd() * 5;
-        const chip = mark(
-          this.add
-            .image(
-              cx + (rnd() * 2 - 1) * (s / 2 - MARGIN),
-              layer * S + S - 8 - rnd() * 12,
-              'chip'
-            )
-            .setDisplaySize(size, size)
-            .setRotation(rnd() * 6)
-            .setTint(mix(hex(st.tint), 0x000000, 0.2 + rnd() * 0.3))
-            .setDepth(8)
-        );
-        this.fadeIn(chip, 0.9, ms);
-      }
-      return;
-    }
-
-    if (look === 'Nugget' || look === 'Pocket') {
-      // One chunk of ore, or a cluster of them, each with a small glint.
-      const lumps = look === 'Nugget' ? 1 : 5;
-      for (let i = 0; i < lumps; i++) {
-        const lx =
-          lumps === 1
-            ? cx
-            : cx + ((i - (lumps - 1) / 2) / lumps) * (s - MARGIN * 2) * 1.1;
-        const ly = y + (lumps === 1 ? 0 : (rnd() - 0.5) * 22);
-        const size = lumps === 1 ? 16 : 8 + rnd() * 6;
-        const lump = mark(
-          this.add
-            .image(lx, ly, 'chip')
-            .setDisplaySize(size, size)
-            .setRotation(rnd() * 6)
-            .setTint(ore)
-            .setDepth(8)
-        );
-        const glint = mark(
-          this.add
-            .image(lx, ly, 'glow')
-            .setTint(ore)
-            .setBlendMode(Phaser.BlendModes.ADD)
-            .setDisplaySize(size * 3.2, size * 3.2)
-            .setDepth(Z.glow)
-        );
-        this.fadeIn(lump, 1, ms);
-        this.fadeIn(glint, 0.7, ms);
-      }
-      return;
-    }
-
-    // Vein and Mother Lode: a bright cracked vein, drawn lit (above the darkness) and additive.
-    const g = mark(
-      this.add.graphics().setDepth(Z.glow).setBlendMode(Phaser.BlendModes.ADD)
-    );
-    for (let v = 0; v < (look === 'Vein' ? 1 : 2); v++) {
-      const vy = y - v * 26;
-      const pts: [number, number][] = Array.from({ length: 10 }, (_, i) => [
-        cx - half + ((half * 2) / 9) * i,
-        vy + (i === 0 || i === 9 ? 0 : (rnd() - 0.5) * 22),
-      ]);
-      const cracks = [3, 6].map((i): [number, number, number, number] => {
-        const [bx, by] = pts[i]!;
-        return [
-          bx,
-          by,
-          bx + (rnd() - 0.5) * 40,
-          by + (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 14),
-        ];
+    const gen = this.gen;
+    const place = (path: string, cssW: number, spots: [number, number][]) =>
+      void this.art(path, { w: cssW * K }).then((a) => {
+        if (!a || gen !== this.gen) return;
+        for (const [x, yy] of spots) {
+          if (look !== 'Rubble' && look !== 'Nugget') {
+            const glint = this.add
+              .image(x, yy, 'glow')
+              .setTint(ore)
+              .setBlendMode(Phaser.BlendModes.ADD)
+              .setDisplaySize(this.css(cssW) * 1.25, this.css(cssW) * 0.7)
+              .setDepth(Z.find - 1);
+            this.marks.push(glint);
+            this.fadeIn(glint, 0.3, ms);
+          }
+          const find = this.sprite(a, x, yy, { w: this.css(cssW) }).setDepth(Z.find);
+          this.marks.push(find);
+          this.fadeIn(find, 1, ms);
+        }
       });
-      for (const [w, a] of [
-        [9, 0.25],
-        [3, 1],
-      ] as const) {
-        g.lineStyle(w, ore, a)
-          .beginPath()
-          .moveTo(...pts[0]!);
-        pts.slice(1).forEach(([px, py]) => g.lineTo(px, py));
-        g.strokePath();
-        for (const [x0, y0, x1, y1] of cracks)
-          g.beginPath().moveTo(x0, y0).lineTo(x1, y1).strokePath();
-      }
+    if (look === 'Vein') {
+      // Vein shows in both walls rather than in the shaft (frame 16).
+      const vy = this.wy(layer, this.at(AT.veinY));
+      const vx = this.at(AT.veinX);
+      place(`world/${st.art}-vein.svg`, this.at(AT.veinW), [
+        [this.css(vx), vy],
+        [this.css(this.vw - vx), vy],
+      ]);
+    } else {
+      const f = FIND[look];
+      place(`world/${st.art}-${f.file}.svg`, this.at(f.w), [[W / 2, this.wy(layer, this.at(f.y))]]);
     }
-    // The bright horizontal seam line across the whole screen (DESIGN §10).
-    const line = mark(
-      this.add
-        .rectangle(cx, y, vw + 400, 2, ore)
-        .setBlendMode(Phaser.BlendModes.ADD)
-        .setDepth(Z.glow)
-    );
-    this.fadeIn(g, 1, ms);
-    this.fadeIn(line, 0.9, ms);
-    this.tweens.add({ targets: line, alpha: 0.35, delay: ms, duration: 400 });
-
     if (look === 'Mother Lode') {
-      // The lode lights the walls: a wide ore-coloured glow that flares, then settles.
-      const lode = mark(
+      // The lode lights the walls: a vein in each, at different heights (frame 19).
+      place(`world/${st.art}-vein.svg`, this.at(AT.lodeVeinW), [
+        [this.css(this.at(AT.lodeVeinX)), this.wy(layer, this.at(AT.lodeVeinY))],
+        [this.css(this.vw - this.at(AT.lodeVeinRight)), this.wy(layer, this.at(AT.lodeVeinY2))],
+      ]);
+    }
+    if (look === 'Vein' || look === 'Mother Lode') {
+      // The ore-colour wash: 220ms up to 35%, then gone (README motion table).
+      const wash = this.keep(
         this.add
-          .image(cx, y, 'glow')
+          .image(W / 2, this.wy(layer, this.winH / 2), 'glow')
           .setTint(ore)
           .setBlendMode(Phaser.BlendModes.ADD)
-          .setDisplaySize(s + 520, S * 1.8)
+          .setDisplaySize(W * 2, this.css(this.winH) * 1.6)
           .setDepth(Z.glow)
       );
-      this.fadeIn(lode, 0.9, ms);
-      this.tweens.add({ targets: lode, alpha: 0.4, delay: ms, duration: 900 });
+      wash.setAlpha(0);
+      this.tweens.add({ targets: wash, alpha: 0.35, duration: 220, yoyo: true });
     }
   }
 
@@ -1138,51 +1203,46 @@ export class World extends Phaser.Scene {
     if (!this.ready) return;
     this.clearTemp();
     const reduce = reducedMotion();
-    const vw = this.scale.width / K;
-    const s = shaftWidth(this.layer, vw);
-    const cy = this.layer * S + S / 2;
+    const c = this.css(1);
+    const cy = this.wy(this.layer, this.at(AT.findY));
     // Which wall it hits varies with the word, so repeated misses don't all land in one place.
     const side = Math.abs(hash(word)) % 2 ? 1 : -1;
-    const wallX = vw / 2 + side * (s / 2 - 4);
+    const edge = this.css(this.at(AT.wall));
+    const wallX = side > 0 ? W - edge : edge;
+    this.hideTags();
     this.busyUntil = this.time.now + WRONG.hit + WRONG.bounce + 60;
     const text = this.keep(
       this.add
-        .text(vw / 2, cy + 40, word, {
-          resolution: K,
+        .text(W / 2, cy + 40 * c, word, {
+          resolution: K * this.u,
           fontFamily: DISPLAY,
           fontStyle: 'italic',
-          fontSize: '24px',
+          fontSize: `${24 * c}px`,
           color: BONE,
-          wordWrap: { width: s - 40 },
+          wordWrap: { width: W - edge * 2 - 40 * c },
         })
         .setOrigin(0.5)
-        .setShadow(0, 2, '#000000', 3, false, true)
+        .setShadow(0, 2 * c, '#000000', 3 * c, false, true)
         .setDepth(Z.tag)
     );
     if (reduce) {
       text.setPosition(wallX, cy);
       this.fadeIn(text, 1, WRONG.hit);
     } else {
-      this.tweens.add({
-        targets: text,
-        x: wallX,
-        y: cy,
-        duration: WRONG.hit,
-        ease: 'Cubic.easeIn',
-      });
+      this.tweens.add({ targets: text, x: wallX, y: cy, duration: WRONG.hit, ease: 'Cubic.easeIn' });
     }
     this.after(WRONG.hit, () => {
       // The crack fans out into the wall.
-      const crack = this.keep(this.add.graphics().setDepth(9));
+      const crack = this.keep(this.add.graphics().setDepth(Z.find + 1));
       let seed = Math.abs(hash(word)) || 1;
       const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const rays = Array.from({ length: 4 }, () => {
         const ang = (rnd() - 0.5) * 2.2 + (side > 0 ? 0 : Math.PI);
-        let [x, y] = [wallX + side * 6, cy + (rnd() - 0.5) * 16];
+        let [x, y] = [wallX + side * 6 * c, cy + (rnd() - 0.5) * 16 * c];
         const pts: [number, number][] = [[x, y]];
         for (let k = 0; k < 3; k++) {
-          x += Math.cos(ang + (rnd() - 0.5) * 0.9) * (12 + rnd() * 10);
-          y += Math.sin(ang + (rnd() - 0.5) * 0.9) * (12 + rnd() * 10);
+          x += Math.cos(ang + (rnd() - 0.5) * 0.9) * (12 + rnd() * 10) * c;
+          y += Math.sin(ang + (rnd() - 0.5) * 0.9) * (12 + rnd() * 10) * c;
           pts.push([x, y]);
         }
         return pts;
@@ -1191,14 +1251,16 @@ export class World extends Phaser.Scene {
         [3, 0x000000, 0.85],
         [1, 0xefe6d2, 0.45],
       ] as const) {
-        crack.lineStyle(w, colour, a);
+        crack.lineStyle(w * c, colour, a);
         for (const pts of rays) {
           crack.beginPath().moveTo(...pts[0]!);
           pts.slice(1).forEach(([px, py]) => crack.lineTo(px, py));
           crack.strokePath();
         }
       }
+      // The crack shows at impact and fades with the word (frames 25, 26).
       this.fadeIn(crack, 1, 60);
+      this.tweens.add({ targets: crack, alpha: 0, delay: 60, duration: WRONG.bounce - 60 });
       this.tweens.add({
         targets: text,
         alpha: 0,
@@ -1206,169 +1268,9 @@ export class World extends Phaser.Scene {
         ease: 'Quad.easeOut',
         ...(reduce
           ? {}
-          : { x: wallX - side * s * 0.2, y: cy + 46, rotation: -side * 0.5 }),
+          : { x: wallX - side * (W - edge * 2) * 0.2, y: cy + 46 * c, rotation: -side * 0.5 }),
       });
     });
-  }
-
-  // ---- fossils: other players' answers, as small objects in the walls ----
-
-  /** Redraws the fossils only when the width, the data, the open one or the pull-back changed. */
-  private drawFossils(open?: Fossil) {
-    const vw = this.scale.width / K;
-    const key = `${vw}|${this.whole}|${open ? this.fossils.flat().indexOf(open) : -1}`;
-    if (key === this.fossilKey) return;
-    this.fossilKey = key;
-    this.fossilObjs.forEach((o) => o.destroy());
-    this.fossilObjs = [];
-    this.fossils.forEach((layer, n) => {
-      const i = n + 1;
-      const s = shaftWidth(i, vw);
-      const wall = (vw - s) / 2;
-      // The rock plus the strip of shaft beside the core segment. On a phone the upper walls are
-      // only ~20px wide, so a fossil may sit half out of the wall, as if eroding from it.
-      const room = wall + MARGIN;
-      layer.slice(0, FOSSILS_SHOWN).forEach((f, j) => {
-        const unnamed = f.answer === 'something else';
-        const left = j % 2 === 0;
-        // Beside the shaft where the lamp reaches, not out at the screen edge in the dark.
-        const off = Math.max(room / 2, wall - 56);
-        const x = left ? off : vw - off;
-        const y = i * S + (j < 2 ? 0.3 : 0.72) * S;
-        // Size by popularity; "something else" is a bucket, always the smallest pebble.
-        const r = unnamed
-          ? 6
-          : clamp(
-              6 + Math.sqrt(f.percent) * 1.9,
-              6,
-              Math.min(18, room / 2 - 2)
-            );
-        const kind = unnamed ? 3 : Math.abs(hash(f.answer)) % 3;
-        const key = this.fossilTexture(kind);
-        const shown = f === open;
-        const obj = this.add
-          .image(x, y, key)
-          .setDisplaySize(r * 2, r * 2)
-          .setRotation(((hash(f.answer) % 60) * Math.PI) / 90)
-          .setAlpha(shown ? 1 : unnamed ? 0.4 : 0.6)
-          .setDepth(Z.fossilLit);
-        this.fossilObjs.push(obj);
-        // Pulled back at the end, the column is ~0.1 scale: a name or a tag there can't be read,
-        // so the fossils are only marks in the rock (the end screen and the hidden list have the data).
-        if (this.whole) return;
-        // A padded circle, 44px across at least, so a thumb can find a small fossil. Phaser tests it
-        // in the frame's own pixels, and the frame is 64·K px (canvas() draws at K).
-        const hit = (Math.max(r + 10, 22) * 64 * K) / (r * 2);
-        obj.setInteractive(
-          new Phaser.Geom.Circle(32 * K, 32 * K, hit),
-          Phaser.Geom.Circle.Contains
-        );
-        obj.on('pointerdown', () => this.drawFossils(shown ? undefined : f));
-
-        const labelW = Math.min(wall - 10, 110);
-        if (labelW >= 80 && !shown) {
-          // Room in the rock: the name sits under the object, faint.
-          this.fossilObjs.push(
-            this.add
-              .text(x, y + r + 3, f.answer, {
-                resolution: K,
-                fontFamily: DISPLAY,
-                fontStyle: unnamed ? 'normal' : 'italic',
-                fontSize: '13px',
-                color: STRATA[i]!.letter,
-                align: 'center',
-                wordWrap: { width: labelW },
-              })
-              .setOrigin(0.5, 0)
-              .setAlpha(unnamed ? 0.35 : 0.5)
-              .setDepth(Z.fossilLit)
-          );
-        }
-        if (shown) this.fossilObjs.push(...this.tag(f, x, y - r - 6, vw));
-      });
-    });
-  }
-
-  /** The tapped fossil's name and percent, on a small plate above everything, so it is always readable. */
-  private tag(f: Fossil, x: number, y: number, vw: number) {
-    const label = this.add
-      .text(0, 0, `${f.answer}  ${f.percent}%`, {
-        resolution: K,
-        fontFamily: DISPLAY,
-        fontStyle: 'italic',
-        fontSize: '17px',
-        color: BONE,
-        align: 'center',
-        wordWrap: { width: vw - 28 },
-      })
-      .setOrigin(0.5, 1)
-      .setDepth(Z.tag + 1);
-    const w = label.width + 16;
-    const cx = clamp(x, w / 2 + 6, vw - w / 2 - 6);
-    label.setPosition(cx, y - 2);
-    const plate = this.add
-      .rectangle(cx, y + 2, w, label.height + 8, 0x070605, 0.92)
-      .setOrigin(0.5, 1)
-      .setStrokeStyle(1, 0xefe6d2, 0.5)
-      .setDepth(Z.tag);
-    return [plate, label];
-  }
-
-  /** Four fossil shapes, drawn once on first use: ammonite, trilobite, frond, and a plain pebble. */
-  private fossilTexture(kind: number) {
-    const key = `fossil-${kind}`;
-    if (this.textures.exists(key)) return key;
-    this.canvas(key, 64, 64, (ctx) => {
-      const draw = (colour: string, grow: number) => {
-        ctx.strokeStyle = colour;
-        ctx.fillStyle = colour;
-        ctx.lineWidth = 5 + grow;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        if (kind === 0) {
-          for (let a = 0; a <= Math.PI * 5; a += 0.1)
-            ctx.lineTo(
-              32 + Math.cos(a) * (2 + a * 1.75),
-              32 + Math.sin(a) * (2 + a * 1.75)
-            );
-          ctx.stroke();
-        } else if (kind === 1) {
-          ctx.ellipse(32, 34, 13 + grow, 25 + grow, 0, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (kind === 2) {
-          ctx.moveTo(32, 60);
-          ctx.lineTo(32, 6);
-          for (let y = 14; y < 56; y += 9) {
-            ctx.moveTo(32, y + 6);
-            ctx.lineTo(14, y - 4);
-            ctx.moveTo(32, y + 6);
-            ctx.lineTo(50, y - 4);
-          }
-          ctx.stroke();
-        } else {
-          ctx.moveTo(14, 36);
-          ctx.bezierCurveTo(10, 14, 40, 8, 52, 24);
-          ctx.bezierCurveTo(60, 42, 34, 58, 18, 50);
-          ctx.closePath();
-          ctx.fill();
-        }
-      };
-      // Dark rim first, so the bone shape stays readable on every stratum.
-      draw('rgba(0,0,0,0.55)', 3);
-      draw(BONE, 0);
-      if (kind === 1) {
-        ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-        ctx.lineWidth = 2;
-        for (let y = 20; y < 58; y += 7) {
-          ctx.beginPath();
-          ctx.moveTo(22, y);
-          ctx.lineTo(42, y);
-          ctx.stroke();
-        }
-      }
-    });
-    return key;
   }
 }
 
