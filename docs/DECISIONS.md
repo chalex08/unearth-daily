@@ -306,3 +306,16 @@ Branch `feat/redesign-world`. The Phaser world (`src/client/world.ts`) is rebuil
 - **Depth ruler:** a DOM rail (`#ruler`) on the world's right edge, YOU moved by a CSS variable, hidden during the opening and while the camera drops.
 - **Surface:** sky, horizon, rock, roots, headframe and shaft lip placed from their viewBoxes over a sky fill.
 - **Animations:** strike, wrong-answer crack, descent and pull-back keep their timings; the next prompt restyles them.
+
+## Redesign: desktop (7 Dec 2026)
+
+Branch `feat/redesign-desktop`. The 56rem-and-up layout is matched to the 30 desktop frames (1280×800): the world fills the left; the 26rem column holds the phone's 390px HUD over a 2px ore rule, the chain, a 136px slot for the layer text or share line, the helper and the feedback line, then the phone's 358px form and "Other diggers' answers". Same DOM, logic, world and sprites as phone. No Devvit API, `devvit.json` key or package changed.
+
+- **Chain always open:** `#chain-box` stays visible on wide screens, even empty and during a reveal (it still shows the links before the one being revealed, as frames 11–19 do). Rows are two lines (clue, bold "answer  +pts") on hairlines, 58px each, scrolling past 360px (less on windows under 800px tall, so the form stays on screen). Crossing the breakpoint repaints the chain for the other layout.
+- **World plates:** the clue and engraved plates are 350px wide at 50% − 10px; the lockup is 310px wide, 318px above the middle.
+- **Hints:** under the form once landed (frame 01); in the slot above it during the opening (frames 22, 23).
+- **Layer 1:** the layer line's slot stays empty (frames 01, 24); the HUD and plate carry it.
+- **Kept against the frames:** the wrong-answer line keeps its survey-red rule (SPEC delta 4); the desktop frames omit it. "Estimated · total" keeps the SPEC copy, not the frames' "Estimated of players".
+- **Short screens:** the phone keyboard and minimum layouts (`max-height` 635px / 400px) now apply only under 56rem, so a short desktop window keeps the column.
+- **Fix (both layouts):** a cave-in no longer shows the last wrong answer's line 120ms after clearing it (frame 30).
+- **Capture:** desktop 23 is shot 150ms after 22 (its frame still shows the Surface). The depth ruler's two colours moved into tokens.

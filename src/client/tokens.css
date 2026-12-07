@@ -44,6 +44,8 @@
   --color-plate-2: #211d18;
   --color-plate-rule: #645840;
   --color-pip-rule: #766b58;
+  --color-ruler: #130e0a; /* the depth ruler rail, sampled from the frames */
+  --color-ruler-tick: #716855;
   --color-quiet-rule: #a99d85;
   --color-disabled: #766f64;
   --color-disabled-field: #16120e;
