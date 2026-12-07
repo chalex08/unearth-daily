@@ -7,6 +7,7 @@ import type {
   AnswerResult,
   ChainLink,
   ErrorResponse,
+  NextResponse,
   ResultResponse,
   RunResponse,
   StatsResponse,
@@ -14,6 +15,7 @@ import type {
 import { BAND_RARITY, type RarityBand } from '../shared/game';
 import { LAYER_COUNT } from '../shared/puzzle';
 import {
+  ANSWER_MS,
   COLD_START_THRESHOLD,
   mineral,
   MINERALS,
@@ -50,6 +52,8 @@ const ui = {
   plate: $('plate'),
   stratum: $('stratum'),
   clue: $('clue'),
+  fuse: $('fuse'),
+  keep: el('keep', HTMLButtonElement),
   chainBox: $('chain-box'),
   chainToggle: el('chain-toggle', HTMLButtonElement),
   chainSummary: $('chain-summary'),
@@ -190,7 +194,8 @@ async function api<T>(
 let run: {
   puzzleNumber: number;
   layer: number;
-  clue: string;
+  /** Null while the next clue waits for Keep digging (SPEC §2). */
+  clue: string | null;
   chain: ChainLink[];
 } | null = null;
 let busy = false;
@@ -273,17 +278,21 @@ ui.hintsOk.addEventListener('click', () => {
   ui.hints.hidden = true;
   showLayer();
   ui.input.focus();
+  // The first clue's clock starts once the hints are away (SPEC §6.3).
+  if (run?.clue && !clockOn && !busy) void release();
   // Remembered on the server; if this fails the hints simply show once more next time.
   void api('POST', 'onboarded').catch(() => undefined);
 });
 
 async function start() {
+  stopFuse();
+  hideKeep();
   showStatus('Loading…');
   try {
     const r = await api<RunResponse>('POST', 'start');
     brokenAt = Array<number>(PICKAXES - r.lives).fill(0);
     hud(r.lives, r.score, r.chain.length, r.layer);
-    if (r.status !== 'playing' || r.clue === null) return await end();
+    if (r.status !== 'playing') return await end();
     run = {
       puzzleNumber: r.puzzleNumber,
       layer: r.layer,
@@ -294,8 +303,29 @@ async function start() {
     // A run with nothing cleared and nothing broken opens on the Surface (World.startIntro).
     // First-run hints (SPEC §6.2), lettered under the clue until dismissed; they replace the helper.
     ui.hints.hidden = !r.onboarding;
-    showLayer(r.chain.length === 0 && r.lives === PICKAXES);
+    const opening = r.chain.length === 0 && r.lives === PICKAXES;
+    showLayer(opening);
     if (r.chain.length) void loadFossils();
+    if (r.timedOut) {
+      ui.result.className = 'wrong';
+      ui.result.textContent = `Out of time while you were away. ${r.lives} pickaxe${r.lives === 1 ? '' : 's'} left.`;
+      announce(ui.result.textContent);
+    }
+    if (r.clue === null) {
+      // Cleared a layer and left before pressing Keep digging: the next clue is still withheld.
+      void keepDigging('Keep digging', false);
+    } else if (!(r.waiting && r.onboarding)) {
+      // The clock runs from the moment the clue can be read: after the opening drop, if there is one.
+      // (On a first run it waits for the hints to be dismissed instead.)
+      const clock = () => (r.waiting ? void release() : armFuse(r.msLeft ?? 0));
+      if (opening) {
+        const shown = world.onOpened;
+        world.onOpened = () => {
+          shown();
+          clock();
+        };
+      } else clock();
+    }
   } catch (e) {
     showStatus(
       e instanceof ApiError ? e.message : 'Couldn’t reach the server.',
@@ -431,6 +461,190 @@ ui.chainBox.addEventListener('keydown', (e) => {
   ui.chainToggle.focus();
 });
 
+// ---- the clue clock (SPEC §2, §6.3) ----
+// The server owns the clock. This is only its picture: a fuse that burns down over the time the server
+// says is left, and a call to /api/timeout when it reaches zero.
+
+/** The fuse turns survey red for this long before the end. */
+const FUSE_LOW_MS = 10_000;
+const fuseBar = ui.fuse.querySelector('i')!;
+/** The clue shown while the next one waits for Keep digging. */
+const WAITING = 'Your next clue is ready when you are.';
+
+let clockOn = false;
+/** performance.now() at which the fuse reaches zero. */
+let fuseEnd = 0;
+let fuseAnim: Animation | null = null;
+let fuseTimers: ReturnType<typeof setTimeout>[] = [];
+let fuseStep: ReturnType<typeof setInterval> | undefined;
+/** Milliseconds left when an answer went to the server for checking; null when not paused. */
+let paused: number | null = null;
+
+function clearFuse() {
+  fuseAnim?.cancel();
+  fuseAnim = null;
+  fuseTimers.forEach(clearTimeout);
+  fuseTimers = [];
+  clearInterval(fuseStep);
+}
+
+function stopFuse() {
+  clearFuse();
+  clockOn = false;
+  paused = null;
+  ui.fuse.hidden = true;
+  ui.fuse.classList.remove('low');
+}
+
+/** Burns the fuse down over `ms`, red for the last ten seconds, and asks the server for the pickaxe at zero. */
+function armFuse(ms: number) {
+  clearFuse();
+  clockOn = true;
+  paused = null;
+  ui.fuse.hidden = false;
+  fuseEnd = performance.now() + ms;
+  ui.fuse.classList.toggle('low', ms <= FUSE_LOW_MS);
+  if (reducedMotion()) {
+    // Reduced motion: no sliding; the line steps down once a second.
+    const paint = () =>
+      (fuseBar.style.transform = `scaleX(${Math.max(0, (fuseEnd - performance.now()) / ANSWER_MS)})`);
+    paint();
+    fuseStep = setInterval(paint, 1000);
+  } else {
+    fuseAnim = fuseBar.animate(
+      [{ transform: `scaleX(${Math.min(1, ms / ANSWER_MS)})` }, { transform: 'scaleX(0)' }],
+      { duration: ms, easing: 'linear', fill: 'forwards' }
+    );
+  }
+  if (ms > FUSE_LOW_MS)
+    fuseTimers.push(
+      setTimeout(() => {
+        ui.fuse.classList.add('low');
+        announce('Ten seconds left.');
+      }, ms - FUSE_LOW_MS)
+    );
+  fuseTimers.push(setTimeout(() => void expire(), ms));
+}
+
+/** An answer is out for checking: the fuse holds still. The server's clock does not, so the fuse
+ *  catches up with it when the answer comes back (resumeFuse). */
+function pauseFuse() {
+  if (!clockOn) return;
+  paused = Math.max(0, fuseEnd - performance.now());
+  fuseAnim?.pause();
+  fuseTimers.forEach(clearTimeout);
+  fuseTimers = [];
+  clearInterval(fuseStep);
+}
+
+/** Carries on after a check, never showing more time than the server says is left. */
+function resumeFuse(serverMs: number | null) {
+  if (paused === null) return;
+  const ms = serverMs === null ? paused : Math.min(paused, serverMs);
+  armFuse(ms);
+}
+
+/** The fuse reached zero: the server decides whether a pickaxe breaks. */
+async function expire() {
+  if (!run || busy || !clockOn) return;
+  busy = true;
+  try {
+    const r = await api<AnswerResult>('POST', 'timeout');
+    // Early (our clock runs slightly ahead of the server's): it says how long is really left.
+    if (r.outcome === 'timeout') await outOfTime(r);
+    else armFuse(r.msLeft ?? 1000);
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 409) return void (await start());
+    armFuse(2000);
+  } finally {
+    busy = false;
+    if (!ui.play.hidden && !ui.input.disabled) ui.input.focus();
+  }
+}
+
+/** A pickaxe broke for time (SPEC §6.5): it snaps, nothing flies, and the same clue starts again. */
+async function outOfTime(r: AnswerResult) {
+  if (!run) return;
+  ui.form.removeAttribute('aria-busy');
+  hud(r.lives, r.total, run.chain.length, run.layer);
+  play('clink');
+  buzz([12, 40, 12]);
+  if (r.ended) {
+    stopFuse();
+    ui.input.disabled = true;
+    ui.dig.disabled = true;
+    await cavedIn();
+    return await end();
+  }
+  ui.result.className = 'wrong';
+  ui.result.textContent = resultLine(r);
+  announce(ui.result.textContent);
+  armFuse(r.msLeft ?? ANSWER_MS);
+}
+
+/** Starts the clue's clock without a descent: the first clue, once the opening has landed and the hints are away. */
+async function release() {
+  try {
+    const next = await api<NextResponse>('POST', 'next');
+    if (!run) return;
+    run.clue = next.clue;
+    armFuse(next.msLeft);
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 409) return void (await start());
+    ui.result.className = 'shimmer';
+    ui.result.textContent = 'Couldn’t start the clock, try again';
+  }
+}
+
+// ---- Keep digging (SPEC §6.4): the form's place until the player moves on ----
+
+function hideKeep() {
+  ui.keep.hidden = true;
+  ui.keep.removeAttribute('aria-busy');
+  ui.panel.classList.remove('keeping');
+}
+
+/** Shows the button and resolves when it is pressed. */
+function pressKeep(label: string) {
+  ui.keep.textContent = label;
+  ui.keep.disabled = false;
+  ui.keep.hidden = false;
+  ui.panel.classList.add('keeping');
+  ui.keep.focus();
+  return new Promise<void>((pressed) => {
+    ui.keep.onclick = () => pressed();
+  });
+}
+
+/**
+ * Waits for Keep digging, then fetches the next clue (which starts its clock) and takes the camera
+ * there. `descending` is false after a reload, when the camera is already on the layer.
+ */
+async function keepDigging(label: string, descending: boolean) {
+  for (;;) {
+    await pressKeep(label);
+    ui.keep.disabled = true;
+    ui.keep.setAttribute('aria-busy', 'true');
+    try {
+      const next = await api<NextResponse>('POST', 'next');
+      if (!run) return;
+      run.clue = next.clue;
+      hideKeep();
+      if (descending) {
+        play('descend');
+        await descend(run.layer);
+        showLayer(false, true);
+      } else showLayer();
+      armFuse(next.msLeft);
+      return;
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 409) return void (await start());
+      ui.result.className = 'shimmer';
+      ui.result.textContent = 'Couldn’t reach the server, try again';
+    }
+  }
+}
+
 /** Shows the layer in `run`. `moved`: descend() has already taken the camera there. */
 function showLayer(opening = false, moved = false) {
   if (!run) return;
@@ -441,7 +655,7 @@ function showLayer(opening = false, moved = false) {
   ui.level.setAttribute('aria-label', `Layer ${run.layer} of ${LAYER_COUNT}`);
   ui.plate.className = 'clue-plate';
   ui.stratum.textContent = `${run.layer} ${name}`;
-  ui.clue.textContent = run.clue;
+  ui.clue.textContent = run.clue ?? WAITING;
   paintChain();
   openChain(false);
   ui.strip.hidden = true;
@@ -450,8 +664,8 @@ function showLayer(opening = false, moved = false) {
   // First-run hints (SPEC §6.2) take the layer and helper lines' place until dismissed.
   ui.layer.hidden = !ui.hints.hidden;
   ui.helper.hidden = run.chain.length === 0 || !ui.hints.hidden;
-  ui.input.disabled = false;
-  ui.dig.disabled = false;
+  ui.input.disabled = run.clue === null;
+  ui.dig.disabled = run.clue === null;
   ui.reveal.hidden = true;
   setHum(run.layer === LAYER_COUNT);
   // The opening descent comes down from the Surface; the plate waits in the shaft until it lands.
@@ -468,7 +682,7 @@ function showLayer(opening = false, moved = false) {
   if (moved && reducedMotion())
     ui.plate.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DESCENT / 2 });
   if (!moved) world.dig(run.layer, true, opening);
-  announce(`${ui.layer.textContent}. ${run.clue}`);
+  announce(`${ui.layer.textContent}. ${run.clue ?? WAITING}`);
 }
 
 /** Says something once to screen readers, through the one always-rendered live region. */
@@ -498,23 +712,7 @@ const CAVED_MS = 1500;
 const bandKey = (band: RarityBand | null) =>
   band ? band.toLowerCase().replace(' ', '-') : 'core';
 
-// A reveal holds until it times out or the player taps it (or presses Enter in the input).
-let skipReveal: (() => void) | null = null;
-const hold = (ms: number) =>
-  new Promise<void>((resolve) => {
-    const done = () => {
-      clearTimeout(timer);
-      skipReveal = null;
-      resolve();
-    };
-    const timer = setTimeout(done, ms);
-    skipReveal = done;
-  });
-ui.reveal.addEventListener('click', () => skipReveal?.());
-// A tap on the lockup skips it without taking focus (and the keyboard) from the input.
-ui.reveal.addEventListener('pointerdown', (e) => e.preventDefault());
-
-/** Timers of the reveal in progress: a skip (Dig) runs what is left at once. */
+/** Timers of the reveal in progress. */
 let revealTimers: ReturnType<typeof setTimeout>[] = [];
 const later = (ms: number, fn: () => void) => revealTimers.push(setTimeout(fn, ms));
 
@@ -658,7 +856,8 @@ async function reveal(r: AnswerResult, layer: number) {
     );
   });
   if (look === 'Mother Lode') later(STRIKE.ore, () => play('chime'));
-  later(STRIKE.ore + STRIKE.oreMs[look], () => {
+  // The reveal stays up until the player presses Keep digging (SPEC §6.4): this resolves when the lockup lands.
+  const landed = new Promise<void>((resolve) => later(STRIKE.ore + STRIKE.oreMs[look], () => {
     ui.reveal.hidden = false;
     ui.reveal.animate(
       reduce
@@ -673,12 +872,10 @@ async function reveal(r: AnswerResult, layer: number) {
         { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
       );
     if (look === 'Vein' || look === 'Mother Lode') wash(layer);
-  });
-  await hold(STRIKE.hold[look]);
-  // Dig skipped it before the lockup landed: show it as it ends.
-  revealTimers.forEach(clearTimeout);
+    resolve();
+  }));
+  await landed;
   revealTimers = [];
-  ui.reveal.hidden = false;
 }
 
 /** Motion row 08: the camera descends a layer while the lockup fades and the engraved plate rides up
@@ -705,23 +902,31 @@ ui.dig.addEventListener('pointerdown', (e) => {
 
 ui.form.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (skipReveal) return skipReveal();
   void submit();
 });
 
 async function submit() {
-  if (!run || busy) return;
+  if (!run || busy || run.clue === null) return;
   busy = true;
   ui.form.setAttribute('aria-busy', 'true');
   ui.result.className = '';
   ui.result.textContent = 'Checking…';
   try {
+    // The clock has to be running: on a first run it starts with the first answer if the hints are still up.
+    if (!clockOn) await release();
+    if (!clockOn) return;
+    // The fuse holds while the server checks; it catches up with the server's clock afterwards.
+    pauseFuse();
     const r = await api<AnswerResult>('POST', 'answer', {
       answer: ui.input.value,
       layer: run.layer,
     });
-    // The server has answered: Dig is live again (during a reveal it skips ahead).
+    // The server has answered: the form is live again.
     ui.form.removeAttribute('aria-busy');
+    // Too late to be judged (SPEC §2): a pickaxe broke for time, and the word stays in the box.
+    if (r.outcome === 'timeout') return await outOfTime(r);
+    if (r.valid) stopFuse();
+    else resumeFuse(r.msLeft);
     ui.result.className =
       r.outcome === 'invalid'
         ? 'wrong'
@@ -763,7 +968,7 @@ async function submit() {
     if (lag) setTimeout(() => hud(...shown), lag);
     else hud(...shown);
     if (r.ended) {
-      // The run is over: no more answers, but a tap on the reveal still skips it.
+      // The run is over: no more answers.
       ui.input.disabled = true;
       ui.dig.disabled = true;
     }
@@ -774,16 +979,18 @@ async function submit() {
     }
     // The last pickaxe broke: the plate says so in the shaft (frame 30) before the end screen.
     if (r.ended && !struck) await cavedIn();
-    if (r.ended) return await end();
-    // Only a strike moves on. Every answer carries nextClue, and re-showing the same layer would
-    // clear the wrong word off the rock as it flies.
-    if (struck && r.nextClue) {
-      run.clue = r.nextClue;
-      play('descend');
-      await descend(run.layer);
-      showLayer(false, true);
+    if (r.ended) {
+      // Layer 10 cleared: the rarity stays up until the player asks for the result.
+      if (struck) {
+        await pressKeep('See your dig');
+        hideKeep();
+      }
+      return await end();
     }
+    // Only a strike moves on, and only when the player says so: the next clue and its clock come with it.
+    if (struck) await keepDigging('Keep digging', true);
   } catch (e) {
+    resumeFuse(null);
     // 409: another tab or a stale layer; reload the real state.
     if (e instanceof ApiError && e.status === 409) return void (await start());
     ui.result.className = 'shimmer';
@@ -791,7 +998,7 @@ async function submit() {
   } finally {
     busy = false;
     ui.form.removeAttribute('aria-busy');
-    if (!ui.play.hidden) ui.input.focus();
+    if (!ui.play.hidden && ui.keep.hidden) ui.input.focus();
   }
 }
 
@@ -825,10 +1032,14 @@ function resultLine(r: AnswerResult): string {
       return IGNORED[r.reason ?? ''] ?? 'Try another answer.';
     case 'unchecked':
       return r.reason ?? 'Couldn’t check that, try again';
+    case 'timeout':
+      return `Out of time. ${r.lives} pickaxe${r.lives === 1 ? '' : 's'} left.`;
   }
 }
 
 async function end() {
+  stopFuse();
+  hideKeep();
   // Motion row 10: dark falls over 600ms, then the end screen comes up over the world as it lifts
   // (900ms, game.css). Started first: an opacity animation runs off the main thread, so it stays
   // smooth while the end screen is laid out below. Reduced motion: only the panel fades in.
@@ -934,6 +1145,12 @@ async function end() {
       for (const m of l.missed) {
         const miss = document.createElement('p');
         miss.className = 'miss';
+        if (!m.answer) {
+          // No word to strike through: the clock ran out (SPEC §6.6).
+          miss.textContent = 'Broke a pickaxe: ran out of time';
+          li.append(miss);
+          continue;
+        }
         const word = document.createElement('s');
         word.textContent = m.answer;
         miss.append('Broke a pickaxe: ', word);

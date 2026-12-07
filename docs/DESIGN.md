@@ -64,7 +64,7 @@ Built to the approved phone frames (docs/redesign/figma, frames 01 to 19, 23 to 
 - **The chain** collapses to one summary row ("N / 10 · newest answer +points Band ⌄") over one ore dash per cleared layer. With one link the row shows that link's clue and answer in full instead. The row is a button (`#chain-toggle`, `aria-expanded`); open, the whole chain shows as a drawer over the foot of the world, one line per link, when every link fits with the world still at half the height (frame 06), or otherwise as link cards scrolling in the panel (frame 32). The world never shrinks for it. A tap on the drawer, the toggle again or Escape closes it.
 - **Keyboard open** (frame 24, under 636px tall): only the layer line and the form stay under the world; the chain, helper and hints wait for the keyboard to close.
 - **Minimum, 320×300** (frames 37 and 38): a 64px HUD, the plate filling the world, the form under it; the feedback line sits over the foot of the world.
-- The input keeps focus the whole run, and is disabled (with Dig) once the final answer or the last pickaxe ends it.
+- The input keeps focus while a clue is open, and is disabled (with Dig) once the final answer or the last pickaxe ends the run. During a reveal it gives way to Keep digging (§14).
 
 ## 5. Strike reveal and pacing
 
@@ -76,7 +76,7 @@ The reveal is a lockup in the world above the plate (in place, never a modal), i
 - **The Uranium finish** (layer 10, banded like any layer) always gets the full Mother Lode treatment whatever its band: the tint, a 2.5s hold, the chime, and "You hit the core." leading the flavour line. The heading is its band, in that band's colour.
 - **Band colour** _(five bands)_: the band name is set in its band ink, a ladder anyone can read: Rubble grey, Nugget orange, Pocket blue, Vein purple, Mother Lode gold (tokens `--band-*`), with no glow (the frames drop it). Band colours never paint the rock; ore colours stay per stratum. Under the band name sit the rarity in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the points scored for that layer. Layer 10 uses its own band's colour like any layer.
 - **Flavour lines**, as the frames set them: Nugget "A solid chunk most diggers walked past.", Vein and Mother Lode "Almost nobody dug here.", none for Rubble and Pocket. The percent moves to the strip (not during cold start, where a small-sample percent would contradict the estimated band).
-- **Pacing** _(adjustment 3)_: there's no Dig tap between layers. Rubble strikes move on after about 1s. Rarer bands linger a little longer (§13: Nugget 1.4s, Pocket 1.7s, Vein 2.1s, Mother Lode and the Uranium finish 2.6s), or until the player taps the reveal or presses Enter. The camera descends and the next clue appears once the reveal ends. The keyboard stays up throughout, so the player can type the next answer during a reveal, and Dig stays live (it skips the reveal).
+- **Pacing** _(adjustment 3, replaced)_: a reveal no longer moves on by itself. It stays until the player presses **Keep digging** (§14), so the player reads the rarity at their own pace. The old per-band hold times (Rubble 1s up to Mother Lode 2.6s) are no longer used.
 
 ### Mineral icons
 
@@ -180,7 +180,7 @@ Built to the motion storyboards ([`docs/redesign/figma/frames/motion/`](redesign
 | 110 to 290   | The answer is cut into the plate letter by letter. |
 | 200          | The band's find (the exported `<stratum>-gravel/-nugget/-geode/-vein/-lode` sprite) breaks out of the rock: it pushes up to full size over the ore time. Mother Lode chime. |
 | 200 + ore    | The lockup lands (fade and an 8px rise); the Mother Lode name lands from 2×. Vein and Mother Lode: the ore-colour wash, 220ms up to 35%. |
-| **hold**     | The descent (below). Dig, Enter or a tap on the lockup skips to here. |
+| **hold**     | Keep digging appears with the lockup and nothing moves on until it is pressed (§14); then the descent (below). |
 
 | Band        | Find                  | Ore | Hold | Shake |
 | ----------- | --------------------- | --- | ---- | ----- |
@@ -224,4 +224,29 @@ Five files in `public/sounds/`, original and synthesised by `tools/make-sounds.t
 
 ### Reduced motion
 
-The same timings, faded in place: no shake, swing, chips, spark, flare, slide, scale or tumble. The answer still engraves (a fade per letter); the find, lockup, word and crack fade in place; the plate fades out and the next one in where they stand; the camera cuts (opening, descent, pull-back); the Uranium glow is fixed at 70%; the wash is a soft 14%; caved in keeps its light; the end panel and its rows fade in. Sound still plays (it is not motion). Haptics are skipped. The input keeps focus through every reveal.
+The same timings, faded in place: no shake, swing, chips, spark, flare, slide, scale or tumble. The answer still engraves (a fade per letter); the find, lockup, word and crack fade in place; the plate fades out and the next one in where they stand; the camera cuts (opening, descent, pull-back); the Uranium glow is fixed at 70%; the wash is a soft 14%; caved in keeps its light; the end panel and its rows fade in. Sound still plays (it is not motion). Haptics are skipped. Keep digging takes focus when it appears, and the fuse (§14) steps down once a second instead of sliding.
+
+## 14. The clue clock and Keep digging
+
+Not in the Figma frames (they show the form during a reveal and no clock), so designed here to the same system. Rules: [SPEC §2, §6.3–6.5](SPEC.md).
+
+### Keep digging
+
+- A strike no longer moves on by itself. When the lockup lands, one survey-red button, **Keep digging**, takes the form's place under the world (the input and Dig are hidden, not disabled, so there is one primary action on screen). It takes focus, so Enter works. On layer 10 it reads **See your dig** and opens the end screen.
+- Pressing it asks the server for the next clue, which starts that clue's clock; while it waits the button is busy. Then the camera descends as before. If the request fails the button comes back with "Couldn't reach the server, try again".
+- Reloading between a strike and the press shows the next layer's plate with "Your next clue is ready when you are." and the same button; the clue itself is not in the page until the press.
+
+### The fuse
+
+- A 4px line along the foot of the clue plate (16px in from each side, 9px up), just a fill in the stratum's ore, with no rail behind it. It burns down from the right: the fill's `scaleX` runs from what is left to 0, linear, over the time the server says is left. No numbers.
+- For the last 10 seconds the fill is survey red (3.16:1 on chrome, above the 3:1 bar for non-text; any visible rail would have pulled it under, so there is none). Screen readers hear "Ten seconds left." once; the pickaxe loss is announced by the result line.
+- It holds still while an answer is out for checking (the AI can take a few seconds), then catches up with the server's clock, never showing more time than the server has. A wrong answer does not refill it.
+- It is not shown on the engraved answer plate, on "Caved in", while waiting for Keep digging, or on the first clue until the opening has landed and, on a first run, the hints are dismissed (or the first answer is sent).
+- Reduced motion: no sliding. The fill steps down once a second.
+- Only `transform` animates.
+
+### Out of time
+
+The HUD pickaxe snaps as for a wrong answer, with the clink and haptic; no word flies and the world does not crack. The line under the world reads "Out of time. N pickaxes left." in bone with the red rule, and the fuse refills for the same clue. After a long absence the same line reads "Out of time while you were away." The last pickaxe caves in as usual. In the end chain a lost pickaxe with no word reads "Broke a pickaxe: ran out of time".
+
+Code: `armFuse`, `pauseFuse`, `resumeFuse`, `expire`, `outOfTime`, `release` and `keepDigging` in [`game.ts`](../src/client/game.ts); `#fuse` and `#keep` in [`game.css`](../src/client/game.css). The clock itself is the server's: `deadline` in the run state, `/api/next` and `/api/timeout` (SPEC §8.1).

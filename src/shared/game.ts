@@ -100,6 +100,11 @@ export function layerPoints(layer: number, band: RarityBand | null): number {
 export const PICKAXES = 3;
 export const PICKAXE_BONUS = 50;
 export const MAX_ANSWER_LENGTH = 40;
+/** SPEC §2: how long a clue stays open, and the slack the server allows past it for the network and the descent. */
+export const ANSWER_MS = 30_000;
+export const CLOCK_GRACE_MS = 4_000;
+/** The reason on a pickaxe lost to the clock (SPEC §6.5). */
+export const TIMEOUT_REASON = 'Out of time';
 
 export type MoveResult =
   | { kind: 'ignored'; reason: 'empty' | 'too-long' | 'reused' }
@@ -124,8 +129,12 @@ export type RunState = {
   cleared: ClearedLayer[];
   /** Normalised inputs and canonicals already tried this run (valid or not). */
   used: string[];
-  /** Answers that broke a pickaxe, for the end-screen chain (SPEC §6.6). Absent on older runs. */
+  /** Answers that broke a pickaxe, for the end-screen chain (SPEC §6.6). Absent on older runs. An
+   *  empty `answer` is a pickaxe lost to the clock. */
   misses?: { layer: number; answer: string; reason: string }[];
+  /** Epoch ms the current clue must be answered by (SPEC §2). Absent while the run waits for the
+   *  player to press Keep digging, which is also how a run saved before the clock existed resumes. */
+  deadline?: number | undefined;
 };
 
 export type RunStatus = 'playing' | 'cleared' | 'caved-in';
@@ -138,6 +147,42 @@ export const startRun = (puzzleNumber: number): RunState => ({
 });
 
 export const currentLayer = (run: RunState): number => run.cleared.length + 1;
+
+/** Milliseconds left on the running clock (negative once past it); null while waiting or over. */
+export const msLeft = (run: RunState, now: number): number | null =>
+  run.pickaxes > 0 && run.cleared.length < LAYER_COUNT && run.deadline !== undefined
+    ? run.deadline - now
+    : null;
+
+/** Keep digging (SPEC §6.4): releases the clue and starts its clock. No change while one runs or once over. */
+export function releaseClue(run: RunState, now: number): RunState {
+  const playing = run.pickaxes > 0 && run.cleared.length < LAYER_COUNT;
+  return playing && run.deadline === undefined
+    ? { ...run, deadline: now + ANSWER_MS }
+    : run;
+}
+
+/** True once the clock is past the deadline and the slack: an answer sent now is too late (SPEC §2). */
+export const isLate = (run: RunState, now: number): boolean => {
+  const left = msLeft(run, now);
+  return left !== null && left < -CLOCK_GRACE_MS;
+};
+
+/** SPEC §2: a pickaxe breaks for time. The same clue then gets a fresh clock, unless that was the last pickaxe. */
+export function applyTimeout(run: RunState, now: number): RunState {
+  if (run.pickaxes <= 0 || run.cleared.length >= LAYER_COUNT)
+    throw new Error('run is over');
+  const pickaxes = run.pickaxes - 1;
+  return {
+    ...run,
+    pickaxes,
+    misses: [
+      ...(run.misses ?? []),
+      { layer: currentLayer(run), answer: '', reason: TIMEOUT_REASON },
+    ],
+    deadline: pickaxes > 0 ? now + ANSWER_MS : undefined,
+  };
+}
 
 export function runStatus(run: RunState): RunStatus {
   if (run.cleared.length === LAYER_COUNT) return 'cleared';
@@ -218,7 +263,11 @@ export function applyAnswer(
     estimated: band ? verdict.estimated : false,
     points: layerPoints(layer, band),
   };
-  return { run: { ...run, cleared: [...run.cleared, result], used }, result };
+  // The next clue waits for Keep digging, so the clock stops here.
+  return {
+    run: { ...run, cleared: [...run.cleared, result], used, deadline: undefined },
+    result,
+  };
 }
 
 const isRare = (c: ClearedLayer) =>

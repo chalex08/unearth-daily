@@ -69,6 +69,8 @@
           <section id="plate" class="clue-plate" aria-labelledby="stratum">
             <h2 id="stratum"></h2>
             <p id="clue"></p>
+            <!-- The fuse: the time left on this clue as a line that burns down (SPEC §6.3). Drawn only. -->
+            <div id="fuse" aria-hidden="true" hidden><i></i></div>
           </section>
           <!-- The strike's pickaxe swings over the plate (feel.ts STRIKE). -->
           <img id="swing" src="icons/pickaxe-whole.svg" alt="" width="72" height="83" hidden />
@@ -114,6 +116,8 @@
             />
             <button id="dig" class="btn" type="submit">Dig</button>
           </form>
+          <!-- Keep digging (SPEC §6.4): takes the form's place once a strike has landed. -->
+          <button id="keep" class="btn" type="button" hidden>Keep digging</button>
         </div>
       </main>
 

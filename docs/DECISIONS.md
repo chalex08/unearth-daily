@@ -319,3 +319,18 @@ Branch `feat/redesign-desktop`. The 56rem-and-up layout is matched to the 30 des
 - **Short screens:** the phone keyboard and minimum layouts (`max-height` 635px / 400px) now apply only under 56rem, so a short desktop window keeps the column.
 - **Fix (both layouts):** a cave-in no longer shows the last wrong answer's line 120ms after clearing it (frame 30).
 - **Capture:** desktop 23 is shot 150ms after 22 (its frame still shows the Surface). The depth ruler's two colours moved into tokens.
+
+## Timed answers and Keep digging (branch `feat/timed-answers`)
+
+No Devvit API, `devvit.json` key or package changed. SPEC §2, §6.3–6.5 and §8.1 updated first.
+
+- **The clock is the server's.** A client-only timer is trivial to freeze or skip, and the next clue must not reach the client before the player asks for it. So the run state holds a `deadline` (epoch ms). It is set by `POST /api/next` (Keep digging), which is also what releases the next clue: a valid answer no longer returns `nextClue`. Without a deadline a run is "waiting", which is also how a run saved before this change resumes.
+- **30 seconds, one clock per clue.** A wrong answer does not reset it (otherwise three wrong guesses would buy 90 seconds). A timeout breaks a pickaxe and starts a fresh 30 seconds on the same clue.
+- **4 seconds of slack (`CLOCK_GRACE_MS`).** The clock starts when the server releases the clue, but the player sees the plate only after the round trip and a 600ms descent. The slack covers that and a slow phone; an answer inside it is judged normally. `/api/timeout` has no slack: it only acts once the deadline has passed, and otherwise returns how long is left, so a client whose clock runs a little ahead resyncs instead of costing a pickaxe.
+- **Judge time is free.** The deadline is checked once, when the answer arrives, so a slow AI check never costs a pickaxe. The fuse pauses while the check runs and catches up to the server's `msLeft` afterwards.
+- **Absence costs one pickaxe, not one per missed 30s.** Resuming a run (`/start`, `/next`) whose clock ran out while the player was away breaks one pickaxe and starts a fresh clock; with a window per 30s, closing the tab for ten minutes would end the run. Reloading to dodge a timeout still costs the pickaxe.
+- **Layer 1's clock waits for the player.** Clue 1 is public (it is in the feed), so it is shown at once, but its clock starts after the opening drop and, on a first run, after "Got it" (or the first answer sent). Later clues are withheld until Keep digging.
+- **Timeouts are not answers.** They add no word to `used`, leave rarity counts alone, and are stored as a miss with an empty `answer` and the reason "Out of time", so the chain, the share text and the pickaxe bonus treat a lost pickaxe the same however it broke.
+- **`STRIKE.hold` and the band hold times in `feel.ts` are unused.** They are the Figma timing table (and tested against it), so they stay as data; nothing waits on them now.
+- **Preview tools** (`mock.ts`, `capture.mjs`) follow the same flow: the mock enforces the clock, the capture presses Keep digging, and the compare against the Figma frames now differs on the new button and the fuse (not drawn in the frames).
+- **Not done:** the end-of-run share text does not say how many pickaxes broke for time; a balance call for whether 30s suits the late layers (more thinking per clue) is for playtesting, via `ANSWER_MS`.
