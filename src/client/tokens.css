@@ -32,31 +32,66 @@
   --z-sticky: 200;
   --z-toast: 500;
 
+  /* Redesign palette (docs/redesign/figma/README.md). Chrome: the dark of the shaft, HUD, plates and
+     end log. Bone: all ink on chrome (15.42:1). Survey red: the one primary action per screen and
+     the error rule; never body text on chrome (3.15:1), so error copy is bone with a red rule. */
+  --color-chrome: oklch(17% 0.012 60);
+  --color-bone: #efe6d2;
+  --color-survey-red: oklch(52% 0.19 28);
+  /* Component sheet surfaces (boards/components.png), sampled from the board. Plate: HUD
+     instruments, chain rows, inputs. Plate-2: mineral tiles, the error line, quiet buttons. */
+  --color-plate: #1b1814;
+  --color-plate-2: #211d18;
+  --color-plate-rule: #645840;
+  --color-pip-rule: #766b58;
+  --color-quiet-rule: #a99d85;
+  --color-disabled: #766f64;
+  --color-disabled-field: #16120e;
+  /* Dark ink on the bone specimen tag. */
+  --color-tag-ink: #231b1a;
+  /* The plate's inner shadow, the darkest thing on screen. */
+  --color-shade: #050302;
+
   /* The shaft in the dark: recess, HUD and end log. */
-  --color-paper: oklch(17% 0.012 60);
+  --color-paper: var(--color-chrome);
   --color-paper-2: oklch(22% 0.014 60);
   --color-paper-3: oklch(28% 0.015 62);
   /* The highlight that sweeps across the result line while an answer is checked. */
   --color-shimmer: oklch(93% 0.012 85 / 0.22);
-  --color-ink: oklch(93% 0.012 85);
+  --color-ink: var(--color-bone);
   --color-ink-2: oklch(80% 0.014 80);
   --color-muted: oklch(68% 0.014 75);
   --color-rule: oklch(34% 0.014 65);
   /* Dark ink for text set on an ore colour (every ore passes 5.8:1 or more). */
   --color-ore-ink: oklch(22% 0.02 60);
   /* Survey red, the painted catalogue number: the Dig button, focus, the wrong-answer line. */
-  --color-accent: oklch(52% 0.19 28);
+  --color-accent: var(--color-survey-red);
   --color-accent-ink: oklch(98% 0.01 28);
   --color-accent-text: oklch(68% 0.17 28);
   --color-focus: oklch(68% 0.17 28);
 
-  /* Rarity bands, a ladder anyone can read: grey, orange, blue, purple, gold. None of these paint the
-     rock: ore colours (above) say which layer you are in, band colours say how rare the find was. */
+  /* Rarity band inks, a ladder anyone can read: grey, orange, blue, purple, gold, each ≥ 7.13:1 on
+     chrome. UI only, never rock paint: ore colours say which layer you are in, band inks how rare
+     the find was. Rubble Everywhere · Nugget Plenty · Pocket Scarce · Vein Hidden · Mother Lode Fabled. */
   --band-rubble: oklch(72% 0.012 75);
   --band-nugget: oklch(76% 0.15 50);
   --band-pocket: oklch(74% 0.14 245);
   --band-vein: oklch(72% 0.19 310);
   --band-mother-lode: oklch(84% 0.17 80);
+
+  /* Each stratum's ore, for CSS-only uses (pips, chain rules, plates). Same values as
+     STRATA[n].ore in strata.ts; strata.test.ts keeps the two in step. */
+  --ore-0: #8fb05a;
+  --ore-1: #c08a5c;
+  --ore-2: #e09a58;
+  --ore-3: #c4c0b6;
+  --ore-4: #a497ea;
+  --ore-5: #ec9a7c;
+  --ore-6: #e07a5c;
+  --ore-7: #e3e8ee;
+  --ore-8: #f0c64a;
+  --ore-9: #cfe3ea;
+  --ore-10: #3fd08f;
 
   /* Set per element from strata.ts: the current stratum's ore. */
   --ore: oklch(68% 0.014 75);

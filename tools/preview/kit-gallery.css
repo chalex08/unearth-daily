@@ -1,0 +1,127 @@
+/* Hallmark · component: kit gallery (preview only) · genre: playful · theme: locked (docs/DESIGN.md + boards/components.png) · states: 8 · contrast: pass · v2.0.0 */
+/* Hallmark · critique: a pixel reproduction of the approved board at 1864×908, for compare.mjs · weakest: absolute positions copy the board instead of a layout the game would use */
+/* waive 24b: positions and gaps are measured off boards/components.png so compare.mjs can diff it */
+@import url('/tokens.css');
+@import url('/kit.css');
+
+:root {
+  /* The Figma canvas behind the four sheets. */
+  --color-board: #1f1d1b;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-board);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 390.5px);
+  column-gap: 80.5px;
+  padding: 32px;
+}
+.sheet {
+  position: relative;
+  height: 845px;
+  background: var(--color-chrome);
+}
+.sheet h2 {
+  position: absolute;
+  text-wrap: balance;
+  left: 16px;
+  top: 16px;
+  margin: 0;
+  font: italic 400 32px/40px var(--font-display);
+}
+.sheet figure,
+.note,
+.label {
+  margin: 0;
+}
+.speaker {
+  position: absolute;
+  left: 355px;
+  top: 86px;
+  width: 24px;
+  height: 24px;
+}
+.hud-picks {
+  position: absolute;
+  left: 12px;
+  top: 123px;
+  display: flex;
+  gap: 4px;
+}
+.hud-pips {
+  position: absolute;
+  left: 116px;
+  top: 130px;
+}
+.pick-state {
+  position: absolute;
+  top: 204px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  font: 400 15px/20px var(--font-body);
+}
+.note,
+.label {
+  position: absolute;
+  left: 16px;
+  font: 400 16px/22px var(--font-body);
+}
+.label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.ore-pips {
+  position: absolute;
+  left: 22px;
+  top: 340px;
+  gap: 23px;
+}
+.ore-pips .pip {
+  width: 12px;
+  height: 12px;
+}
+.dig-form {
+  position: absolute;
+  left: 16px;
+  width: 358px;
+}
+.dig-form .btn {
+  width: 76px;
+}
+.lockups {
+  position: absolute;
+  left: 15px;
+  top: 71px;
+  display: grid;
+  gap: 13px;
+  width: 358px;
+}
+.tiles,
+.fossils {
+  position: absolute;
+  left: 13.5px;
+  display: grid;
+  grid-template-columns: repeat(3, 114px);
+  gap: 12px 8px;
+}
+.tiles {
+  top: 70px;
+}
+.fossils {
+  top: 604px;
+}

@@ -1,0 +1,169 @@
+// Plays Unearth #28 in the local preview and screenshots every state in the Figma frame index
+// (docs/redesign/figma/README.md), each file named after its frame, so compare.mjs can set them
+// side by side with docs/redesign/figma/frames/.
+// Usage: npm run preview:local (in another terminal), then:
+//   node tools/preview/capture.mjs [phone|desktop|small|gallery|all]
+// Output: docs/redesign/capture/<phone|desktop|gallery>/<frame>.png (git-ignored).
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:5173';
+const FRAMES = 'docs/redesign/figma/frames';
+const OUT = 'docs/redesign/capture';
+const VIEWPORTS = {
+  phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true },
+  desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
+  // 37, 38: the minimum size with the keyboard open. Frames live with the phone set.
+  small: { viewport: { width: 320, height: 300 }, deviceScaleFactor: 2, hasTouch: true },
+  // boards/components.png is 3728×1816 at 2×.
+  gallery: { viewport: { width: 1864, height: 908 }, deviceScaleFactor: 2 },
+};
+// Band timings from the README motion table: ore ms, hold ms.
+const ORE = { Rubble: 160, Nugget: 240, Pocket: 320, Vein: 420, 'Mother Lode': 560 };
+const HOLD = { Rubble: 1000, Nugget: 1400, Pocket: 1700, Vein: 2100, 'Mother Lode': 2600 };
+// The #28 run used for the designs: [layer, answer, frame of its reveal or wrong state].
+const RUN = [
+  [1, 'octopus', '11'], [2, 'penguin', '12'], [3, 'lion', '13'], [4, 'hyena', '25'], [4, 'hippo', '14'],
+  [5, 'zebra', null], [6, 'giraffe', '27'], [6, 'african buffalo', '15'], [7, 'oribi', '16'],
+  [8, 'tsessebe', '17'], [9, 'sable antelope', '18'], [10, 'bontebok', '19'],
+];
+
+/** Frame number → file name, read from the handoff so names always match. */
+const frameNames = (set) =>
+  Object.fromEntries(fs.readdirSync(`${FRAMES}/${set}`).map((f) => [f.slice(0, 2), f]));
+
+const reset = (p) => p.request.post(`${BASE}/api/reset`);
+const answerViaApi = (p, answer) => p.request.post(`${BASE}/api/answer`, { data: { answer } });
+// The chain drawer (06, 32) arrives with the play-screen prompt; until then the list shows as is.
+const openDrawer = async (p) => {
+  const t = p.locator('#chain-toggle');
+  if (await t.isVisible().catch(() => false)) { await t.click(); await p.waitForTimeout(400); }
+};
+const closeDrawer = async (p) => {
+  const t = p.locator('#chain-toggle[aria-expanded="true"]');
+  if (await t.isVisible().catch(() => false)) { await t.click(); await p.waitForTimeout(400); }
+};
+const dismissHints = async (p) => {
+  const ok = p.locator('#hints-ok');
+  if (await ok.isVisible().catch(() => false)) await ok.click();
+};
+const dig = async (p, answer) => {
+  await p.fill('#answer', answer);
+  const res = p.waitForResponse((r) => r.url().includes('/api/answer'));
+  await p.click('#dig');
+  return (await res).json();
+};
+
+async function playMain(p, shot, set) {
+  const phone = set === 'phone';
+  await reset(p);
+  await p.goto(`${BASE}/game.html`);
+  await p.waitForTimeout(250); await shot('22');
+  await p.waitForTimeout(1100); await shot('23');
+  await p.waitForTimeout(1500); await shot('01');
+  await dismissHints(p);
+
+  let lastLayer = 0;
+  for (const [layer, answer, frame] of RUN) {
+    const L = String(layer).padStart(2, '0');
+    if (layer !== lastLayer) {
+      await p.waitForTimeout(300);
+      if (layer >= 2) {
+        if (phone && layer === 6) { await openDrawer(p); await shot('06'); await closeDrawer(p); }
+        else if (phone && layer === 9) { await shot('09'); await openDrawer(p); await shot('32'); await closeDrawer(p); }
+        else await shot(L);
+      }
+      lastLayer = layer;
+    }
+    if (layer === 4 && answer === 'hyena') {
+      // 28, 29: neutral feedback at Coal, no pickaxe lost.
+      await dig(p, 'penguin'); await p.waitForTimeout(300); await shot('28');
+      await dig(p, 'unchecked'); await p.waitForTimeout(300); await shot('29');
+    }
+    if (layer === 1) {
+      await p.fill('#answer', answer);
+      await p.focus('#answer'); await shot('24');
+    }
+    const r = await dig(p, answer);
+    if (r.outcome === 'invalid') {
+      if (frame === '25') { await p.waitForTimeout(160); await shot('25'); await p.waitForTimeout(500); await shot('26'); }
+      else { await p.waitForTimeout(660); await shot(frame); }
+      continue;
+    }
+    // The lockup appears once the ore has formed: 200ms + the band's ore time.
+    await p.waitForTimeout(200 + ORE[r.band] + 120);
+    if (frame) await shot(frame);
+    if (r.ended) { await p.waitForTimeout(HOLD[r.band] + 400); await shot('31'); break; }
+    await p.waitForTimeout(HOLD[r.band] + 900);
+  }
+  await p.waitForTimeout(4000);
+  if (!phone) return shot('33');
+  // 33–36 are four panels of one scroll on phone.
+  const h = VIEWPORTS.phone.viewport.height;
+  for (const [i, f] of ['33', '34', '35', '36'].entries()) {
+    await p.evaluate((y) => { const e = document.scrollingElement ?? document.body; e.scrollTo(0, y); document.getElementById('end')?.scrollTo(0, y); }, i * h);
+    await p.waitForTimeout(300); await shot(f);
+  }
+}
+
+async function playCaveIn(p, shot) {
+  // 30: L1–5 as in #28, then three wrong answers at Iron.
+  await reset(p);
+  for (const [, a] of RUN.filter(([l, a]) => l <= 5 && a !== 'hyena')) await answerViaApi(p, a);
+  await p.request.post(`${BASE}/api/onboarded`);
+  await p.goto(`${BASE}/game.html`); await p.waitForTimeout(3500); await dismissHints(p);
+  for (const a of ['giraffe', 'tiger']) { await dig(p, a); await p.waitForTimeout(700); }
+  // Settled at 420ms (wrong-answer timing), before the end screen takes over.
+  await dig(p, 'wolf'); await p.waitForTimeout(450); await shot('30');
+}
+
+async function playSmall(p, shot) {
+  for (const [frame, upTo] of [['37', 0], ['38', 8]]) {
+    await reset(p);
+    for (const [, a] of RUN.filter(([l, a]) => l <= upTo && !['hyena', 'giraffe'].includes(a))) await answerViaApi(p, a);
+    await p.request.post(`${BASE}/api/onboarded`);
+    await p.goto(`${BASE}/game.html`); await p.waitForTimeout(3500); await dismissHints(p);
+    await p.focus('#answer'); await p.waitForTimeout(300); await shot(frame);
+  }
+}
+
+async function feedCards(ctx, shot) {
+  const feed = await ctx.newPage();
+  await feed.setViewportSize({ width: 390, height: 512 });
+  await feed.goto(`${BASE}/splash.html`); await feed.waitForTimeout(1500); await shot(feed, '20');
+  await feed.route('**/api/feed', async (route) => {
+    const body = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...body, closed: true } });
+  });
+  await feed.reload(); await feed.waitForTimeout(1500); await shot(feed, '21');
+  await feed.close();
+}
+
+const which = process.argv[2] ?? 'phone';
+const targets = which === 'all' ? Object.keys(VIEWPORTS) : [which];
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+for (const name of targets) {
+  const set = name === 'desktop' ? 'desktop' : name === 'gallery' ? 'gallery' : 'phone';
+  const dir = `${OUT}/${set}`;
+  fs.mkdirSync(dir, { recursive: true });
+  const names = set === 'gallery' ? { components: 'components.png' } : frameNames(set);
+  const ctx = await browser.newContext(VIEWPORTS[name]);
+  const shotOn = (page, frame) => {
+    if (!names[frame]) throw new Error(`no frame ${frame} in ${set}`);
+    return page.screenshot({ path: `${dir}/${names[frame]}` });
+  };
+  const p = await ctx.newPage();
+  const shot = (frame) => shotOn(p, frame);
+  if (name === 'gallery') {
+    await p.goto(`${BASE}/gallery.html`); await p.waitForTimeout(1500); await shot('components');
+  } else if (name === 'small') {
+    await playSmall(p, shot);
+  } else {
+    if (name === 'phone') await feedCards(ctx, shotOn);
+    await playMain(p, shot, set);
+    await playCaveIn(p, shot);
+  }
+  await ctx.close();
+  console.log(`captured ${name} → ${dir}`);
+}
+await browser.close();

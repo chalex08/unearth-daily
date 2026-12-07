@@ -1,0 +1,338 @@
+/* Hallmark · component: kit (HUD plates, pickaxes, pips, answer form, buttons, band lockups, chain row, specimen tag, feedback, clue plate) · genre: playful · theme: locked (docs/DESIGN.md + docs/redesign/figma/boards/components.png) · states: 8 · contrast: pass · v2.0.0 */
+/* Hallmark · critique: built to the approved board, not redesigned; sizes and colours are measured from boards/components.png at 1× · weakest: the hand-drawn icon silhouettes, redrawn from the board by eye */
+/* waive 63 (middle dots): the specimen tag reads "octopus · 14.1%" exactly as the approved frames and README specify; DESIGN.md §2 conflicts and is raised as a SPEC/DESIGN delta */
+/* waive 24b: spacing is measured off the approved board (2× PNG ÷ 2), not the 4px scale; the board wins */
+/* answered F4: .btn.quiet is the board's outlined quiet button, not a second filled primary */
+/* The redesign's DOM component kit. Each component is a class; states are data attributes or the
+   real pseudo-classes, with .is-* helpers so the gallery can force a state. Not yet used by the
+   play screen (a later prompt rebuilds it on these). */
+
+/* HUD instrument plate: "6 / 10", "201 pts". */
+.plate {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--color-plate-rule);
+  border-radius: 3px;
+  background: var(--color-plate);
+  color: var(--color-bone);
+  font: 700 15px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pickaxe: whole, snapping (the moment it breaks), broken. */
+.pickaxe {
+  display: block;
+  width: 24px;
+  height: 28px;
+}
+
+/* Pips: one per layer. Empty, current (bone outline), cleared (that layer's ore). */
+.pips {
+  display: flex;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pip {
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--color-pip-rule);
+  border-radius: 1px;
+}
+.pip[data-state='current'] {
+  border: 2px solid var(--color-bone);
+}
+.pip[data-state='cleared'] {
+  border-color: color-mix(in srgb, var(--ore) 70%, var(--color-chrome));
+  background: var(--ore);
+}
+
+/* The answer form: input "One answer" + Dig. */
+.dig-form {
+  display: flex;
+  gap: 12px;
+}
+.field {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 9px;
+  border: 1px solid var(--color-bone);
+  border-radius: 3px;
+  background: var(--color-plate);
+  color: var(--color-bone);
+  font: 400 18px/1 var(--font-body);
+}
+.field::placeholder {
+  color: var(--color-bone);
+  opacity: 1;
+}
+.field:hover,
+.field.is-hover {
+  background: var(--color-plate-2);
+}
+.field:focus-visible,
+.field.is-focus {
+  outline: none;
+  border-width: 2px;
+  padding: 0 8px;
+}
+.field:disabled {
+  border: 2px solid var(--color-disabled);
+  background: var(--color-disabled-field);
+  color: var(--color-disabled);
+}
+.field:disabled::placeholder {
+  color: var(--color-disabled);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--color-survey-red);
+}
+
+/* Buttons. Primary: survey red, one per screen. Quiet: everything else. */
+.btn {
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-survey-red);
+  color: var(--color-bone);
+  font: 700 18px/1 var(--font-body);
+  cursor: pointer;
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
+}
+.btn:hover,
+.btn.is-hover {
+  background: color-mix(in srgb, var(--color-survey-red) 88%, var(--color-bone));
+}
+.btn:focus-visible,
+.btn.is-focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-bone);
+}
+.btn:active,
+.btn.is-active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  background: color-mix(in srgb, var(--color-survey-red) 45%, var(--color-chrome));
+  color: var(--color-disabled);
+  cursor: default;
+  transform: none;
+}
+.btn[aria-busy='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.btn.quiet {
+  height: 48px;
+  border: 1px solid var(--color-quiet-rule);
+  background: var(--color-plate-2);
+  font-size: 16px;
+}
+.btn.quiet:hover,
+.btn.quiet.is-hover {
+  background: var(--color-plate);
+}
+.btn.quiet:disabled {
+  border-color: var(--color-disabled);
+  background: var(--color-plate-2);
+}
+
+/* Band lockup: the reveal card. Set --band to the band ink; the ore form is the layer's
+   mineral icon, flattened as it lies in the shaft. */
+.lockup {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  height: 133px;
+  padding: 0 16px 0 66px;
+  border: 1px solid color-mix(in srgb, var(--band) 35%, var(--color-chrome));
+  border-radius: 6px;
+  background: var(--color-chrome);
+  color: var(--color-bone);
+  text-align: center;
+}
+.lockup-ore {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  width: 50px;
+  height: 50px;
+  transform: scaleY(0.6);
+  transform-origin: top;
+}
+.lockup-band {
+  height: 42px;
+  margin: 0;
+  color: var(--band);
+  font: italic 400 37px/57px var(--font-display);
+  white-space: nowrap;
+}
+/* Rubble is the plain find: a smaller name, no glow. */
+.band-rubble .lockup-band {
+  font-size: 30px;
+  line-height: 47px;
+}
+.lockup-answer {
+  margin: 0;
+  font: 400 21px/20px var(--font-display);
+}
+.lockup-points {
+  display: flex;
+  gap: 10px;
+  margin: -3.5px 0 0;
+  font: 700 16px/18px var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.band-rubble {
+  --band: var(--band-rubble);
+}
+.band-nugget {
+  --band: var(--band-nugget);
+}
+.band-pocket {
+  --band: var(--band-pocket);
+}
+.band-vein {
+  --band: var(--band-vein);
+}
+.band-mother-lode {
+  --band: var(--band-mother-lode);
+}
+
+/* Clue plate: in-world, a 1px rule in the stratum's ore (--ore). */
+.clue-plate {
+  box-sizing: border-box;
+  width: 270px;
+  min-height: 154px;
+  padding: 16px 16px 20px;
+  border: 1px solid var(--ore);
+  border-radius: 6px;
+  background: var(--color-chrome);
+  box-shadow:
+    inset 0 3px 10px var(--color-shade),
+    0 0 6px color-mix(in srgb, var(--ore) 12%, transparent);
+  color: var(--color-bone);
+}
+.clue-plate-stratum {
+  margin: 0;
+  color: var(--ore);
+  font: italic 400 22px/26px var(--font-display);
+}
+.clue-plate-clue {
+  margin: 11px 0 0;
+  font: 700 23px/28px var(--font-body);
+}
+
+/* Chain row: one cleared layer, a 6px rule in that layer's ore (--ore), points in band ink. */
+.chain-row {
+  box-sizing: border-box;
+  min-height: 100px;
+  padding: 8px 16px 12px 11px;
+  border-left: 6px solid var(--ore);
+  background: var(--color-plate);
+  color: var(--color-bone);
+}
+.chain-row-clue {
+  margin: 0;
+  font: 400 14px/19px var(--font-body);
+}
+.chain-row-answer {
+  margin: 7px 0 0;
+  font: 700 20px/24px var(--font-body);
+}
+.chain-row-points {
+  margin: 7px 0 0;
+  color: var(--band);
+  font: 700 14px/18px var(--font-body);
+}
+
+/* Specimen tag: pinned at the wall for a cleared layer. */
+.specimen-tag {
+  display: inline-grid;
+  box-sizing: border-box;
+  min-width: 126px;
+  padding: 3px 6px 3px;
+  border-radius: 2px;
+  background: var(--color-bone);
+  color: var(--color-tag-ink);
+  font: 400 14px/18px var(--font-body);
+}
+.specimen-tag-no {
+  color: var(--color-survey-red);
+  font: 700 13px/17px var(--font-body);
+}
+
+/* Feedback. Neutral: bone text, nothing lost. Error: bone text on plate-2 with a survey-red left
+   rule, because red text on chrome is only 3.15:1. */
+.feedback {
+  margin: 0;
+  color: var(--color-bone);
+  font: 400 16px/22px var(--font-body);
+}
+.feedback-error {
+  box-sizing: border-box;
+  min-height: 66px;
+  padding: 7.5px 8px 7px 9px;
+  border-left: 3px solid var(--color-survey-red);
+  background: var(--color-plate-2);
+  font-size: 14px;
+}
+
+/* Mineral tile and fossil, as on the "Minerals & fossils" sheet. */
+.mineral-tile {
+  position: relative;
+  box-sizing: border-box;
+  width: 114px;
+  height: 112px;
+  background: var(--color-plate-2);
+  color: var(--color-bone);
+}
+.mineral-tile img {
+  position: absolute;
+  top: 6px;
+  left: 25px;
+}
+.mineral-tile span,
+.fossil span {
+  position: absolute;
+  left: 4px;
+  top: 78px;
+  font: 400 15px/20px var(--font-body);
+}
+.fossil {
+  position: relative;
+  width: 114px;
+  height: 92px;
+  color: var(--color-bone);
+}
+.fossil img {
+  position: absolute;
+  top: 0;
+  left: 8px;
+}
+.fossil span {
+  left: 0;
+  top: 70px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:active,
+  .btn.is-active {
+    transform: none;
+  }
+}

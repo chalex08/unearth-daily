@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../dist/types/preview",
+    "tsBuildInfoFile": "../dist/types/preview/tsconfig.tsbuildinfo",
+    "types": ["node"],
+    "emitDeclarationOnly": true,
+    "rootDir": "./preview"
+  },
+  "include": ["./preview/**/*.ts"],
+  "exclude": [],
+  "references": [{ "path": "./tsconfig.shared.json" }, { "path": "./tsconfig.server.json" }]
+}

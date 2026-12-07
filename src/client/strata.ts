@@ -1,5 +1,6 @@
-// The look of each stratum (docs/DESIGN.md): a flat tint, a darker edge line, a printed lithology
-// pattern, and the saturated ore colour used for flecks, HUD pips, band blocks and strike tints.
+// The look of each stratum (docs/DESIGN.md, docs/redesign/figma/README.md): a flat tint, a darker
+// edge line, boulder light and shadow, a printed lithology pattern, and the saturated ore colour
+// used for flecks, HUD pips, band blocks and strike tints.
 // Index = mineral (0 = Surface), same as MINERALS. Hex, because Phaser and canvas both take it.
 
 export type Stratum = {
@@ -9,6 +10,10 @@ export type Stratum = {
   edge: string;
   /** The ore: flecks in the rock, the HUD pip, the band block, the strike tint. */
   ore: string;
+  /** Lit face of a wall boulder (docs/redesign/figma, strata board). */
+  light: string;
+  /** Shaded face and crevices of a wall boulder. */
+  shadow: string;
   /** Stratum name and chiselled answers lettered on the rock. */
   letter: string;
   pattern: Pattern;
@@ -34,6 +39,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#a8925f',
     edge: '#7a6a3f',
     ore: '#8fb05a',
+    light: '#bcab84',
+    shadow: '#473d28',
     letter: '#2a2216',
     pattern: 'grass',
   },
@@ -41,6 +48,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#5e4330',
     edge: '#3d2b1e',
     ore: '#c08a5c',
+    light: '#836e60',
+    shadow: '#271c14',
     letter: BONE,
     pattern: 'speckle',
   },
@@ -48,6 +57,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#87573a',
     edge: '#5e3b26',
     ore: '#e09a58',
+    light: '#a37e67',
+    shadow: '#392518',
     letter: BONE,
     pattern: 'lines',
   },
@@ -55,6 +66,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#5d5b57',
     edge: '#3f3e3b',
     ore: '#c4c0b6',
+    light: '#82817e',
+    shadow: '#272625',
     letter: BONE,
     pattern: 'brick',
   },
@@ -62,6 +75,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#222026',
     edge: '#121115',
     ore: '#a497ea',
+    light: '#555358',
+    shadow: '#0e0d10',
     letter: BONE,
     pattern: 'bands',
   },
@@ -69,6 +84,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#4f3a33',
     edge: '#33251f',
     ore: '#ec9a7c',
+    light: '#776762',
+    shadow: '#211815',
     letter: BONE,
     pattern: 'dendrite',
   },
@@ -76,6 +93,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#3a2e2c',
     edge: '#231b1a',
     ore: '#e07a5c',
+    light: '#675e5d',
+    shadow: '#181312',
     letter: BONE,
     pattern: 'pebbles',
   },
@@ -83,6 +102,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#3a3d42',
     edge: '#24262a',
     ore: '#e3e8ee',
+    light: '#676a6d',
+    shadow: '#181a1c',
     letter: BONE,
     pattern: 'wire',
   },
@@ -90,6 +111,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#3b352a',
     edge: '#25201a',
     ore: '#f0c64a',
+    light: '#68635b',
+    shadow: '#191612',
     letter: BONE,
     pattern: 'plates',
   },
@@ -97,6 +120,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#2b3036',
     edge: '#1a1d21',
     ore: '#cfe3ea',
+    light: '#5c6064',
+    shadow: '#121417',
     letter: BONE,
     pattern: 'octahedra',
   },
@@ -104,6 +129,8 @@ export const STRATA: readonly Stratum[] = [
     tint: '#1f2b26',
     edge: '#111915',
     ore: '#3fd08f',
+    light: '#535c58',
+    shadow: '#0d1210',
     letter: BONE,
     pattern: 'stack',
   },
