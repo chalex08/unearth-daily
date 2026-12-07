@@ -3,8 +3,8 @@
 // frame's shaft (480 × 720 units) recoloured with that stratum's palette: boulder walls either side of a
 // dark shaft, the stratum's rock specimen in each wall and a lamp pool on the floor. The Surface is the
 // surface panorama with its headframe; Uranium ends in the core chamber. During play the clue and
-// answers are DOM plates over the world (game.html); at the end of a run the whole core sample is
-// embedded in the shaft. Specimen tags pin the player's first two answers to the upper walls, and the
+// answers are DOM plates over the world (game.html), and the end screen's core sample is DOM too.
+// Specimen tags pin the player's first two answers to the upper walls, and the
 // depth ruler on the right edge (a DOM element, #ruler) marks YOU.
 //
 // Scale: one world unit is a style-frame unit, and the camera scales the 480-unit width to the canvas.
@@ -17,10 +17,10 @@
 // during camera moves and strikes), and the only particles are a capped handful of dust motes.
 import * as Phaser from 'phaser';
 import type { ChainLink, Fossil } from '../shared/api';
-import { BANDS, MINERALS } from '../shared/game';
+import { BANDS } from '../shared/game';
 import { fit, mix, STRATA_COUNT, STRATUM as S, WIDTH as W } from './geometry';
 import { STRATA } from './strata';
-import { DESCENT, GLOW, OPENING, PULL_BACK, STRIKE, WRONG, type Look } from './feel';
+import { DESCENT, GLOW, OPENING, STRIKE, WRONG, type Look } from './feel';
 
 export const DISPLAY = '"EB Garamond Variable", Georgia, serif';
 export const BODY =
@@ -28,9 +28,6 @@ export const BODY =
 
 /** Canvas pixels per CSS pixel. Capped at 2: sharp rock on phones without a 9x fill cost at DPR 3. */
 export const K = Math.min(window.devicePixelRatio || 1, 2);
-
-/** One link of the core sample: a clue, and the player's answer once cleared. */
-export type CoreLink = { clue: string; answer: string | null };
 
 /** Fossils listed per layer for screen readers (game.ts). */
 export const FOSSILS_SHOWN = 4;
@@ -106,8 +103,6 @@ const Z = {
   back: -10,
   wall: 0,
   deco: 2,
-  core: 5,
-  text: 6,
   find: 8,
   fossil: 10,
   motes: 52,
@@ -131,12 +126,6 @@ type Box = { px?: number; w?: number; h?: number };
 type Raster = { img: HTMLImageElement; x: number; y: number; w: number; h: number };
 type Specimen = { layer: number; answer: string; percent: number | null };
 
-type Seg = {
-  label: Phaser.GameObjects.Text;
-  clue: Phaser.GameObjects.Text;
-  answer: Phaser.GameObjects.Text;
-};
-
 export class World extends Phaser.Scene {
   /** Each stratum's two wall strips and its shaft, once made; `null` while being made. */
   private walls: (Phaser.GameObjects.Image[] | null | undefined)[] = [];
@@ -154,16 +143,12 @@ export class World extends Phaser.Scene {
   private tagKey = '';
   /** The scale and window height the layer art was placed for. */
   private decoKey = '';
-  private segs: Seg[] = [];
-  private core!: Phaser.GameObjects.Graphics;
   private glow!: Phaser.GameObjects.Image;
   private motes: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
   private ruler = document.getElementById('ruler');
   private specimens: Specimen[] = [];
   private fossilData = '';
-  private links: CoreLink[] = [];
   private layer = 1;
-  private whole = false;
   private ready = false;
   private placed = false;
   private digs = 0;
@@ -184,7 +169,6 @@ export class World extends Phaser.Scene {
   private opening = false;
   private dropping = false;
   private resizeTimer: ReturnType<typeof setTimeout> | undefined;
-  private painted = new Map<Phaser.GameObjects.Text, string>();
   private prefetching = false;
   private pulse: Phaser.Tweens.Tween | null = null;
   private fast = true;
@@ -211,19 +195,6 @@ export class World extends Phaser.Scene {
 
   create() {
     this.makeTextures();
-    this.core = this.add.graphics().setDepth(Z.core);
-    const text = (style: Phaser.Types.GameObjects.Text.TextStyle) =>
-      this.add
-        .text(0, 0, '', style)
-        .setOrigin(0.5, 0)
-        .setDepth(Z.text)
-        .setVisible(false);
-    for (let j = 1; j < STRATA_COUNT; j++)
-      this.segs[j] = {
-        label: text({ fontFamily: DISPLAY, fontStyle: 'italic', color: STRATA[j]!.ore }),
-        clue: text({ fontFamily: BODY, color: BONE, align: 'center' }),
-        answer: text({ fontFamily: DISPLAY, color: BONE, align: 'center' }),
-      };
     this.makeGlow();
     // Phaser also fires this from its own window resize listener, so a keyboard opening mid-descent
     // lands here: a running move retargets from where it is instead of snapping to its end.
@@ -256,7 +227,6 @@ export class World extends Phaser.Scene {
   dig(layer: number, animate = true, opening = false) {
     this.clearTemp();
     this.layer = layer;
-    this.whole = false;
     this.intro?.remove();
     this.intro = null;
     // The first placement (a fresh load, or a resumed run) cuts to the layer instead of sliding
@@ -302,17 +272,6 @@ export class World extends Phaser.Scene {
 
   private animating() {
     return Boolean(this.move?.isPlaying());
-  }
-
-  /** End of run: pull back to show the whole core sample (SPEC §6.6). `links` is all ten. */
-  pullBack(links: CoreLink[]) {
-    this.clearTemp();
-    this.links = links;
-    this.layer = Math.max(1, links.filter((l) => l.answer).length);
-    this.whole = true;
-    this.intro?.remove();
-    this.intro = null;
-    if (this.ready) this.layout(true, PULL_BACK.zoom);
   }
 
   /**
@@ -631,10 +590,10 @@ export class World extends Phaser.Scene {
     );
   }
 
-  /** Shows only the strata near the camera (all of them when pulled back). */
+  /** Shows only the strata near the camera. */
   private placeWalls() {
     this.walls.forEach((w, i) => {
-      const near = this.whole || Math.abs(i - this.layer) <= NEAR;
+      const near = Math.abs(i - this.layer) <= NEAR;
       w?.forEach((o) => o.setVisible(near));
     });
   }
@@ -729,7 +688,7 @@ export class World extends Phaser.Scene {
 
   /** The core chamber's plates and glow come up over 1,800ms once the camera rests on Uranium. */
   private showChamber() {
-    const show = this.layer === STRATA_COUNT - 1 && !this.whole;
+    const show = this.layer === STRATA_COUNT - 1;
     if (!this.chamber || show === this.chamberOn) {
       if (!show) this.glow.setVisible(false);
       return;
@@ -754,12 +713,12 @@ export class World extends Phaser.Scene {
   /** The player's first two answers as specimen tags pinned to fossils in the upper walls. */
   private drawTags() {
     const layer = this.layer;
-    const key = [layer, this.whole, this.decoKey, this.fossilData].join('|');
+    const key = [layer, this.decoKey, this.fossilData].join('|');
     if (key === this.tagKey) return;
     this.tagKey = key;
     this.tags.forEach((o) => o.destroy());
     this.tags = [];
-    if (this.whole || layer < TAGS_FROM) return;
+    if (layer < TAGS_FROM) return;
     const gen = this.gen;
     const shown = this.specimens.slice(0, 2);
     const files = ['ammonite', 'trilobite'];
@@ -771,7 +730,7 @@ export class World extends Phaser.Scene {
         )
       )
     ).then((arts) => {
-      if (gen !== this.gen || layer !== this.layer || this.whole) return;
+      if (gen !== this.gen || layer !== this.layer) return;
       shown.forEach((sp, i) => {
         const f = i ? AT.fossil2 : AT.fossil1;
         const t = i ? AT.tag2 : AT.tag1;
@@ -854,7 +813,7 @@ export class World extends Phaser.Scene {
 
   private showRuler() {
     if (!this.ruler) return;
-    this.ruler.hidden = this.whole || this.opening || this.dropping || this.intro !== null;
+    this.ruler.hidden = this.opening || this.dropping || this.intro !== null;
     this.ruler.style.setProperty('--you', String(this.layer - 1));
     this.ruler.style.setProperty('--ore', STRATA[this.layer]?.ore ?? BONE);
   }
@@ -885,46 +844,25 @@ export class World extends Phaser.Scene {
     }
 
     for (let i = 0; i < STRATA_COUNT; i++)
-      if (this.whole || Math.abs(i - this.layer) <= EAGER) this.ensure(i);
+      if (Math.abs(i - this.layer) <= EAGER) this.ensure(i);
     // While the opening waits on the Surface, layer 1 is still dressed below it.
-    if (!this.whole) this.decorate(this.layer);
+    this.decorate(this.layer);
     this.placeWalls();
     this.drawTags();
-    this.drawCore();
     this.showRuler();
     if (!this.prefetching) {
       this.prefetching = true;
       this.time.delayedCall(700, () => this.prefetch());
     }
-    if (!this.whole) this.showChamber();
-    else this.glow.setVisible(false);
+    this.showChamber();
 
-    // Pulled back: the whole column fits the rock left showing. Waiting to open a fresh run: the
-    // Surface. Otherwise the current stratum fills the world window as the frames frame it.
-    const total = STRATA_COUNT * S;
-    const zoom = this.whole ? Math.min(this.u, ((bottom - top) * 0.92) / total) : this.u;
-    const target = this.whole
-      ? total / 2
-      : this.intro
-        ? S + (this.winH / 2 - this.at(AT.surfaceLine)) / this.u
-        : this.layer * S + this.at(AT.centre);
-    this.moveCamera(zoom, target, vh, animate, duration);
-    this.motes
-      ?.setPosition(W / 2, this.layer * S + S / 2)
-      .setVisible(!this.whole);
-  }
-
-  /** Sets a text's content and style, re-rendering only what changed. */
-  private paint(
-    t: Phaser.GameObjects.Text,
-    text: string,
-    style: Phaser.Types.GameObjects.Text.TextStyle
-  ) {
-    if (t.text !== text) t.setText(text);
-    const key = JSON.stringify(style);
-    if (this.painted.get(t) === key) return;
-    this.painted.set(t, key);
-    t.style.setStyle(style, true);
+    // Waiting to open a fresh run: the Surface. Otherwise the current stratum fills the world window
+    // as the frames frame it.
+    const target = this.intro
+      ? S + (this.winH / 2 - this.at(AT.surfaceLine)) / this.u
+      : this.layer * S + this.at(AT.centre);
+    this.moveCamera(this.u, target, vh, animate, duration);
+    this.motes?.setPosition(W / 2, this.layer * S + S / 2);
   }
 
   /** One tween moves zoom and centre together, so a pull-back never shows past the column mid-way. */
@@ -953,52 +891,6 @@ export class World extends Phaser.Scene {
         apply(z0 + (z - z0) * k, t0 + (target - t0) * k);
       },
     });
-  }
-
-  /** The whole core sample in the shaft at the end of a run: a segment per layer. During play the DOM
-   *  clue and answer plates carry it, so nothing is lettered on the rock. */
-  private drawCore() {
-    const g = this.core.clear();
-    for (let j = 1; j < STRATA_COUNT; j++) {
-      const seg = this.segs[j];
-      if (!seg) continue;
-      const link = this.links[j - 1];
-      const state = !this.whole ? 'none' : link?.answer ? 'cleared' : link ? 'unreached' : 'none';
-      for (const t of [seg.label, seg.clue, seg.answer]) t.setVisible(state !== 'none');
-      if (state === 'none') continue;
-
-      const st = STRATA[j]!;
-      const cw = 240;
-      const x = (W - cw) / 2;
-      const h = S * 0.8;
-      const y = j * S + S * 0.1;
-      const tw = cw - 40;
-      if (state === 'cleared') {
-        g.fillStyle(mix(hex(st.tint), 0x000000, 0.5), 1).fillRect(x, y, cw, h);
-        g.fillStyle(hex(st.ore), 1).fillRect(x, y, 12, h);
-      } else {
-        g.lineStyle(5, 0xefe6d2, 0.3).strokeRect(x, y, cw, h);
-      }
-      this.paint(seg.label, `${j}  ${MINERALS[j]!.name}`, { fontSize: '56px' });
-      this.paint(seg.clue, link?.clue ?? '', {
-        fontSize: '46px',
-        color: state === 'unreached' ? '#b8ae98' : BONE,
-        wordWrap: { width: tw },
-      });
-      this.paint(seg.answer, state === 'cleared' ? (link?.answer ?? '') : '', {
-        fontSize: '84px',
-        wordWrap: { width: tw },
-      });
-      const parts = [seg.label, seg.clue, ...(seg.answer.text ? [seg.answer] : [])];
-      const gapPx = 26;
-      const stack = parts.reduce((n, t) => n + t.height + gapPx, -gapPx);
-      const f = Math.min(1, (h - 60) / stack, tw / Math.max(...parts.map((t) => t.width)));
-      let cy = y + (h - stack * f) / 2;
-      for (const t of parts) {
-        t.setScale(f).setPosition(W / 2 + 6, cy);
-        cy += (t.height + gapPx) * f;
-      }
-    }
   }
 
   override update() {

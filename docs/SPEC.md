@@ -143,9 +143,9 @@ The world is **one continuous vertical cross-section of earth** that the camera 
 
 ### 6.1 Feed / start view
 
-- Strata-stack teaser, puzzle number, date, player count (runs started on this puzzle).
+- Surface with the headframe over the strata in cutaway, puzzle number, date, player count (runs started on this puzzle), and the tagline "10 clues · each narrows the last · rarer answers dig deeper".
 - The **first clue is readable before tapping** (it's the hook in the feed).
-- A **Play** button.
+- A **Play** button ("See your dig" on a past day's post).
 
 ### 6.2 First-run onboarding
 
@@ -185,10 +185,10 @@ Shown in the panel under the world, in place of the layer line, until the player
 
 ### 6.6 End of run
 
-- The camera pulls back to show the **whole core sample**.
+- The screen leads with the **whole core sample** as an illustration: each stratum's rock, Surface to the deepest layer, with a specimen tag per layer ("01 octopus") edged in its band colour; layers not reached keep an empty tag.
 - Hero mineral, total points, rare finds, pickaxes left.
 - The **full chain revealed**: your answers and bands, unreached clues, and an example final answer.
-- **Graveyard:** runs ended per mineral; players reaching each mineral.
+- **Graveyard** ("Where today's diggers stopped"): a depth chart, one row per mineral with a bar for the runs that ended there and **YOU** on the player's row. Runs ended and players reaching each mineral are read out to screen readers rather than shown.
 - Spoiler-free **share text** with a copy button:
 
   ```
@@ -201,8 +201,8 @@ Shown in the panel under the world, in place of the layer line, until the player
   - Line 2: one emoji per layer cleared (Surface 🌱 alone if none cleared).
   - Line 3: rare finds count, then one 💥 per **broken** pickaxe.
 
-- "You dug deeper than X% of today's other diggers" (finished runs that ended shallower ÷ all other finished runs today).
-- "Discuss in comments" (posts the share text as the player under the app's stickied comment, one explicit press) and a subreddit-join prompt shown once, after the player's first finished run.
+- "You dug deeper than X% of today's other diggers" (finished runs that ended shallower ÷ all other finished runs today), read out with the graveyard.
+- "Discuss in comments" (posts the share text as the player under the app's stickied comment, one explicit press) and a subreddit-join prompt shown once, after the player's first finished run: one "Come back to r/…" box that joins on a press.
 - Streak on the end screen; an opt-in button sets streak and best-mineral flair.
 - Each failed attempt is listed under its layer in the chain.
 

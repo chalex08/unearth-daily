@@ -11,19 +11,29 @@
     <title>Unearth</title>
   </head>
   <body>
-    <canvas id="strata" aria-hidden="true"></canvas>
+    <!-- Frames 20, 21: the surface panorama with its headframe, then the ten strata in cutaway. -->
+    <svg
+      id="surface"
+      viewBox="-2 -2 784 404"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
+      <image href="world/surface-sky.svg" x="-2" y="-2" width="784" height="262" />
+      <image href="world/surface-horizon.svg" x="-2" y="196.6" width="784" height="77.4" />
+      <image href="world/surface-rock.svg" x="-2" y="243" width="784" height="159" />
+      <image href="world/surface-roots.svg" x="71" y="252" width="665" height="57" />
+      <image href="world/surface-shaft-lip.svg" x="343" y="245" width="95" height="17" />
+      <image href="world/surface-headframe.svg" x="321" y="163" width="152" height="99" />
+    </svg>
+    <ol id="strata" aria-hidden="true"></ol>
     <main>
-      <div class="head">
-        <h1>Unearth <span id="number"></span></h1>
-        <p id="meta">
-          <span id="date"></span>
-          <span id="players"></span>
-        </p>
-      </div>
+      <h1>Unearth <span id="number"></span></h1>
+      <p id="meta"></p>
       <p id="clue-label" hidden>Clue 1 of 10</p>
-      <p id="clue">Ten clues, one shaft. How deep can you dig?</p>
-      <button id="start-button" type="button">Play</button>
+      <p id="clue"></p>
     </main>
+    <button id="start-button" class="btn" type="button">Play</button>
+    <p id="tagline">10 clues · each narrows the last · rarer answers dig deeper</p>
     <script type="module" src="splash.ts"></script>
   </body>
 </html>

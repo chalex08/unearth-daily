@@ -106,10 +106,15 @@ async function playMain(p, shot, set) {
   }
   await p.waitForTimeout(4000);
   if (!phone) return shot('33');
-  // 33–36 are four panels of one scroll on phone.
-  const h = VIEWPORTS.phone.viewport.height;
-  for (const [i, f] of ['33', '34', '35', '36'].entries()) {
-    await p.evaluate((y) => { const e = document.scrollingElement ?? document.body; e.scrollTo(0, y); document.getElementById('end')?.scrollTo(0, y); }, i * h);
+  // 33–36 are four panels of one scroll on phone, each drawn on its own in Figma: scroll #end so
+  // the panel's first element sits where its frame puts it.
+  const panels = [['33', null, 0], ['34', '#share-label', 25], ['35', '#chain-title', 25], ['36', '#end-chain li:nth-child(6)', 74]];
+  for (const [f, sel, y] of panels) {
+    await p.evaluate(([sel, y]) => {
+      const end = document.getElementById('end');
+      const to = sel ? end.scrollTop + document.querySelector(sel).getBoundingClientRect().top - y : 0;
+      end.scrollTo(0, to);
+    }, [sel, y]);
     await p.waitForTimeout(300); await shot(f);
   }
 }

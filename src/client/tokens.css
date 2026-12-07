@@ -49,6 +49,8 @@
   --color-disabled-field: #16120e;
   /* Dark ink on the bone specimen tag. */
   --color-tag-ink: #231b1a;
+  /* The catalogue number on the end screen's specimen tags (frame 33), darker than survey red. */
+  --color-tag-no: #8c211b;
   /* The plate's inner shadow, the darkest thing on screen. */
   --color-shade: #050302;
 
