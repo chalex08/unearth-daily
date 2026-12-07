@@ -47,7 +47,7 @@
     "pixelmatch": "8.0.0",
     "playwright": "1.65.2",
     "pngjs": "7.0.0",
-    "prettier": "3.9.10",
+    "prettier": "3.10.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",
     "vite": "8.3.7",
