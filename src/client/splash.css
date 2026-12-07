@@ -1,142 +1,122 @@
-/* Hallmark · shape: app screen · genre: playful · theme: custom · idea: "a hand-tinted survey plate read by headlamp, ore the only colour" · vibe: "lamplit geology, dry, quiet until you strike"
- * paper: oklch(17% 0.012 60) · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
- * nav: none, the feed card · signature: clue 1 on its Dirt ore bar under the strata column, the first segment of the core sample · states: loading (tagline), loaded, closed, fetch failed (tagline, Play still works)
- * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: V, the strata column is still decoration, not yet lit by the headlamp */
-/* Hallmark · waive 38ii · one h1, EB Garamond true italic, font-synthesis none · the Unearth wordmark is lettered like the italic strata names on Smith's survey plate and on the rock in the game */
-/* waive 3: the clue's 6px ore bar is the core-sample segment of DESIGN §12, not a decorative side stripe */
+/* Hallmark · shape: app screen · genre: playful · theme: locked (docs/redesign/figma, phone frames 20 and 21) · idea: "a hand-tinted survey plate read by headlamp, ore the only colour" · vibe: "lamplit geology, dry, quiet until you strike"
+ * paper: oklch(17% 0.012 60) chrome · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
+ * nav: none, the feed card · signature: the surface headframe over the ten strata in cutaway, clue 1 on a chrome plate across them · states: loading (title and tagline), loaded, closed ("See your dig"), fetch failed (tagline, Play still works)
+ * axes: dark/roman-serif/warm · posture: restrained · contrast: pass, 4.89:1 lowest (bone on survey red) · v2.0.0 */
+/* Hallmark · critique: built to frames 20 and 21 at 390×512, positions measured off the 2× PNGs · weakest: the cutaway is fixed at the frame's 28px dark band and 200px surface, so taller cards only grow the strata */
+/* Hallmark · waive 38ii · one h1, EB Garamond true italic, font-synthesis none · the Unearth wordmark is lettered like the italic strata names in the game */
+/* waive 63 (middle dots): the meta and tagline use "·" exactly as frames 20 and 21 set them */
+/* waive 24b: spacing is measured off the approved frames, not the 4px scale; the frames win */
 @import url('./tokens.css');
 @import url('./base.css');
+@import url('./kit.css');
 
 html,
 body {
   height: 100%;
+  overflow: clip;
 }
 
+/* Surface 200px, a 28px band of shaft dark, then the ten strata share what is left. */
 body {
+  position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: 200px 28px minmax(0, 1fr);
+  background: var(--color-chrome);
 }
 
-/* The column of strata, Surface at the top, Uranium at the bottom. */
-#strata {
+#surface {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 0;
+}
+
+#strata {
+  grid-row: 3;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each band clips its rock, so the band below paints over the specimen's foot. */
+#strata li {
+  position: relative;
+  overflow: hidden;
+}
+
+#strata img {
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  width: 44px;
+}
+
+#strata li:nth-child(even) img {
+  left: auto;
+  right: 5px;
+}
+
+#start-button {
+  position: absolute;
+  top: 172px;
+  left: 50%;
+  width: 176px;
+  height: 48px;
+  margin-left: -88px;
+  border: 1px solid color-mix(in srgb, var(--color-survey-red) 75%, var(--color-bone));
 }
 
 main {
-  display: grid;
-  gap: var(--space-sm);
-  justify-items: start;
-  width: 100%;
-  max-width: 40rem;
-  margin-inline: auto;
-  padding: var(--space-md);
-  border-top: 2px solid var(--color-rule);
-}
-
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-md);
-  width: 100%;
+  position: absolute;
+  top: 242px;
+  left: 50%;
+  width: min(290px, calc(100% - 32px));
+  transform: translateX(-50%);
+  min-height: 182px;
+  padding: 10px 13px 18px;
+  border-radius: 6px;
+  background: var(--color-chrome);
 }
 
 h1 {
   font-style: italic;
   font-weight: 400;
-  font-size: var(--text-3xl);
-  line-height: 1;
+  font-size: 43px;
+  line-height: 46px;
 }
 
 #meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-md);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-#meta span:empty {
-  display: none;
-}
-
-/* Clue 1, the hook: the same ore bar and weight as the clue in the game. */
-#clue-label,
-#clue {
-  display: grid;
-  grid-template-columns: 6px minmax(0, 1fr);
-  column-gap: var(--space-sm);
-  margin: 0;
-  width: 100%;
-}
-
-#clue-label::before,
-#clue::before {
-  content: '';
-  background: var(--ore);
-}
-
-#clue-label[hidden] {
-  display: none;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 #clue-label {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
+  margin-top: var(--space-md);
+  font-size: 14px;
+  line-height: 18px;
 }
 
 #clue {
+  margin-top: 5px;
   font-weight: 700;
-  font-size: var(--text-xl);
-  line-height: 1.25;
-  color: var(--color-ink);
+  font-size: 23px;
+  line-height: 28px;
   overflow-wrap: break-word;
   text-wrap: balance;
 }
 
-/* Fused with the label above: one bar, as in the game's core sample. */
-#clue-label:not([hidden]) + #clue {
-  margin-top: calc(var(--space-sm) * -1);
-}
-
-button {
-  min-height: 48px;
-  padding: 0 var(--space-xl);
-  font-weight: 700;
-  color: var(--color-accent-ink);
-  background: var(--color-accent);
-  border: 0;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-micro) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out);
-}
-
-button:hover {
-  background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
-}
-
-button:active {
-  transform: translateY(1px);
-}
-
-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  button {
-    transition: background-color var(--dur-micro) var(--ease-out);
-  }
-  button:active {
-    transform: none;
-  }
+#tagline {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  width: min(342px, calc(100% - 16px));
+  transform: translateX(-50%);
+  padding: 7px var(--space-sm) 9px;
+  background: var(--color-chrome);
+  font-size: 14px;
+  line-height: 18px;
+  /* The frames break the line before "deeper", where pretty would pull "dig" down too. */
+  text-wrap: wrap;
 }

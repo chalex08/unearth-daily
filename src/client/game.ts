@@ -73,7 +73,7 @@ const ui = {
   dig: el('dig', HTMLButtonElement),
   result: $('result'),
   end: $('end'),
-  endIcon: el('end-icon', HTMLImageElement),
+  core: el('core', HTMLOListElement),
   endTitle: $('end-title'),
   endTotal: $('end-total'),
   endStats: $('end-stats'),
@@ -85,12 +85,9 @@ const ui = {
   next: $('next'),
   comment: el('comment', HTMLButtonElement),
   commentNote: $('comment-note'),
-  join: $('join'),
-  joinTitle: $('join-title'),
-  joinYes: el('join-yes', HTMLButtonElement),
-  joinSkip: el('join-skip', HTMLButtonElement),
+  join: el('join', HTMLButtonElement),
   deeper: $('deeper'),
-  graveRows: $('grave-rows'),
+  graveRows: el('grave-rows', HTMLOListElement),
   flairBox: $('flair-box'),
   flair: el('flair', HTMLButtonElement),
   flairNote: $('flair-note'),
@@ -111,10 +108,8 @@ world.gap = () => {
     const stage = ui.stage.getBoundingClientRect();
     return [stage.top, stage.bottom];
   }
-  return [
-    ui.hud.hidden ? 0 : ui.hud.getBoundingClientRect().bottom,
-    ui.end.hidden ? box.height : ui.end.getBoundingClientRect().top,
-  ];
+  // The end screen lies over the whole world, so it changes nothing here.
+  return [ui.hud.hidden ? 0 : ui.hud.getBoundingClientRect().bottom, box.height];
 };
 // Phaser letters the rock in the bundled faces, so wait for them (or their failure) first.
 void Promise.allSettled([
@@ -143,9 +138,9 @@ void Promise.allSettled([
   });
 });
 // The world only re-measures on its own resize; the panels change height on their own too (the
-// keyboard and minimum layouts, the end screen), which changes how much rock shows.
+// keyboard and minimum layouts), which changes how much rock shows.
 const panels = new ResizeObserver(() => world.relayout());
-for (const panel of [ui.hud, ui.stage, ui.end]) panels.observe(panel);
+for (const panel of [ui.hud, ui.stage]) panels.observe(panel);
 
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -336,11 +331,6 @@ async function loadFossils(): Promise<StatsResponse | null> {
     // The fossils are decoration on top of play; the run goes on without them.
     return null;
   }
-}
-
-function bandNote(points: number, band: RarityBand | null, estimated: boolean) {
-  const named = band && band !== 'Rubble' ? ` ${band}` : '';
-  return `+${points}${named}${estimated && named ? ', estimated' : ''}`;
 }
 
 /** "+13 Nugget": a cleared layer's points and band, as the chain shows them. */
@@ -830,9 +820,9 @@ function resultLine(r: AnswerResult): string {
 }
 
 async function end() {
-  // Motion row 10: dark falls over the 600ms zoom and lifts over 900ms (game.css lifts the panel with
-  // it). Started first: an opacity animation runs off the main thread, so it stays smooth while the
-  // end screen is laid out below. Reduced motion: the camera cuts and only the panel fades in.
+  // Motion row 10: dark falls over 600ms, then the end screen comes up over the world as it lifts
+  // (900ms, game.css). Started first: an opacity animation runs off the main thread, so it stays
+  // smooth while the end screen is laid out below. Reduced motion: only the panel fades in.
   const dark = Number(getComputedStyle(ui.veil).opacity);
   ui.veil.getAnimations().forEach((a) => a.cancel());
   if (run !== null && !reducedMotion())
@@ -855,11 +845,11 @@ async function end() {
   ui.level.setAttribute('aria-label', `${cleared.length} of ${LAYER_COUNT} layers cleared`);
   void loadFossils().then((stats) => paintGraveyard(stats, cleared.length));
   setOre(ui.end, cleared.length);
-  ui.endIcon.src = icon(cleared.length);
   ui.end.hidden = false;
+  ui.end.scrollTop = 0;
   ui.endTitle.textContent =
     r.status === 'cleared' ? `Struck ${r.hero}` : `Caved in at ${r.hero}`;
-  ui.endTotal.textContent = `${r.total} points`;
+  ui.endTotal.textContent = `${r.total.toLocaleString('en-GB')} points`;
   ui.endStats.replaceChildren(
     ...[
       ['Rare finds', r.rareFinds],
@@ -876,44 +866,72 @@ async function end() {
       return div;
     })
   );
+
+  // The core sample (frame 33): each stratum's rock with a specimen tag, 00 Surface to 10, the band
+  // ink on the tag's edge. Layers not reached keep an empty tag. Tags come in 60ms apart (game.css).
+  const caved = r.chain.find((l) => !l.cleared)?.layer;
+  ui.core.replaceChildren(
+    ...[{ layer: 0, cleared: null }, ...r.chain].map((l) => {
+      const li = document.createElement('li');
+      const rock = document.createElement('img');
+      rock.src = `world/${STRATA[l.layer]!.art}-${l.layer ? 'rock' : 'specimen'}.svg`;
+      rock.alt = '';
+      const tag = document.createElement('span');
+      tag.className = 'tag keep-motion';
+      tag.style.setProperty('--i', String(l.layer));
+      const no = document.createElement('span');
+      no.className = 'tag-no num';
+      no.textContent = String(l.layer).padStart(2, '0');
+      const name = document.createElement('span');
+      const c = l.cleared;
+      if (c?.band) tag.dataset.band = bandKey(c.band);
+      if (l.layer === 0) name.textContent = MINERALS[0]!.name;
+      else if (c) name.textContent = c.answer;
+      else {
+        li.className = 'unreached';
+        name.textContent = l.layer === caved ? 'caved in here' : 'not reached';
+      }
+      tag.append(no, name);
+      li.append(rock, tag);
+      return li;
+    })
+  );
+
+  // The full chain (frames 35, 36): a card per layer, its broken pickaxes under it.
   ui.endChain.replaceChildren(
     ...r.chain.map((l) => {
       const li = document.createElement('li');
-      // Each row comes in 60ms after the one above (game.css).
-      li.classList.add('keep-motion');
-      li.style.setProperty('--i', String(l.layer));
+      li.className = 'chain-row';
       setOre(li, l.layer);
-      const num = document.createElement('span');
-      num.className = 'end-num num';
-      num.textContent = String(l.layer);
-      const text = document.createElement('span');
-      const note = document.createElement('span');
-      note.className = 'link-note';
+      const clue = document.createElement('p');
+      clue.className = 'chain-row-clue';
+      clue.textContent = l.clue;
+      li.append(clue);
       const c = l.cleared;
+      const points = document.createElement('p');
+      points.className = 'chain-row-points';
       if (c) {
-        const b = document.createElement('b');
-        b.textContent = c.answer;
-        text.append(`${l.clue}: `, b);
-        note.textContent = bandNote(c.points, c.band, false);
-        if (c.band) note.dataset.band = bandKey(c.band);
+        const answer = document.createElement('p');
+        answer.className = 'chain-row-answer';
+        answer.textContent = c.answer;
+        points.textContent = linkPoints(c);
+        points.dataset.band = bandKey(c.band);
+        li.append(answer, points);
       } else {
         li.classList.add('unreached');
-        text.textContent = l.clue;
-        note.textContent = l.missed.length ? 'caved in here' : 'not reached';
+        points.textContent = l.layer === caved ? 'Caved in here' : 'Not reached';
+        li.append(points);
       }
-      li.append(num, text, note);
       for (const m of l.missed) {
-        li.classList.add('missed');
-        const miss = document.createElement('span');
+        const miss = document.createElement('p');
         miss.className = 'miss';
         const word = document.createElement('s');
         word.textContent = m.answer;
-        miss.append(
-          'Broke a pickaxe: ',
-          word,
-          ` (${m.reason.replace(/[.!]+$/, '').toLowerCase()})`
-        );
-        li.append(miss);
+        miss.append('Broke a pickaxe: ', word);
+        const why = document.createElement('p');
+        why.className = 'miss-why';
+        why.textContent = /[.!?]$/.test(m.reason) ? m.reason : `${m.reason}.`;
+        li.append(miss, why);
       }
       return li;
     })
@@ -924,10 +942,6 @@ async function end() {
   ui.finalAnswer.textContent = `One last answer that worked: “${r.finalAnswer}”.`;
   ui.share.value = r.share;
   countdown();
-  // After the panel is filled, so the camera fits the column into the rock left above it.
-  world.pullBack(
-    r.chain.map((l) => ({ clue: l.clue, answer: l.cleared?.answer ?? null }))
-  );
 }
 
 let copyReset: ReturnType<typeof setTimeout> | undefined;
@@ -947,7 +961,11 @@ ui.copy.addEventListener('click', async () => {
   copyReset = setTimeout(() => (ui.copy.textContent = 'Copy result'), 2500);
 });
 
-/** The graveyard (SPEC §6.6): runs ended per mineral, players reaching each, and where you are. */
+/**
+ * The graveyard (SPEC §6.6) as a depth chart (frame 34): a row per mineral, Surface to Uranium, its
+ * bar the share of today's finished runs that stopped there, and YOU on your own row. The counts and
+ * the "deeper than" line are read out for screen readers.
+ */
 function paintGraveyard(stats: StatsResponse | null, mine: number) {
   ui.graveRows.replaceChildren();
   ui.deeper.textContent = '';
@@ -959,24 +977,26 @@ function paintGraveyard(stats: StatsResponse | null, mine: number) {
       : `You dug deeper than ${stats.deeperThan}% of today’s other diggers.`;
   ui.graveRows.append(
     ...stats.graveyard.map((ended, m) => {
-      const tr = document.createElement('tr');
-      setOre(tr, m);
-      if (m === mine) tr.className = 'you';
-      const bar = document.createElement('td');
-      bar.className = 'bar';
-      const fill = document.createElement('i');
-      fill.style.setProperty('--w', String(ended / top));
-      bar.append(fill);
-      const cells = [
-        mineral(m).name,
-        String(ended),
-        String(stats.reached[m]),
-      ].map((text) =>
-        Object.assign(document.createElement('td'), { textContent: text })
-      );
-      tr.append(...cells);
-      tr.firstElementChild?.after(bar);
-      return tr;
+      const li = document.createElement('li');
+      setOre(li, m);
+      const name = document.createElement('span');
+      name.textContent = mineral(m).name;
+      const said = document.createElement('span');
+      said.className = 'visually-hidden';
+      said.textContent = `: ${ended} ended here, ${stats.reached[m]} reached it`;
+      const track = document.createElement('span');
+      track.className = 'track';
+      const bar = document.createElement('i');
+      bar.style.setProperty('--w', String(ended / top));
+      track.append(bar);
+      li.append(name, said, track);
+      if (m === mine) {
+        li.className = 'you';
+        const you = document.createElement('b');
+        you.textContent = 'YOU';
+        track.append(you);
+      }
+      return li;
     })
   );
 }
@@ -1017,22 +1037,23 @@ function paintActions(r: ResultResponse) {
     }
   };
 
+  // Frame 34: the join prompt is one box, "Come back to r/…", and a press joins (shown once, SPEC §6.6).
   ui.join.hidden = !r.joinPrompt;
-  ui.joinTitle.textContent = `Come back to ${sub}`;
-  ui.joinYes.textContent = `Join ${sub}`;
-  ui.joinYes.disabled = false;
-  ui.joinYes.onclick = async () => {
-    ui.joinYes.disabled = true;
+  ui.join.textContent = `Come back to ${sub}`;
+  ui.join.setAttribute('aria-label', `Come back to ${sub}: join it for a new puzzle every day`);
+  ui.join.disabled = false;
+  ui.join.onclick = async () => {
+    ui.join.disabled = true;
     try {
       await api<ActionResponse>('POST', 'subscribe');
       showToast(`Joined ${sub}`);
-      ui.join.hidden = true;
+      ui.join.textContent = `Joined ${sub}`;
+      ui.join.removeAttribute('aria-label');
     } catch {
       showToast('Couldn’t join. Try from the subreddit page.');
-      ui.joinYes.disabled = false;
+      ui.join.disabled = false;
     }
   };
-  ui.joinSkip.onclick = () => (ui.join.hidden = true);
 
   ui.flairBox.hidden = !r.subreddit;
   ui.flair.textContent = `Show my streak as my ${sub} flair`;

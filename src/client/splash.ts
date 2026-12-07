@@ -1,6 +1,6 @@
 import { requestExpandedMode } from '@devvit/web/client';
 import type { FeedResponse } from '../shared/api';
-import { drawStratum, STRATA } from './strata';
+import { STRATA } from './strata';
 
 // The feed card (SPEC §6.1): only a tap on Play opens the game; nothing here is tracked.
 document.getElementById('start-button')?.addEventListener('click', (e) => {
@@ -18,22 +18,16 @@ void fetch('/api/feed')
   .then((f) => {
     if (!f) return;
     text('number', `#${f.puzzleNumber}`);
-    text(
-      'date',
-      new Date(f.date).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'long',
-        timeZone: 'UTC',
-      })
-    );
-    text(
-      'players',
-      f.closed
-        ? 'Closed, today’s dig has its own post'
-        : f.players === 0
-          ? 'Be the first digger today'
-          : `${f.players} ${f.players === 1 ? 'digger' : 'diggers'} so far`
-    );
+    const date = new Date(f.date).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    });
+    const players =
+      f.players === 0
+        ? 'be the first digger today'
+        : `${f.players.toLocaleString('en-GB')} ${f.players === 1 ? 'digger' : 'diggers'} so far`;
+    text('meta', `${date} · ${players}`);
     text('clue', f.clue);
     const label = document.getElementById('clue-label');
     if (label) label.hidden = false;
@@ -41,26 +35,16 @@ void fetch('/api/feed')
   })
   .catch(() => undefined);
 
-// Clue 1 sits on Dirt's ore bar, the first segment of the core sample in the game.
-document.body.style.setProperty('--ore', STRATA[1]!.ore);
-
-// The strata column, drawn by the same code as the world, one band per mineral.
-const canvas = document.getElementById('strata');
-if (canvas instanceof HTMLCanvasElement) {
-  const draw = () => {
-    const dpr = window.devicePixelRatio || 1;
-    const { width, height } = canvas.getBoundingClientRect();
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const band = canvas.height / STRATA.length;
-    STRATA.forEach((_, i) => {
-      ctx.save();
-      ctx.translate(0, Math.round(i * band));
-      drawStratum(ctx, i, canvas.width, Math.ceil(band));
-      ctx.restore();
-    });
-  };
-  new ResizeObserver(draw).observe(canvas);
-}
+// The cutaway: Dirt to Uranium, each band its stratum's tint with its rock specimen in the wall,
+// odd strata on the left, even on the right (frame 20).
+document.getElementById('strata')?.append(
+  ...STRATA.slice(1).map((s) => {
+    const li = document.createElement('li');
+    li.style.background = s.tint;
+    const rock = document.createElement('img');
+    rock.src = `world/${s.art}-rock.svg`;
+    rock.alt = '';
+    li.append(rock);
+    return li;
+  })
+);
