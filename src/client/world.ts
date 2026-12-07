@@ -1,7 +1,7 @@
 // The Phaser world: one continuous vertical cross-section of earth, Surface to Uranium. Ten strata,
 // each with its own printed texture, with a shaft cut through them that narrows one notch per layer.
-// The current clue is carved on the rock face; cleared layers are a core sample embedded in the shaft;
-// other players' answers sit in the walls as fossils. Everything is dark except the headlamp cone and
+// During play the clue and answers are DOM plates over the world (game.html); at the end of a run the
+// whole core sample is embedded in the shaft. Other players' answers sit in the walls as fossils. Everything is dark except the headlamp cone and
 // the Uranium glow. Look and rules: docs/DESIGN.md.
 //
 // Performance: strata textures are drawn only when the camera is near them (the rest while idle),
@@ -19,7 +19,7 @@ import {
   STRATUM as S,
 } from './geometry';
 import { drawStratum, STRATA } from './strata';
-import { labelAt, STRIKE, WRONG, type Look } from './feel';
+import { STRIKE, WRONG, type Look } from './feel';
 
 export const DISPLAY = '"EB Garamond Variable", Georgia, serif';
 export const BODY =
@@ -46,10 +46,6 @@ const DEPOSIT_H = 56;
 const MAX_MOTES = 14;
 /** Fossils per stratum (the four spots on the walls); game.ts lists the same ones as text. */
 export const FOSSILS_SHOWN = 4;
-/** Rock showing (px) below which the clue moves from the rock face back into the recess. */
-const MIN_CARVE = 170;
-/** Below this scale (a long clue squeezed into a narrow deep shaft) the recess shows the clue instead. */
-const MIN_CLUE_SCALE = 0.8;
 /** Room the core segment leaves between itself and each wall, which fossils may use. */
 const MARGIN = 14;
 const BONE = '#efe6d2';
@@ -111,7 +107,6 @@ export class World extends Phaser.Scene {
   private fossilObjs: Phaser.GameObjects.GameObject[] = [];
   private fossils: Fossil[][] = [];
   private links: CoreLink[] = [];
-  private clue: string | null = null;
   private layer = 1;
   private whole = false;
   private ready = false;
@@ -131,8 +126,6 @@ export class World extends Phaser.Scene {
   private painted = new Map<Phaser.GameObjects.Text, string>();
   /** World width and data the fossils were last drawn for. */
   private fossilKey = '';
-  /** Whether the current clue is carved on the rock (true) or shown in the recess (too little rock showing). */
-  private carved = false;
   private prefetching = false;
   /** Whether the first placement should open on the Surface (a fresh run, from game.ts). */
   private opening = false;
@@ -141,9 +134,6 @@ export class World extends Phaser.Scene {
   private fast = true;
   /** The gap the last layout aimed at, so a panel resize that doesn't change it costs nothing. */
   private gapKey = '';
-  /** Height (px) the carved clue's label and text need, and the scale they fit at; from drawCore. */
-  private need = 0;
-  private clueScale = 1;
   private fossilData = '';
   /** Transient strike and wrong-answer objects and timers, cleared when the next layer or answer comes. */
   private temp: Phaser.GameObjects.GameObject[] = [];
@@ -155,6 +145,8 @@ export class World extends Phaser.Scene {
 
   /** The rock left showing on screen, [top, bottom] in CSS px: between the HUD and the panel (game.ts). */
   gap = (): [number, number] => [0, (this.scale.height / K) * 0.4];
+  /** Called once the camera is at the first layer: at once, or when the opening descent lands. */
+  onOpened = () => {};
 
   constructor() {
     super('World');
@@ -241,25 +233,18 @@ export class World extends Phaser.Scene {
     if (this.digs > 0) this.startIntro();
   }
 
-  /** Moves to `layer` (1 to 10): the cleared links so far, and the clue to carve on this layer. */
-  dig(
-    layer: number,
-    links: CoreLink[],
-    clue: string | null,
-    animate = true,
-    opening = false
-  ) {
+  /** Moves the camera to `layer` (1 to 10). */
+  dig(layer: number, animate = true, opening = false) {
     this.clearTemp();
     this.layer = layer;
     this.whole = false;
-    this.links = links;
-    this.clue = clue;
     this.intro?.remove();
     this.intro = null;
     // The first placement (a fresh load, or a resumed run) cuts to the layer instead of sliding
     // there. Counted even before the scene exists, since /api/start can answer before Phaser starts.
     const first = this.digs++ === 0;
     if (first) this.opening = opening;
+    else this.onOpened();
     if (!this.ready) return;
     this.layout(animate && !first);
     if (first) this.startIntro();
@@ -272,11 +257,12 @@ export class World extends Phaser.Scene {
    * resize (or the ResizeObserver's first call) doesn't cut it short.
    */
   private startIntro() {
-    if (!this.opening || reducedMotion()) return;
+    if (!this.opening || reducedMotion()) return this.onOpened();
     this.opening = false;
     this.intro = this.time.delayedCall(450, () => {
       this.intro = null;
       this.layout(true, 1600);
+      this.time.delayedCall(1600, () => this.onOpened());
     });
     this.layout(false);
   }
@@ -295,7 +281,6 @@ export class World extends Phaser.Scene {
   pullBack(links: CoreLink[]) {
     this.clearTemp();
     this.links = links;
-    this.clue = null;
     this.layer = Math.max(1, links.filter((l) => l.answer).length);
     this.whole = true;
     this.intro?.remove();
@@ -635,9 +620,8 @@ export class World extends Phaser.Scene {
       if (this.whole || Math.abs(i - this.layer) <= EAGER) this.ensure(i);
       this.placeRock(i, vw);
     }
-    // The core first: it measures what the carved clue needs, which decides where the clue goes.
     this.drawCore(vw);
-    const [top, bottom] = this.fitClue(vw);
+    const [top, bottom] = this.gap();
     this.gapC = (top + bottom) / 2;
     this.gapKey = [top, bottom].join();
     if (!this.prefetching) {
@@ -668,25 +652,6 @@ export class World extends Phaser.Scene {
     this.setLift(this.whole ? 1 : 0, animate);
   }
 
-  /**
-   * Carves the clue on the rock only when enough rock is showing to read it (a phone with its keyboard
-   * up can leave ~100px), and only when it doesn't have to shrink much to fit its niche. Otherwise
-   * the recess shows the DOM clue, as before step 7. Returns the gap, measured again if the recess
-   * changed height. Stable: showing the DOM clue only shrinks the gap.
-   */
-  private fitClue(vw: number): [number, number] {
-    let gap = this.gap();
-    const fits =
-      gap[1] - gap[0] >= Math.max(MIN_CARVE, this.need) &&
-      this.clueScale >= MIN_CLUE_SCALE;
-    if (fits !== this.carved) {
-      this.carved = fits;
-      document.body.toggleAttribute('data-carved', fits);
-      gap = this.gap();
-      this.drawCore(vw);
-    }
-    return gap;
-  }
 
   /**
    * Sets a text's content and style. Renders once when only one of them changed (the usual case),
@@ -787,19 +752,18 @@ export class World extends Phaser.Scene {
     }
   }
 
-  /** The core sample in the shaft: a segment per layer, joined; the current clue carved in its niche. */
+  /** The whole core sample in the shaft at the end of a run: a segment per layer, joined. During play
+   *  the DOM clue and answer plates carry it, so nothing is lettered on the rock. */
   private drawCore(vw: number) {
     const g = this.core.clear();
-    this.need = 0;
-    this.clueScale = 1;
     for (let j = 1; j < STRATA_COUNT; j++) {
       const seg = this.segs[j]!;
       const link = this.links[j - 1];
-      const state = link?.answer
-        ? 'cleared'
-        : !this.whole && j === this.layer && this.clue !== null
-          ? 'current'
-          : this.whole && link
+      const state = !this.whole
+        ? 'none'
+        : link?.answer
+          ? 'cleared'
+          : link
             ? 'unreached'
             : 'none';
       for (const t of [seg.label, seg.clue, seg.answer])
@@ -818,54 +782,25 @@ export class World extends Phaser.Scene {
         g.fillStyle(mix(hex(st.tint), 0x000000, 0.5), 1).fillRect(x, y, cw, h);
         g.fillStyle(ore, 1).fillRect(x, y, 5, h);
         g.fillStyle(0xefe6d2, 0.2).fillRect(x + 5, y, cw - 5, 1);
-      } else if (state === 'current') {
-        // The niche the clue is cut into: dark enough that it reads the same on every stratum.
-        g.fillStyle(0x000000, 0.58).fillRect(x, y, cw, h);
-        g.lineStyle(2, ore, 1).strokeRect(x + 1, y + 1, cw - 2, h - 2);
       } else {
         g.lineStyle(2, 0xefe6d2, 0.3).strokeRect(x + 1, y + 1, cw - 2, h - 2);
       }
 
-      const current = state === 'current';
       this.paint(seg.label, `${j}  ${MINERALS[j]!.name}`, {});
-      this.paint(seg.clue, link?.clue ?? this.clue ?? '', {
-        fontStyle: current ? 'bold' : 'normal',
-        fontSize: current ? '21px' : '14px',
+      this.paint(seg.clue, link?.clue ?? '', {
         color: state === 'unreached' ? '#b8ae98' : BONE,
         wordWrap: { width: tw },
-        shadow: {
-          offsetX: 0,
-          offsetY: 2,
-          color: '#000000',
-          blur: current ? 3 : 0,
-          fill: current,
-        },
+        shadow: { offsetX: 0, offsetY: 2, color: '#000000', blur: 0 },
       });
       this.paint(seg.answer, state === 'cleared' ? (link?.answer ?? '') : '', {
         wordWrap: { width: tw },
       });
       seg.clue.setAlpha(state === 'cleared' ? 0.85 : 1);
       const gapPx = 8;
-      if (current) {
-        // What the carved label and clue need, measured even while the recess has the clue.
-        const tall = seg.label.height + gapPx + seg.clue.height;
-        this.clueScale = Math.min(
-          1,
-          (h - 20) / tall,
-          tw / Math.max(seg.label.width, seg.clue.width)
-        );
-        this.need = tall * this.clueScale + 20;
-      }
-      // Too little rock showing to read the carved clue: the recess shows it instead.
-      seg.clue.setVisible(!current || this.carved);
 
       // Stack label, clue, answer; shrink the stack to fit the segment's height, and its width
       // too, since word wrap never breaks a long single word ("pomegranate" on a 320px phone).
-      const parts = [
-        seg.label,
-        ...(seg.clue.visible ? [seg.clue] : []),
-        ...(seg.answer.text ? [seg.answer] : []),
-      ];
+      const parts = [seg.label, seg.clue, ...(seg.answer.text ? [seg.answer] : [])];
       const stack = parts.reduce((n, t) => n + t.height + gapPx, -gapPx);
       const f = Math.min(
         1,
@@ -982,10 +917,10 @@ export class World extends Phaser.Scene {
 
   /**
    * A correct answer at `layer`: the pickaxe swings in and hits, the screen shakes, chips fly, the
-   * answer is chiselled into the stratum, the band shows as ore in the rock, then a short score label.
-   * The camera descends when game.ts calls dig() after STRIKE.hold. `label` is the label's lines.
+   * band shows as ore in the rock (the DOM plates show the answer and points).
+   * The camera descends when game.ts calls dig() after STRIKE.hold.
    */
-  strike(layer: number, answer: string, look: Look, label: string[]) {
+  strike(layer: number, answer: string, look: Look) {
     if (!this.ready) return;
     this.clearTemp();
     const reduce = reducedMotion();
@@ -1061,62 +996,9 @@ export class World extends Phaser.Scene {
         );
         chips.explode(10 + rank * 5);
       }
-      // The answer is chiselled into the stratum: the niche becomes a cleared segment.
-      this.links = [
-        ...this.links.slice(0, layer - 1),
-        { clue: this.clue ?? '', answer },
-      ];
-      this.clue = null;
-      this.drawCore(vw);
-      const text = this.segs[layer]!.answer;
-      const to = text.scale;
-      text.setAlpha(0);
-      this.tweens.add({
-        targets: text,
-        alpha: 1,
-        ...(reduce ? {} : { scale: { from: to * 1.3, to } }),
-        duration: STRIKE.chisel,
-        ease: 'Cubic.easeOut',
-      });
     });
 
     this.after(STRIKE.ore, () => this.showOre(layer, answer, look, cx, vw));
-    this.after(labelAt(look), () => {
-      const s = shaftWidth(layer, vw);
-      const text = this.keep(
-        this.add
-          .text(cx, cy, label.join('\n'), {
-            resolution: K,
-            fontFamily: BODY,
-            fontSize: '15px',
-            color: BONE,
-            align: 'center',
-            lineSpacing: 3,
-            wordWrap: { width: Math.min(s - 40, 300) },
-          })
-          .setOrigin(0.5)
-          .setDepth(Z.tag + 1)
-      );
-      const plate = this.keep(
-        this.add
-          .rectangle(cx, cy, text.width + 24, text.height + 16, 0x070605, 0.94)
-          .setStrokeStyle(2, ore, 1)
-          .setDepth(Z.tag)
-      );
-      for (const o of [plate, text]) {
-        this.fadeIn(o, o === plate ? 0.94 : 1, STRIKE.labelIn);
-        this.after(hold - STRIKE.labelOut, () =>
-          this.tweens.add({ targets: o, alpha: 0, duration: STRIKE.labelOut })
-        );
-      }
-      if (!reduce)
-        this.tweens.add({
-          targets: [plate, text],
-          y: { from: cy + 6, to: cy },
-          duration: STRIKE.labelIn,
-          ease: 'Cubic.easeOut',
-        });
-    });
   }
 
   /** The band, as ore in the rock: rubble, one nugget, a pocket of them, a cracked vein, or glowing ore that lights the walls. */

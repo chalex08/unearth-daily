@@ -34,7 +34,7 @@ const frameNames = (set) =>
 
 const reset = (p) => p.request.post(`${BASE}/api/reset`);
 const answerViaApi = (p, answer) => p.request.post(`${BASE}/api/answer`, { data: { answer } });
-// The chain drawer (06, 32) arrives with the play-screen prompt; until then the list shows as is.
+// The chain drawer (06, 32): the summary row is its toggle.
 const openDrawer = async (p) => {
   const t = p.locator('#chain-toggle');
   if (await t.isVisible().catch(() => false)) { await t.click(); await p.waitForTimeout(400); }
@@ -71,6 +71,8 @@ async function playMain(p, shot, set) {
       if (layer >= 2) {
         if (phone && layer === 6) { await openDrawer(p); await shot('06'); await closeDrawer(p); }
         else if (phone && layer === 9) { await shot('09'); await openDrawer(p); await shot('32'); await closeDrawer(p); }
+        // 31: the same clue state once the core chamber's glow has come up.
+        else if (layer === 10) { await shot('10'); await p.waitForTimeout(1800); await shot('31'); }
         else await shot(L);
       }
       lastLayer = layer;
@@ -78,11 +80,17 @@ async function playMain(p, shot, set) {
     if (layer === 4 && answer === 'hyena') {
       // 28, 29: neutral feedback at Coal, no pickaxe lost.
       await dig(p, 'penguin'); await p.waitForTimeout(300); await shot('28');
-      await dig(p, 'unchecked'); await p.waitForTimeout(300); await shot('29');
+      // After the 560ms shimmer, so the settled line is compared.
+      await dig(p, 'unchecked'); await p.waitForTimeout(700); await shot('29');
     }
     if (layer === 1) {
+      // 24: the keyboard open. Playwright has none, so the viewport shrinks to what the frame leaves
+      // above it (interactive-widget=resizes-content), and compare.mjs compares that top part.
       await p.fill('#answer', answer);
-      await p.focus('#answer'); await shot('24');
+      await p.focus('#answer');
+      if (phone) { await p.setViewportSize({ width: 390, height: 600 }); await p.waitForTimeout(400); }
+      await shot('24');
+      if (phone) { await p.setViewportSize(VIEWPORTS.phone.viewport); await p.waitForTimeout(400); }
     }
     const r = await dig(p, answer);
     if (r.outcome === 'invalid') {
@@ -93,7 +101,7 @@ async function playMain(p, shot, set) {
     // The lockup appears once the ore has formed: 200ms + the band's ore time.
     await p.waitForTimeout(200 + ORE[r.band] + 120);
     if (frame) await shot(frame);
-    if (r.ended) { await p.waitForTimeout(HOLD[r.band] + 400); await shot('31'); break; }
+    if (r.ended) break;
     await p.waitForTimeout(HOLD[r.band] + 900);
   }
   await p.waitForTimeout(4000);
@@ -107,13 +115,13 @@ async function playMain(p, shot, set) {
 }
 
 async function playCaveIn(p, shot) {
-  // 30: L1–5 as in #28, then three wrong answers at Iron.
+  // 30: L1–5 as in #28 (hyena breaks one at Coal), then giraffe and a last wrong answer at Iron.
   await reset(p);
-  for (const [, a] of RUN.filter(([l, a]) => l <= 5 && a !== 'hyena')) await answerViaApi(p, a);
+  for (const [, a] of RUN.filter(([l]) => l <= 5)) await answerViaApi(p, a);
   await p.request.post(`${BASE}/api/onboarded`);
   await p.goto(`${BASE}/game.html`); await p.waitForTimeout(3500); await dismissHints(p);
-  for (const a of ['giraffe', 'tiger']) { await dig(p, a); await p.waitForTimeout(700); }
-  // Settled at 420ms (wrong-answer timing), before the end screen takes over.
+  await dig(p, 'giraffe'); await p.waitForTimeout(700);
+  // The in-play "Caved in" plate, after the wrong answer settles (420ms), before the end screen.
   await dig(p, 'wolf'); await p.waitForTimeout(450); await shot('30');
 }
 
@@ -148,8 +156,10 @@ for (const name of targets) {
   fs.mkdirSync(dir, { recursive: true });
   const names = set === 'gallery' ? { components: 'components.png' } : frameNames(set);
   const ctx = await browser.newContext(VIEWPORTS[name]);
-  const shotOn = (page, frame) => {
+  const shotOn = async (page, frame) => {
     if (!names[frame]) throw new Error(`no frame ${frame} in ${set}`);
+    // Park the mouse off every control, so the frame never shows a hover state.
+    await page.mouse.move(1, 1);
     return page.screenshot({ path: `${dir}/${names[frame]}` });
   };
   const p = await ctx.newPage();

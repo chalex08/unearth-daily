@@ -9,6 +9,7 @@ import { mock } from './mock';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const gallery = path.join(root, 'tools/preview').replaceAll(path.sep, '/');
+const icons = path.join(root, 'docs/redesign/figma/assets/icons').replaceAll(path.sep, '/');
 export default defineConfig({
   root: path.join(root, 'src/client'),
   publicDir: path.join(root, 'public'),
@@ -22,6 +23,8 @@ export default defineConfig({
       configureServer: (s) =>
         void s.middlewares.use(async (req, res, next) => {
           if (req.url === '/kit-gallery.css') req.url = `/@fs/${gallery}/kit-gallery.css`;
+          // The gallery's mineral tiles are the Figma exports themselves, label and all.
+          if (req.url?.startsWith('/figma-icons/')) req.url = `/@fs/${icons}/${req.url.slice(13)}`;
           if (req.url !== '/gallery.html') return next();
           const html = fs.readFileSync(path.join(gallery, 'gallery.html'), 'utf8');
           res.setHeader('Content-Type', 'text/html');

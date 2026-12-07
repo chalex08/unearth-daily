@@ -1,14 +1,17 @@
-/* Hallmark · shape: app screen · genre: playful · theme: custom · idea: "a hand-tinted survey plate read by headlamp, ore the only colour" · vibe: "lamplit geology, dry, quiet until you strike"
- * paper: oklch(17% 0.012 60) · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
- * nav: HUD strip, pickaxes, ten pips, score · signature: the core sample, one ore bar per cleared layer joined into the current clue · states: loading, error, playing, checking, strike, wrong, ended
- * axes: dark/roman-serif/warm · posture: restrained (ore colours are data, not accent) · contrast: pass, 4.9:1 lowest (lettering on Clay) · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the rock still has no headlamp light; the lighting is PLAN step 7, and the recess carries the mood until then */
-/* answered 39b: the input and Dig button are 48px, a phone game control, not app density */
-/* Hallmark · finish-review: subagent · fix · 7 findings · 6 resolved, 1 kept on purpose (HUD pips stay ore-coloured: REFERENCES.md ref 02 asks for pips coloured by mineral once cleared, and they match the share emoji) */
+/* Hallmark · shape: app screen · genre: playful · theme: locked (docs/DESIGN.md + the approved Figma frames in docs/redesign/figma) · idea: "a hand-tinted survey plate read by headlamp, ore the only colour" · vibe: "lamplit geology, dry, quiet until you strike"
+ * paper: oklch(17% 0.012 60) chrome · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
+ * nav: HUD instruments, pickaxes, ten pips · signature: the clue plate in the shaft, engraved with the answer on a strike · states: loading, error, playing, checking, strike, wrong, neutral, caved in, ended
+ * axes: dark/roman-serif/warm · posture: restrained (ore colours are data, not accent) · contrast: pass, 4.89:1 lowest (bone on survey red) · v2.0.0 */
+/* Hallmark · critique: the phone play screen is built to frames 01–19, 23–32, 37–38, positions from pdf/02 at 1× · weakest: frames 06 and 32 draw the open chain two ways; both are kept, chosen by whether the links fit with the world at half the height */
+/* waive 63 (middle dots): data labels use "·" as a separator as the approved frames do (DESIGN §2) */
+/* waive 24b: spacing is measured off the approved frames, not the 4px scale; the frames win */
+/* answered 3: the 3px survey-red rule on a wrong answer is the frames' error state (SPEC delta 4); the ore bars are core-sample data */
+/* answered 39b: the input and Dig button are 50px, a phone game control, not app density */
 /* answered 34: at 375 the canvas is 800 wide for 100ms after a live resize (world.ts debounces scale.resize so a keyboard animation doesn't reallocate it every frame); fresh loads and settled resizes measure 375, and html/body clip, so nothing scrolls */
 /* waive 3: #join keeps the 5px ore bar on its left, the core-sample segment of DESIGN §12, not a decorative side stripe */
 @import url('./tokens.css');
 @import url('./base.css');
+@import url('./kit.css');
 
 html,
 body {
@@ -67,98 +70,58 @@ body {
   pointer-events: auto;
 }
 
-/* HUD: pickaxes, ten pips, score. Small, on its own dark strip. */
+/* ---- Phone play screen, built to docs/redesign/figma/frames/phone (measured off pdf/02 at 1×).
+   HUD 88px, the world window, then a 230px panel under it: the world keeps at least half the
+   height (636px and up; shorter screens drop to the keyboard and minimum layouts below). ---- */
+
+/* HUD: layer plate, score plate, speaker; pickaxes and ten pips under them. */
 #hud {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
-  padding-top: max(var(--space-xs), env(safe-area-inset-top));
-  /* The strip runs edge to edge; its contents line up with the 40rem recess below. */
-  padding-inline: max(var(--space-md), (100% - 40rem) / 2 + var(--space-md));
-  background: var(--color-paper);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  position: relative;
+  flex: none;
+  height: 88px;
+  background: var(--color-chrome);
 }
 
-#pickaxes {
-  display: flex;
-  gap: var(--space-2xs);
-  color: var(--color-ink);
+#level,
+#score {
+  position: absolute;
+  top: 10px;
+  padding-inline: var(--space-xs);
+  white-space: nowrap;
 }
 
-#pickaxes svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+#level {
+  left: 12px;
+  width: 118px;
+  font-size: 14px;
 }
 
-#pickaxes .broken {
-  color: var(--color-muted);
-  opacity: 0.45;
+#score {
+  right: 46px;
+  width: 102px;
+  font-size: 16px;
 }
 
-#pickaxes .snap {
-  animation: snap var(--dur-long) var(--ease-in);
-}
-
-@keyframes snap {
-  from {
-    color: var(--color-accent-text);
-    opacity: 1;
-    transform: none;
-  }
-  40% {
-    transform: rotate(-25deg) translateY(-2px);
-  }
-}
-
-#pips {
-  display: flex;
-  gap: var(--space-2xs);
-  list-style: none;
-}
-
-#pips li {
-  width: 12px;
-  height: 12px;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: 1px;
-}
-
-#pips .done {
-  background: var(--pip);
-  border-color: var(--pip);
-}
-
-#pips .here {
-  border: 2px solid var(--color-ink);
-}
-
-#hud-end {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-/* The 44px target is the button; the icon inside stays 20px like the pickaxes. */
+/* The 44px target is the button; the speaker inside is 24px. */
 #mute {
+  position: absolute;
+  top: 6px;
+  right: 0;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-block: calc(-1 * var(--space-sm));
   padding: 0;
-  color: var(--color-ink);
-  background: none;
   border: 0;
   border-radius: var(--radius);
+  background: none;
+  color: var(--color-bone);
+  cursor: pointer;
 }
 
 #mute svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 #mute .off,
@@ -170,350 +133,515 @@ body {
   display: inline;
 }
 
-#mute[aria-pressed='true'] {
-  color: var(--color-muted);
+#pickaxes {
+  position: absolute;
+  top: 51px;
+  left: 12px;
+  display: flex;
+  gap: var(--space-3xs);
 }
 
-#score {
-  font-weight: 700;
-  font-size: var(--text-lg);
+#pips {
+  position: absolute;
+  top: 60px;
+  left: 116px;
 }
 
-#score small {
-  font-weight: 400;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-/* The recess: an opaque panel cut into the rock, lit along its top edge in the stratum's ore.
-   Opaque so the clue reads the same on every stratum, Coal and Uranium included. */
-.recess {
-  width: 100%;
-  max-width: 40rem;
-  align-self: center;
-  background: var(--color-paper);
-  border-top: 2px solid var(--ore);
-  padding: var(--space-sm) var(--space-md);
-  padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom));
-}
-
-#status {
-  margin: auto;
-  display: grid;
-  gap: var(--space-sm);
-  justify-items: start;
-}
-
-/* A column, so the chain (a scroll box) is what gives way when the screen is short (keyboard up on
-   a small phone, landscape): the input never ends up under the keyboard. */
 #play {
-  margin-top: auto;
+  flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  pointer-events: none;
 }
 
-/* The core sample: cleared layers, each an ore bar, stacked so the bars join into one column that
-   runs down into the current clue. Every clue above still applies, so it never scrolls away for
-   good: it keeps the newest links in view and scrolls for the rest. */
-#chain {
-  flex: 0 1 auto;
+/* The frames wrap greedily, line by line, not base.css's balanced "pretty" wrap. */
+#play p {
+  text-wrap: wrap;
+}
+
+/* The world window: transparent over the canvas; only the plates take taps. */
+#stage {
+  position: relative;
+  flex: 1;
   min-height: 0;
-  list-style: none;
-  max-height: calc(var(--vh, 100dvh) * 0.35);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-rule) transparent;
-  scrollbar-gutter: stable;
-  /* Room for overlay scrollbars on phones, which ignore the gutter. */
-  padding-right: var(--space-xs);
+  overflow: hidden;
 }
 
-#chain:empty {
-  display: none;
+#stage > * {
+  pointer-events: auto;
 }
 
-#chain li,
-#current,
-#reveal {
-  display: grid;
-  grid-template-columns: 6px minmax(0, 1fr);
-  column-gap: var(--space-sm);
+/* Clue plate (kit .clue-plate), centred in the shaft a little above the middle of the world. */
+#plate {
+  position: absolute;
+  top: calc(50% - 89px);
+  left: calc(50% - 143px);
+  padding: var(--space-sm) 17px 17px;
 }
 
-#chain li::before,
-#current::before,
-#reveal::before {
-  content: '';
-  grid-row: 1 / span 9;
-  align-self: stretch;
-  background: var(--ore);
-}
-
-#chain:not(:empty) ~ #current::before,
-#chain:not(:empty) ~ #reveal::before {
-  margin-top: calc(var(--space-sm) * -1);
-}
-
-#chain li {
-  grid-template-columns: 6px minmax(0, 1fr) auto;
-  column-gap: 0;
-}
-
-/* The first clue is what every later fragment narrows; when the chain has to scroll (short
-   screens, keyboard open), it stays pinned while the middle links scroll under it. */
-#chain li:first-child {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-raised);
-  background: var(--color-paper);
-}
-
-/* Rules sit on the text cells, not the row, so the ore bars run unbroken into one column. */
-.link-clue,
-.link-answer {
-  padding-block: var(--space-3xs);
-  /* One line box for both, so the clue and the answer share a baseline. */
-  line-height: 1.5rem;
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.link-clue {
-  padding-inline: var(--space-sm);
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-  min-width: 0;
-}
-
-.link-answer {
-  font-weight: 700;
-  text-align: right;
-  overflow-wrap: anywhere;
-  max-width: 14rem;
-}
-
-/* One line per link where it fits: answer, then its points. */
-#chain .link-note {
-  margin-left: var(--space-2xs);
-}
-
-.link-note {
-  font-weight: 400;
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
-/* The current clue: unlit bar (outline only) until it is cleared. */
-#current::before,
-#reveal.rubble::before {
-  background: none;
-  border: 2px solid var(--ore);
-}
-
-#layer,
-#helper {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-/* First-run hints: lettered on the rock like the strata names, under the clue they explain. */
-#hints {
-  display: grid;
-  gap: var(--space-2xs);
-  justify-items: start;
-  margin-top: var(--space-xs);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--text-lg);
-  line-height: 1.3;
-  color: var(--color-ink-2);
-}
-
-#hints[hidden] {
-  display: none;
-}
-
-#hints p {
+#stratum {
   margin: 0;
-}
-
-#hints button {
-  margin-top: var(--space-2xs);
-  font-family: var(--font-body);
-  font-style: normal;
-  font-size: var(--text-sm);
+  color: var(--ore);
+  font: italic 400 23px/31px var(--font-display);
 }
 
 #clue {
-  font-weight: 700;
-  font-size: var(--text-xl);
-  line-height: 1.25;
-  color: var(--color-ink);
+  margin: 9px 0 0;
+  font: 700 23px/30px var(--font-body);
   overflow-wrap: break-word;
 }
 
-/* Strike reveal, in place of the clue: band, "answer", points, one dry line. */
-#reveal {
-  cursor: pointer;
-  row-gap: var(--space-2xs);
+/* The engraved answer plate: the clue plate after a strike, under the lockup. */
+#plate.engraved {
+  top: max(calc(50% + 57px), calc(max(8px, 50% - 208px) + 265px));
+  min-height: 112px;
+  padding-bottom: 14px;
 }
 
-#reveal-icon,
-#end-icon {
-  display: block;
-  flex-shrink: 0;
+#plate.engraved #clue {
+  margin-top: 9px;
+  font: 400 35px/46px var(--font-display);
 }
 
-#reveal.rubble #reveal-icon {
-  width: 24px;
-  height: 24px;
+#plate.engraved.long #clue {
+  margin-top: var(--space-2xs);
+  font-size: 28px;
 }
 
-#end-head {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-}
-
-/* Band colour and glow: each rarer band is a brighter colour and glows a little more. Rubble does not glow.
-   The glow is a fixed shadow, so reduced motion changes nothing here. */
-[data-band] {
-  --band: var(--ore);
-}
-
-[data-band='rubble'] {
-  --band: var(--band-rubble);
-  --glow: none;
-}
-
-[data-band='nugget'] {
-  --band: var(--band-nugget);
-  --glow: 0 0 6px color-mix(in oklch, var(--band) 45%, transparent);
-}
-
-[data-band='pocket'] {
-  --band: var(--band-pocket);
-  --glow:
-    0 0 8px color-mix(in oklch, var(--band) 55%, transparent),
-    0 0 16px color-mix(in oklch, var(--band) 30%, transparent);
-}
-
-[data-band='vein'] {
-  --band: var(--band-vein);
-  --glow:
-    0 0 8px color-mix(in oklch, var(--band) 70%, transparent),
-    0 0 20px color-mix(in oklch, var(--band) 45%, transparent);
-}
-
-[data-band='mother-lode'],
-[data-band='core'] {
-  --band: var(--band-mother-lode);
-  --glow:
-    0 0 8px color-mix(in oklch, var(--band) 90%, transparent),
-    0 0 22px color-mix(in oklch, var(--band) 65%, transparent),
-    0 0 44px color-mix(in oklch, var(--band) 40%, transparent);
-}
-
-/* Reaching the core keeps the Uranium green, with the biggest glow. */
-[data-band='core'] {
-  --band: var(--ore);
-}
-
-#reveal-band {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--text-3xl);
-  line-height: 1;
-  color: var(--band);
-  text-shadow: var(--glow, none);
-}
-
-/* Under the band name: how rare it was, then the points it scored. */
-#reveal-sub {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs) var(--space-sm);
-  align-items: baseline;
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-#reveal-pts {
-  font-weight: 700;
-  color: var(--color-ink);
-}
-
-.link-note[data-band] {
-  color: var(--band);
-}
-
-#reveal-answer {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1.2;
-  overflow-wrap: break-word;
-}
-
-#reveal-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  align-items: center;
-}
-
-.block {
-  padding: var(--space-3xs) var(--space-xs);
-  border-radius: var(--radius);
-  font-weight: 700;
-  font-size: var(--text-lg);
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-}
-
-#reveal-bonus {
-  background: var(--ore);
-  color: var(--color-ore-ink);
-  animation: slam var(--dur-short) var(--ease-out) 160ms backwards;
-}
-
-#reveal-bonus:empty {
+/* Caved in: the plate keeps only its italic line. */
+#plate.caved #clue {
   display: none;
 }
 
-/* The rarer the band, the harder the bonus block lands. */
-@keyframes slam {
-  from {
-    opacity: 0;
-    transform: scale(var(--slam, 1.4));
-  }
+/* The reveal lockup above the plate: the mineral, the band in its ink, the answer, rarity and
+   points, one dry line. Tap to skip. */
+#reveal {
+  position: absolute;
+  top: max(8px, calc(50% - 208px));
+  left: calc(50% - 143px);
+  width: 270px;
+  height: 250px;
+  border: 1px solid color-mix(in srgb, var(--band) 35%, var(--color-chrome));
+  border-radius: 6px;
+  background: var(--color-chrome);
+  color: var(--color-bone);
+  text-align: center;
+  cursor: pointer;
+}
+
+#reveal[data-band='rubble'] {
+  height: 164px;
+}
+
+/* The frames size the mineral by its drawing (32px across the shape, not its outline). */
+#reveal-icon {
+  display: block;
+  width: 33px;
+  height: auto;
+  margin: 7px auto 0;
+}
+
+#reveal-band {
+  margin-top: 0;
+  color: var(--band);
+  font: italic 400 50px/67px var(--font-display);
+  white-space: nowrap;
+}
+
+#reveal[data-band='rubble'] #reveal-band {
+  margin-top: 0;
+  font-size: 30px;
+  line-height: 41px;
+}
+
+#reveal[data-band='mother-lode'] #reveal-band {
+  margin-top: 1px;
+  font-size: 43px;
+  line-height: 58px;
+}
+
+#reveal-answer {
+  font: 400 21px/29px var(--font-display);
+  overflow-wrap: break-word;
+}
+
+#reveal-sub {
+  font: 700 17px/24px var(--font-body);
+  white-space: pre;
 }
 
 #reveal-flavour {
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
+  padding-inline: var(--space-2xs);
+  font: 400 14px/18px var(--font-body);
 }
 
-/* Answer form: one line of feedback above the input, the input, one red action. */
-#answer-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-2xs) var(--space-xs);
+/* The panel under the world: a 2px rule in the stratum's ore, then what this moment needs. */
+#panel {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: 230px;
+  padding: 0 var(--space-md) var(--space-md);
+  border-top: 2px solid var(--ore);
+  background: var(--color-chrome);
+  color: var(--color-bone);
+  font: 400 14px/18px var(--font-body);
+  pointer-events: auto;
+}
+
+#hints p {
+  margin-top: 14px;
+  font: italic 400 17px/22px var(--font-display);
+}
+
+#hints-ok {
+  width: 90px;
+  margin-top: 20px;
+  padding: 0;
+  font-size: 17px;
+}
+
+#chain-box {
+  margin-top: 14px;
+}
+
+/* The collapsed chain: "N / 10 · answer +pts Band ⌄" and one ore dash per cleared layer. */
+#chain-toggle,
+#chain-one,
+#strip {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 6px var(--space-sm) 11px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-plate);
+  color: var(--color-bone);
+  font: 700 14px/18px var(--font-body);
+  text-align: left;
+}
+
+/* Data lines keep the frames' spacing ("2 / 10  ·  penguin   +20 Rubble"). */
+#chain-summary,
+#strip,
+#reveal-sub {
+  white-space: pre;
+}
+
+#chain-toggle {
+  padding-top: var(--space-xs);
+  cursor: pointer;
+}
+
+#chain-toggle:hover {
+  background: var(--color-plate-2);
+}
+
+#chain-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+#chain-summary {
+  display: block;
+}
+
+#chain-dashes,
+#strip .dashes {
+  display: flex;
+  gap: 5px;
+  margin-top: 11px;
+}
+
+#chain-dashes i,
+#strip .dashes i {
+  width: 27px;
+  height: 4px;
+  background: var(--ore);
+}
+
+/* One cleared layer: its clue and answer in full (frame 02), nothing to open. */
+#chain-one {
+  margin-top: calc(-1 * var(--space-2xs));
+  padding-top: var(--space-xs);
+  padding-bottom: 5px;
+  white-space: pre-wrap;
+}
+
+#chain-one span {
+  display: block;
+}
+
+#chain-one .one-answer {
+  margin-top: var(--space-2xs);
+}
+
+#chain-one i {
+  display: block;
+  width: 27px;
+  height: 4px;
+  margin-top: 11px;
+  background: var(--ore);
+}
+
+#strip {
+  margin-top: 14px;
+  padding-top: var(--space-xs);
+}
+
+#share-line {
+  margin-top: var(--space-sm);
+}
+
+
+
+#layer {
+  margin-top: var(--space-sm);
+}
+
+#panel[data-chain='one'] #layer {
+  margin-top: var(--space-xs);
+}
+
+#panel[data-chain='none'] #layer {
+  margin-top: 14px;
 }
 
 #result {
-  grid-column: 1 / -1;
-  min-height: 1lh;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
+  margin-top: var(--space-xs);
 }
 
+#result:empty {
+  display: none;
+}
+
+/* A broken pickaxe: bone text with a survey-red rule (red text on chrome is only 3.15:1). */
 #result.wrong {
-  color: var(--color-accent-text);
+  min-height: 36px;
+  margin-left: -10px;
+  padding-left: 7px;
+  border-left: 3px solid var(--color-survey-red);
 }
 
-/* "Couldn't check": a neutral light sweep over the line, no red, no penalty. */
+#answer-form {
+  flex: none;
+  margin-top: auto;
+}
+
+#dig {
+  width: 76px;
+  padding: 0;
+}
+
+/* The open chain. Compact (frame 06): every link on one row, a drawer over the lower world, when
+   they all fit with the world still at half the height. Otherwise (frame 32): the link cards in a
+   scroll box in the panel. Either way the world keeps its size. */
+#chain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#panel.drawer-compact {
+  padding-bottom: var(--space-xs);
+}
+
+#panel.drawer-compact #chain-box {
+  color: var(--color-bone);
+  position: absolute;
+  right: 0;
+  bottom: 104px;
+  left: 0;
+  margin: 0;
+  padding: 6px var(--space-md);
+  border-top: 2px solid var(--ore);
+  background: var(--color-chrome);
+}
+
+#panel.drawer-compact #layer {
+  margin-top: auto;
+}
+
+#panel.drawer-compact #answer-form {
+  margin-top: var(--space-xs);
+}
+
+/* A link: kit .chain-row (cards). Compact, the same link on one row: clue, then "answer +pts". */
+#chain .pts {
+  display: none;
+}
+
+#panel.drawer-compact #chain li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 0;
+  height: 42px;
+  padding: var(--space-sm) var(--space-sm) 0;
+  border: 0;
+}
+
+#panel.drawer-compact #chain p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+#panel.drawer-compact #chain .chain-row-answer {
+  font-weight: 700;
+}
+
+#panel.drawer-compact #chain .pts {
+  display: inline;
+}
+
+#panel.drawer-compact #chain .chain-row-points {
+  display: none;
+}
+
+#panel.drawer-cards #chain-box {
+  height: 92px;
+  margin-top: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#panel.drawer-cards #layer {
+  margin-top: var(--space-xs);
+}
+
+#panel.drawer-cards #chain {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Open, the toggle is a clear layer over the drawer: a tap anywhere on it closes it, and inside the
+   scroll box it is sticky, so a drag still scrolls the cards. */
+#chain-toggle[aria-expanded='true'] {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+#panel.drawer-cards #chain-toggle[aria-expanded='true'] {
+  position: sticky;
+  top: 0;
+  height: 92px;
+  margin-bottom: -92px;
+}
+
+#chain-toggle[aria-expanded='true'] > * {
+  visibility: hidden;
+}
+
+/* Typing with the keyboard open (frame 24): only the layer line and the form under the world. */
+@media (max-height: 635px) {
+  #panel {
+    height: 112px;
+    padding-bottom: 18px;
+  }
+
+  #hints,
+  #chain-box,
+  #strip,
+  #helper {
+    display: none;
+  }
+
+  #layer,
+  #panel[data-chain] #layer,
+  #share-line {
+    margin-top: 10px;
+  }
+}
+
+/* The minimum, 320×300 with the keyboard open (frames 37, 38): HUD, the plate filling the world,
+   the form. The feedback line sits over the foot of the world. */
+@media (max-height: 400px) {
+  #hud {
+    height: 64px;
+  }
+
+  #score {
+    right: 24px;
+  }
+
+  /* Narrower here so the speaker sits at the edge, as frames 37 and 38 place it; still 44px tall. */
+  #mute {
+    width: 30px;
+  }
+
+  #pickaxes {
+    top: 39px;
+  }
+
+  #pickaxes img {
+    transform: scale(0.7);
+    transform-origin: 0 0;
+  }
+
+  #pips {
+    top: 48px;
+    left: 95px;
+    gap: 5.6px;
+  }
+
+  #pips .pip {
+    width: 10px;
+    height: 10px;
+  }
+
+  #plate,
+  #plate.engraved {
+    inset: 12px;
+    width: auto;
+    min-height: 0;
+    padding: 9px var(--space-md) 0;
+  }
+
+  #stratum {
+    font-size: 20px;
+    line-height: 27px;
+  }
+
+  /* The frames' clue box is narrower than the plate, so a long clue wraps a word early. */
+  #clue {
+    max-width: 228px;
+    margin-top: 13px;
+    font-size: 21px;
+    line-height: 27px;
+  }
+
+  #reveal,
+  #layer,
+  #share-line {
+    display: none;
+  }
+
+  #panel {
+    height: 80px;
+    padding-bottom: 14px;
+    border-top: 0;
+  }
+
+  #result {
+    position: absolute;
+    right: 16px;
+    bottom: 100%;
+    left: 16px;
+    margin: 0;
+    padding-block: var(--space-2xs);
+    background: var(--color-chrome);
+  }
+}
+
+/* "Checking…": a neutral light sweep over the line, no red, no penalty. */
 #result.shimmer {
   position: relative;
   overflow: hidden;
@@ -562,38 +690,80 @@ body {
   }
 }
 
-#answer {
-  min-width: 0;
-  height: 48px;
-  padding: 0 var(--space-sm);
-  /* 16px or more stops iOS zooming the page on focus. */
-  font-size: var(--text-md);
-  color: var(--color-ink);
-  background: var(--color-paper-2);
-  /* Muted, not rule: a field's edge needs 3:1 against the recess (WCAG 1.4.11). */
-  border: var(--rule-hair) solid var(--color-muted);
-  border-radius: var(--radius);
-  transition: border-color var(--dur-micro) var(--ease-out);
+
+/* The recess: an opaque panel cut into the rock, lit along its top edge in the stratum's ore.
+   Opaque so the clue reads the same on every stratum, Coal and Uranium included. */
+.recess {
+  width: 100%;
+  max-width: 40rem;
+  align-self: center;
+  background: var(--color-paper);
+  border-top: 2px solid var(--ore);
+  padding: var(--space-sm) var(--space-md);
+  padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom));
 }
 
-#answer::placeholder {
+#status {
+  margin: auto;
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+
+.link-note {
+  font-weight: 400;
+  font-size: var(--text-xs);
   color: var(--color-muted);
 }
 
-#answer:hover {
-  border-color: var(--color-ink-2);
+/* Band ink: each rarer band its own colour (tokens.css), set off data-band. */
+[data-band] {
+  --band: var(--ore);
 }
 
-#answer:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+[data-band='rubble'] {
+  --band: var(--band-rubble);
 }
 
-#answer:focus-visible {
-  outline-offset: -2px;
+[data-band='nugget'] {
+  --band: var(--band-nugget);
 }
 
-button {
+[data-band='pocket'] {
+  --band: var(--band-pocket);
+}
+
+[data-band='vein'] {
+  --band: var(--band-vein);
+}
+
+[data-band='mother-lode'] {
+  --band: var(--band-mother-lode);
+}
+
+/* No band (a past run): the stratum's ore. */
+[data-band='core'] {
+  --band: var(--ore);
+}
+
+
+.link-note[data-band] {
+  color: var(--band);
+}
+
+#end-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+#end-head {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* The end screen and the status line keep the step 9 buttons and the recess panel. */
+:where(#end, #status) button {
   min-height: 48px;
   padding: 0 var(--space-lg);
   font-weight: 700;
@@ -607,19 +777,19 @@ button {
     transform var(--dur-micro) var(--ease-out);
 }
 
-button:hover {
+:where(#end, #status) button:hover {
   background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
 }
 
-button:active {
+:where(#end, #status) button:active {
   transform: translateY(1px);
 }
 
-button:disabled,
-[aria-busy='true'] button {
+:where(#end, #status) button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
 
 /* End of run: a catalogued specimen. Top 40% stays clear for the pulled-back core sample. */
 #end {
@@ -743,31 +913,6 @@ label[for='share'] {
   color: var(--color-muted);
 }
 
-/* The clue is carved on the rock face when enough rock is showing to read it (world.ts sets
-   data-carved). The text stays for screen readers; with the keyboard up on a phone, or if the canvas
-   never starts, it shows in the recess as before. */
-body[data-carved] #clue {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Forced colours or more contrast asked for: the clue is real text in the recess, which follows the
-   user's colours and text settings (the canvas can't). */
-@media (forced-colors: active), (prefers-contrast: more) {
-  body[data-carved] #clue {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }
-}
-
 /* Other diggers' answers as text: for screen readers only on phones, where the rock shows them. */
 @media (max-width: 55.99rem) {
   #fossils {
@@ -795,7 +940,9 @@ body[data-carved] #clue {
   color: var(--color-ink-2);
 }
 
-/* Wide screens: HUD, answer and chain move to a side column and the whole canvas is rock. */
+
+/* Wide screens: the world fills the left and a 26rem column holds the HUD, the chain (always open),
+   the layer line and the form; the plates stay in the world. */
 @media (min-width: 56rem) {
   #world {
     right: 26rem;
@@ -804,27 +951,32 @@ body[data-carved] #clue {
   #app {
     left: auto;
     width: 26rem;
-    background: var(--color-paper);
+    background: var(--color-chrome);
     border-left: var(--rule-hair) solid var(--color-rule);
     pointer-events: auto;
   }
 
-  #hud {
-    padding-inline: var(--space-md);
+  #stage {
+    position: fixed;
+    inset: 0 26rem 0 0;
   }
 
-  .recess {
-    max-width: none;
-  }
-
-  #play {
+  #panel {
     flex: 1;
-    margin-top: 0;
-    justify-content: flex-end;
+    height: auto;
+    border-top: 0;
+  }
+
+  #chain-toggle,
+  #chain-one {
+    display: none;
   }
 
   #chain {
-    max-height: calc(var(--vh, 100dvh) * 0.6);
+    display: grid;
+    gap: var(--space-3xs);
+    max-height: calc(var(--vh, 100dvh) * 0.5);
+    overflow-y: auto;
   }
 
   #end {
@@ -843,17 +995,6 @@ body[data-carved] #clue {
     max-height: calc(var(--vh, 100dvh) * 0.25);
     overflow-y: auto;
     overscroll-behavior: contain;
-  }
-}
-
-/* Narrow phones: the score stays on one line, without its unit, so the HUD never wraps. */
-#score {
-  white-space: nowrap;
-}
-
-@media (max-width: 22.5rem) {
-  #score small {
-    display: none;
   }
 }
 

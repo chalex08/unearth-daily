@@ -154,11 +154,11 @@ Two in-world hints (not modals):
 - "Every clue builds on the last"
 - "Each answer can only be used once"
 
-Shown under the clue until the player dismisses them ("Got it"), then never again for that player.
+Shown in the panel under the world, in place of the layer line, until the player dismisses them ("Got it"), then never again for that player.
 
 ### 6.3 Play
 
-- The current clue is **carved into the rock face**. Earlier clues and answers stay visible above as a **chained core sample**.
+- The current clue sits on a **clue plate in the shaft** (real text over the canvas), headed by the layer number and mineral. Earlier clues and answers make the **chained core sample**: on phones it collapses to one summary row under the world (layers cleared, the newest answer and its points and band, one ore dash per cleared layer) that opens into a drawer listing every link. The world keeps at least half the screen height, drawer open or not. With one cleared layer the row shows that link in full.
 - The shaft walls **narrow** with each layer.
 - Lighting **darkens with depth** to a headlamp cone; a green **Uranium glow** sits at the bottom.
 - Other players' answers for cleared layers appear as **fossils** in the rock (tap for %). While the run is still going, any fossil that is also valid at the current layer shows as "something else": pools nest, so naming it would give away an answer for the current or a deeper layer. Once the run ends, all pool fossils are named.
@@ -166,21 +166,22 @@ Shown under the clue until the player dismisses them ("Got it"), then never agai
 
 ### 6.4 Strike (correct answer)
 
-- Pickaxe impact, screen shake, debris; the answer is **chiselled into the stratum**.
+- Pickaxe impact, screen shake, debris; the clue plate becomes the **engraved answer plate**.
 - Rarity appears as ore in the rock:
   - Rubble → dull rubble
   - Nugget → one glinting chunk
   - Pocket → a small cluster of glinting chunks
   - Vein → a bright cracked vein
   - Mother Lode → glowing ore that lights the walls
-- A transient in-world label shows: mineral, base, band, bonus, "% of players", new total.
-- The reveal names the **band** in its band colour, with glow growing from none (Rubble) to the most (Mother Lode). Directly under the band name: the **rarity** in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the **points** scored for that layer (base plus bonus).
+- A **reveal lockup** in the world, above the plate, names the mineral and the **band** in its band colour (no glow), then the answer, the **rarity** in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the **points** scored for that layer, and one dry line.
+- Under the world a **strip** splits the points ("+base base  +bonus Band") over the dashes of the layers cleared before, then "% of players · new total" ("Estimated · new total" while the band is estimated).
 - The camera then descends.
 
 ### 6.5 Wrong answer
 
-- The word bounces off with a clink, the rock cracks, a HUD pickaxe snaps, and the short reason appears.
+- The word bounces off with a clink, the rock cracks, a HUD pickaxe snaps, and the short reason appears under the world, in bone text with a red rule (not red text). Neutral lines ("Already used", "Couldn't check that, try again") use the same line without the rule and cost nothing.
 - Input stays focused. Playful, not punishing.
+- **Caved in:** when the last pickaxe breaks, the plate reads "Caved in" and the input and Dig are disabled for 1.5 seconds, then the end screen.
 
 ### 6.6 End of run
 
