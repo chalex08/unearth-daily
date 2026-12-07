@@ -34,8 +34,9 @@ Both faces are bundled with the app (see DECISIONS: Devvit's CSP blocks external
 
 - **EB Garamond** (variable, roman and italic): lettering on the rock, band names in the strike reveal, the end-screen title. Italic is for names lettered along layers; roman for chiselled answers.
 - **Atkinson Hyperlegible Next** (400, 700): the clue, the chain, the input, the HUD, every number. It's built for legibility, and that comes first for anything you have to read to play.
-- Scale (1.2 ratio from 16px): 13, 14, 16, 19.2, 23, 27.6, 39.8px. Nothing you play from goes under 14px; the current clue is 21px bold when carved on the rock (§12) and 23px bold in the recess.
-- No tracked capitals and no middle-dot strings. Band names are sentence-case italic ("Mother Lode"), and side notes read "+113 Vein".
+- Scale (1.2 ratio from 16px): 13, 14, 16, 19.2, 23, 27.6, 39.8px. Nothing you play from goes under 14px; the current clue is 23px bold on the clue plate in the world (21px at the 320×300 minimum).
+- No tracked capitals. Band names are sentence-case italic ("Mother Lode"), and side notes read "+113 Vein".
+- A middle dot "·", with a space each side, may separate the parts of a data label only: specimen tags, the chain summary row ("3 / 10  ·  lion   +30 Rubble") and the strip under the world ("14.1% of players · 13 total"). Never in sentences, headings, links or buttons, and never as a decorative bullet or status dot.
 
 ## 3. Colour
 
@@ -55,24 +56,26 @@ Every ore colour is at least 6.4:1 on paper, so ore-coloured band names read on 
 
 ## 4. Play screen
 
-From top to bottom: HUD, the world, the recess.
+Built to the approved phone frames (docs/redesign/figma, frames 01 to 19, 23 to 32, 37 and 38). From top to bottom: the HUD, the world window, the panel under it. The world keeps at least half the screen height at every layer.
 
-- **HUD** (Krillion ref 02): pickaxes top-left (drawn as line icons; a broken one dims), ten pips top-centre (empty, outlined for the current layer, filled with the ore colour once cleared), score top-right. It sits on its own dark strip running edge to edge, with its contents lined up with the 40rem recess on wide screens.
-- **Camera:** the current stratum is centred in the rock actually left showing between the HUD and the recess (the recess grows as the chain does), not at a fixed screen height.
-- **The recess** is an opaque dark panel cut into the rock, lit along its top edge in the current stratum's ore. _(Adjustment 2.)_ It's opaque so the text in it reads at the same contrast on every stratum, Coal, Iron and Uranium included. Since step 7 the current clue is carved on the rock face in a dark niche (§12), never straight on the textured rock; it falls back to the recess when too little rock is showing to read it.
-- **The core sample stays visible** _(adjustment 1)_. Above the current clue, every cleared layer is a row in the recess: its clue, your answer, and "+points band". Each row carries a 6px bar in its stratum's ore, and the bars join into one column that runs down into the current clue's bar (outlined, because it isn't cleared yet). Fragment clues ("…that can't fly") always read with the chain above them, and the helper line says "Every clue above still applies." The chain holds up to 35% of the screen height (all nine links fit at 390×780, one line each where they fit), scrolls for the rest. When it scrolls (short screens, keyboard open), the first clue stays pinned at the top and the newest links stay in view next to the current clue.
-- **Answer form:** one line of feedback above the input, a 48px input, and one red Dig button. The input keeps focus the whole run, and is disabled (with Dig) once the final answer or the last pickaxe ends it.
+- **HUD** (88px, chrome): the layer plate ("3 / 10") and the score plate ("13 pts") with the speaker button; under them three pickaxes (the exported Figma icons: whole, snapping for one broken on the layer in view, broken for older breaks; they break from the right) and ten pips (outlined, the current one bone, cleared ones filled in their ore).
+- **Clue plate** (kit `.clue-plate`, 270px wide): sits in the shaft a little above the middle of the world. The layer number and name in EB Garamond italic in the stratum's ore, then the clue in Atkinson bold 23px. It is real text over the canvas, so the contrast rule holds on every stratum. The world no longer letters the clue. On a fresh run it waits until the opening descent lands (frame 23).
+- **Panel** (230px, chrome, a 2px rule in the stratum's ore): the chain, the layer line ("Layer 3 of 10, Stone"), the helper ("Every clue above still applies.") once there is a chain, one feedback line, then the answer form (the kit field and a 76px Dig).
+- **The chain** collapses to one summary row ("N / 10 · newest answer +points Band ⌄") over one ore dash per cleared layer. With one link the row shows that link's clue and answer in full instead. The row is a button (`#chain-toggle`, `aria-expanded`); open, the whole chain shows as a drawer over the foot of the world, one line per link, when every link fits with the world still at half the height (frame 06), or otherwise as link cards scrolling in the panel (frame 32). The world never shrinks for it. A tap on the drawer, the toggle again or Escape closes it.
+- **Keyboard open** (frame 24, under 636px tall): only the layer line and the form stay under the world; the chain, helper and hints wait for the keyboard to close.
+- **Minimum, 320×300** (frames 37 and 38): a 64px HUD, the plate filling the world, the form under it; the feedback line sits over the foot of the world.
+- The input keeps focus the whole run, and is disabled (with Dig) once the final answer or the last pickaxe ends it.
 
 ## 5. Strike reveal and pacing
 
-The reveal replaces the clue in the recess (in place, never a modal), in Krillion's order (ref 04): band name (italic, ore-coloured, 40px), "answer", points, one dry line.
+The reveal is a lockup in the world above the plate (in place, never a modal), in Krillion's order (ref 04): the mineral, the band name (italic, in its band ink, 50px; 30px for Rubble, 43px for Mother Lode), the answer as typed in quotes, the rarity and points ("Plenty  +13 pts"), one dry line. The clue plate under it becomes the engraved answer plate (the answer in EB Garamond 35px, 28px for long answers). Under the world the strip reads "+base base   +bonus Band" over the dashes of the layers cleared before, then "N% of players · total" ("Estimated · total" while the band is estimated).
 
-- **Points** (Balatro, ref 15): a base block, then a band block in the ore colour that slams in. The rarer the band, the harder it lands (scale 1.25 Nugget, 1.5 Pocket, 1.75 Vein, 2 Mother Lode). The HUD score counts up over 600ms.
-- **Rubble is modest on purpose** (ref 05): the same band-name size as every band, the base block only, no slam, no tint.
+- **Points** (Balatro, ref 15): the lockup gives the layer's points, the strip splits them into base and band bonus. The HUD score counts up over 600ms.
+- **Rubble is modest on purpose** (ref 05): a smaller lockup (30px band name, no flavour), no tint.
 - **Vein and Mother Lode** tint the whole screen in the ore colour for about 220ms (ref 07).
 - **The Uranium finish** (layer 10, banded like any layer) always gets the full Mother Lode treatment whatever its band: the tint, a 2.5s hold, the chime, and "You hit the core." leading the flavour line. The heading is its band, in that band's colour.
-- **Band colour and glow** _(five bands)_: the band name is set in its band colour, a ladder anyone can read: Rubble grey, Nugget orange, Pocket blue, Vein purple, Mother Lode gold (tokens `--band-*`). The text glow grows with rarity: none on Rubble, then a little, more, more, and the most on Mother Lode (a fixed text-shadow, so reduced motion changes nothing). Band colours never paint the rock; ore colours stay per stratum. Under the band name sit the rarity in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the points scored for that layer. Layer 10 uses its own band's colour and glow like any layer.
-- **Flavour lines** are our own: Rubble "The answer most diggers hit first.", Nugget "A solid chunk most diggers walked past.", Pocket "A little cluster few found.", Vein "Few swung their pick this way.", Mother Lode "Almost nobody dug here." Then "N% of diggers found it." once the band is measured (not during cold start, where a small-sample percent would contradict the estimated band). During cold start the head stays the band name alone and the flavour line adds "Estimated until 50 diggers answer this layer."
+- **Band colour** _(five bands)_: the band name is set in its band ink, a ladder anyone can read: Rubble grey, Nugget orange, Pocket blue, Vein purple, Mother Lode gold (tokens `--band-*`), with no glow (the frames drop it). Band colours never paint the rock; ore colours stay per stratum. Under the band name sit the rarity in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the points scored for that layer. Layer 10 uses its own band's colour like any layer.
+- **Flavour lines**, as the frames set them: Nugget "A solid chunk most diggers walked past.", Vein and Mother Lode "Almost nobody dug here.", none for Rubble and Pocket. The percent moves to the strip (not during cold start, where a small-sample percent would contradict the estimated band).
 - **Pacing** _(adjustment 3)_: there's no Dig tap between layers. Rubble strikes move on after about 1s. Rarer bands linger a little longer (§13: Nugget 1.4s, Pocket 1.7s, Vein 2.1s, Mother Lode and the Uranium finish 2.6s), or until the player taps the reveal or presses Enter. The camera descends and the next clue appears once the reveal ends. The keyboard stays up throughout, so the player can type the next answer during a reveal, and Dig stays live (it skips the reveal).
 
 ### Mineral icons
@@ -81,7 +84,9 @@ Eleven SVGs in [`public/icons/`](../public/icons/), 32×32, flat fills with a da
 
 ## 6. Wrong answer
 
-One line just above the input, in the accent text colour, dry in tone (ref 06): `“potato”: Not quite, digger. 2 pickaxes left.` The input is cleared (the server has used the guess) and stays focused. The lost pickaxe in the HUD tips over and dims. Neutral feedback (empty, too long, reused, couldn't check) uses the same line in muted ink and costs nothing.
+One line just above the input, in bone with a 3px survey-red rule on its left (red text on chrome is only 3.15:1), dry in tone (ref 06). The input is cleared (the server has used the guess) and stays focused. The lost pickaxe in the HUD snaps. Neutral feedback (empty, too long, "Already used", "Couldn't check that, try again") uses the same line in bone without the rule and costs nothing.
+
+**Caved in** (frame 30): when the last pickaxe breaks, the plate keeps only "Caved in" in its italic line and the input and Dig stay disabled for 1.5s, then the end screen.
 
 ## 7. Fossils
 
@@ -109,12 +114,12 @@ The inline view (`splash.html`) uses the same tokens and fonts: the strata colum
 
 ### First-run hints
 
-Two lines lettered in EB Garamond italic under the layer label, in place of the helper line, with an outlined "Got it". Not a modal; dismissing focuses the input, and the hints never return for that player.
+Two lines in EB Garamond italic 17px at the top of the panel, in place of the layer and helper lines, with an outlined "Got it". Not a modal; dismissing focuses the input, and the hints never return for that player.
 
 ## 9. Motion
 
-- Only `transform` and `opacity`. Durations: 120ms for press and colour, 220ms for the slam and the strike tint, 420ms for the pickaxe snap, 600ms for camera pans and the score count.
-- **Reduced motion:** camera moves cut instantly, the score jumps to its total, the slam and snap show their end state, and the strike tint becomes a soft 600ms fade at 14% instead of a 220ms flash at 35%.
+- Only `transform` and `opacity`. Durations: 120ms for press and colour, 220ms for the strike tint, 420ms for the pickaxe snap, 600ms for camera pans and the score count.
+- **Reduced motion:** camera moves cut instantly, the score jumps to its total, the snap shows its end state, and the strike tint becomes a soft 600ms fade at 14% instead of a 220ms flash at 35%.
 
 ## 10. Still to build
 
@@ -143,14 +148,13 @@ Code: [`src/client/world.ts`](../src/client/world.ts); pure shaft and light math
 
 - **One cross-section:** Surface plus ten strata, each 220px tall with its own texture. A shaft is cut through all of them, and the rock either side is the stratum's texture. The shaft's back wall is a separate grey rock layer, tinted with the stratum colour as the camera passes, and it scrolls at 0.86× (parallax).
 - **Narrowing:** the shaft is 100% of its mouth width at the Surface and loses 5.5% per layer in steps (45% at layer 10). The mouth is the screen width minus 24px, capped at 560px. Each step has a lit ledge so the notch is visible.
-- **Core sample:** each cleared layer is a dark segment of the stratum, with a 5px ore bar on its left, holding the layer number and name in ore colour, the clue, and the answer chiselled in EB Garamond. Segments join into one column. Layers not reached are outlined slots (shown, with their clue, only on the end screen).
-- **The carved clue:** the current layer's segment is a dark niche with an outline in ore, with the clue in Atkinson bold 21px and a drop shadow. It is dark behind the text on every stratum, so the contrast rule holds. The DOM `#clue` stays for screen readers and is visually hidden while the clue is carved (`body[data-carved]`); the recess then shows the chain, the layer line and the form. When the rock showing is shorter than the carved label and clue need (and never under 170px), or the clue would have to shrink below 80% to fit a narrow deep shaft, the niche keeps only its label and the recess shows the clue, as before step 7. It is re-checked whenever the HUD or panels change height. With forced colours or `prefers-contrast: more`, the recess always shows the clue as real text. Screen readers hear each new clue, and each strike, through one always-rendered live region (`#announce`).
+- **Core sample:** each cleared layer is a dark segment of the stratum, with a 5px ore bar on its left, holding the layer number and name in ore colour, the clue, and the answer in EB Garamond. Segments join into one column. Layers not reached are outlined slots (shown, with their clue, only on the end screen). The current layer has no segment in play: the DOM clue plate (§4) sits in the shaft instead, and the camera aims at the world window between the HUD and the panel. Screen readers hear each new clue, and each strike, through one always-rendered live region (`#announce`).
 - **Light:** a darkness sprite with a soft elliptical hole (width follows the shaft, so the cone narrows as the shaft does), plus four solid images to cover the rest of the screen. Its opacity is `0.96 × (1 − e^(−depth/3.2))`: daylight at the Surface, about 0.9 by layer 7. A warm additive glow sits inside the hole. At the end the darkness lifts over 900ms so the whole core sample is visible.
 - **Uranium:** a green additive glow (the Uranium ore colour) pulses between 50% and 85% over 1.8s at the foot of the last shaft, above the darkness, so it lights the rock around it and shows from two layers away. Stacked tabular plates sit on the floor of the shaft. Reduced motion: fixed at 70%.
 - **Camera:** one tween (600ms, sine) moves zoom and centre together, so the end-screen pull-back no longer shows bedrock mid-way. A fresh run opens on the Surface in daylight and sinks into layer 1 over 1.6s after a 450ms beat, so the daylight-to-headlamp change is seen once; a resumed run cuts straight to its layer. Reduced motion cuts instantly, skips the opening and has no dust.
 - **Sky:** a warm daylight band above the Surface.
 - **Sharpness:** the canvas is rendered at the device pixel ratio capped at 2 (shown at 1/K), and rock textures are drawn at K×.
-- **Short screens:** the chain is what gives way (it shrinks and scrolls) so the input never ends up under the keyboard, down to 320×300.
+- **Short screens:** the panel is what gives way (§4: keyboard and minimum layouts) so the input never ends up under the keyboard, down to 320×300.
 - **Performance:** stratum textures are drawn within 1 layer of the camera at once, and the rest one at a time (250ms apart) while the camera is still, so neither a descent nor the pull-back has to draw several in one frame. Nothing is recomputed while the camera is still; a layout re-renders only text and fossils that changed; canvas resizes are debounced 100ms (a mobile keyboard animates the height). The only particles are dust motes in the headlamp, capped at 14 alive. The loop is capped at 60fps (90/120Hz phones would double the work) and drops to 30fps whenever nothing is moving; WebGL antialiasing is off (nothing drawn has geometry edges). Smooth gradients (lamp, glows, sky) are drawn at 1×. Glow pulse and dust follow a reduced-motion change live.
 - **Side panel:** from 56rem wide, the HUD, chain and form move to a 26rem column on the right and the whole canvas is rock.
 
@@ -162,20 +166,19 @@ Code: choreography in [`world.ts`](../src/client/world.ts) (`strike`, `showOre`,
 
 | t (ms)     | What                                                                                                                                                                                                                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0          | The lockup and the engraved plate show in the world, and the strip under it (their own motion comes later). |
 | 0 to 110   | The pickaxe swings in from the upper right (cubic ease-in).                                                                                                                                                                                                                          |
-| **110**    | **Impact:** strike sound, haptic, screen shake 140ms, a spark (170ms), rock chips (10 on Rubble, +5 per band up, in the stratum's tint and edge, with ore chips from Nugget up). The niche becomes a cleared segment and the answer is chiselled in (180ms, scaling down from 130%). |
+| **110**    | **Impact:** strike sound, haptic, screen shake 140ms, a spark (170ms), rock chips (10 on Rubble, +5 per band up, in the stratum's tint and edge, with ore chips from Nugget up). |
 | 200        | The ore starts to show, in the rock at the foot of the segment, over a band-dependent time (below). The Mother Lode chime starts here.                                                                                                                                               |
-| end of ore | The score label fades in (120ms): mineral, band (with "est." while estimated), "+base base, +bonus bonus", "N% of players" (not while estimated), "total T".                                                                                                                         |
-| hold − 150 | The label fades out (150ms).                                                                                                                                                                                                                                                         |
 | **hold**   | The camera descends (600ms) with the descend sound, and the next clue appears. A tap or Enter skips to here.                                                                                                                                                                         |
 
-| Band                                                    | Ore                                                                                                                                                  | Ore time | Label in | Shake | Hold |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----- | ---- |
-| Rubble                                                  | Dull rubble: eight chips in the stratum's darkened tint, fading in                                                                                   | 160      | 360      | 0.3%  | 1000 |
-| Nugget                                                  | One ore-coloured chunk with a small additive glint, fading in                                                                                        | 240      | 440      | 0.4%  | 1400 |
-| Pocket                                                  | Five smaller ore chunks, each with a glint, spread across the shaft                                                                                  | 320      | 520      | 0.5%  | 1700 |
-| Vein                                                    | A bright cracked vein: a jagged additive line with two side cracks, drawn above the darkness, plus a bright full-width seam line that settles to 35% | 420      | 620      | 0.6%  | 2100 |
-| Mother Lode (and the Uranium finish, whatever its band) | Two veins, and a wide ore-coloured glow that flares to 90% and settles to 40%, lighting the walls                                                    | 560      | 760      | 0.8%  | 2600 |
+| Band                                                    | Ore                                                                                                                                                  | Ore time | Shake | Hold |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----- | ---- |
+| Rubble                                                  | Dull rubble: eight chips in the stratum's darkened tint, fading in                                                                                   | 160      | 0.3%  | 1000 |
+| Nugget                                                  | One ore-coloured chunk with a small additive glint, fading in                                                                                        | 240      | 0.4%  | 1400 |
+| Pocket                                                  | Five smaller ore chunks, each with a glint, spread across the shaft                                                                                  | 320      | 0.5%  | 1700 |
+| Vein                                                    | A bright cracked vein: a jagged additive line with two side cracks, drawn above the darkness, plus a bright full-width seam line that settles to 35% | 420      | 0.6%  | 2100 |
+| Mother Lode (and the Uranium finish, whatever its band) | Two veins, and a wide ore-coloured glow that flares to 90% and settles to 40%, lighting the walls                                                    | 560      | 0.8%  | 2600 |
 
 The ore stays in the rock for the rest of the run, so the camera passes it on the way down.
 
@@ -186,13 +189,13 @@ The ore stays in the rock for the rest of the run, so the camera passes it on th
 | 0 to 120   | The word (italic, bone) flies sideways at a shaft wall, from the middle of the segment. The wall alternates with the word. |
 | **120**    | **Contact:** clink sound, haptic, a crack fans out into the wall (60ms fade-in; it stays until the next answer).           |
 | 120 to 420 | The word bounces back, spinning, and fades.                                                                                |
-| 0 to 420   | The HUD pickaxe that broke snaps (§9). The reason line appears at 0 in the accent colour.                                  |
+| 0 to 420   | The HUD pickaxe that broke snaps (§9). The reason line appears at 0, bone with the red rule.                                  |
 
 The input is never disabled and keeps focus, so you can type from 0ms. The whole beat is 420ms, under the 600ms limit (asserted in `feel.test.ts`).
 
 ### Couldn't check
 
-No world effect, no sound, no pickaxe lost. The feedback line (muted ink, not red) gets a 560ms light sweep across it.
+No world effect, no sound, no pickaxe lost. The feedback line (bone, no red rule) gets a 560ms light sweep across it.
 
 ### Sound and haptics
 
@@ -200,4 +203,4 @@ Five files in `public/sounds/`, original and synthesised by `tools/make-sounds.t
 
 ### Reduced motion
 
-No shake, swing, chips, spark, slide, scale, bounce or bar-draw. The pickaxe and the word fade in and out in place; the chiselled answer, ore, crack and label fade in; the shimmer is a soft fade; the camera cuts (as before). The same information shows on the same timings. Sound still plays (it is not motion). Haptics are skipped.
+No shake, swing, chips, spark, slide, scale, bounce or bar-draw. The pickaxe and the word fade in and out in place; the ore and crack fade in; the shimmer is a soft fade; the camera cuts (as before). The same information shows on the same timings. Sound still plays (it is not motion). Haptics are skipped.
