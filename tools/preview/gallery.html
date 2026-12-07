@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The Unearth redesign component kit, laid out as the approved Figma component board." />
+    <title>Unearth component kit</title>
+    <!-- Preview only (npm run preview:local, /gallery.html): the kit laid out as
+         docs/redesign/figma/boards/components.png. Never part of the Devvit build. -->
+    <link rel="stylesheet" href="/kit-gallery.css" />
+  </head>
+  <body>
+    <main class="board">
+      <section class="sheet" aria-labelledby="s1">
+        <h2 id="s1">Instruments &amp; form</h2>
+        <span class="plate" style="position: absolute; left: 12px; top: 80px; width: 118px">6 / 10</span>
+        <span class="plate" style="position: absolute; left: 242px; top: 80px; width: 102px">201 pts</span>
+        <svg class="speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9z" />
+          <path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" />
+        </svg>
+        <div class="hud-picks" role="img" aria-label="2 of 3 pickaxes left">
+          <img class="pickaxe" src="/icons/pickaxe-whole.svg" alt="" />
+          <img class="pickaxe" src="/icons/pickaxe-whole.svg" alt="" />
+          <img class="pickaxe" src="/icons/pickaxe-broken.svg" alt="" />
+        </div>
+        <ol class="pips hud-pips" role="img" aria-label="Layer 6 of 10">
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-1)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-2)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-3)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-4)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-5)"></li>
+          <li class="pip" data-state="current"></li>
+          <li class="pip"></li>
+          <li class="pip"></li>
+          <li class="pip"></li>
+          <li class="pip"></li>
+        </ol>
+        <figure class="pick-state" style="left: 21px"><img class="pickaxe" src="/icons/pickaxe-whole.svg" alt="" /><figcaption>Whole</figcaption></figure>
+        <figure class="pick-state" style="left: 128px"><img class="pickaxe" src="/icons/pickaxe-snapping.svg" alt="" /><figcaption>Snapping</figcaption></figure>
+        <figure class="pick-state" style="left: 238px"><img class="pickaxe" src="/icons/pickaxe-broken.svg" alt="" /><figcaption>Broken</figcaption></figure>
+        <p class="note" style="top: 299px">Empty, current, cleared per ore</p>
+        <ol class="pips ore-pips" aria-hidden="true">
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-1)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-2)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-3)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-4)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-5)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-6)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-7)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-8)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-9)"></li>
+          <li class="pip" data-state="cleared" style="--ore: var(--ore-10)"></li>
+        </ol>
+        <p class="label" style="top: 394px">Default</p>
+        <form class="dig-form" style="top: 423px">
+          <input class="field" placeholder="One answer" aria-label="Your answer" />
+          <button class="btn" type="button">Dig</button>
+        </form>
+        <p class="label" style="top: 504px">Focus</p>
+        <form class="dig-form" style="top: 533px">
+          <input class="field is-focus" placeholder="One answer" aria-label="Your answer, focused" />
+          <button class="btn is-focus" type="button">Dig</button>
+        </form>
+        <p class="label" style="top: 614px">Disabled</p>
+        <form class="dig-form" style="top: 643px">
+          <input class="field" placeholder="One answer" aria-label="Your answer, disabled" disabled />
+          <button class="btn" type="button" disabled>Dig</button>
+        </form>
+      </section>
+
+      <section class="sheet" aria-labelledby="s2">
+        <h2 id="s2">Five kinds of find</h2>
+        <div class="lockups">
+          <article class="lockup band-rubble">
+            <img class="lockup-ore" src="/icons/02-clay.svg" alt="" />
+            <p class="lockup-band">Rubble</p>
+            <p class="lockup-answer">“penguin”</p>
+            <p class="lockup-points"><span>Everywhere</span><span>+20 pts</span></p>
+          </article>
+          <article class="lockup band-nugget">
+            <img class="lockup-ore" src="/icons/04-coal.svg" alt="" />
+            <p class="lockup-band">Nugget</p>
+            <p class="lockup-answer">“hippo”</p>
+            <p class="lockup-points"><span>Plenty</span><span>+63 pts</span></p>
+          </article>
+          <article class="lockup band-pocket">
+            <img class="lockup-ore" src="/icons/06-iron.svg" alt="" />
+            <p class="lockup-band">Pocket</p>
+            <p class="lockup-answer">“african buffalo”</p>
+            <p class="lockup-points"><span>Scarce</span><span>+150 pts</span></p>
+          </article>
+          <article class="lockup band-vein">
+            <img class="lockup-ore" src="/icons/07-silver.svg" alt="" />
+            <p class="lockup-band">Vein</p>
+            <p class="lockup-answer">“oribi”</p>
+            <p class="lockup-points"><span>Hidden</span><span>+300 pts</span></p>
+          </article>
+          <article class="lockup band-mother-lode">
+            <img class="lockup-ore" src="/icons/10-uranium.svg" alt="" />
+            <p class="lockup-band">Mother Lode</p>
+            <p class="lockup-answer">“bontebok”</p>
+            <p class="lockup-points"><span>Fabled</span><span>+1500 pts</span></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet" aria-labelledby="s3">
+        <h2 id="s3">Minerals &amp; fossils</h2>
+        <div class="tiles">
+          <div class="mineral-tile"><img src="/icons/00-surface.svg" alt="" width="64" height="64" /><span>Surface</span></div>
+          <div class="mineral-tile"><img src="/icons/01-dirt.svg" alt="" width="64" height="64" /><span>Dirt</span></div>
+          <div class="mineral-tile"><img src="/icons/02-clay.svg" alt="" width="64" height="64" /><span>Clay</span></div>
+          <div class="mineral-tile"><img src="/icons/03-stone.svg" alt="" width="64" height="64" /><span>Stone</span></div>
+          <div class="mineral-tile"><img src="/icons/04-coal.svg" alt="" width="64" height="64" /><span>Coal</span></div>
+          <div class="mineral-tile"><img src="/icons/05-copper.svg" alt="" width="64" height="64" /><span>Copper</span></div>
+          <div class="mineral-tile"><img src="/icons/06-iron.svg" alt="" width="64" height="64" /><span>Iron</span></div>
+          <div class="mineral-tile"><img src="/icons/07-silver.svg" alt="" width="64" height="64" /><span>Silver</span></div>
+          <div class="mineral-tile"><img src="/icons/08-gold.svg" alt="" width="64" height="64" /><span>Gold</span></div>
+          <div class="mineral-tile"><img src="/icons/09-diamond.svg" alt="" width="64" height="64" /><span>Diamond</span></div>
+          <div class="mineral-tile"><img src="/icons/10-uranium.svg" alt="" width="64" height="64" /><span>Uranium</span></div>
+        </div>
+        <div class="fossils">
+          <div class="fossil"><img src="/fossils/ammonite.svg" alt="" width="64" height="64" /><span>Ammonite</span></div>
+          <div class="fossil"><img src="/fossils/trilobite.svg" alt="" width="64" height="64" /><span>Trilobite</span></div>
+          <div class="fossil"><img src="/fossils/frond.svg" alt="" width="64" height="64" /><span>Frond</span></div>
+        </div>
+        <p class="note" style="top: 754px; left: 13.5px">11 mineral icons, used at 24 and 48 px<br />Fossils: size by answer popularity.</p>
+      </section>
+
+      <section class="sheet" aria-labelledby="s4">
+        <h2 id="s4">Plates &amp; specimens</h2>
+        <div class="clue-plate" style="position: absolute; left: 57px; top: 70px; --ore: var(--ore-6)">
+          <p class="clue-plate-stratum">6 Iron</p>
+          <p class="clue-plate-clue">…that has horns</p>
+        </div>
+        <div class="chain-row band-nugget" style="position: absolute; left: 13px; top: 248px; width: 358px; --ore: var(--ore-1)">
+          <p class="chain-row-clue">Name an animal</p>
+          <p class="chain-row-answer">octopus</p>
+          <p class="chain-row-points">+13 Nugget</p>
+        </div>
+        <p class="specimen-tag" style="position: absolute; left: 13px; top: 376px; margin: 0">
+          <span class="specimen-tag-no">01</span><span>octopus · 14.1%</span>
+        </p>
+        <p class="feedback" style="position: absolute; left: 13px; top: 460px">Already used</p>
+        <p class="feedback" style="position: absolute; left: 13px; top: 500px">Couldn’t check that, try again</p>
+        <p class="feedback feedback-error" role="alert" style="position: absolute; left: 13px; top: 548px; width: 358px">“hyena”: Hyenas hunt, they don’t graze. 2 pickaxes left.</p>
+        <button class="btn" type="button" style="position: absolute; left: 13px; top: 648px; width: 76px">Dig</button>
+        <button class="btn quiet" type="button" style="position: absolute; left: 13px; top: 720px; width: 358px">Discuss in comments</button>
+      </section>
+    </main>
+  </body>
+</html>

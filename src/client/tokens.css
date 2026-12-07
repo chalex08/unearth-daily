@@ -38,6 +38,19 @@
   --color-chrome: oklch(17% 0.012 60);
   --color-bone: #efe6d2;
   --color-survey-red: oklch(52% 0.19 28);
+  /* Component sheet surfaces (boards/components.png), sampled from the board. Plate: HUD
+     instruments, chain rows, inputs. Plate-2: mineral tiles, the error line, quiet buttons. */
+  --color-plate: #1b1814;
+  --color-plate-2: #211d18;
+  --color-plate-rule: #645840;
+  --color-pip-rule: #766b58;
+  --color-quiet-rule: #a99d85;
+  --color-disabled: #766f64;
+  --color-disabled-field: #16120e;
+  /* Dark ink on the bone specimen tag. */
+  --color-tag-ink: #231b1a;
+  /* The plate's inner shadow, the darkest thing on screen. */
+  --color-shade: #050302;
 
   /* The shaft in the dark: recess, HUD and end log. */
   --color-paper: var(--color-chrome);
@@ -65,6 +78,20 @@
   --band-pocket: oklch(74% 0.14 245);
   --band-vein: oklch(72% 0.19 310);
   --band-mother-lode: oklch(84% 0.17 80);
+
+  /* Each stratum's ore, for CSS-only uses (pips, chain rules, plates). Same values as
+     STRATA[n].ore in strata.ts; strata.test.ts keeps the two in step. */
+  --ore-0: #8fb05a;
+  --ore-1: #c08a5c;
+  --ore-2: #e09a58;
+  --ore-3: #c4c0b6;
+  --ore-4: #a497ea;
+  --ore-5: #ec9a7c;
+  --ore-6: #e07a5c;
+  --ore-7: #e3e8ee;
+  --ore-8: #f0c64a;
+  --ore-9: #cfe3ea;
+  --ore-10: #3fd08f;
 
   /* Set per element from strata.ts: the current stratum's ore. */
   --ore: oklch(68% 0.014 75);
