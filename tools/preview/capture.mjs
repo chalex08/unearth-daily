@@ -59,8 +59,10 @@ async function playMain(p, shot, set) {
   await reset(p);
   await p.goto(`${BASE}/game.html`);
   await p.waitForTimeout(250); await shot('22');
-  await p.waitForTimeout(1100); await shot('23');
-  await p.waitForTimeout(1500); await shot('01');
+  // 23: desktop's frame still shows the Surface; phone's is part way down the drop.
+  const drop = phone ? 1100 : 150;
+  await p.waitForTimeout(drop); await shot('23');
+  await p.waitForTimeout(2600 - drop); await shot('01');
   await dismissHints(p);
 
   let lastLayer = 0;

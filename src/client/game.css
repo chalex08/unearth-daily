@@ -2,7 +2,7 @@
  * paper: oklch(17% 0.012 60) chrome · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
  * nav: HUD instruments, pickaxes, ten pips · signature: the clue plate in the shaft, engraved with the answer on a strike · states: loading, error, playing, checking, strike, wrong, neutral, caved in, ended
  * axes: dark/roman-serif/warm · posture: restrained (ore colours are data, not accent) · contrast: pass, 4.89:1 lowest (bone on survey red) · v2.0.0 */
-/* Hallmark · critique: the phone play screen is built to frames 01–19, 23–32, 37–38, positions from pdf/02 at 1× · weakest: frames 06 and 32 draw the open chain two ways; both are kept, chosen by whether the links fit with the world at half the height */
+/* Hallmark · critique: the phone play screen is built to frames 01–19, 23–32, 37–38, positions from pdf/02 at 1×; desktop to its 30 frames at 1280×800, the phone HUD and form in the 26rem column · weakest: frames 06 and 32 draw the open chain two ways; both are kept, chosen by whether the links fit with the world at half the height */
 /* waive 63 (middle dots): data labels use "·" as a separator as the approved frames do (DESIGN §2) */
 /* waive 24b: spacing is measured off the approved frames, not the 4px scale; the frames win */
 /* answered 3: the 3px survey-red rule on a wrong answer is the frames' error state (SPEC delta 4); the ore bars are core-sample data */
@@ -170,7 +170,7 @@ body {
   right: 0;
   width: 42px;
   height: 430px;
-  background: #130e0a; /* sampled from the frames */
+  background: var(--color-ruler);
   pointer-events: none;
 }
 
@@ -186,7 +186,7 @@ body {
   top: 37px;
   height: calc(var(--tick) * 9 + 2px);
   background: repeating-linear-gradient(
-    #716855 0 2px,
+    var(--color-ruler-tick) 0 2px,
     transparent 2px var(--tick)
   );
 }
@@ -597,7 +597,7 @@ body {
 }
 
 /* Typing with the keyboard open (frame 24): only the layer line and the form under the world. */
-@media (max-height: 635px) {
+@media (max-width: 55.99rem) and (max-height: 635px) {
   #panel {
     height: 112px;
     padding-bottom: 18px;
@@ -619,7 +619,7 @@ body {
 
 /* The minimum, 320×300 with the keyboard open (frames 37, 38): HUD, the plate filling the world,
    the form. The feedback line sits over the foot of the world. */
-@media (max-height: 400px) {
+@media (max-width: 55.99rem) and (max-height: 400px) {
   #hud {
     height: 64px;
   }
@@ -864,8 +864,9 @@ body {
 }
 
 
-/* Wide screens: the world fills the left and a 26rem column holds the HUD, the chain (always open),
-   the layer line and the form; the plates stay in the world. */
+/* Wide screens (desktop frames, 1280×800): the world fills the left and a 26rem column holds the
+   phone's 390px HUD over an ore rule, the chain (always open), the layer text, the form and "Other
+   diggers' answers". The plates stay in the world, a larger lockup and plate centred in its shaft. */
 @media (min-width: 56rem) {
   #world {
     right: 26rem;
@@ -875,8 +876,11 @@ body {
     left: auto;
     width: 26rem;
     background: var(--color-chrome);
-    border-left: var(--rule-hair) solid var(--color-rule);
     pointer-events: auto;
+  }
+
+  #hud {
+    width: 390px;
   }
 
   #stage {
@@ -888,34 +892,175 @@ body {
     top: 160px;
   }
 
+  #plate,
+  #plate.engraved {
+    top: calc(50% - 10px);
+    left: calc(50% - 175px);
+    width: 350px;
+  }
+
+  #reveal {
+    top: max(8px, calc(50% - 318px));
+    left: calc(50% - 155px);
+    width: 310px;
+  }
+
+  #play {
+    flex: none;
+  }
+
+  /* One column: the chain, then a 136px slot for the layer text or the share line, the helper and
+     the feedback line (overlapping, never shown together), then the form. */
   #panel {
-    flex: 1;
+    display: grid;
+    grid-template-rows: auto minmax(136px, auto) auto auto;
+    align-content: start;
     height: auto;
+    padding: 0 var(--space-md);
     border-top: 0;
   }
 
+  /* The ore rule under the HUD, as wide as the HUD. */
+  #panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 390px;
+    height: 2px;
+    background: var(--ore);
+  }
+
+  #chain-box {
+    grid-row: 1;
+    min-height: 54px;
+    /* 360px at 800 tall; shorter windows scroll the chain so the form stays on screen. */
+    max-height: clamp(54px, calc(var(--vh, 100dvh) - 440px), 360px);
+    margin-top: var(--space-md);
+    padding: 0 var(--space-sm);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-plate);
+  }
+
   #chain-toggle,
-  #chain-one {
+  #chain-one,
+  #strip {
     display: none;
   }
 
-  #chain {
-    display: grid;
-    gap: var(--space-3xs);
-    max-height: calc(var(--vh, 100dvh) * 0.5);
-    overflow-y: auto;
+  /* A link on two lines, "answer +pts" in bold, a hairline under every row (58px a row). */
+  #chain li {
+    min-height: 0;
+    padding: var(--space-2xs) 0 var(--space-xs);
+    border-left: 0;
+    border-bottom: var(--rule-hair) solid color-mix(in srgb, var(--color-plate-rule) 80%, var(--color-plate));
+    background: none;
+  }
+
+  #chain .chain-row-clue {
+    line-height: 18px;
+  }
+
+  #chain .chain-row-answer {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  /* "octopus  +13": the frames set a double space here. */
+  #chain .pts {
+    display: inline;
+    padding-left: 0.28em;
+  }
+
+  #chain .chain-row-points {
+    display: none;
+  }
+
+  #share-line,
+  #layer,
+  #helper,
+  #result,
+  #panel[data-chain] #layer {
+    grid-area: 2 / 1;
+    align-self: start;
+    margin: var(--space-lg) 0 0;
+  }
+
+  #helper {
+    margin-top: 42px;
+  }
+
+  #result {
+    margin: 76px 0 42px;
+  }
+
+  /* Layer 1 (frames 01, 24): the plate and HUD say where you are; the slot stays empty. */
+  #panel[data-chain='none'] #layer {
+    visibility: hidden;
+  }
+
+  #result:empty {
+    display: block;
+  }
+
+  #result.wrong {
+    min-height: 0;
+  }
+
+  #answer-form {
+    grid-row: 3;
+    width: 358px;
+    margin: 0;
+  }
+
+  /* First-run hints sit under the form (frame 01); during the opening descent, in the slot above it
+     (frames 22, 23). */
+  #hints {
+    grid-row: 4;
+    margin-top: 122px;
+  }
+
+  #hints-ok {
+    margin-top: var(--space-2xs);
+  }
+
+  #stage:has(#plate[hidden]) + #panel #hints {
+    grid-area: 2 / 1;
+    margin-top: 6px;
+  }
+
+  #stage:has(#plate[hidden]) + #panel #hints-ok {
+    margin-top: var(--space-lg);
   }
 
   #fossils {
-    flex: none;
-    padding: var(--space-sm) var(--space-md);
-    border-top: var(--rule-hair) solid var(--color-rule);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--space-md) 10px;
+  }
+
+  #fossils h2 {
+    margin-top: 25px;
+    color: var(--color-bone);
+    font: italic 400 18px/24px var(--font-display);
   }
 
   #fossil-list {
-    max-height: calc(var(--vh, 100dvh) * 0.25);
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+    margin-top: 9px;
+    padding: var(--space-xs) 10px;
     overflow-y: auto;
     overscroll-behavior: contain;
+    background: var(--color-plate);
+    color: var(--color-bone);
+    line-height: 18px;
   }
 }
 

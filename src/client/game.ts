@@ -349,7 +349,8 @@ function paintChain() {
   const last = links.at(-1);
   ui.panel.dataset.chain =
     links.length === 0 ? 'none' : links.length === 1 ? 'one' : 'many';
-  ui.chainBox.hidden = !last || !ui.hints.hidden;
+  // Wide screens keep the chain open in the side column, even empty (desktop frames 01, 11).
+  ui.chainBox.hidden = !sideColumn.matches && (!last || !ui.hints.hidden);
   ui.chainToggle.hidden = links.length < 2;
   ui.chainOne.hidden = links.length !== 1;
   if (!last) return;
@@ -413,6 +414,13 @@ function openChain(open: boolean) {
   const height = window.visualViewport?.height ?? window.innerHeight;
   ui.panel.classList.add(shown >= height / 2 ? 'drawer-compact' : 'drawer-cards');
 }
+
+// Crossing the breakpoint switches between the side column's open chain and the phone's drawer.
+sideColumn.addEventListener('change', () => {
+  if (ui.play.hidden) return;
+  paintChain();
+  openChain(false);
+});
 
 ui.chainToggle.addEventListener('click', () =>
   openChain(ui.chainToggle.getAttribute('aria-expanded') !== 'true')
@@ -575,7 +583,7 @@ async function reveal(r: AnswerResult, layer: number) {
     r.percent === null || !band || r.estimated
       ? 'Estimated'
       : `${r.percent}% of players`;
-  ui.chainBox.hidden = true;
+  ui.chainBox.hidden = !sideColumn.matches;
   ui.layer.hidden = true;
   ui.helper.hidden = true;
   ui.strip.hidden = false;
@@ -728,7 +736,8 @@ async function submit() {
       const plate = ui.plate.getBoundingClientRect();
       world.bounce(r.answer, { x: plate.left + plate.width * 0.6, y: plate.bottom });
       setTimeout(() => {
-        ui.result.textContent = line;
+        // A cave-in has already cleared the line: the plate says "Caved in" instead (frame 30).
+        if (!ui.plate.classList.contains('caved')) ui.result.textContent = line;
         play('clink');
         buzz([12, 40, 12]);
       }, WRONG.hit);
