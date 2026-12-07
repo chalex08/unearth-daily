@@ -34,7 +34,13 @@ import type {
   Streak,
   Verdict,
 } from '../../shared/game';
-import { LAYER_COUNT, matchAnswer, normalise } from '../../shared/puzzle';
+import {
+  LAYER_COUNT,
+  droppedAt,
+  isRuledOut,
+  matchAnswer,
+  normalise,
+} from '../../shared/puzzle';
 import { COMMONNESS_LEVELS } from '../../shared/puzzle';
 import type { Commonness, Puzzle } from '../../shared/puzzle';
 import { judgeFor } from '../core/judge';
@@ -231,6 +237,17 @@ api.post('/answer', async (c) => {
       const earlier = matchAnswer(puzzle.layers[0]!.pool, answer);
       if (earlier && run.used.includes(normalise(earlier.canonical)))
         return c.json(noMove(base, 'ignored', 'reused'));
+      // Fits the earlier clues but not this one (or a typo of such an answer): no AI needed.
+      if (isRuledOut(puzzle.layers[0]!.pool, pool, answer)) {
+        console.log(`answer: layer ${layer} ruled out without the AI`);
+        return c.json(
+          await settle(day, userId, puzzle, run, {
+            valid: false,
+            answer,
+            reason: 'Fits some clues, not them all',
+          })
+        );
+      }
       const v = await judged(day, layer, puzzle, answer);
       if (!v) return c.json(noMove(base, 'unchecked', UNCHECKED));
       if (!v.valid)
@@ -316,7 +333,7 @@ async function judged(
   const clues = puzzle.layers.slice(0, layer).map((l) => l.clue);
   // The key is only ever the geminiApiKey secret setting (paid tier, SPEC §5.3); no key = no AI.
   const judge = judgeFor(await settings.get<string>('geminiApiKey'));
-  const verdict = await judge.judge(clues, answer);
+  const verdict = await judge.judge(clues, answer, droppedAt(puzzle, layer));
   if (verdict) {
     await redis.hSet(cacheKey, { [answer]: JSON.stringify(verdict) });
     await redis.expire(cacheKey, TTL_SECONDS);

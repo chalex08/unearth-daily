@@ -205,6 +205,10 @@ const FIRST = P.layers[0]!.pool.find(
   (a) =>
     a.commonness === 'common' && a.aliases.length > 0 && !inPool(2, a.canonical)
 )!;
+/** Another layer-1-only answer: it fits clue 1 but is dropped by clue 2. */
+const DROPPED = P.layers[0]!.pool.find(
+  (a) => a.canonical !== FIRST.canonical && !inPool(2, a.canonical)
+)!;
 /** A common answer valid at layers 1 and 2: a mid-run fossil of it must read "something else". */
 const SHARED = P.layers[0]!.pool.find(
   (a) => a.commonness === 'common' && inPool(2, a.canonical)
@@ -451,6 +455,33 @@ describe('POST /answer', () => {
     expect(env.hashes.get('verdicts:2026-12-11:1')?.has('blue whale')).toBe(
       true
     );
+  });
+
+  it('refuses an answer the clue dropped, or a typo of it, without asking the AI', async () => {
+    env.state.key = 'test-key';
+    const fetchSpy = vi.fn(async () => verdict(true, DROPPED.canonical));
+    vi.stubGlobal('fetch', fetchSpy);
+    await answer(FIRST.canonical, 1);
+    const typo = DROPPED.canonical.replace(/.$/, '') + 'q'; // last letter changed
+    for (const [i, text] of [DROPPED.canonical, typo].entries()) {
+      const r = await answer(text, 2);
+      expect(r).toMatchObject({ outcome: 'invalid', lives: 2 - i });
+      expect(r.reason).toBe('Fits some clues, not them all');
+    }
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('tells the judge what the last clue ruled out', async () => {
+    env.state.key = 'test-key';
+    const fetchSpy = vi.fn(async (_url: string, _init: RequestInit) =>
+      verdict(false, 'x', 'no')
+    );
+    vi.stubGlobal('fetch', fetchSpy);
+    await answer(FIRST.canonical, 1);
+    await answer('orange lego', 2);
+    const sent = String(fetchSpy.mock.calls[0]![1].body);
+    expect(sent).toContain('RULED OUT');
+    expect(sent).toContain(DROPPED.canonical);
   });
 
   it('sends the judge only the clues so far and the normalised answer', async () => {
