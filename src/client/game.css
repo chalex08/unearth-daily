@@ -21,7 +21,8 @@ body {
 
 #world,
 #app,
-#flash {
+#flash,
+#veil {
   position: fixed;
   top: 0;
   left: 0;
@@ -29,34 +30,22 @@ body {
   height: var(--vh, 100dvh);
 }
 
-/* Vein and Mother Lode: the whole screen tints in the ore colour for a moment. */
-#flash {
+/* Over the world, under the HUD and panels; only their opacity animates (game.ts, feel.ts).
+   #flash: the ore-colour wash of a Vein or Mother Lode strike. #veil: the dark of a cave-in and of
+   the end-of-run pull-back. */
+#flash,
+#veil {
   z-index: var(--z-raised);
   pointer-events: none;
-  background: var(--ore);
   opacity: 0;
 }
 
-#flash.on {
-  animation: flash 220ms var(--ease-out);
+#flash {
+  background: var(--ore);
 }
 
-@keyframes flash {
-  30% {
-    opacity: 0.35;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #flash.on {
-    animation: flash-soft 600ms var(--ease-in-out);
-  }
-}
-
-@keyframes flash-soft {
-  50% {
-    opacity: 0.14;
-  }
+#veil {
+  background: var(--color-chrome);
 }
 
 #app {
@@ -261,6 +250,18 @@ body {
 #plate.engraved.long #clue {
   margin-top: var(--space-2xs);
   font-size: 28px;
+}
+
+/* The strike's pickaxe (the HUD icon, exported from Figma): game.ts swings it at the plate. */
+#swing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 30% 20%;
 }
 
 /* Caved in: the plate keeps only its italic line. */
@@ -475,6 +476,7 @@ body {
 
 /* A broken pickaxe: bone text with a survey-red rule (red text on chrome is only 3.15:1). */
 #result.wrong {
+  display: block;
   min-height: 36px;
   margin-left: -10px;
   padding-left: 7px;
@@ -1058,20 +1060,39 @@ label[for='share'] {
 
 /* ---- Step 9: end screen ---- */
 
-/* The hero mineral rises into the recess as the camera finishes pulling back. */
+/* Motion row 10 (feel.ts PULL_BACK): after the 600ms zoom the panel comes up as the dark lifts
+   (900ms), the hero rising 28px, and the core-sample rows come in 60ms apart. Reduced motion: the
+   same timings, faded in place. */
+#end:not([hidden]) {
+  animation: lift 900ms ease-out 600ms backwards;
+}
+
 #end:not([hidden]) #end-head,
 #end:not([hidden]) #end-total {
-  animation: rise 700ms var(--ease-out) 450ms backwards;
+  animation: rise 900ms ease-out 600ms backwards;
 }
 
-#end:not([hidden]) #end-total {
-  animation-delay: 600ms;
+#end:not([hidden]) #end-chain li {
+  animation: tag-in 400ms ease-out calc(600ms + var(--i, 0) * 60ms) backwards;
 }
 
-@keyframes rise {
+@keyframes lift {
   from {
     opacity: 0;
+  }
+}
+
+/* Transform only: #end already fades the hero in. */
+@keyframes rise {
+  from {
     transform: translateY(28px);
+  }
+}
+
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) rotate(-2deg);
   }
 }
 
@@ -1079,6 +1100,10 @@ label[for='share'] {
   #end:not([hidden]) #end-head,
   #end:not([hidden]) #end-total {
     animation: none;
+  }
+
+  #end:not([hidden]) #end-chain li {
+    animation-name: lift;
   }
 }
 
