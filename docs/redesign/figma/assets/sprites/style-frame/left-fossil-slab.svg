@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="128.56195068359375" viewBox="32 510.23797607421875 91 128.56195068359375" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="0 Â· Style frame Â· lamp-lit museum cutaway">
+
+<g id="World art Â· layered lamp-lit shaft" clip-path="url(#clip0_8_2)">
+
+<g id="Generated illustration">
+<g id="Iron shaft Â· grouped world art" clip-path="url(#clip1_8_2)">
+
+<g id="Rock" filter="url(#filter0_n_8_2)">
+
+
+
+<g id="left-fossil-slab">
+<path id="Vector_15" d="M34 525L61 513C73.6667 510.333 86.6667 514.667 100 526L119 556C123 570 121 584.333 113 599L98 627C86.6667 636.333 72 639 54 635L34 624V525Z" fill="#3A2E2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#231B1A"></path>
+<path id="Vector_16" d="M93 527C108.333 540.333 116.333 553.333 117 566L110 590L100 604L106 569L96 546L93 527Z" fill="#574039"></path>
+<path id="Vector_17" opacity="0.42" d="M108 551C114.667 563 114.333 575.333 107 588" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#AC8B76"></path>
+<path id="Vector_18" d="M36 602L51 597L61 619L85 625" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#231B1A"></path>
+</g>
+
+
+
+
+
+
+
+
+
+</g>
+
+
+
+</g>
+</g>
+</g>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</g>
+<defs>
+<filter id="filter0_n_8_2" x="32" y="176" width="480" height="720" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+<feTurbulence type="fractalNoise" baseFrequency="0.83333331346511841 0.83333331346511841" stitchTiles="stitch" numOctaves="3" result="noise" seed="0"></feTurbulence>
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"></feColorMatrix>
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "></feFuncA>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped"></feComposite>
+<feFlood flood-color="rgba(240, 230, 209, 0.095)" result="color1Flood"></feFlood>
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1"></feComposite>
+<feMerge result="effect1_noise_8_2">
+<feMergeNode in="shape"></feMergeNode>
+<feMergeNode in="color1"></feMergeNode>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_8_2" x1="32" y1="176" x2="32" y2="896" gradientUnits="userSpaceOnUse">
+<stop stop-color="#110E0D"></stop>
+<stop offset="0.65" stop-color="#171211"></stop>
+<stop offset="1" stop-color="#231B1A"></stop>
+</linearGradient>
+<radialGradient id="paint1_radial_8_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(272 806) scale(137 57)">
+<stop stop-color="#AC8B76" stop-opacity="0.17"></stop>
+<stop offset="0.55" stop-color="#AC8B76" stop-opacity="0.07"></stop>
+<stop offset="1" stop-color="#AC8B76" stop-opacity="0"></stop>
+</radialGradient>
+<clipPath id="clip0_8_2">
+<rect width="480" height="720" fill="white" transform="translate(32 176)"></rect>
+</clipPath>
+<clipPath id="clip1_8_2">
+<rect width="480" height="720" fill="white" transform="translate(32 176)"></rect>
+</clipPath>
+</defs>
+</svg>

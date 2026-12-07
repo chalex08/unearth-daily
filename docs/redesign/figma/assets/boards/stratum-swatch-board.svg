@@ -1,0 +1,775 @@
+<svg width="2048" height="1040" viewBox="0 0 2048 1040" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="16 &#194;&#183; Stratum swatch board &#194;&#183; replaces P01 strata / C01">
+<rect width="2048" height="1040" fill="#0E0C0A"/>
+<g id="World art &#194;&#183; eleven stratum specimens" clip-path="url(#clip0_8_4)">
+<rect width="1980" height="640" transform="translate(34 140)" fill="#0E0C0A"/>
+<g id="Generated illustration">
+<g id="Eleven strata &#194;&#183; sprite atlas">
+<g id="surface">
+<g id="surface-rock" filter="url(#filter0_n_8_4)">
+<path id="Vector" d="M58 212L82 184L145 177L183 198L195 252L177 304L125 321L74 298L54 257L58 212Z" fill="#A8925F" stroke-width="3" stroke-linejoin="round" stroke="#7A6A3F"/>
+<path id="Vector_2" d="M54 257L100 272L142 259L183 198L195 252L177 304L125 321L74 298L54 257Z" fill="#7A6A3F"/>
+<path id="Vector_3" d="M58 212L72 189L97 190L110 176L145 177L169 188L183 198L164 216L133 212L113 225L83 217L70 228L58 212Z" fill="#8FB05A" stroke-width="3" stroke-linejoin="round" stroke="#7A6A3F"/>
+<path id="Vector_4" d="M94 223L99 245M99 245L89 259M99 245L115 256M142 218L135 243M135 243L144 262M135 243L122 249" stroke-width="4" stroke-linecap="round" stroke="#A8925F"/>
+</g>
+<g id="surface-prop">
+<path id="Vector_5" d="M98 374L113 358L143 362L153 379L130 388L106 385L98 374Z" fill="#A8925F" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_6" d="M125 371L124 341M124 358L111 348" stroke-width="3" stroke-linecap="round" stroke="#7A6A3F"/>
+<path id="Vector_7" d="M124 351C124.667 339.667 130.667 334.333 142 335C141.333 344.333 135.333 349.667 124 351ZM120 357C109.333 357.667 103.333 352.333 102 341C110.667 341 116.667 346.333 120 357Z" fill="#8FB05A" stroke-width="2" stroke="#7A6A3F"/>
+</g>
+<g id="surface-ore">
+<g id="surface-gravel">
+<path id="Vector_8" d="M83 444L90 431L106 432L113 446L98 452L83 444Z" fill="#85827D" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_9" d="M114 441L121 425L139 429L145 444L129 451L114 441Z" fill="#85827D" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_10" d="M148 445L153 435L165 439L167 450L156 454L148 445Z" fill="#85827D" stroke-width="2" stroke="#7A6A3F"/>
+</g>
+<g id="surface-nugget">
+<path id="Vector_11" d="M98 509L105 490L128 485L147 497L150 516L124 525L104 519L98 509Z" fill="#8FB05A" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_12" d="M98 509L122 510L147 497L150 516L124 525L104 519L98 509Z" fill="#A8925F"/>
+<path id="Vector_13" d="M105 490L122 510L124 525" stroke-width="2" stroke="#7A6A3F"/>
+</g>
+<g id="surface-geode">
+<path id="Vector_14" d="M73 574L82 554L101 549L114 563L108 588L87 590L73 574Z" fill="#A8925F" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_15" d="M83 572L89 560L101 557L106 566L101 581L90 582L83 572Z" fill="#8FB05A" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_16" d="M130 558L150 548L171 563L174 578L154 592L134 584L130 558Z" fill="#A8925F" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_17" d="M137 564L150 557L163 567L165 576L153 584L141 577L137 564Z" fill="#8FB05A" stroke-width="2" stroke="#7A6A3F"/>
+</g>
+<g id="surface-vein">
+<path id="Vector_18" d="M76 638L92 617L141 620L170 637L160 660L112 665L82 656L76 638Z" fill="#A8925F" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_19" d="M82 656L111 647L140 651L170 637L160 660L112 665L82 656Z" fill="#7A6A3F"/>
+<path id="Vector_20" d="M90 654L117 638M117 638L138 640M117 638L110 622M138 640L157 628M138 640L148 659" stroke-width="6" stroke-linejoin="round" stroke="#8FB05A"/>
+</g>
+<g id="surface-lode">
+<path id="Vector_21" d="M68 723L83 696L119 690L152 698L178 723L164 746L123 754L82 744L68 723Z" fill="#A8925F" stroke-width="2" stroke="#7A6A3F"/>
+<path id="Vector_22" d="M68 723L108 730L143 722L178 723L164 746L123 754L82 744L68 723Z" fill="#7A6A3F"/>
+<path id="Vector_23" d="M82 713L93 695L112 703L126 692L141 706L159 705L167 722L145 732L125 724L106 739L88 730L100 719L82 713Z" fill="#8FB05A" stroke-width="2" stroke-linejoin="round" stroke="#7A6A3F"/>
+</g>
+</g>
+</g>
+<g id="dirt">
+<g id="dirt-rock" filter="url(#filter1_n_8_4)">
+<path id="Vector_24" d="M241 223C236.333 205.667 243.667 195 263 191C272.333 176.333 286.333 173.333 305 182C323.667 175.333 339.667 181 353 199C369 203.667 374 216 368 236C379.333 252.667 377.333 270 362 288C354 305.333 340.333 313.667 321 313C303.667 324.333 287.333 323 272 309C252 309 241.333 299.667 240 281C230 263.667 230.333 244.333 241 223Z" fill="#5E4330" stroke-width="3" stroke="#3D2B1E"/>
+<path id="Vector_25" d="M240 257C257.333 264.333 271.333 263 282 253C299.333 269.667 316.667 270.667 334 256L369 235C379.667 252.333 377.333 270 362 288C354 305.333 340.333 313.667 321 313C303.667 324.333 287.333 323 272 309C252 309 241.333 299.667 240 281V257Z" fill="#3D2B1E"/>
+<path id="Vector_26" d="M263 191L276 215L267 237M305 182L314 211L341 222M282 253L292 286L279 301" stroke-width="3" stroke-linecap="round" stroke="#3D2B1E"/>
+<path id="Vector_27" d="M252 225L259 216L266 222L261 231L252 225ZM289 193L301 196L297 204L286 201L289 193ZM328 233L340 231L344 239L333 244L328 233ZM303 286L312 280L320 286L313 294L303 286Z" fill="#C08A5C"/>
+</g>
+<g id="dirt-prop">
+<path id="Vector_28" d="M271 375C273.667 362.333 281 357.333 293 360C299.667 348 308 346.667 318 356C330.667 356 337 362.333 337 375L324 388L287 387L271 375Z" fill="#5E4330" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_29" d="M271 375L294 374L307 363L317 377L337 375L324 388L287 387L271 375Z" fill="#3D2B1E"/>
+<path id="Vector_30" d="M284 364L292 365L291 371H282L284 364ZM315 356L324 361L319 367L312 363L315 356Z" fill="#C08A5C"/>
+</g>
+<g id="dirt-ore">
+<g id="dirt-gravel">
+<path id="Vector_31" d="M262 444L267 433L282 430L292 442L283 452H268L262 444Z" fill="#85827D" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_32" d="M294 437L303 425L318 430L324 444L308 450L294 437Z" fill="#85827D" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_33" d="M328 444L335 436L347 440L348 451L336 454L328 444Z" fill="#85827D" stroke-width="2" stroke="#3D2B1E"/>
+</g>
+<g id="dirt-nugget">
+<path id="Vector_34" d="M277 506C275.667 495.333 281 489.667 293 489C299.667 483 307 483.333 315 490C325.667 490 330.667 496 330 508L319 521L294 525L281 518L277 506Z" fill="#C08A5C" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_35" d="M277 506L294 511L310 505L330 501V508L319 521L294 525L281 518L277 506Z" fill="#5E4330"/>
+<path id="Vector_36" d="M293 489L297 499L310 505" stroke-width="2" stroke="#3D2B1E"/>
+</g>
+<g id="dirt-geode">
+<path id="Vector_37" d="M253 569L264 551H283L295 564L288 587L269 592L256 582L253 569Z" fill="#5E4330" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_38" d="M263 571L270 559L280 560L287 567L281 581L270 583L263 571Z" fill="#C08A5C" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_39" d="M310 562L328 549L346 557L355 574L344 588L322 591L312 580L310 562Z" fill="#5E4330" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_40" d="M318 566L329 558L341 564L346 573L338 581L326 582L318 566Z" fill="#C08A5C" stroke-width="2" stroke="#3D2B1E"/>
+</g>
+<g id="dirt-vein">
+<path id="Vector_41" d="M256 639L270 620L297 617L333 622L352 642L339 662L292 665L261 655L256 639Z" fill="#5E4330" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_42" d="M261 655L288 645L315 651L352 642L339 662L292 665L261 655Z" fill="#3D2B1E"/>
+<path id="Vector_43" d="M267 650L291 638M291 638L312 641M291 638L286 622M312 641L340 630M312 641L326 658" stroke-width="6" stroke-linejoin="round" stroke="#C08A5C"/>
+</g>
+<g id="dirt-lode">
+<path id="Vector_44" d="M249 724L264 698L297 691L332 698L358 720L345 745L308 754L265 745L249 724Z" fill="#5E4330" stroke-width="2" stroke="#3D2B1E"/>
+<path id="Vector_45" d="M249 724L286 728L322 721L358 720L345 745L308 754L265 745L249 724Z" fill="#3D2B1E"/>
+<path id="Vector_46" d="M263 716C262.333 706 267.667 701 279 701C286.333 693.667 294.667 694.667 304 704C312.667 696 321 696.667 329 706C343 706 348 711.667 344 723L330 732L312 726C301.333 738.667 291.667 740.667 283 732C271.667 735.333 265 730 263 716Z" fill="#C08A5C" stroke-width="2" stroke="#3D2B1E"/>
+</g>
+</g>
+</g>
+<g id="clay">
+<g id="clay-rock" filter="url(#filter2_n_8_4)">
+<path id="Vector_47" d="M417 215L442 183L511 178L545 203L551 259L535 305L474 320L424 293L414 248L417 215Z" fill="#87573A" stroke-width="3" stroke-linejoin="round" stroke="#5E3B26"/>
+<path id="Vector_48" d="M511 178L545 203L551 259L535 305L474 320L483 283L519 258L523 221L511 178Z" fill="#5E3B26"/>
+<path id="Vector_49" d="M423 220L477 235L522 222M418 248L474 265L518 252M428 283L474 296L501 285" stroke-width="5" stroke-linecap="round" stroke="#5E3B26"/>
+<path id="Vector_50" d="M442 195L480 207L505 201M429 236L469 248M437 271L468 281" stroke-width="4" stroke-linecap="round" stroke="#E09A58"/>
+</g>
+<g id="clay-prop">
+<path id="Vector_51" d="M453 350L477 356L502 346L517 367L504 389L476 384L453 350Z" fill="#87573A" stroke-width="2" stroke-linejoin="round" stroke="#5E3B26"/>
+<path id="Vector_52" d="M453 350L477 356L502 346L506 354L478 365L458 359L453 350Z" fill="#E09A58" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_53" d="M467 372C480.333 376 495 373.333 511 364" stroke-width="3" stroke="#5E3B26"/>
+</g>
+<g id="clay-ore">
+<g id="clay-gravel">
+<path id="Vector_54" d="M441 440L451 430L471 435L466 450L447 452L441 440Z" fill="#85827D" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_55" d="M474 437L482 425L501 428L506 442L485 449L474 437Z" fill="#85827D" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_56" d="M510 443L522 437L530 446L523 454L511 452L510 443Z" fill="#85827D" stroke-width="2" stroke="#5E3B26"/>
+</g>
+<g id="clay-nugget">
+<path id="Vector_57" d="M458 500L476 487L500 491L511 511L494 524L466 518L458 500Z" fill="#E09A58" stroke-width="2" stroke-linejoin="round" stroke="#5E3B26"/>
+<path id="Vector_58" d="M458 500L481 507L511 511L494 524L466 518L458 500Z" fill="#87573A"/>
+<path id="Vector_59" d="M476 487L481 507L494 524" stroke-width="2" stroke="#5E3B26"/>
+</g>
+<g id="clay-geode">
+<path id="Vector_60" d="M433 567L444 550L468 556L474 575L461 591L439 583L433 567Z" fill="#87573A" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_61" d="M443 568L449 559L461 562L465 573L458 581L446 577L443 568Z" fill="#E09A58" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_62" d="M491 559L514 550L532 564L533 582L510 592L494 580L491 559Z" fill="#87573A" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_63" d="M500 564L512 559L523 568L524 577L511 583L502 576L500 564Z" fill="#E09A58" stroke-width="2" stroke="#5E3B26"/>
+</g>
+<g id="clay-vein">
+<path id="Vector_64" d="M435 635L455 617L508 620L533 641L520 661L469 665L440 654L435 635Z" fill="#87573A" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_65" d="M440 654L470 646L499 653L533 641L520 661L469 665L440 654Z" fill="#5E3B26"/>
+<path id="Vector_66" d="M446 648L475 634M475 634L493 642M475 634L470 621M493 642L521 630M493 642L507 660" stroke-width="6" stroke-linejoin="round" stroke="#E09A58"/>
+</g>
+<g id="clay-lode">
+<path id="Vector_67" d="M429 721L447 694L492 691L520 704L537 729L518 748L472 753L440 741L429 721Z" fill="#87573A" stroke-width="2" stroke="#5E3B26"/>
+<path id="Vector_68" d="M429 721L471 729L505 721L537 729L518 748L472 753L440 741L429 721Z" fill="#5E3B26"/>
+<path id="Vector_69" d="M442 711L464 698L482 707L500 697L521 712L510 724L524 731L498 740L480 725L460 733L448 721L466 714L442 711Z" fill="#E09A58" stroke-width="2" stroke-linejoin="round" stroke="#5E3B26"/>
+</g>
+</g>
+</g>
+<g id="stone">
+<g id="stone-rock" filter="url(#filter3_n_8_4)">
+<path id="Vector_70" d="M600 206L633 180L701 184L728 216L726 279L697 312L627 314L598 285L600 206Z" fill="#5D5B57" stroke-width="3" stroke-linejoin="round" stroke="#3F3E3B"/>
+<path id="Vector_71" d="M701 184L728 216L726 279L697 312L627 314L645 287L693 275L706 230L701 184Z" fill="#3F3E3B"/>
+<path id="Vector_72" d="M600 206L633 180L701 184L706 204L670 212L643 204L617 218L600 206Z" fill="#C4C0B6"/>
+<path id="Vector_73" d="M601 243L651 248M651 248L704 234M651 248L643 204M651 248L644 287L598 276" stroke-width="4" stroke-linejoin="round" stroke="#3F3E3B"/>
+</g>
+<g id="stone-prop">
+<path id="Vector_74" d="M622 366L687 348L706 360L641 380L622 366Z" fill="#5D5B57" stroke-width="2" stroke-linejoin="round" stroke="#3F3E3B"/>
+<g id="Vector_75">
+<path d="M622 366L641 380V391L622 377V366ZM641 380L706 360V372L641 391V380Z" fill="#C4C0B6"/>
+<path d="M641 391L706 372V360L641 380L622 366V377L641 391ZM641 380V391" stroke-width="2" stroke-linejoin="round" stroke="#3F3E3B"/>
+</g>
+<path id="Vector_76" d="M646 368L686 357M652 381L695 368" stroke-width="2" stroke="#3F3E3B"/>
+</g>
+<g id="stone-ore">
+<g id="stone-gravel">
+<path id="Vector_77" d="M622 442L630 429L647 432L653 447L633 452L622 442Z" fill="#85827D" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_78" d="M656 438L663 425L679 426L687 443L669 449L656 438Z" fill="#85827D" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_79" d="M690 441L704 437L710 450L696 454L690 441Z" fill="#85827D" stroke-width="2" stroke="#3F3E3B"/>
+</g>
+<g id="stone-nugget">
+<path id="Vector_80" d="M638 499L656 487L681 491L691 511L673 524L647 518L638 499Z" fill="#C4C0B6" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_81" d="M638 499L661 508L691 511L673 524L647 518L638 499Z" fill="#5D5B57"/>
+<path id="Vector_82" d="M656 487L661 508L673 524" stroke-width="2" stroke="#3F3E3B"/>
+</g>
+<g id="stone-geode">
+<path id="Vector_83" d="M614 566L626 550L645 554L654 573L644 591L622 586L614 566Z" fill="#5D5B57" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_84" d="M623 568L631 559L640 562L645 573L639 582L629 578L623 568Z" fill="#C4C0B6" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_85" d="M671 559L692 549L711 564L714 580L693 592L675 583L671 559Z" fill="#5D5B57" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_86" d="M680 565L692 558L703 568L705 576L693 584L683 577L680 565Z" fill="#C4C0B6" stroke-width="2" stroke="#3F3E3B"/>
+</g>
+<g id="stone-vein">
+<path id="Vector_87" d="M616 637L633 618L686 620L711 639L701 661L651 665L621 655L616 637Z" fill="#5D5B57" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_88" d="M621 655L651 646L678 651L711 639L701 661L651 665L621 655Z" fill="#3F3E3B"/>
+<path id="Vector_89" d="M627 650L654 634M654 634L675 641M654 634L647 621M675 641L699 628M675 641L686 659" stroke-width="6" stroke-linejoin="round" stroke="#C4C0B6"/>
+</g>
+<g id="stone-lode">
+<path id="Vector_90" d="M608 723L624 696L663 690L696 701L719 725L702 748L662 754L620 743L608 723Z" fill="#5D5B57" stroke-width="2" stroke="#3F3E3B"/>
+<path id="Vector_91" d="M608 723L649 730L682 721L719 725L702 748L662 754L620 743L608 723Z" fill="#3F3E3B"/>
+<path id="Vector_92" d="M622 715L636 698L658 706L675 696L697 705L705 724L684 735L665 724L648 740L629 729L640 718L622 715Z" fill="#C4C0B6" stroke-width="2" stroke-linejoin="round" stroke="#3F3E3B"/>
+</g>
+</g>
+</g>
+<g id="coal">
+<g id="coal-rock" filter="url(#filter4_n_8_4)">
+<path id="Vector_93" d="M774 225L799 188L865 177L902 199L915 251L894 302L836 321L787 294L774 225Z" fill="#222026" stroke-width="3" stroke-linejoin="round" stroke="#121115"/>
+<path id="Vector_94" d="M865 177L902 199L915 251L894 302L836 321L848 278L886 244L882 215L865 177Z" fill="#121115"/>
+<path id="Vector_95" d="M780 221L830 231L884 212M780 255L828 269L897 245M788 288L832 300L892 278" stroke-width="8" stroke-linejoin="round" stroke="#121115"/>
+<path id="Vector_96" d="M798 203L829 209L859 199M793 245L823 253M855 284L879 273" stroke-width="3" stroke-linecap="round" stroke="#A497EA"/>
+</g>
+<g id="coal-prop">
+<path id="Vector_97" d="M810 370L825 347L857 352L876 376L860 389L824 385L810 370Z" fill="#222026" stroke-width="2" stroke="#121115"/>
+<path id="Vector_98" d="M810 370L842 372L857 352L876 376L860 389L824 385L810 370Z" fill="#121115"/>
+<path id="Vector_99" d="M823 359L839 363L852 358M848 379L862 375" stroke-width="3" stroke-linecap="round" stroke="#A497EA"/>
+</g>
+<g id="coal-ore">
+<g id="coal-gravel">
+<path id="Vector_100" d="M801 442L810 429L827 434L833 446L816 453L801 442Z" fill="#85827D" stroke-width="2" stroke="#121115"/>
+<path id="Vector_101" d="M836 438L845 425L862 430L865 445L849 449L836 438Z" fill="#85827D" stroke-width="2" stroke="#121115"/>
+<path id="Vector_102" d="M869 445L877 436L889 442L886 452L874 454L869 445Z" fill="#85827D" stroke-width="2" stroke="#121115"/>
+</g>
+<g id="coal-nugget">
+<path id="Vector_103" d="M817 503L831 487L856 488L871 507L862 521L834 525L821 516L817 503Z" fill="#A497EA" stroke-width="2" stroke="#121115"/>
+<path id="Vector_104" d="M817 503L839 509L858 501L871 507L862 521L834 525L821 516L817 503Z" fill="#222026"/>
+<path id="Vector_105" d="M831 487L839 509L834 525" stroke-width="2" stroke="#121115"/>
+</g>
+<g id="coal-geode">
+<path id="Vector_106" d="M794 567L806 550L825 552L835 569L826 588L805 591L794 567Z" fill="#222026" stroke-width="2" stroke="#121115"/>
+<path id="Vector_107" d="M803 568L811 558L820 560L826 570L820 581L810 583L803 568Z" fill="#A497EA" stroke-width="2" stroke="#121115"/>
+<path id="Vector_108" d="M851 560L871 549L892 565L893 581L872 591L854 580L851 560Z" fill="#222026" stroke-width="2" stroke="#121115"/>
+<path id="Vector_109" d="M860 565L871 558L883 568L884 576L872 583L863 576L860 565Z" fill="#A497EA" stroke-width="2" stroke="#121115"/>
+</g>
+<g id="coal-vein">
+<path id="Vector_110" d="M796 638L811 619L863 617L892 639L880 660L832 665L802 655L796 638Z" fill="#222026" stroke-width="2" stroke="#121115"/>
+<path id="Vector_111" d="M802 655L832 647L858 652L892 639L880 660L832 665L802 655Z" fill="#121115"/>
+<path id="Vector_112" d="M807 650L834 636M834 636L855 641M834 636L828 621M855 641L879 627M855 641L866 659" stroke-width="6" stroke-linejoin="round" stroke="#A497EA"/>
+</g>
+<g id="coal-lode">
+<path id="Vector_113" d="M789 722L805 697L841 690L875 700L898 726L882 748L840 753L801 742L789 722Z" fill="#222026" stroke-width="2" stroke="#121115"/>
+<path id="Vector_114" d="M789 722L828 731L862 722L898 726L882 748L840 753L801 742L789 722Z" fill="#121115"/>
+<path id="Vector_115" d="M803 711L824 697L840 707L860 695L879 709L865 719L884 726L864 739L845 726L826 738L808 727L821 719L803 711Z" fill="#A497EA" stroke-width="2" stroke-linejoin="round" stroke="#121115"/>
+</g>
+</g>
+</g>
+<g id="copper">
+<g id="copper-rock" filter="url(#filter5_n_8_4)">
+<path id="Vector_116" d="M958 216L985 182L1046 179L1080 202L1091 252L1077 298L1027 319L976 304L955 264L958 216Z" fill="#4F3A33" stroke-width="3" stroke-linejoin="round" stroke="#33251F"/>
+<path id="Vector_117" d="M1046 179L1080 202L1091 252L1077 298L1027 319L976 304L1003 284L1046 277L1064 238L1046 179Z" fill="#33251F"/>
+<path id="Vector_118" d="M981 281L1005 255M1005 255L1026 243M1005 255L986 235L985 217M1026 243L1050 209M1026 243L1024 218L1010 202M1026 243L1055 255L1071 240" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#EC9A7C"/>
+<path id="Vector_119" d="M987 236L973 240M1024 218L1037 210M1047 254L1048 272M1039 225L1059 223" stroke-width="3" stroke-linecap="round" stroke="#EC9A7C"/>
+</g>
+<g id="copper-prop">
+<path id="Vector_120" d="M996 375L1011 364L1044 368L1053 385L1017 390L996 375Z" fill="#4F3A33" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_121" d="M1020 376L1025 354L1041 343M1025 358L1009 345M1025 366L1046 360" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#33251F"/>
+<path id="Vector_122" d="M1020 376L1025 354L1041 343M1025 358L1009 345M1025 366L1046 360" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#EC9A7C"/>
+</g>
+<g id="copper-ore">
+<g id="copper-gravel">
+<path id="Vector_123" d="M982 442L990 431L1006 430L1013 446L997 452L982 442Z" fill="#85827D" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_124" d="M1016 439L1022 425L1040 429L1046 443L1030 450L1016 439Z" fill="#85827D" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_125" d="M1049 444L1056 436L1068 442L1067 452L1054 454L1049 444Z" fill="#85827D" stroke-width="2" stroke="#33251F"/>
+</g>
+<g id="copper-nugget">
+<path id="Vector_126" d="M998 506L1003 493L1018 489L1024 483L1039 490L1049 503L1046 519L1023 525L1005 518L998 506Z" fill="#EC9A7C" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_127" d="M998 506L1019 510L1036 501L1049 503L1046 519L1023 525L1005 518L998 506Z" fill="#4F3A33"/>
+<path id="Vector_128" d="M1018 489L1019 510L1023 525" stroke-width="2" stroke="#33251F"/>
+</g>
+<g id="copper-geode">
+<path id="Vector_129" d="M973 569L984 551L1004 552L1015 570L1005 589L986 591L973 569Z" fill="#4F3A33" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_130" d="M983 569L990 559L1000 560L1007 570L999 582H990L983 569Z" fill="#EC9A7C" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_131" d="M1031 560L1051 549L1071 563L1075 579L1055 592L1035 582L1031 560Z" fill="#4F3A33" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_132" d="M1039 565L1050 558L1062 566L1066 575L1054 583L1043 576L1039 565Z" fill="#EC9A7C" stroke-width="2" stroke="#33251F"/>
+</g>
+<g id="copper-vein">
+<path id="Vector_133" d="M976 638L992 618L1045 620L1072 638L1060 661L1012 665L981 655L976 638Z" fill="#4F3A33" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_134" d="M981 655L1010 646L1038 652L1072 638L1060 661L1012 665L981 655Z" fill="#33251F"/>
+<path id="Vector_135" d="M987 652L1013 635M1013 635L1035 641M1013 635L1008 621M1035 641L1060 627M1035 641L1048 659M1047 634L1045 623" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#EC9A7C"/>
+</g>
+<g id="copper-lode">
+<path id="Vector_136" d="M968 724L985 696L1021 690L1056 701L1078 724L1062 747L1023 754L981 743L968 724Z" fill="#4F3A33" stroke-width="2" stroke="#33251F"/>
+<path id="Vector_137" d="M968 724L1008 730L1043 723L1078 724L1062 747L1023 754L981 743L968 724Z" fill="#33251F"/>
+<path id="Vector_138" d="M990 732L1011 716M1011 716L1035 718M1011 716L1002 700M1011 716L989 713M1035 718L1057 704M1035 718L1051 735M1035 718L1031 698M1020 718L1019 739" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#EC9A7C"/>
+</g>
+</g>
+</g>
+<g id="iron">
+<g id="iron-rock" filter="url(#filter6_n_8_4)">
+<path id="Vector_139" d="M1139 223C1137.67 203.667 1147 192 1167 188C1177.67 176.667 1192 174.333 1210 181C1230 176.333 1245.67 183 1257 201C1270.33 213.667 1274 229.333 1268 248C1276.67 267.333 1272 284.667 1254 300C1238.67 314.667 1221 319.667 1201 315C1181 323 1164 318 1150 300C1137.33 288 1133 273.667 1137 257L1139 223Z" fill="#3A2E2C" stroke-width="3" stroke="#231B1A"/>
+<path id="Vector_140" d="M1138 258C1156 270.667 1173 272.333 1189 263C1205 275 1221.67 273 1239 257L1269 237C1277 263.667 1272 284.667 1254 300C1238.67 314.667 1221 319.667 1201 315C1181 323 1164 318 1150 300C1137.33 288 1133.33 274 1138 258Z" fill="#231B1A"/>
+<path id="Vector_141" d="M1156 224C1155.33 211.333 1160.67 204.667 1172 204C1183.33 202.667 1190 207 1192 217C1190.67 225 1186.33 228 1179 226C1173.67 224.667 1171 227.333 1171 234C1163 237.333 1158 234 1156 224ZM1209 203C1219.67 196.333 1228.33 198.333 1235 209C1240.33 218.333 1238.33 225 1229 229C1221 231 1217.33 227.667 1218 219C1209.33 220.333 1206.33 215 1209 203Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_142" d="M1194 252C1196 242 1202 238.333 1212 241C1222 243.667 1224.67 249.667 1220 259C1218 265 1213.67 266.667 1207 264C1201.67 272.667 1196 274.333 1190 269C1185.33 263 1186.67 257.333 1194 252ZM1232 281C1233.33 271.667 1238.67 268.667 1248 272C1256 278.667 1255.67 285.667 1247 293C1236.33 297 1231.33 293 1232 281Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+</g>
+<g id="iron-prop">
+<path id="Vector_143" d="M1176 366C1176 354 1182 348.333 1194 349C1204.67 348.333 1211 353.333 1213 364C1213.67 370.667 1210.33 375.333 1203 378C1195 374.667 1190 376.667 1188 384C1178.67 384.667 1174.67 378.667 1176 366Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_144" d="M1208 369C1209.33 359.667 1215 356.333 1225 359C1235 362.333 1237.33 369 1232 379C1226.67 387 1220 389.333 1212 386C1206 383.333 1204.67 377.667 1208 369Z" fill="#3A2E2C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_145" d="M1216 367C1221.33 364.333 1225 365.667 1227 371" stroke-width="3" stroke-linecap="round" stroke="#E07A5C"/>
+</g>
+<g id="iron-ore">
+<g id="iron-gravel">
+<path id="Vector_146" d="M1162 443C1161.33 435 1166 430.667 1176 430C1185.33 430 1190.67 434.667 1192 444L1182 452L1168 451L1162 443Z" fill="#85827D" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_147" d="M1196 438C1196.67 428 1202 424 1212 426C1220.67 427.333 1225.33 432.667 1226 442L1212 450L1196 438Z" fill="#85827D" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_148" d="M1229 445C1231.67 437.667 1236.33 435.667 1243 439C1249.67 441.667 1250.67 446.333 1246 453L1235 454L1229 445Z" fill="#85827D" stroke-width="2" stroke="#231B1A"/>
+</g>
+<g id="iron-nugget">
+<path id="Vector_149" d="M1178 506C1175.33 493.333 1181 486.667 1195 486C1211.67 482 1222.67 485.667 1228 497C1234 509 1231.33 517.667 1220 523C1211.33 526.333 1204.67 524.333 1200 517C1189.33 523.667 1182 520 1178 506Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_150" d="M1178 506C1183.33 510.667 1190 510.667 1198 506C1206 514.667 1216.33 515.667 1229 509C1231 516.333 1228 521 1220 523C1211.33 526.333 1204.67 524.333 1200 517C1189.33 523.667 1182 520 1178 506Z" fill="#3A2E2C"/>
+<path id="Vector_151" d="M1198 506C1194.67 499.333 1196 494.667 1202 492" stroke-width="2" stroke-linecap="round" stroke="#231B1A"/>
+</g>
+<g id="iron-geode">
+<path id="Vector_152" d="M1154 568C1155.33 554 1163 548 1177 550L1194 564L1189 586C1175 594 1164.33 592.333 1157 581L1154 568Z" fill="#3A2E2C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_153" d="M1163 569C1163 561 1167.33 557.667 1176 559L1186 568L1181 580C1172.33 584.667 1166.33 581 1163 569Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_154" d="M1211 561C1221.67 549 1233 547.333 1245 556C1255 564 1257.33 572.667 1252 582L1233 592L1215 581L1211 561Z" fill="#3A2E2C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_155" d="M1220 565C1226 557.667 1232.67 557.333 1240 564C1246.67 570 1247 575 1241 579L1232 583L1223 576L1220 565Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+</g>
+<g id="iron-vein">
+<path id="Vector_156" d="M1156 638L1172 619L1224 618L1252 639L1240 661L1192 665L1161 655L1156 638Z" fill="#3A2E2C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_157" d="M1161 655L1191 646L1219 652L1252 639L1240 661L1192 665L1161 655Z" fill="#231B1A"/>
+<path id="Vector_158" d="M1168 650L1194 635M1194 635L1216 641M1194 635L1188 622M1216 641L1240 628M1216 641L1227 658" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#E07A5C"/>
+</g>
+<g id="iron-lode">
+<path id="Vector_159" d="M1148 724L1165 696L1202 690L1236 702L1259 725L1242 748L1202 754L1161 743L1148 724Z" fill="#3A2E2C" stroke-width="2" stroke="#231B1A"/>
+<path id="Vector_160" d="M1148 724L1190 730L1224 722L1259 725L1242 748L1202 754L1161 743L1148 724Z" fill="#231B1A"/>
+<path id="Vector_161" d="M1163 716C1160.33 705.333 1165.33 699.333 1178 698C1188 696.667 1194 701 1196 711C1198.67 696.333 1206 691 1218 695C1228.67 696.333 1232.33 701.667 1229 711C1243 707 1249 711.333 1247 724C1244.33 734 1237.33 737 1226 733C1218.67 741.667 1210.67 740.333 1202 729C1192.67 740.333 1183.67 741.667 1175 733C1167 732.333 1163 726.667 1163 716Z" fill="#E07A5C" stroke-width="2" stroke="#231B1A"/>
+</g>
+</g>
+</g>
+<g id="silver">
+<g id="silver-rock" filter="url(#filter7_n_8_4)">
+<path id="Vector_162" d="M1319 212L1350 181L1407 179L1441 204L1452 257L1431 303L1381 320L1332 298L1315 255L1319 212Z" fill="#3A3D42" stroke-width="3" stroke-linejoin="round" stroke="#24262A"/>
+<path id="Vector_163" d="M1407 179L1441 204L1452 257L1431 303L1381 320L1332 298L1366 283L1405 277L1426 235L1407 179Z" fill="#24262A"/>
+<path id="Vector_164" d="M1337 272C1360.33 272.667 1370.67 264 1368 246C1365.33 232 1359 227.667 1349 233C1341.67 239 1342.33 244.667 1351 250C1364.33 256 1377 248.667 1389 228C1397 212.667 1406.33 208.667 1417 216C1426.33 224.667 1425.67 231.667 1415 237C1407 239 1404.33 235.667 1407 227" stroke-width="4" stroke-linecap="round" stroke="#E3E8EE"/>
+<path id="Vector_165" d="M1374 291C1392 293 1402.33 286.333 1405 271C1408.33 258.333 1414.33 255 1423 261C1431 267.667 1430.33 273.333 1421 278M1355 208C1365 197.333 1374.33 196 1383 204" stroke-width="3" stroke-linecap="round" stroke="#E3E8EE"/>
+</g>
+<g id="silver-prop">
+<path id="Vector_166" d="M1356 378L1372 365L1403 369L1414 385L1380 391L1356 378Z" fill="#3A3D42" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_167" d="M1372 378C1387.33 374 1391 367.667 1383 359C1373.67 351 1373 345 1381 341C1391.67 337 1399 339.667 1403 349C1407 358.333 1404.33 363.333 1395 364" stroke-width="7" stroke-linecap="round" stroke="#24262A"/>
+<path id="Vector_168" d="M1372 378C1387.33 374 1391 367.667 1383 359C1373.67 351 1373 345 1381 341C1391.67 337 1399 339.667 1403 349C1407 358.333 1404.33 363.333 1395 364" stroke-width="3" stroke-linecap="round" stroke="#E3E8EE"/>
+</g>
+<g id="silver-ore">
+<g id="silver-gravel">
+<path id="Vector_169" d="M1342 443L1349 430L1366 432L1373 446L1357 453L1342 443Z" fill="#85827D" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_170" d="M1376 438L1384 425L1401 430L1406 443L1390 450L1376 438Z" fill="#85827D" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_171" d="M1410 445L1417 436L1428 442L1426 453L1415 454L1410 445Z" fill="#85827D" stroke-width="2" stroke="#24262A"/>
+</g>
+<g id="silver-nugget">
+<path id="Vector_172" d="M1358 504L1369 488L1391 485L1408 499L1411 513L1395 524L1372 522L1361 515L1358 504Z" fill="#E3E8EE" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_173" d="M1358 504L1379 509L1397 501L1411 513L1395 524L1372 522L1361 515L1358 504Z" fill="#3A3D42"/>
+<path id="Vector_174" d="M1369 488L1379 509L1372 522" stroke-width="2" stroke="#24262A"/>
+</g>
+<g id="silver-geode">
+<path id="Vector_175" d="M1334 569L1345 551L1364 552L1375 569L1367 589L1346 591L1334 569Z" fill="#3A3D42" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_176" d="M1343 570L1350 559L1360 560L1367 570L1360 581L1350 582L1343 570Z" fill="#E3E8EE" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_177" d="M1391 560L1410 549L1431 563L1434 580L1414 592L1394 581L1391 560Z" fill="#3A3D42" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_178" d="M1399 565L1410 558L1422 567L1425 576L1413 583L1403 576L1399 565Z" fill="#E3E8EE" stroke-width="2" stroke="#24262A"/>
+</g>
+<g id="silver-vein">
+<path id="Vector_179" d="M1336 638L1352 618L1406 620L1432 639L1420 661L1372 665L1341 655L1336 638Z" fill="#3A3D42" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_180" d="M1341 655L1371 646L1398 652L1432 639L1420 661L1372 665L1341 655Z" fill="#24262A"/>
+<path id="Vector_181" d="M1348 651C1358 649 1366.67 643.667 1374 635M1374 635C1380 631.667 1387 633.667 1395 641M1374 635C1369.33 631.667 1368 627.333 1370 622M1395 641C1404.33 646.333 1413 642 1421 628M1395 641C1393.67 649.667 1397.33 655.667 1406 659" stroke-width="4" stroke-linecap="round" stroke="#E3E8EE"/>
+</g>
+<g id="silver-lode">
+<path id="Vector_182" d="M1328 724L1345 696L1382 690L1416 701L1438 725L1422 747L1383 754L1341 743L1328 724Z" fill="#3A3D42" stroke-width="2" stroke="#24262A"/>
+<path id="Vector_183" d="M1328 724L1369 730L1404 722L1438 725L1422 747L1383 754L1341 743L1328 724Z" fill="#24262A"/>
+<path id="Vector_184" d="M1346 731C1362.67 731 1369.33 725 1366 713C1362.67 701.667 1357.67 700 1351 708C1345 716.667 1350 721 1366 721C1379.33 720.333 1385.33 714.667 1384 704C1383.33 695.333 1387 693.333 1395 698C1407 706 1406 714.333 1392 723C1382 729.667 1381.67 735 1391 739C1401 742.333 1407.67 737.667 1411 725C1413.67 716.333 1418 713.667 1424 717M1368 720C1372.67 732 1369.67 738.667 1359 740" stroke-width="5" stroke-linecap="round" stroke="#E3E8EE"/>
+</g>
+</g>
+</g>
+<g id="gold">
+<g id="gold-rock" filter="url(#filter8_n_8_4)">
+<path id="Vector_185" d="M1497 219L1522 186L1586 178L1623 206L1632 259L1613 302L1562 319L1511 299L1494 258L1497 219Z" fill="#3B352A" stroke-width="3" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_186" d="M1586 178L1623 206L1632 259L1613 302L1562 319L1511 299L1546 285L1589 272L1604 235L1586 178Z" fill="#25201A"/>
+<path id="Vector_187" d="M1516 222L1527 203H1550L1561 222L1550 241H1527L1516 222ZM1565 251L1576 232H1598L1609 251L1598 270H1576L1565 251ZM1537 277L1545 263H1562L1571 277L1562 291H1545L1537 277Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_188" d="M1522 223L1531 210H1546M1572 252L1581 239H1595M1543 277L1549 270H1559" stroke-width="2" stroke="#3B352A"/>
+</g>
+<g id="gold-prop">
+<path id="Vector_189" d="M1533 365L1544 348H1565L1576 365L1565 383H1544L1533 365Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_190" d="M1561 375L1571 359H1590L1600 375L1590 390H1571L1561 375Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_191" d="M1540 364L1548 354H1562M1568 375L1575 365H1587" stroke-width="2" stroke="#3B352A"/>
+</g>
+<g id="gold-ore">
+<g id="gold-gravel">
+<path id="Vector_192" d="M1522 443L1530 430L1547 433L1553 447L1536 453L1522 443Z" fill="#85827D" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_193" d="M1556 438L1564 425L1580 429L1586 443L1569 450L1556 438Z" fill="#85827D" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_194" d="M1589 444L1598 436L1609 443L1606 453L1595 454L1589 444Z" fill="#85827D" stroke-width="2" stroke="#25201A"/>
+</g>
+<g id="gold-nugget">
+<path id="Vector_195" d="M1539 505L1552 486H1577L1591 505L1577 524H1552L1539 505Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_196" d="M1539 505L1556 513H1581L1591 505L1577 524H1552L1539 505Z" fill="#3B352A"/>
+<path id="Vector_197" d="M1547 505L1557 493H1573" stroke-width="2" stroke="#25201A"/>
+</g>
+<g id="gold-geode">
+<path id="Vector_198" d="M1513 569L1525 550L1545 553L1555 571L1546 589L1525 591L1513 569Z" fill="#3B352A" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_199" d="M1522 570L1530 559L1541 560L1547 571L1540 582H1529L1522 570Z" fill="#F0C64A" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_200" d="M1571 560L1591 549L1612 565L1614 581L1593 592L1574 580L1571 560Z" fill="#3B352A" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_201" d="M1579 567L1590 558L1602 565L1606 576L1594 584L1583 577L1579 567Z" fill="#F0C64A" stroke-width="2" stroke="#25201A"/>
+</g>
+<g id="gold-vein">
+<path id="Vector_202" d="M1516 638L1532 618L1585 620L1612 639L1600 661L1552 665L1521 655L1516 638Z" fill="#3B352A" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_203" d="M1521 655L1551 646L1578 652L1612 639L1600 661L1552 665L1521 655Z" fill="#25201A"/>
+<path id="Vector_204" d="M1528 651L1554 635M1554 635L1575 641M1554 635L1548 622M1575 641L1600 628M1575 641L1587 659" stroke-width="6" stroke-linejoin="round" stroke="#F0C64A"/>
+</g>
+<g id="gold-lode">
+<path id="Vector_205" d="M1508 724L1525 696L1562 690L1596 701L1618 725L1602 747L1563 754L1521 743L1508 724Z" fill="#3B352A" stroke-width="2" stroke="#25201A"/>
+<path id="Vector_206" d="M1508 724L1549 730L1584 722L1618 725L1602 747L1563 754L1521 743L1508 724Z" fill="#25201A"/>
+<path id="Vector_207" d="M1522 714L1533 696H1554L1565 714L1554 732H1533L1522 714Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_208" d="M1562 708L1572 693H1591L1602 708L1591 724H1572L1562 708Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+<path id="Vector_209" d="M1552 730L1563 714H1584L1595 730L1584 746H1563L1552 730Z" fill="#F0C64A" stroke-width="2" stroke-linejoin="round" stroke="#25201A"/>
+</g>
+</g>
+</g>
+<g id="diamond">
+<g id="diamond-rock" filter="url(#filter9_n_8_4)">
+<path id="Vector_210" d="M1677 218L1704 183L1767 178L1801 205L1813 256L1793 303L1742 320L1691 297L1674 258L1677 218Z" fill="#2B3036" stroke-width="3" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_211" d="M1767 178L1801 205L1813 256L1793 303L1742 320L1691 297L1727 283L1769 272L1785 234L1767 178Z" fill="#1A1D21"/>
+<path id="Vector_212" d="M1720 196L1742 227L1721 259L1698 228L1720 196ZM1769 237L1790 261L1770 290L1749 264L1769 237Z" fill="#CFE3EA" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_213" d="M1720 196L1715 228M1715 228L1721 259M1715 228H1698M1715 228L1742 227M1769 237L1765 264M1765 264L1770 290M1765 264H1749M1765 264L1790 261" stroke-width="2" stroke-linejoin="round" stroke="#2B3036"/>
+</g>
+<g id="diamond-prop">
+<path id="Vector_214" d="M1743 339L1767 363L1745 393L1719 366L1743 339Z" fill="#CFE3EA" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_215" d="M1743 339L1738 365L1745 393L1719 366L1743 339Z" fill="#2B3036" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_216" d="M1719 366L1738 365L1767 363" stroke-width="2" stroke="#1A1D21"/>
+</g>
+<g id="diamond-ore">
+<g id="diamond-gravel">
+<path id="Vector_217" d="M1702 443L1710 430L1727 432L1733 447L1716 453L1702 443Z" fill="#85827D" stroke-width="2" stroke="#1A1D21"/>
+<path id="Vector_218" d="M1736 438L1744 425L1760 429L1766 443L1750 450L1736 438Z" fill="#85827D" stroke-width="2" stroke="#1A1D21"/>
+<path id="Vector_219" d="M1769 444L1777 436L1789 442L1786 453L1775 454L1769 444Z" fill="#85827D" stroke-width="2" stroke="#1A1D21"/>
+</g>
+<g id="diamond-nugget">
+<path id="Vector_220" d="M1743 481L1769 504L1746 529L1719 506L1743 481Z" fill="#CFE3EA" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_221" d="M1743 481L1737 505L1746 529L1719 506L1743 481Z" fill="#2B3036"/>
+<path id="Vector_222" d="M1743 481L1737 505M1737 505L1746 529M1737 505L1719 506M1737 505L1769 504" stroke-width="2" stroke="#1A1D21"/>
+</g>
+<g id="diamond-geode">
+<path id="Vector_223" d="M1693 569L1705 550L1725 553L1735 571L1726 589L1705 591L1693 569Z" fill="#2B3036" stroke-width="2" stroke="#1A1D21"/>
+<path id="Vector_224" d="M1714 557L1727 570L1715 584L1702 570L1714 557Z" fill="#CFE3EA" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_225" d="M1751 560L1771 549L1792 565L1794 581L1773 592L1754 580L1751 560Z" fill="#2B3036" stroke-width="2" stroke="#1A1D21"/>
+<path id="Vector_226" d="M1770 557L1786 572L1773 585L1758 570L1770 557Z" fill="#CFE3EA" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+</g>
+<g id="diamond-vein">
+<path id="Vector_227" d="M1696 638L1712 618L1765 620L1792 639L1780 661L1732 665L1701 655L1696 638Z" fill="#2B3036" stroke-width="2" stroke="#1A1D21"/>
+<path id="Vector_228" d="M1701 655L1731 646L1758 652L1792 639L1780 661L1732 665L1701 655Z" fill="#1A1D21"/>
+<path id="Vector_229" d="M1708 651L1734 635M1734 635L1755 641M1734 635L1728 622M1755 641L1780 628M1755 641L1767 659" stroke-width="6" stroke-linejoin="round" stroke="#CFE3EA"/>
+</g>
+<g id="diamond-lode">
+<path id="Vector_230" d="M1688 724L1705 696L1742 690L1776 701L1798 725L1782 747L1743 754L1701 743L1688 724Z" fill="#2B3036" stroke-width="2" stroke="#1A1D21"/>
+<path id="Vector_231" d="M1688 724L1729 730L1764 722L1798 725L1782 747L1743 754L1701 743L1688 724Z" fill="#1A1D21"/>
+<path id="Vector_232" d="M1720 688L1740 714L1721 739L1700 716L1720 688ZM1767 693L1787 717L1769 741L1748 719L1767 693ZM1744 707L1762 729L1745 752L1727 731L1744 707Z" fill="#CFE3EA" stroke-width="2" stroke-linejoin="round" stroke="#1A1D21"/>
+<path id="Vector_233" d="M1720 688L1715 715M1715 715L1721 739M1715 715L1700 716M1715 715L1740 714M1767 693L1763 718M1763 718L1769 741M1763 718L1748 719M1763 718L1787 717M1744 707L1740 730M1740 730L1745 752M1740 730L1727 731M1740 730L1762 729" stroke-width="2" stroke="#2B3036"/>
+</g>
+</g>
+</g>
+<g id="uranium">
+<g id="uranium-rock" filter="url(#filter10_n_8_4)">
+<path id="Vector_234" d="M1857 219L1883 184L1945 178L1981 204L1992 256L1972 303L1922 319L1871 299L1854 259L1857 219Z" fill="#1F2B26" stroke-width="3" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_235" d="M1945 178L1981 204L1992 256L1972 303L1922 319L1871 299L1906 285L1949 272L1964 235L1945 178Z" fill="#111915"/>
+<path id="Vector_236" d="M1876 231L1912 218L1928 228V242L1892 255L1876 245V231ZM1883 215L1918 203L1934 214V227L1899 239L1883 228V215ZM1927 275L1960 263L1974 273V285L1942 297L1927 288V275ZM1922 258L1953 247L1967 256V269L1936 280L1922 271V258Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_237" d="M1883 215L1899 226M1899 226L1934 214M1899 226V239M1876 231L1892 242M1892 242L1928 228M1892 242V255M1922 258L1936 268M1936 268L1967 256M1936 268V280M1927 275L1942 285L1974 273" stroke-width="2" stroke="#1F2B26"/>
+</g>
+<g id="uranium-prop">
+<path id="Vector_238" d="M1894 370L1934 357L1955 370V382L1915 395L1894 382V370Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_239" d="M1899 352L1937 341L1956 353V365L1918 377L1899 365V352Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_240" d="M1899 352L1918 365M1918 365L1956 353M1918 365V377M1894 370L1915 383M1915 383L1955 370M1915 383V395" stroke-width="2" stroke="#1F2B26"/>
+</g>
+<g id="uranium-ore">
+<g id="uranium-gravel">
+<path id="Vector_241" d="M1882 443L1890 430L1907 433L1913 447L1896 453L1882 443Z" fill="#85827D" stroke-width="2" stroke="#111915"/>
+<path id="Vector_242" d="M1916 438L1924 425L1940 429L1946 443L1930 450L1916 438Z" fill="#85827D" stroke-width="2" stroke="#111915"/>
+<path id="Vector_243" d="M1949 444L1957 436L1969 442L1966 453L1955 454L1949 444Z" fill="#85827D" stroke-width="2" stroke="#111915"/>
+</g>
+<g id="uranium-nugget">
+<path id="Vector_244" d="M1898 497L1932 486L1951 500V515L1917 526L1898 512V497Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_245" d="M1898 497L1917 511V526L1898 512V497Z" fill="#1F2B26"/>
+<path id="Vector_246" d="M1898 497L1917 511M1917 511L1951 500M1917 511V526" stroke-width="2" stroke="#111915"/>
+</g>
+<g id="uranium-geode">
+<path id="Vector_247" d="M1873 569L1885 550L1905 553L1915 571L1906 589L1885 591L1873 569Z" fill="#1F2B26" stroke-width="2" stroke="#111915"/>
+<path id="Vector_248" d="M1883 565L1899 559L1907 568L1902 581L1888 582L1883 565Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_249" d="M1931 560L1951 549L1972 565L1974 581L1953 592L1934 580L1931 560Z" fill="#1F2B26" stroke-width="2" stroke="#111915"/>
+<path id="Vector_250" d="M1939 565L1953 558L1965 569L1963 578L1950 584L1943 576L1939 565Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+</g>
+<g id="uranium-vein">
+<path id="Vector_251" d="M1876 638L1892 618L1945 620L1972 639L1960 661L1912 665L1881 655L1876 638Z" fill="#1F2B26" stroke-width="2" stroke="#111915"/>
+<path id="Vector_252" d="M1881 655L1911 646L1938 652L1972 639L1960 661L1912 665L1881 655Z" fill="#111915"/>
+<path id="Vector_253" d="M1888 651L1914 635M1914 635L1935 641M1914 635L1908 622M1935 641L1960 628M1935 641L1947 659" stroke-width="6" stroke-linejoin="round" stroke="#3FD08F"/>
+</g>
+<g id="uranium-lode">
+<path id="Vector_254" d="M1868 724L1885 696L1922 690L1956 701L1978 725L1962 747L1923 754L1881 743L1868 724Z" fill="#1F2B26" stroke-width="2" stroke="#111915"/>
+<path id="Vector_255" d="M1868 724L1909 730L1944 722L1978 725L1962 747L1923 754L1881 743L1868 724Z" fill="#111915"/>
+<path id="Vector_256" d="M1882 717L1918 705L1936 717V731L1900 744L1882 731V717ZM1914 728L1950 716L1967 727V740L1932 752L1914 741V728Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_257" d="M1893 698L1930 686L1948 698V712L1911 725L1893 711V698ZM1925 709L1954 699L1969 709V722L1940 732L1925 722V709Z" fill="#3FD08F" stroke-width="2" stroke-linejoin="round" stroke="#111915"/>
+<path id="Vector_258" d="M1893 698L1911 711M1911 711L1948 698M1911 711V725M1882 717L1900 730M1900 730L1926 721M1900 730V744M1925 709L1940 720M1940 720L1969 709M1940 720V732M1914 728L1932 740M1932 740L1967 727M1932 740V752" stroke-width="2" stroke="#1F2B26"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="Eleven strata. Five kinds of find." fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="48" font-style="italic" letter-spacing="0em"><tspan x="34" y="72.516">Eleven strata. Five kinds of find.</tspan></text>
+<text id="16 &#194;&#183; Source P01 / C01 &#194;&#183; exact tint, edge and ore; added high" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="18" letter-spacing="0em"><tspan x="34" y="105.512">16 &#xb7; Source P01 / C01 &#xb7; exact tint, edge and ore; added highlight and deep shadow</tspan></text>
+<text id="0 Surface" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="34" y="810.944">0 Surface</tspan></text>
+<rect id="#a8925f" x="34" y="824" width="21" height="21" fill="#A8925F"/>
+<text id="Tint #a8925f" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="61" y="837.676">Tint #a8925f</tspan></text>
+<rect id="#7a6a3f" x="34" y="857" width="21" height="21" fill="#7A6A3F"/>
+<text id="Edge #7a6a3f" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="61" y="870.676">Edge #7a6a3f</tspan></text>
+<rect id="#8fb05a" x="34" y="890" width="21" height="21" fill="#8FB05A"/>
+<text id="Ore #8fb05a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="61" y="903.676">Ore #8fb05a</tspan></text>
+<rect id="#bcab84" x="34" y="923" width="21" height="21" fill="#BCAB84"/>
+<text id="Light #bcab84" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="61" y="936.676">Light #bcab84</tspan></text>
+<rect id="#473d28" x="34" y="956" width="21" height="21" fill="#473D28"/>
+<text id="Shadow #473d28" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="61" y="969.676">Shadow #473d28</tspan></text>
+<text id="1 Dirt" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="214" y="810.944">1 Dirt</tspan></text>
+<rect id="#5e4330" x="214" y="824" width="21" height="21" fill="#5E4330"/>
+<text id="Tint #5e4330" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="241" y="837.676">Tint #5e4330</tspan></text>
+<rect id="#3d2b1e" x="214" y="857" width="21" height="21" fill="#3D2B1E"/>
+<text id="Edge #3d2b1e" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="241" y="870.676">Edge #3d2b1e</tspan></text>
+<rect id="#c08a5c" x="214" y="890" width="21" height="21" fill="#C08A5C"/>
+<text id="Ore #c08a5c" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="241" y="903.676">Ore #c08a5c</tspan></text>
+<rect id="#836e60" x="214" y="923" width="21" height="21" fill="#836E60"/>
+<text id="Light #836e60" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="241" y="936.676">Light #836e60</tspan></text>
+<rect id="#271c14" x="214" y="956" width="21" height="21" fill="#271C14"/>
+<text id="Shadow #271c14" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="241" y="969.676">Shadow #271c14</tspan></text>
+<text id="2 Clay" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="394" y="810.944">2 Clay</tspan></text>
+<rect id="#87573a" x="394" y="824" width="21" height="21" fill="#87573A"/>
+<text id="Tint #87573a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="421" y="837.676">Tint #87573a</tspan></text>
+<rect id="#5e3b26" x="394" y="857" width="21" height="21" fill="#5E3B26"/>
+<text id="Edge #5e3b26" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="421" y="870.676">Edge #5e3b26</tspan></text>
+<rect id="#e09a58" x="394" y="890" width="21" height="21" fill="#E09A58"/>
+<text id="Ore #e09a58" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="421" y="903.676">Ore #e09a58</tspan></text>
+<rect id="#a37e67" x="394" y="923" width="21" height="21" fill="#A37E67"/>
+<text id="Light #a37e67" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="421" y="936.676">Light #a37e67</tspan></text>
+<rect id="#392518" x="394" y="956" width="21" height="21" fill="#392518"/>
+<text id="Shadow #392518" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="421" y="969.676">Shadow #392518</tspan></text>
+<text id="3 Stone" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="574" y="810.944">3 Stone</tspan></text>
+<rect id="#5d5b57" x="574" y="824" width="21" height="21" fill="#5D5B57"/>
+<text id="Tint #5d5b57" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="601" y="837.676">Tint #5d5b57</tspan></text>
+<rect id="#3f3e3b" x="574" y="857" width="21" height="21" fill="#3F3E3B"/>
+<text id="Edge #3f3e3b" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="601" y="870.676">Edge #3f3e3b</tspan></text>
+<rect id="#c4c0b6" x="574" y="890" width="21" height="21" fill="#C4C0B6"/>
+<text id="Ore #c4c0b6" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="601" y="903.676">Ore #c4c0b6</tspan></text>
+<rect id="#82817e" x="574" y="923" width="21" height="21" fill="#82817E"/>
+<text id="Light #82817e" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="601" y="936.676">Light #82817e</tspan></text>
+<rect id="#272625" x="574" y="956" width="21" height="21" fill="#272625"/>
+<text id="Shadow #272625" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="601" y="969.676">Shadow #272625</tspan></text>
+<text id="4 Coal" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="754" y="810.944">4 Coal</tspan></text>
+<rect id="#222026" x="754" y="824" width="21" height="21" fill="#222026"/>
+<text id="Tint #222026" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="781" y="837.676">Tint #222026</tspan></text>
+<rect id="#121115" x="754" y="857" width="21" height="21" fill="#121115"/>
+<text id="Edge #121115" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="781" y="870.676">Edge #121115</tspan></text>
+<rect id="#a497ea" x="754" y="890" width="21" height="21" fill="#A497EA"/>
+<text id="Ore #a497ea" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="781" y="903.676">Ore #a497ea</tspan></text>
+<rect id="#555358" x="754" y="923" width="21" height="21" fill="#555358"/>
+<text id="Light #555358" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="781" y="936.676">Light #555358</tspan></text>
+<rect id="#0e0d10" x="754" y="956" width="21" height="21" fill="#0E0D10"/>
+<text id="Shadow #0e0d10" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="781" y="969.676">Shadow #0e0d10</tspan></text>
+<text id="5 Copper" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="934" y="810.944">5 Copper</tspan></text>
+<rect id="#4f3a33" x="934" y="824" width="21" height="21" fill="#4F3A33"/>
+<text id="Tint #4f3a33" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="961" y="837.676">Tint #4f3a33</tspan></text>
+<rect id="#33251f" x="934" y="857" width="21" height="21" fill="#33251F"/>
+<text id="Edge #33251f" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="961" y="870.676">Edge #33251f</tspan></text>
+<rect id="#ec9a7c" x="934" y="890" width="21" height="21" fill="#EC9A7C"/>
+<text id="Ore #ec9a7c" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="961" y="903.676">Ore #ec9a7c</tspan></text>
+<rect id="#776762" x="934" y="923" width="21" height="21" fill="#776762"/>
+<text id="Light #776762" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="961" y="936.676">Light #776762</tspan></text>
+<rect id="#211815" x="934" y="956" width="21" height="21" fill="#211815"/>
+<text id="Shadow #211815" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="961" y="969.676">Shadow #211815</tspan></text>
+<text id="6 Iron" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="1114" y="810.944">6 Iron</tspan></text>
+<rect id="#3a2e2c" x="1114" y="824" width="21" height="21" fill="#3A2E2C"/>
+<text id="Tint #3a2e2c" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1141" y="837.676">Tint #3a2e2c</tspan></text>
+<rect id="#231b1a" x="1114" y="857" width="21" height="21" fill="#231B1A"/>
+<text id="Edge #231b1a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1141" y="870.676">Edge #231b1a</tspan></text>
+<rect id="#e07a5c" x="1114" y="890" width="21" height="21" fill="#E07A5C"/>
+<text id="Ore #e07a5c" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1141" y="903.676">Ore #e07a5c</tspan></text>
+<rect id="#675e5d" x="1114" y="923" width="21" height="21" fill="#675E5D"/>
+<text id="Light #675e5d" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1141" y="936.676">Light #675e5d</tspan></text>
+<rect id="#181312" x="1114" y="956" width="21" height="21" fill="#181312"/>
+<text id="Shadow #181312" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1141" y="969.676">Shadow #181312</tspan></text>
+<text id="7 Silver" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="1294" y="810.944">7 Silver</tspan></text>
+<rect id="#3a3d42" x="1294" y="824" width="21" height="21" fill="#3A3D42"/>
+<text id="Tint #3a3d42" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1321" y="837.676">Tint #3a3d42</tspan></text>
+<rect id="#24262a" x="1294" y="857" width="21" height="21" fill="#24262A"/>
+<text id="Edge #24262a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1321" y="870.676">Edge #24262a</tspan></text>
+<rect id="#e3e8ee" x="1294" y="890" width="21" height="21" fill="#E3E8EE"/>
+<text id="Ore #e3e8ee" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1321" y="903.676">Ore #e3e8ee</tspan></text>
+<rect id="#676a6d" x="1294" y="923" width="21" height="21" fill="#676A6D"/>
+<text id="Light #676a6d" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1321" y="936.676">Light #676a6d</tspan></text>
+<rect id="#181a1c" x="1294" y="956" width="21" height="21" fill="#181A1C"/>
+<text id="Shadow #181a1c" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1321" y="969.676">Shadow #181a1c</tspan></text>
+<text id="8 Gold" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="1474" y="810.944">8 Gold</tspan></text>
+<rect id="#3b352a" x="1474" y="824" width="21" height="21" fill="#3B352A"/>
+<text id="Tint #3b352a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1501" y="837.676">Tint #3b352a</tspan></text>
+<rect id="#25201a" x="1474" y="857" width="21" height="21" fill="#25201A"/>
+<text id="Edge #25201a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1501" y="870.676">Edge #25201a</tspan></text>
+<rect id="#f0c64a" x="1474" y="890" width="21" height="21" fill="#F0C64A"/>
+<text id="Ore #f0c64a" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1501" y="903.676">Ore #f0c64a</tspan></text>
+<rect id="#68635b" x="1474" y="923" width="21" height="21" fill="#68635B"/>
+<text id="Light #68635b" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1501" y="936.676">Light #68635b</tspan></text>
+<rect id="#191612" x="1474" y="956" width="21" height="21" fill="#191612"/>
+<text id="Shadow #191612" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1501" y="969.676">Shadow #191612</tspan></text>
+<text id="9 Diamond" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="1654" y="810.944">9 Diamond</tspan></text>
+<rect id="#2b3036" x="1654" y="824" width="21" height="21" fill="#2B3036"/>
+<text id="Tint #2b3036" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1681" y="837.676">Tint #2b3036</tspan></text>
+<rect id="#1a1d21" x="1654" y="857" width="21" height="21" fill="#1A1D21"/>
+<text id="Edge #1a1d21" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1681" y="870.676">Edge #1a1d21</tspan></text>
+<rect id="#cfe3ea" x="1654" y="890" width="21" height="21" fill="#CFE3EA"/>
+<text id="Ore #cfe3ea" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1681" y="903.676">Ore #cfe3ea</tspan></text>
+<rect id="#5c6064" x="1654" y="923" width="21" height="21" fill="#5C6064"/>
+<text id="Light #5c6064" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1681" y="936.676">Light #5c6064</tspan></text>
+<rect id="#121417" x="1654" y="956" width="21" height="21" fill="#121417"/>
+<text id="Shadow #121417" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1681" y="969.676">Shadow #121417</tspan></text>
+<text id="10 Uranium" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="EB Garamond" font-size="21" font-style="italic" letter-spacing="0em"><tspan x="1834" y="810.944">10 Uranium</tspan></text>
+<rect id="#1f2b26" x="1834" y="824" width="21" height="21" fill="#1F2B26"/>
+<text id="Tint #1f2b26" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1861" y="837.676">Tint #1f2b26</tspan></text>
+<rect id="#111915" x="1834" y="857" width="21" height="21" fill="#111915"/>
+<text id="Edge #111915" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1861" y="870.676">Edge #111915</tspan></text>
+<rect id="#3fd08f" x="1834" y="890" width="21" height="21" fill="#3FD08F"/>
+<text id="Ore #3fd08f" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1861" y="903.676">Ore #3fd08f</tspan></text>
+<rect id="#535c58" x="1834" y="923" width="21" height="21" fill="#535C58"/>
+<text id="Light #535c58" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1861" y="936.676">Light #535c58</tspan></text>
+<rect id="#0d1210" x="1834" y="956" width="21" height="21" fill="#0D1210"/>
+<text id="Shadow #0d1210" fill="#EFE6D2" style="white-space: pre" xml:space="preserve" font-family="Atkinson Hyperlegible Next" font-size="14" letter-spacing="0em"><tspan x="1861" y="969.676">Shadow #0d1210</tspan></text>
+</g>
+<defs>
+<filter id="filter0_n_8_4" x="52.5" y="174.5" width="144" height="148" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter1_n_8_4" x="231.242" y="175.671" width="145.483" height="146.434" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter2_n_8_4" x="412.5" y="176.5" width="140" height="145" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter3_n_8_4" x="596.5" y="178.5" width="133" height="137" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter4_n_8_4" x="772.5" y="175.5" width="144" height="147" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter5_n_8_4" x="953.5" y="177.5" width="139" height="143" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter6_n_8_4" x="1134.06" y="175.796" width="139.665" height="144.396" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter7_n_8_4" x="1313.5" y="177.5" width="140" height="144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter8_n_8_4" x="1492.5" y="176.5" width="141" height="144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter9_n_8_4" x="1672.5" y="176.5" width="142" height="145" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter10_n_8_4" x="1852.5" y="176.5" width="141" height="144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(240, 230, 209, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_8_4">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<clipPath id="clip0_8_4">
+<rect width="1980" height="640" fill="white" transform="translate(34 140)"/>
+</clipPath>
+</defs>
+</svg>
