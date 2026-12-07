@@ -156,9 +156,13 @@ ui.mute.addEventListener('click', () => {
 const icon = (layer: number) =>
   `icons/${String(layer).padStart(2, '0')}-${(MINERALS[layer] ?? MINERALS[0]!).name.toLowerCase()}.svg`;
 
-/** Paints an element (and its children) in a stratum's ore colour, via `--ore`. */
-const setOre = (e: HTMLElement, layer: number) =>
-  e.style.setProperty('--ore', STRATA[layer]?.ore ?? STRATA[0]!.ore);
+/** Paints an element (and its children) in a stratum's ore colour, via `--ore`, and its rock edge
+ *  via `--edge` (the flat world at the 320×300 minimum). */
+const setOre = (e: HTMLElement, layer: number) => {
+  const stratum = STRATA[layer] ?? STRATA[0]!;
+  e.style.setProperty('--ore', stratum.ore);
+  e.style.setProperty('--edge', stratum.edge);
+};
 
 class ApiError extends Error {
   constructor(

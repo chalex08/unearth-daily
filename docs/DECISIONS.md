@@ -319,3 +319,15 @@ Branch `feat/redesign-desktop`. The 56rem-and-up layout is matched to the 30 des
 - **Short screens:** the phone keyboard and minimum layouts (`max-height` 635px / 400px) now apply only under 56rem, so a short desktop window keeps the column.
 - **Fix (both layouts):** a cave-in no longer shows the last wrong answer's line 120ms after clearing it (frame 30).
 - **Capture:** desktop 23 is shot 150ms after 22 (its frame still shows the Surface). The depth ruler's two colours moved into tokens.
+
+## Redesign fidelity pass (branch `fix/redesign-fidelity`)
+
+No Devvit API, `devvit.json` key or package changed.
+
+- **Compare tooling is part of the repo, not a one-off.** `tools/preview/capture.mjs` plays #28 and screenshots every frame state, `compare.mjs` diffs them against `docs/redesign/figma/frames/`, and the new `audit.mjs` measures the quality bars on the built client. Timings in `capture.mjs` are tuned for software GL: layer 10's clue frame is taken 1.1s earlier on phone than the animation alone suggests, because the 2× screenshot lands about that late.
+- **The preview mock resets its fake answer counts with the run.** Every answer added to them and `/api/reset` kept them, so each capture drifted. They are rebuilt from the seed on reset.
+- **A residual of about 3% is the floor, not a to-do.** What is left (animation phase, preview data, platform emoji and type, a 2px frame bleed, one drawing mismatch in the Figma file) is listed with reasons in DESIGN.md §14. The pixel diff is a way to find real differences, not a target: nothing was changed to lower the number without a visible cause.
+- **Plate padding 16px.** From a measured 1px difference in where the frames start the clue text; it makes the Uranium clue wrap as in frame 10.
+- **Flat world at 320×300.** The frames show the minimum size as a wash of the stratum's rock edge, so the world, the ruler and the tags are not drawn there. The edge colour reaches CSS as `--edge`, next to `--ore`.
+- **Lost pickaxes use the exported icons.** The frames draw shards that match none of the exported SVGs; the component sheet matches the exports. Flagged for design, not changed.
+- **Frame rate is judged by main-thread share, not fps.** Headless software GL renders 7 to 8 fps whatever the CPU throttle, so the audit reports how busy the main thread is (34% unthrottled, 72% at 4×) and the worst frame.

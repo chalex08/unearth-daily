@@ -26,7 +26,7 @@ const puzzle: Puzzle = JSON.parse(
 );
 let seed = 28;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const counts = fakeCounts(puzzle, 1240, rand);
+let counts = fakeCounts(puzzle, 1240, rand);
 
 /** Force an answer's share of its layer, counting the player's own answer, so a preview run can
  *  show every band. */
@@ -38,12 +38,18 @@ export const setShare = (layer: number, canonical: string, pct: number): void =>
   c[canonical] = Math.max(0, Math.round((pct / (100 - pct)) * others) - 1);
 };
 // Matches the Unearth #28 play-through used for the redesign (all five bands appear).
-if (DATE === '2026-12-05') {
-  for (const [l, c, p] of [
-    [1, 'octopus', 14.1], [2, 'penguin', 34], [3, 'lion', 38], [4, 'hippopotamus', 13.1], [5, 'zebra', 36],
-    [6, 'african buffalo', 7.2], [7, 'oribi', 3], [8, 'tsessebe', 9], [9, 'sable antelope', 4], [10, 'bontebok', 1.2],
-  ] as const) setShare(l, c, p);
-}
+const seedCounts = () => {
+  seed = 28;
+  counts = fakeCounts(puzzle, 1240, rand);
+  if (DATE === '2026-12-05') {
+    for (const [l, c, p] of [
+      [1, 'octopus', 14.1], [2, 'penguin', 34], [3, 'lion', 38], [4, 'hippopotamus', 13.1], [5, 'zebra', 36],
+      [6, 'african buffalo', 7.2], [7, 'oribi', 3], [8, 'tsessebe', 9], [9, 'sable antelope', 4], [10, 'bontebok', 1.2],
+    ] as const) setShare(l, c, p);
+  }
+};
+// Every answer adds to the counts, so reset rebuilds them: each run then sees the same shares.
+seedCounts();
 // Stand-in wording for the AI judge, which preview does not call.
 const WRONG: Record<string, string> = {
   hyena: 'Hyenas hunt, they don’t graze',
@@ -75,7 +81,7 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
   const url: string = req.url ?? '';
   if (!url.startsWith('/api/')) return next();
   const p = url.slice(5).split('?')[0];
-  if (p === 'reset') { run = startRun(puzzle.number); onboarding = true; return json(res, { ok: true }); }
+  if (p === 'reset') { run = startRun(puzzle.number); onboarding = true; seedCounts(); return json(res, { ok: true }); }
   if (p === 'feed') return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, clue: puzzle.layers[0]!.clue, players: 1240, closed: false });
   if (p === 'onboarded') { onboarding = false; return json(res, { ok: true }); }
   if (p === 'start') {

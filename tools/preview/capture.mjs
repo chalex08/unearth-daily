@@ -60,7 +60,7 @@ async function playMain(p, shot, set) {
   await p.goto(`${BASE}/game.html`);
   await p.waitForTimeout(250); await shot('22');
   // 23: desktop's frame still shows the Surface; phone's is part way down the drop.
-  const drop = phone ? 1100 : 150;
+  const drop = phone ? 1050 : 150;
   await p.waitForTimeout(drop); await shot('23');
   await p.waitForTimeout(2600 - drop); await shot('01');
   await dismissHints(p);
@@ -104,7 +104,10 @@ async function playMain(p, shot, set) {
     await p.waitForTimeout(200 + ORE[r.band] + 120);
     if (frame) await shot(frame);
     if (r.ended) break;
-    await p.waitForTimeout(HOLD[r.band] + 900);
+    // Layer 10's clue frame (10) is taken as the descent lands, ~3.6s after the answer: the specimen
+    // tags are still up and the core chamber (frame 31) has not risen yet. Screenshots are slow under
+    // software GL (more so at the phone's 2×), so this wait is shorter than the descent alone.
+    await p.waitForTimeout(HOLD[r.band] + (layer === 9 ? (phone ? -1100 : 0) : 900));
   }
   await p.waitForTimeout(4000);
   if (!phone) return shot('33');
@@ -135,7 +138,7 @@ async function playCaveIn(p, shot) {
 async function playSmall(p, shot) {
   for (const [frame, upTo] of [['37', 0], ['38', 8]]) {
     await reset(p);
-    for (const [, a] of RUN.filter(([l, a]) => l <= upTo && !['hyena', 'giraffe'].includes(a))) await answerViaApi(p, a);
+    for (const [, a] of RUN.filter(([l]) => l <= upTo)) await answerViaApi(p, a);
     await p.request.post(`${BASE}/api/onboarded`);
     await p.goto(`${BASE}/game.html`); await p.waitForTimeout(3500); await dismissHints(p);
     await p.focus('#answer'); await p.waitForTimeout(300); await shot(frame);

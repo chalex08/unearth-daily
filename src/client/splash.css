@@ -74,7 +74,7 @@ main {
   width: min(290px, calc(100% - 32px));
   transform: translateX(-50%);
   min-height: 182px;
-  padding: 10px 13px 18px;
+  padding: 8px 13px 18px;
   border-radius: 6px;
   background: var(--color-chrome);
 }
@@ -87,7 +87,7 @@ h1 {
 }
 
 #meta {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 14px;
   line-height: 18px;
 }
@@ -99,7 +99,7 @@ h1 {
 }
 
 #clue {
-  margin-top: 5px;
+  margin-top: 7px;
   font-weight: 700;
   font-size: 23px;
   line-height: 28px;

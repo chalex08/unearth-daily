@@ -220,7 +220,7 @@ body {
   position: absolute;
   top: calc(50% - 89px);
   left: calc(50% - 143px);
-  padding: var(--space-sm) 17px 17px;
+  padding: var(--space-sm) 16px 17px;
 }
 
 #stratum {
@@ -618,8 +618,17 @@ body {
 }
 
 /* The minimum, 320×300 with the keyboard open (frames 37, 38): HUD, the plate filling the world,
-   the form. The feedback line sits over the foot of the world. */
+   the form. The feedback line sits over the foot of the world. The world is too small to read, so
+   the frames show it as a flat wash of the stratum's rock edge. */
 @media (max-width: 55.99rem) and (max-height: 400px) {
+  #stage {
+    background: var(--edge);
+  }
+
+  #ruler {
+    display: none;
+  }
+
   #hud {
     height: 64px;
   }
