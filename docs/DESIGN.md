@@ -158,40 +158,53 @@ Code: [`src/client/world.ts`](../src/client/world.ts); pure size maths (tested) 
 - **Performance:** stratum textures are drawn within 1 layer of the camera at once, and the rest one at a time (250ms apart) while the camera is still, so neither a descent nor the pull-back has to draw several in one frame. Nothing is recomputed while the camera is still; a layout re-renders only text and fossils that changed; canvas resizes are debounced 100ms (a mobile keyboard animates the height). The only particles are dust motes in the headlamp, capped at 14 alive. The loop is capped at 60fps (90/120Hz phones would double the work) and drops to 30fps whenever nothing is moving; WebGL antialiasing is off (nothing drawn has geometry edges). Smooth gradients (lamp, glows, sky) are drawn at 1×. Glow pulse and dust follow a reduced-motion change live.
 - **Side panel:** from 56rem wide, the HUD, chain and form move to a 26rem column on the right and the whole canvas is rock.
 
-## 13. The feel (step 8)
+## 13. The feel (step 8, redesign motion)
 
-Code: choreography in [`world.ts`](../src/client/world.ts) (`strike`, `showOre`, `bounce`), timings in [`feel.ts`](../src/client/feel.ts) (tested), sound and haptics in [`sound.ts`](../src/client/sound.ts), wiring in `game.ts`. All times are ms from the server's answer.
+Built to the motion storyboards ([`docs/redesign/figma/frames/motion/`](redesign/figma/frames/motion/), `pdf/05`): rows 01–11, the last frame of each row being the reduced-motion end state. Code: canvas choreography in [`world.ts`](../src/client/world.ts) (`strike`, `showOre`, `bounce`, the opening and pull-back camera), DOM choreography in `game.ts` (`reveal`, `descend`, `cavedIn`, `end`, the HUD pickaxe snap) with the Web Animations API, timings in [`feel.ts`](../src/client/feel.ts) (tested against the timing panel), sound and haptics in [`sound.ts`](../src/client/sound.ts). Only transform and opacity animate. All times are ms from the server's answer.
 
-### Strike
+### Strike (rows 01–05)
 
-| t (ms)     | What                                                                                                                                                                                                                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0          | The lockup and the engraved plate show in the world, and the strip under it (their own motion comes later). |
-| 0 to 110   | The pickaxe swings in from the upper right (cubic ease-in).                                                                                                                                                                                                                          |
-| **110**    | **Impact:** strike sound, haptic, screen shake 140ms, a spark (170ms), rock chips (10 on Rubble, +5 per band up, in the stratum's tint and edge, with ore chips from Nugget up). |
-| 200        | The ore starts to show, in the rock at the foot of the segment, over a band-dependent time (below). The Mother Lode chime starts here.                                                                                                                                               |
-| **hold**   | The camera descends (600ms) with the descend sound, and the next clue appears. A tap or Enter skips to here.                                                                                                                                                                         |
+| t (ms)       | What |
+| ------------ | ---- |
+| 0            | The strip and share line show under the world; the plate turns into the engraved answer plate, its letters pressed in faintly. |
+| 0 to 110     | The pickaxe (the exported `pickaxe-whole` icon, over the plate) swings in from the upper right onto the word; the lamp pool flares. |
+| **110**      | **Impact:** strike sound, haptic, a 140ms shake of the rock and the plates, a spark, 10 (Rubble) to 30 (Mother Lode) chips and dust from where the pickaxe bites. Score, pip and HUD change here. |
+| 110 to 290   | The answer is cut into the plate letter by letter. |
+| 200          | The band's find (the exported `<stratum>-gravel/-nugget/-geode/-vein/-lode` sprite) breaks out of the rock: it pushes up to full size over the ore time. Mother Lode chime. |
+| 200 + ore    | The lockup lands (fade and an 8px rise); the Mother Lode name lands from 2×. Vein and Mother Lode: the ore-colour wash, 220ms up to 35%. |
+| **hold**     | The descent (below). Dig, Enter or a tap on the lockup skips to here. |
 
-| Band                                                    | Ore                                                                                                                                                  | Ore time | Shake | Hold |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----- | ---- |
-| Rubble                                                  | Dull rubble: eight chips in the stratum's darkened tint, fading in                                                                                   | 160      | 0.3%  | 1000 |
-| Nugget                                                  | One ore-coloured chunk with a small additive glint, fading in                                                                                        | 240      | 0.4%  | 1400 |
-| Pocket                                                  | Five smaller ore chunks, each with a glint, spread across the shaft                                                                                  | 320      | 0.5%  | 1700 |
-| Vein                                                    | A bright cracked vein: a jagged additive line with two side cracks, drawn above the darkness, plus a bright full-width seam line that settles to 35% | 420      | 0.6%  | 2100 |
-| Mother Lode (and the Uranium finish, whatever its band) | Two veins, and a wide ore-coloured glow that flares to 90% and settles to 40%, lighting the walls                                                    | 560      | 0.8%  | 2600 |
+| Band        | Find                  | Ore | Hold | Shake |
+| ----------- | --------------------- | --- | ---- | ----- |
+| Rubble      | gravel                | 160 | 1000 | 0.3%  |
+| Nugget      | nugget                | 240 | 1400 | 0.4%  |
+| Pocket      | geode                 | 320 | 1700 | 0.5%  |
+| Vein        | a vein in each wall   | 420 | 2100 | 0.6%  |
+| Mother Lode (and the Uranium finish, whatever its band) | lode, with a vein in each wall | 560 | 2600 | 0.8% |
 
-The ore stays in the rock for the rest of the run, so the camera passes it on the way down.
+The finds stay in the rock for the rest of the run, so the camera passes them on the way down.
 
-### Wrong answer
+### Descent (row 08)
 
-| t (ms)     | What                                                                                                                       |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
-| 0 to 120   | The word (italic, bone) flies sideways at a shaft wall, from the middle of the segment. The wall alternates with the word. |
-| **120**    | **Contact:** clink sound, haptic, a crack fans out into the wall (60ms fade-in; it stays until the next answer).           |
-| 120 to 420 | The word bounces back, spinning, and fades.                                                                                |
-| 0 to 420   | The HUD pickaxe that broke snaps (§9). The reason line appears at 0, bone with the red rule.                                  |
+600ms: the camera sinks a layer while the lockup fades (200ms) and the engraved plate rides up with the rock; the YOU marker slides down the ruler. At 600 the next clue plate, the layer line and the specimen tags are in place.
+
+### Wrong answer (row 07)
+
+| t (ms)     | What |
+| ---------- | ---- |
+| 0          | The red rule of the feedback line shows. |
+| 0 to 120   | The word (italic, bone) flies from under the plate at a shaft wall, tilting. The wall alternates with the word. |
+| **120**    | **Contact:** clink sound, haptic, a crack fans out into the wall, the reason line appears, and the HUD pickaxe swaps to `pickaxe-snapping` and snaps into place. |
+| 120 to 420 | The word tumbles down the wall and fades; the crack fades. |
 
 The input is never disabled and keeps focus, so you can type from 0ms. The whole beat is 420ms, under the 600ms limit (asserted in `feel.test.ts`).
+
+### Opening (row 06), Uranium (row 09), caved in (row 11), end (row 10)
+
+- Opening: 450ms on the Surface, a 1,600ms drop into Dirt, then the clue plate fades in (200ms) with the ruler.
+- Uranium: the core chamber rises once the camera lands; its glow pulses 50–85% over 1,800ms each way.
+- Caved in: the "Caved in" plate holds 1,500ms while the light gutters (the world to 60% dark, the plates in the shaft to 40%).
+- End: dark falls over the 600ms pull-back zoom and lifts over 900ms; the end panel fades up with it, the hero rising 28px, and the core-sample rows come in 60ms apart.
 
 ### Couldn't check
 
@@ -203,4 +216,4 @@ Five files in `public/sounds/`, original and synthesised by `tools/make-sounds.t
 
 ### Reduced motion
 
-No shake, swing, chips, spark, slide, scale, bounce or bar-draw. The pickaxe and the word fade in and out in place; the ore and crack fade in; the shimmer is a soft fade; the camera cuts (as before). The same information shows on the same timings. Sound still plays (it is not motion). Haptics are skipped.
+The same timings, faded in place: no shake, swing, chips, spark, flare, slide, scale or tumble. The answer still engraves (a fade per letter); the find, lockup, word and crack fade in place; the plate fades out and the next one in where they stand; the camera cuts (opening, descent, pull-back); the Uranium glow is fixed at 70%; the wash is a soft 14%; caved in keeps its light; the end panel and its rows fade in. Sound still plays (it is not motion). Haptics are skipped. The input keeps focus through every reveal.

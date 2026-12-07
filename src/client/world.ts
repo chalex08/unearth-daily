@@ -20,7 +20,7 @@ import type { ChainLink, Fossil } from '../shared/api';
 import { BANDS, MINERALS } from '../shared/game';
 import { fit, mix, STRATA_COUNT, STRATUM as S, WIDTH as W } from './geometry';
 import { STRATA } from './strata';
-import { STRIKE, WRONG, type Look } from './feel';
+import { DESCENT, GLOW, OPENING, PULL_BACK, STRIKE, WRONG, type Look } from './feel';
 
 export const DISPLAY = '"EB Garamond Variable", Georgia, serif';
 export const BODY =
@@ -41,7 +41,6 @@ const EAGER = 1;
 const NEAR = 2;
 /** The walls keep within this many units of each side; the shaft between them is a flat gradient. */
 const STRIP = 140;
-const PULSE_MS = 1800;
 const MAX_MOTES = 14;
 const BONE = '#efe6d2';
 const RED = '#be2320';
@@ -248,6 +247,11 @@ export class World extends Phaser.Scene {
     if (this.digs > 0) this.startIntro();
   }
 
+  /** How far the rock moves on screen for one layer of descent, in CSS px. */
+  get layerPx() {
+    return S * this.u;
+  }
+
   /** Moves the camera to `layer` (1 to 10). */
   dig(layer: number, animate = true, opening = false) {
     this.clearTemp();
@@ -278,10 +282,10 @@ export class World extends Phaser.Scene {
     }
     this.opening = false;
     this.dropping = true;
-    this.intro = this.time.delayedCall(450, () => {
+    this.intro = this.time.delayedCall(OPENING.surface, () => {
       this.intro = null;
-      this.layout(true, 1600);
-      this.time.delayedCall(1600, () => {
+      this.layout(true, OPENING.drop);
+      this.time.delayedCall(OPENING.drop, () => {
         this.dropping = false;
         this.showRuler();
         this.onOpened();
@@ -308,7 +312,7 @@ export class World extends Phaser.Scene {
     this.whole = true;
     this.intro?.remove();
     this.intro = null;
-    if (this.ready) this.layout(true);
+    if (this.ready) this.layout(true, PULL_BACK.zoom);
   }
 
   /**
@@ -398,7 +402,7 @@ export class World extends Phaser.Scene {
     return this.add.image(x, y, a.key).setDisplaySize(w, (w * a.h) / a.w);
   }
 
-  /** Small textures drawn in code: the glow, rock chips, the pickaxe, dust. `k` px per CSS px. */
+  /** Small textures drawn in code: the glow, rock chips, dust. `k` px per CSS px. */
   private canvas(key: string, w: number, h: number, draw: DrawFn, k = K) {
     const tex = this.textures.createCanvas(key, w * k, h * k);
     if (!tex) return;
@@ -435,23 +439,6 @@ export class World extends Phaser.Scene {
       ctx.closePath();
       ctx.fill();
     });
-    // The pickaxe, the HUD icon's shape, in bone with a dark rim.
-    this.canvas('pick', 64, 64, (ctx) => {
-      ctx.lineCap = 'round';
-      for (const [colour, width] of [
-        ['rgba(0,0,0,0.6)', 9],
-        [BONE, 5],
-      ] as const) {
-        ctx.strokeStyle = colour;
-        ctx.lineWidth = width;
-        ctx.beginPath();
-        ctx.moveTo(8, 24);
-        ctx.quadraticCurveTo(32, -2, 56, 24);
-        ctx.moveTo(32, 12);
-        ctx.lineTo(32, 60);
-        ctx.stroke();
-      }
-    });
     this.canvas('mote', 6, 6, (ctx) => {
       ctx.fillStyle = BONE;
       ctx.beginPath();
@@ -461,7 +448,7 @@ export class World extends Phaser.Scene {
   }
 
   private makeGlow() {
-    // The Uranium glow behind the core chamber: additive, pulsing 50–85% over 1,800ms (README).
+    // The Uranium glow behind the core chamber: additive, pulsing 50–85% over 1,800ms (feel.ts GLOW).
     this.glow = this.add
       .image(0, 0, 'glow')
       .setTint(URANIUM)
@@ -470,8 +457,8 @@ export class World extends Phaser.Scene {
       .setVisible(false);
     this.pulse = this.tweens.add({
       targets: this.glow,
-      alpha: { from: 0.5, to: 0.85 },
-      duration: PULSE_MS,
+      alpha: { from: GLOW.from, to: GLOW.to },
+      duration: GLOW.ms,
       ease: 'Sine.easeInOut',
       yoyo: true,
       repeat: -1,
@@ -481,7 +468,7 @@ export class World extends Phaser.Scene {
     const apply = () => {
       if (query.matches) {
         this.pulse?.pause();
-        this.glow.setAlpha(0.7);
+        this.glow.setAlpha(GLOW.still);
         this.motes?.stop(true);
       } else {
         this.pulse?.resume();
@@ -874,7 +861,7 @@ export class World extends Phaser.Scene {
 
   // ---- layout: size, state, camera ----
 
-  private layout(animate: boolean, duration = Math.max(0, this.moveEnd - this.time.now) || 600) {
+  private layout(animate: boolean, duration = Math.max(0, this.moveEnd - this.time.now) || DESCENT) {
     this.vw = this.scale.width / K;
     const vh = this.scale.height / K;
     this.cameras.resize(this.scale.width, this.scale.height);
@@ -941,7 +928,7 @@ export class World extends Phaser.Scene {
   }
 
   /** One tween moves zoom and centre together, so a pull-back never shows past the column mid-way. */
-  private moveCamera(z: number, target: number, vh: number, animate: boolean, duration = 600) {
+  private moveCamera(z: number, target: number, vh: number, animate: boolean, duration = DESCENT) {
     this.move?.stop();
     const cam = this.cameras.main;
     const apply = (zz: number, tt: number) => {
@@ -1051,17 +1038,22 @@ export class World extends Phaser.Scene {
     this.tweens.add({ targets: o, alpha: to, duration: ms });
   }
 
+  /** A point in CSS px on the canvas, as a point in the world under the camera now. */
+  private toWorld(x: number, y: number) {
+    const box = this.game.canvas.getBoundingClientRect();
+    return this.cameras.main.getWorldPoint((x - box.left) * K, (y - box.top) * K);
+  }
+
   /**
-   * A correct answer at `layer`: the pickaxe swings in and hits, the screen shakes, chips fly, the
-   * band's find appears in the shaft (the DOM plates show the answer and points).
-   * The camera descends when game.ts calls dig() after STRIKE.hold.
+   * A correct answer at `layer` (motion rows 01–05). 0–110ms the lamp flares while the pickaxe (a DOM
+   * sprite over the plate, game.ts) swings in; at 110 the rock shakes and chips fly from where it hits
+   * (`hit`, CSS px); from 200 the band's find breaks out of the rock. The camera descends when game.ts
+   * calls dig() after STRIKE.hold. Reduced motion: no flare, shake or chips; the find fades in place.
    */
-  strike(layer: number, look: Look) {
+  strike(layer: number, look: Look, hit: { x: number; y: number }) {
     if (!this.ready) return;
     this.clearTemp();
     const reduce = reducedMotion();
-    const cx = W / 2;
-    const cy = this.wy(layer, this.at(AT.findY));
     const st = STRATA[layer]!;
     const ore = hex(st.ore);
     const rank = BANDS.indexOf(look);
@@ -1074,37 +1066,34 @@ export class World extends Phaser.Scene {
       this.chamberOn = false;
       this.glow.setVisible(false);
     }
+    this.after(STRIKE.ore, () => this.showOre(layer, look, reduce));
+    if (reduce) return;
 
-    // The pickaxe swings in from the upper right.
     const c = this.css(1);
-    const pick = this.keep(
+    // The lamp pool flares as the pickaxe comes down, and settles after the hit.
+    const flare = this.keep(
       this.add
-        .image(cx + 70 * c, cy - 70 * c, 'pick')
-        .setDisplaySize(56 * c, 56 * c)
-        .setDepth(Z.tag)
+        .image(W / 2, this.wy(layer, this.at(AT.findY)), 'glow')
+        .setTint(0xffd9a0)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDisplaySize(W * 1.3, 200 * c)
+        .setDepth(Z.glow)
+        .setAlpha(0)
     );
-    if (reduce) {
-      pick.setPosition(cx + 8 * c, cy - 6 * c).setRotation(0.2);
-      this.fadeIn(pick, 1, STRIKE.impact);
-    } else {
-      pick.setRotation(-1.2);
-      this.tweens.add({
-        targets: pick,
-        x: cx + 8 * c,
-        y: cy - 6 * c,
-        rotation: 0.2,
-        duration: STRIKE.impact,
-        ease: 'Cubic.easeIn',
-      });
-    }
+    this.tweens.chain({
+      targets: flare,
+      tweens: [
+        { alpha: 0.45, duration: STRIKE.impact, ease: 'Quad.easeIn' },
+        { alpha: 0, duration: STRIKE.chisel, ease: 'Quad.easeOut' },
+      ],
+    });
 
     this.after(STRIKE.impact, () => {
-      this.tweens.add({ targets: pick, alpha: 0, duration: 150 });
-      if (reduce) return;
       this.cameras.main.shake(STRIKE.shake, STRIKE.shakeBy[look]);
+      const { x, y } = this.toWorld(hit.x, hit.y);
       const spark = this.keep(
         this.add
-          .image(cx, cy, 'glow')
+          .image(x, y, 'glow')
           .setTint(0xfff2cf)
           .setBlendMode(Phaser.BlendModes.ADD)
           .setDisplaySize(40 * c, 40 * c)
@@ -1113,16 +1102,16 @@ export class World extends Phaser.Scene {
       this.tweens.add({
         targets: spark,
         alpha: { from: 1, to: 0 },
-        displayWidth: 120 * c,
-        displayHeight: 120 * c,
+        scale: spark.scale * 3,
         duration: 170,
       });
-      // Rock chips in the stratum's colours, with ore among them once there is any.
+      // Rock chips and dust in the stratum's colours, with ore among them once there is any:
+      // 10 on Rubble up to 30 on Mother Lode, falling through the engraving (110–290ms).
       const chips = this.keep(
         this.add
-          .particles(cx, cy, 'chip', {
+          .particles(x, y, 'chip', {
             emitting: false,
-            lifespan: 480,
+            lifespan: STRIKE.chisel + 120,
             speed: { min: 90 * c, max: 240 * c },
             angle: { min: 200, max: 340 },
             gravityY: 700 * c,
@@ -1133,14 +1122,13 @@ export class World extends Phaser.Scene {
           })
           .setDepth(Z.tag)
       );
-      chips.explode(10 + rank * 5);
+      const [few, many] = STRIKE.chips;
+      chips.explode(few + ((many - few) * rank) / (BANDS.length - 1));
     });
-
-    this.after(STRIKE.ore, () => this.showOre(layer, look));
   }
 
   /** The band's find, in this stratum's version: gravel, a nugget, a geode pair, veins in the walls, the lode. */
-  private showOre(layer: number, look: Look) {
+  private showOre(layer: number, look: Look, reduce: boolean) {
     const st = STRATA[layer]!;
     const ore = hex(st.ore);
     const ms = STRIKE.oreMs[look];
@@ -1162,6 +1150,15 @@ export class World extends Phaser.Scene {
           const find = this.sprite(a, x, yy, { w: this.css(cssW) }).setDepth(Z.find);
           this.marks.push(find);
           this.fadeIn(find, 1, ms);
+          // Breaking out of the rock: it pushes up out of the floor or wall to full size.
+          if (!reduce)
+            this.tweens.add({
+              targets: find,
+              scale: { from: find.scale * 0.6, to: find.scale },
+              y: { from: yy + this.css(10), to: yy },
+              duration: ms,
+              ease: 'Back.easeOut',
+            });
         }
       });
     if (look === 'Vein') {
@@ -1183,28 +1180,17 @@ export class World extends Phaser.Scene {
         [this.css(this.vw - this.at(AT.lodeVeinRight)), this.wy(layer, this.at(AT.lodeVeinY2))],
       ]);
     }
-    if (look === 'Vein' || look === 'Mother Lode') {
-      // The ore-colour wash: 220ms up to 35%, then gone (README motion table).
-      const wash = this.keep(
-        this.add
-          .image(W / 2, this.wy(layer, this.winH / 2), 'glow')
-          .setTint(ore)
-          .setBlendMode(Phaser.BlendModes.ADD)
-          .setDisplaySize(W * 2, this.css(this.winH) * 1.6)
-          .setDepth(Z.glow)
-      );
-      wash.setAlpha(0);
-      this.tweens.add({ targets: wash, alpha: 0.35, duration: 220, yoyo: true });
-    }
   }
 
-  /** A wrong answer: the word flies at the wall, clinks, bounces off, and the rock cracks. */
-  bounce(word: string) {
+  /** A wrong answer: the word flies from `from` (CSS px, under the plate) at the wall, clinks, tumbles
+   *  off it, and the rock cracks. Reduced motion: it fades in at the wall and out again. */
+  bounce(word: string, from: { x: number; y: number }) {
     if (!this.ready) return;
     this.clearTemp();
     const reduce = reducedMotion();
     const c = this.css(1);
-    const cy = this.wy(this.layer, this.at(AT.findY));
+    const start = this.toWorld(from.x, from.y);
+    const cy = start.y + 45 * c;
     // Which wall it hits varies with the word, so repeated misses don't all land in one place.
     const side = Math.abs(hash(word)) % 2 ? 1 : -1;
     const edge = this.css(this.at(AT.wall));
@@ -1213,7 +1199,7 @@ export class World extends Phaser.Scene {
     this.busyUntil = this.time.now + WRONG.hit + WRONG.bounce + 60;
     const text = this.keep(
       this.add
-        .text(W / 2, cy + 40 * c, word, {
+        .text(start.x, start.y + 16 * c, word, {
           resolution: K * this.u,
           fontFamily: DISPLAY,
           fontStyle: 'italic',
@@ -1229,7 +1215,14 @@ export class World extends Phaser.Scene {
       text.setPosition(wallX, cy);
       this.fadeIn(text, 1, WRONG.hit);
     } else {
-      this.tweens.add({ targets: text, x: wallX, y: cy, duration: WRONG.hit, ease: 'Cubic.easeIn' });
+      this.tweens.add({
+        targets: text,
+        x: wallX,
+        y: cy,
+        rotation: -side * 0.35,
+        duration: WRONG.hit,
+        ease: 'Cubic.easeIn',
+      });
     }
     this.after(WRONG.hit, () => {
       // The crack fans out into the wall.
@@ -1268,7 +1261,7 @@ export class World extends Phaser.Scene {
         ease: 'Quad.easeOut',
         ...(reduce
           ? {}
-          : { x: wallX - side * (W - edge * 2) * 0.2, y: cy + 46 * c, rotation: -side * 0.5 }),
+          : { x: wallX - side * 12 * c, y: cy + 70 * c, rotation: -side * 2.6 }),
       });
     });
   }
