@@ -1,5 +1,5 @@
 /* Hallmark · component: kit (HUD plates, pickaxes, pips, answer form, buttons, band lockups, chain row, specimen tag, feedback, clue plate) · genre: playful · theme: locked (docs/DESIGN.md + docs/redesign/figma/boards/components.png) · states: 8 · contrast: pass · v2.0.0 */
-/* Hallmark · critique: built to the approved board, not redesigned; sizes and colours are measured from boards/components.png at 1× · weakest: the hand-drawn icon silhouettes, redrawn from the board by eye */
+/* Hallmark · critique: built to the approved board, not redesigned; sizes and colours are measured from boards/components.png at 1× · icons and fossils are the Figma exports (docs/redesign/figma/assets/icons) · weakest: the HUD's broken pickaxe in the frames is a split-pieces glyph the export doesn't include */
 /* waive 63 (middle dots): the specimen tag reads "octopus · 14.1%" exactly as the approved frames and README specify; DESIGN.md §2 conflicts and is raised as a SPEC/DESIGN delta */
 /* waive 24b: spacing is measured off the approved board (2× PNG ÷ 2), not the 4px scale; the board wins */
 /* answered F4: .btn.quiet is the board's outlined quiet button, not a second filled primary */
@@ -22,11 +22,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Pickaxe: whole, snapping (the moment it breaks), broken. */
+/* Pickaxe: whole, snapping (the moment it breaks), broken. The exported SVGs keep their own
+   (rotated) boxes, so each sits at its own size, centred in one 26×30 slot. */
 .pickaxe {
   display: block;
-  width: 24px;
-  height: 28px;
+  width: 26px;
+  height: 30px;
+  object-fit: none;
 }
 
 /* Pips: one per layer. Empty, current (bone outline), cleared (that layer's ore). */
@@ -317,10 +319,15 @@
   height: 92px;
   color: var(--color-bone);
 }
+/* The exported fossils keep their own sizes; each sits centred in a 64px slot, as on the sheet. */
 .fossil img {
   position: absolute;
   top: 0;
   left: 8px;
+  width: 64px;
+  height: 64px;
+  object-fit: none;
+  object-position: 50% 5px;
 }
 .fossil span {
   left: 0;
