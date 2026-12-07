@@ -159,8 +159,8 @@ Shown in the panel under the world, in place of the layer line, until the player
 ### 6.3 Play
 
 - The current clue sits on a **clue plate in the shaft** (real text over the canvas), headed by the layer number and mineral. Earlier clues and answers make the **chained core sample**: on phones it collapses to one summary row under the world (layers cleared, the newest answer and its points and band, one ore dash per cleared layer) that opens into a drawer listing every link. The world keeps at least half the screen height, drawer open or not. With one cleared layer the row shows that link in full.
-- The shaft walls **narrow** with each layer.
-- Lighting **darkens with depth** to a headlamp cone; a green **Uranium glow** sits at the bottom.
+- The shaft walls keep one width; each stratum has its own rock colours and finds, lit by a lamp pool. A **depth ruler** on the world's right edge marks YOU.
+- From layer 6, the first cleared layers show as **specimen tags** pinned in the rock. At layer 10 a **core chamber** with a green **Uranium glow** rises at the bottom.
 - Other players' answers for cleared layers appear as **fossils** in the rock (tap for %). While the run is still going, any fossil that is also valid at the current layer shows as "something else": pools nest, so naming it would give away an answer for the current or a deeper layer. Once the run ends, all pool fossils are named.
 - The answer input is a **real DOM input over the canvas** (mobile keyboards, accessibility).
 

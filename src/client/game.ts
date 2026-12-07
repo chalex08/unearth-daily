@@ -300,7 +300,7 @@ async function loadFossils(): Promise<StatsResponse | null> {
   try {
     const stats = await api<StatsResponse>('GET', 'stats');
     const { fossils } = stats;
-    world.setFossils(fossils);
+    world.setFossils(fossils, run?.chain ?? []);
     ui.fossils.hidden = fossils.every((layer) => layer.length === 0);
     // The canvas is decoration for a screen reader; this list carries the same fossils, with percents.
     ui.fossilList.replaceChildren(
@@ -496,7 +496,7 @@ async function reveal(r: AnswerResult, layer: number) {
   const band = r.band;
   // Layer 10 has a band like any layer, but reaching Uranium always gets the full Mother Lode treatment.
   const look = layer === LAYER_COUNT ? 'Mother Lode' : (band ?? 'Mother Lode');
-  world.strike(layer, r.answer, look);
+  world.strike(layer, look);
   setTimeout(() => {
     play('strike');
     buzz(look === 'Rubble' ? 15 : [20, 30, 40]);

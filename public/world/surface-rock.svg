@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="159.02325439453125" viewBox="-2 242.97674560546875 784 159.02325439453125" fill="none">
+<g id="15 Â· Surface art master Â· replaces P02 horizon" clip-path="url(#clip0_8_239783)">
+<g id="Generated illustration">
+<g id="Frame" clip-path="url(#clip1_8_239783)">
+
+
+<g id="Rock" filter="url(#filter0_n_8_239783)">
+<path id="Vector_10" d="M0 255L19 253L36 257L59 252L79 254L101 251L125 256L149 253L173 257L194 252L220 255L242 252L269 257L294 253L319 255L344 251L365 256L410 255L432 250L459 254L482 252L508 256L531 253L556 256L578 251L599 255L624 252L649 256L675 251L701 254L724 251L749 256L780 252V400H0V255Z" fill="url(#paint1_linear_8_239783)"></path>
+<path id="Vector_11" d="M358 251C366 244 409 242 423 251L416 268L413 297L416 328L410 364L413 400H365L367 361L361 332L366 302L361 279L358 251Z" fill="#241E17" stroke-width="2" stroke="#3D2B1E"></path>
+<path id="Vector_12" d="M343 251L352 246L368 248L365 254L352 259L336 257L343 251ZM413 250L426 246L442 249L448 255L432 259L417 256L413 250Z" fill="#A8925F" stroke-width="2" stroke-linejoin="round" stroke="#5E4330"></path>
+<path id="Vector_13" d="M4 256L20 255L36 258L59 254L79 256M105 254L125 258L149 255L172 259L193 255M218 257L241 254L269 259L292 255L318 257M461 256L482 254L507 258L531 255L554 258M580 254L599 257L625 254L648 258M677 254L701 256L725 254L749 258L777 255" stroke-width="3" stroke-linecap="round" stroke="#B29A68"></path>
+<path id="Vector_14" d="M23 278L38 269L61 272L72 283L64 295L42 299L25 290L23 278ZM155 292L174 281L199 285L210 300L198 312L174 314L160 304L155 292ZM277 270L297 265L320 273L324 289L307 301L281 293L272 282L277 270ZM471 286L485 274L510 277L522 292L513 307L486 310L473 301L471 286ZM639 280L658 267L686 273L696 287L685 299L661 300L642 292L639 280Z" fill="#816044" stroke-width="1.5" stroke-linejoin="round" stroke="#503926"></path>
+<path id="Vector_15" d="M0 329L16 315L47 319L61 336L52 358L27 365L0 353V329ZM89 339L108 324L133 328L147 346L134 369L109 372L93 359L89 339ZM234 337L253 320L279 324L291 342L282 364L254 369L236 356L234 337ZM430 342L446 322L467 324L480 341L471 362L447 365L432 356L430 342ZM550 341L568 326L597 330L613 348L600 369L572 374L552 359L550 341ZM704 328L722 312L749 316L764 333L755 353L730 361L710 350L704 328Z" fill="#694A34" stroke-width="1.5" stroke-linejoin="round" stroke="#3D2B1E"></path>
+<path id="Vector_16" d="M25 278L39 272L59 275L63 280L41 279L31 286L25 278ZM161 293L175 285L196 288L199 293L178 291L167 298L161 293ZM278 273L296 268L316 275L309 279L292 275L278 273ZM478 287L486 278L508 280L512 287L491 284L478 287ZM645 281L660 271L683 276L686 282L663 278L645 281Z" fill="#76573C"></path>
+<path id="Vector_17" d="M62 389L76 376L93 379L100 395L96 400H57L62 389ZM172 363L184 354L202 357L211 372L202 386L181 385L170 375L172 363ZM308 374L321 361L340 366L350 384L344 400H314L308 374ZM490 390L507 374L529 379L539 395L536 400H485L490 390ZM641 389L651 375L674 371L688 384L684 400H646L641 389Z" fill="#4C3525"></path>
+<path id="Vector_18" opacity="0.6" d="M85 284L92 282M119 305L125 307M223 278L230 279M325 321L332 318M72 365L78 367M220 384L226 382M296 382L300 384M456 283L461 281M535 320L540 322M612 280L617 278M677 337L684 335M756 378L761 380M594 391L601 389" stroke-width="2" stroke-linecap="round" stroke="#96724C"></path>
+<path id="Vector_19" opacity="0.55" d="M15 302L19 300L22 303L18 305L15 302ZM142 273L146 272L149 275L144 276L142 273ZM215 331L219 329L222 333L215 331ZM311 350L315 348L317 352L311 350ZM449 383L452 379L456 383H449ZM536 271L540 270L542 274L536 271ZM624 320L628 318L631 322L624 320ZM767 283L771 281L774 285L767 283Z" fill="#A07C51"></path>
+</g>
+
+
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_8_239783" x="-0.75" y="243.977" width="780.75" height="157.023" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+<feTurbulence type="fractalNoise" baseFrequency="0.83333331346511841 0.83333331346511841" stitchTiles="stitch" numOctaves="3" result="noise" seed="0"></feTurbulence>
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"></feColorMatrix>
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "></feFuncA>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped"></feComposite>
+<feFlood flood-color="rgba(240, 230, 209, 0.095)" result="color1Flood"></feFlood>
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1"></feComposite>
+<feMerge result="effect1_noise_8_239783">
+<feMergeNode in="shape"></feMergeNode>
+<feMergeNode in="color1"></feMergeNode>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_8_239783" x1="0" y1="0" x2="0" y2="258" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFD1B5"></stop>
+<stop offset="1" stop-color="#F8E7C9"></stop>
+</linearGradient>
+<linearGradient id="paint1_linear_8_239783" x1="0" y1="250" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+<stop stop-color="#735239"></stop>
+<stop offset="1" stop-color="#3D2B1E"></stop>
+</linearGradient>
+<clipPath id="clip0_8_239783">
+<rect width="780" height="400" fill="white"></rect>
+</clipPath>
+<clipPath id="clip1_8_239783">
+<rect width="780" height="400" fill="white"></rect>
+</clipPath>
+</defs>
+</svg>

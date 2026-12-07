@@ -1,6 +1,7 @@
 // The look of each stratum (docs/DESIGN.md, docs/redesign/figma/README.md): a flat tint, a darker
 // edge line, boulder light and shadow, a printed lithology pattern, and the saturated ore colour
-// used for flecks, HUD pips, band blocks and strike tints.
+// used for flecks, HUD pips, band blocks and strike tints. The feed card draws the patterns
+// (drawStratum); the world recolours the exported Figma art with the palette (world.ts).
 // Index = mineral (0 = Surface), same as MINERALS. Hex, because Phaser and canvas both take it.
 
 export type Stratum = {
@@ -17,6 +18,8 @@ export type Stratum = {
   /** Stratum name and chiselled answers lettered on the rock. */
   letter: string;
   pattern: Pattern;
+  /** Sprite file prefix in public/world/ (`<art>-rock.svg`, `<art>-nugget.svg`, …), for the world. */
+  art: string;
 };
 
 type Pattern =
@@ -43,6 +46,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#473d28',
     letter: '#2a2216',
     pattern: 'grass',
+    art: 'surface',
   },
   {
     tint: '#5e4330',
@@ -52,6 +56,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#271c14',
     letter: BONE,
     pattern: 'speckle',
+    art: 'dirt',
   },
   {
     tint: '#87573a',
@@ -61,6 +66,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#392518',
     letter: BONE,
     pattern: 'lines',
+    art: 'clay',
   },
   {
     tint: '#5d5b57',
@@ -70,6 +76,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#272625',
     letter: BONE,
     pattern: 'brick',
+    art: 'stone',
   },
   {
     tint: '#222026',
@@ -79,6 +86,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#0e0d10',
     letter: BONE,
     pattern: 'bands',
+    art: 'coal',
   },
   {
     tint: '#4f3a33',
@@ -88,6 +96,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#211815',
     letter: BONE,
     pattern: 'dendrite',
+    art: 'copper',
   },
   {
     tint: '#3a2e2c',
@@ -97,6 +106,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#181312',
     letter: BONE,
     pattern: 'pebbles',
+    art: 'iron',
   },
   {
     tint: '#3a3d42',
@@ -106,6 +116,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#181a1c',
     letter: BONE,
     pattern: 'wire',
+    art: 'silver',
   },
   {
     tint: '#3b352a',
@@ -115,6 +126,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#191612',
     letter: BONE,
     pattern: 'plates',
+    art: 'gold',
   },
   {
     tint: '#2b3036',
@@ -124,6 +136,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#121417',
     letter: BONE,
     pattern: 'octahedra',
+    art: 'diamond',
   },
   {
     tint: '#1f2b26',
@@ -133,6 +146,7 @@ export const STRATA: readonly Stratum[] = [
     shadow: '#0d1210',
     letter: BONE,
     pattern: 'stack',
+    art: 'uranium',
   },
 ];
 

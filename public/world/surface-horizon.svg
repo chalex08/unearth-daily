@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="77.39285278320312" viewBox="-2 196.60714721679688 784 77.39285278320312" fill="none">
+<g id="15 Â· Surface art master Â· replaces P02 horizon" clip-path="url(#clip0_8_239783)">
+<g id="Generated illustration">
+<g id="Frame" clip-path="url(#clip1_8_239783)">
+
+<g id="Horizon">
+<path id="Vector_4" d="M0 218C41 217 64 203 104 206C144 209 175 222 218 214C261 206 278 197 318 205C358 213 376 224 423 214C470 204 489 197 528 203C567 209 577 216 616 210C655 204 688 194 724 201C760 208 756 210 780 209V266H0V218Z" fill="#C5B48A"></path>
+<path id="Vector_5" d="M0 235C39 227 71 238 103 230C135 222 161 220 193 228C225 236 246 241 285 233C324 225 350 229 383 237C416 245 455 222 494 228C533 234 561 241 602 229C643 217 680 221 719 231C758 241 756 232 780 225V272H0V235Z" fill="#A8925F"></path>
+<path id="Vector_6" d="M0 246C85 235 112 251 183 244C254 237 295 242 350 246H431C471 239 528 249 573 244C618 239 707 237 780 246V265H0V246Z" fill="#B8A16B"></path>
+<path id="Vector_7" d="M42 232L46 246L36 239M47 245L52 235M135 239L130 225M135 238L141 228M229 247L226 236M230 246L236 240M298 228L302 239L308 230M474 242L470 231M475 242L480 236M555 245L549 229M554 244L561 232M656 238L652 224M656 237L662 229M735 246L729 233M735 245L742 236" stroke-width="1.7" stroke-linecap="round" stroke="#7A6A3F"></path>
+<path id="Vector_8" d="M81 247L78 240M173 246L179 238M263 243L260 233M511 247L514 237M604 242L600 233M703 245L708 235" stroke-width="2" stroke-linecap="round" stroke="#D9C58C"></path>
+<path id="Vector_9" opacity="0.65" d="M12 251L24 249L33 251H12ZM191 251L201 248L212 251H191ZM276 250L286 248L293 251L276 250ZM502 252L522 250L529 253L502 252ZM677 249L685 246L697 250L677 249Z" fill="#7A6A3F"></path>
+</g>
+
+
+
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_8_239783" x="-0.75" y="243.977" width="780.75" height="157.023" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+<feTurbulence type="fractalNoise" baseFrequency="0.83333331346511841 0.83333331346511841" stitchTiles="stitch" numOctaves="3" result="noise" seed="0"></feTurbulence>
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"></feColorMatrix>
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "></feFuncA>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped"></feComposite>
+<feFlood flood-color="rgba(240, 230, 209, 0.095)" result="color1Flood"></feFlood>
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1"></feComposite>
+<feMerge result="effect1_noise_8_239783">
+<feMergeNode in="shape"></feMergeNode>
+<feMergeNode in="color1"></feMergeNode>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_8_239783" x1="0" y1="0" x2="0" y2="258" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFD1B5"></stop>
+<stop offset="1" stop-color="#F8E7C9"></stop>
+</linearGradient>
+<linearGradient id="paint1_linear_8_239783" x1="0" y1="250" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+<stop stop-color="#735239"></stop>
+<stop offset="1" stop-color="#3D2B1E"></stop>
+</linearGradient>
+<clipPath id="clip0_8_239783">
+<rect width="780" height="400" fill="white"></rect>
+</clipPath>
+<clipPath id="clip1_8_239783">
+<rect width="780" height="400" fill="white"></rect>
+</clipPath>
+</defs>
+</svg>

@@ -172,6 +172,60 @@ body {
   pointer-events: auto;
 }
 
+/* Depth ruler (frames 01–19): a dark rail on the world's right edge with ten ticks, one per layer;
+   YOU and its tick, in the stratum's ore colour, sit on the current layer (--you, set by world.ts). */
+#ruler {
+  --tick: 37px;
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 42px;
+  height: 430px;
+  background: #130e0a; /* sampled from the frames */
+  pointer-events: none;
+}
+
+#ruler::before,
+#ruler-you::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  width: 15px;
+}
+
+#ruler::before {
+  top: 37px;
+  height: calc(var(--tick) * 9 + 2px);
+  background: repeating-linear-gradient(
+    #716855 0 2px,
+    transparent 2px var(--tick)
+  );
+}
+
+#ruler-you {
+  position: absolute;
+  top: 20px;
+  left: 1px;
+  right: 0;
+  height: 19px;
+  color: var(--color-bone);
+  font: 700 13px/1 var(--font-body);
+  transform: translateY(calc(var(--you, 0) * var(--tick)));
+  transition: transform 600ms ease-in-out;
+}
+
+#ruler-you::after {
+  bottom: 0;
+  height: 2px;
+  background: var(--ore, var(--color-bone));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ruler-you {
+    transition: none;
+  }
+}
+
 /* Clue plate (kit .clue-plate), centred in the shaft a little above the middle of the world. */
 #plate {
   position: absolute;
@@ -959,6 +1013,10 @@ label[for='share'] {
   #stage {
     position: fixed;
     inset: 0 26rem 0 0;
+  }
+
+  #ruler {
+    top: 160px;
   }
 
   #panel {

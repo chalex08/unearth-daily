@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="262" viewBox="-2 -2 784 262" fill="none">
+<g id="15 Â· Surface art master Â· replaces P02 horizon" clip-path="url(#clip0_8_239783)">
+<g id="Generated illustration">
+<g id="Frame" clip-path="url(#clip1_8_239783)">
+<g id="Sky">
+<path id="Vector" d="M0 0H780V258H0V0Z" fill="url(#paint0_linear_8_239783)"></path>
+<path id="Vector_2" opacity="0.25" d="M0 114C117 103 176 125 275 113C374 101 466 101 562 114C658 127 708 119 780 104V132C649 143 567 130 465 134C363 138 272 140 170 131C68 122 61 132 0 139V114Z" fill="#FFF0D5"></path>
+<path id="Vector_3" opacity="0.4" d="M41 62C73 56 106 58 131 63C98 65 72 66 41 62ZM586 91C622 83 668 85 696 91C655 94 620 94 586 91Z" fill="#F9E8CD"></path>
+</g>
+
+
+
+
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_8_239783" x="-0.75" y="243.977" width="780.75" height="157.023" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+<feTurbulence type="fractalNoise" baseFrequency="0.83333331346511841 0.83333331346511841" stitchTiles="stitch" numOctaves="3" result="noise" seed="0"></feTurbulence>
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"></feColorMatrix>
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "></feFuncA>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped"></feComposite>
+<feFlood flood-color="rgba(240, 230, 209, 0.095)" result="color1Flood"></feFlood>
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1"></feComposite>
+<feMerge result="effect1_noise_8_239783">
+<feMergeNode in="shape"></feMergeNode>
+<feMergeNode in="color1"></feMergeNode>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_8_239783" x1="0" y1="0" x2="0" y2="258" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFD1B5"></stop>
+<stop offset="1" stop-color="#F8E7C9"></stop>
+</linearGradient>
+<linearGradient id="paint1_linear_8_239783" x1="0" y1="250" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+<stop stop-color="#735239"></stop>
+<stop offset="1" stop-color="#3D2B1E"></stop>
+</linearGradient>
+<clipPath id="clip0_8_239783">
+<rect width="780" height="400" fill="white"></rect>
+</clipPath>
+<clipPath id="clip1_8_239783">
+<rect width="780" height="400" fill="white"></rect>
+</clipPath>
+</defs>
+</svg>
