@@ -98,7 +98,7 @@ Eleven SVGs in [`public/icons/`](../public/icons/), 32×32, flat fills with a da
 
 One line just above the input, in bone with a 3px survey-red rule on its left (red text on chrome is only 3.15:1), dry in tone (ref 06). The input is cleared (the server has used the guess) and stays focused. The lost pickaxe in the HUD snaps. Neutral feedback (empty, too long, "Already used", "Couldn't check that, try again") uses the same line in bone without the rule and costs nothing.
 
-**Caved in** (frame 30): when the last pickaxe breaks, the plate keeps only "Caved in" in its italic line and the input and Dig stay disabled for 1.5s, then the end screen.
+**Caved in:** replaced by the Final C1 cave-in (about 3.8 s, see the note above); built in `game.ts` `cavedIn` and `game.css` `#cave`, `[data-danger]`.
 
 ## 7. Fossils
 
@@ -227,7 +227,7 @@ The input is never disabled and keeps focus, so you can type from 0ms. The whole
 
 - Opening: 450ms on the Surface, a 1,600ms drop into Dirt, then the clue plate fades in (200ms) with the ruler.
 - Uranium: the core chamber rises once the camera lands; its glow pulses 50–85% over 1,800ms each way.
-- Caved in: the "Caved in" plate holds 1,500ms while the light gutters (the world to 60% dark, the plates in the shaft to 40%).
+- Caved in: the Final C1 cave-in (`feel.ts` `CAVE_IN`): large rocks pile 130ms apart, a hard shake, the lamp sputters out, dust thickens to black over 3,400ms, "CAVE-IN!" at 1,500ms, "Get out, digger!" at 2,100ms, the end screen at 3,800ms. Reduced motion: a fade to dark with the same lines and times.
 - End: dark falls over the 600ms pull-back zoom and lifts over 900ms; the end panel fades up with it, the hero rising 28px, and the core-sample rows come in 60ms apart.
 
 ### Couldn't check
