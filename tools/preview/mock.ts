@@ -42,8 +42,8 @@ export const setShare = (layer: number, canonical: string, pct: number): void =>
     .reduce((a, [, n]) => a + n, 0);
   c[canonical] = Math.max(0, Math.round((pct / (100 - pct)) * others) - 1);
 };
-// Matches the Unearth #28 play-through used for the redesign (all five bands appear).
-if (puzzle.number === 28) {
+// Matches the animal puzzle's play-through used for the redesign (all five bands appear).
+if (DATE === '2026-12-17') {
   for (const [l, c, p] of [
     [1, 'octopus', 14.1], [2, 'penguin', 34], [3, 'lion', 38], [4, 'hippopotamus', 13.1], [5, 'zebra', 36],
     [6, 'african buffalo', 7.2], [7, 'oribi', 3], [8, 'tsessebe', 9], [9, 'sable antelope', 4], [10, 'bontebok', 1.2],
