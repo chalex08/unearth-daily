@@ -7,6 +7,7 @@ import type {
   AnswerResult,
   FeedResponse,
   ChainLink,
+  ClockResponse,
   ErrorResponse,
   ResultResponse,
   RunResponse,
@@ -15,9 +16,11 @@ import type {
 import {
   applyAnswer,
   checkAnswer,
+  CLOCK_GRACE_MS,
   currentLayer,
   currentStreak,
   dayKey,
+  deadline,
   mineral,
   MINERALS,
   puzzleNumber,
@@ -26,6 +29,9 @@ import {
   scoreRun,
   shareText,
   startRun,
+  tickClock,
+  TIME_RAN_OUT,
+  timeOut,
   updateStreak,
 } from '../../shared/game';
 import type {
@@ -156,6 +162,8 @@ api.post('/start', async (c) => {
     lives: run.pickaxes,
     score: score(run),
     onboarding: !onboarded,
+    deadline: deadline(run),
+    serverNow: Date.now(),
   });
 });
 
@@ -197,27 +205,41 @@ api.post('/answer', async (c) => {
     !Number.isInteger(body.layer)
   )
     return fail(c, 400, 'Expected { answer, layer }');
+  const { answer: raw, layer: asked } = body;
+  // Receipt time decides lateness, so a slow AI judgement never times a player out.
+  const now = Date.now();
 
-  // One submit at a time per user, so a double tap can't spend two pickaxes or count twice.
-  const lock = keys.lock(day, userId);
-  if ((await redis.incrBy(lock, 1)) !== 1)
-    return fail(c, 409, 'Still checking your last answer');
-  await redis.expire(lock, LOCK_SECONDS);
-  try {
+  return locked(c, day, userId, async () => {
     const run = await loadRun(day, userId);
     if (!run) return fail(c, 409, 'Start a run first');
     if (runStatus(run) !== 'playing') return fail(c, 409, 'This run is over');
     const layer = currentLayer(run);
     // A repeated request for a layer already answered is stale: answer it with no change.
-    if (body.layer !== layer) return fail(c, 409, 'That layer is already done');
+    if (asked !== layer) return fail(c, 409, 'That layer is already done');
 
-    const pool = puzzle.layers[layer - 1]!.pool;
-    const checked = checkAnswer(run, body.answer, pool);
     const base = {
-      answer: normalise(body.answer),
+      answer: normalise(raw),
       total: score(run),
       lives: run.pickaxes,
+      deadline: deadline(run),
+      serverNow: now,
     };
+    // Too late to judge: the clock ran out on this clue (SPEC §2).
+    if (base.deadline !== null && now > base.deadline + CLOCK_GRACE_MS) {
+      const next = timeOut(run, now);
+      await save(day, userId, next, false);
+      return c.json<AnswerResult>({
+        ...noMove(base, 'timeout', TIME_RAN_OUT),
+        total: score(next),
+        lives: next.pickaxes,
+        nextClue: clueAt(puzzle, next),
+        ended: runStatus(next) !== 'playing',
+        deadline: deadline(next),
+      });
+    }
+
+    const pool = puzzle.layers[layer - 1]!.pool;
+    const checked = checkAnswer(run, raw, pool);
     if (checked.kind === 'ignored')
       return c.json(noMove(base, 'ignored', checked.reason));
     const { answer } = checked;
@@ -272,14 +294,71 @@ api.post('/answer', async (c) => {
       ...result,
       percent: Math.round((count * 1000) / total) / 10,
     });
+  });
+});
+
+/** One answer or clock call at a time per user, so a double tap can't spend two pickaxes or count twice. */
+async function locked(
+  c: Context,
+  day: string,
+  userId: string,
+  fn: () => Promise<Response>
+): Promise<Response> {
+  const lock = keys.lock(day, userId);
+  if ((await redis.incrBy(lock, 1)) !== 1)
+    return fail(c, 409, 'Still checking your last answer');
+  await redis.expire(lock, LOCK_SECONDS);
+  try {
+    return await fn();
   } finally {
     await redis.del(lock);
   }
+}
+
+// The clue's clock (SPEC §2). The server owns it, so a reload or a second tab never resets it.
+api.post('/clock', async (c) => {
+  const w = who(c);
+  if ('error' in w) return w.error;
+  const { userId, day } = w;
+  const body: unknown = await c.req.json().catch(() => null);
+  if (
+    typeof body !== 'object' ||
+    body === null ||
+    !('layer' in body) ||
+    !Number.isInteger(body.layer)
+  )
+    return fail(c, 400, 'Expected { layer }');
+  const asked = body.layer;
+  return locked(c, day, userId, async () => {
+    const run = await loadRun(day, userId);
+    if (!run) return fail(c, 409, 'Start a run first');
+    if (runStatus(run) !== 'playing') return fail(c, 409, 'This run is over');
+    if (asked !== currentLayer(run))
+      return fail(c, 409, 'That layer is already done');
+    const now = Date.now();
+    const { run: next, timedOut } = tickClock(run, now);
+    if (next !== run) await save(day, userId, next, false);
+    return c.json<ClockResponse>({
+      deadline: deadline(next),
+      serverNow: now,
+      timedOut,
+      status: runStatus(next),
+      layer: currentLayer(next),
+      lives: next.pickaxes,
+      score: score(next),
+    });
+  });
 });
 
 const noMove = (
-  base: { answer: string; total: number; lives: number },
-  outcome: 'ignored' | 'unchecked',
+  base: {
+    answer: string;
+    total: number;
+    lives: number;
+    deadline: number | null;
+    serverNow: number;
+  },
+  outcome: 'ignored' | 'unchecked' | 'timeout',
   reason: string
 ): AnswerResult => ({
   ...base,
@@ -324,7 +403,7 @@ async function judged(
   return verdict;
 }
 
-/** Applies the verdict, saves the run, and records the end of the run (graveyard, streak). */
+/** Applies the verdict and saves the run. */
 async function settle(
   day: string,
   userId: string,
@@ -333,6 +412,37 @@ async function settle(
   verdict: Verdict
 ): Promise<AnswerResult> {
   const { run: next, result } = applyAnswer(run, verdict);
+  const ended = await save(day, userId, next, result.kind === 'valid');
+  const valid = result.kind === 'valid' ? result : null;
+  const m = valid ? mineral(valid.layer) : null;
+  return {
+    outcome: valid ? 'valid' : 'invalid',
+    valid: valid !== null,
+    answer: verdict.answer,
+    reason: result.kind === 'invalid' ? result.reason : null,
+    canonical: valid?.canonical ?? null,
+    mineral: m?.name ?? null,
+    base: m?.base ?? null,
+    band: valid?.band ?? null,
+    estimated: valid?.estimated ?? false,
+    bonus: valid && m ? valid.points - m.base : null,
+    percent: null,
+    total: score(next),
+    lives: next.pickaxes,
+    nextClue: clueAt(puzzle, next),
+    ended,
+    deadline: deadline(next),
+    serverNow: Date.now(),
+  };
+}
+
+/** Saves the run and records its end (Journeys, graveyard, streak). Returns whether it ended. */
+async function save(
+  day: string,
+  userId: string,
+  next: RunState,
+  cleared: boolean
+): Promise<boolean> {
   const runKey = keys.run(day, userId);
   await redis.hSet(runKey, { state: JSON.stringify(next) });
   const status = runStatus(next);
@@ -347,7 +457,7 @@ async function settle(
         game: { win: status === 'cleared', score: score(next) },
       })
     );
-  else if (journeyId && result.kind === 'valid')
+  else if (journeyId && cleared)
     await journey('progress', () =>
       telemetry.journeyProgress({
         journeyId,
@@ -368,25 +478,7 @@ async function settle(
     });
     await redis.expire(keys.user(userId), TTL_SECONDS);
   }
-  const valid = result.kind === 'valid' ? result : null;
-  const m = valid ? mineral(valid.layer) : null;
-  return {
-    outcome: valid ? 'valid' : 'invalid',
-    valid: valid !== null,
-    answer: verdict.answer,
-    reason: result.kind === 'invalid' ? result.reason : null,
-    canonical: valid?.canonical ?? null,
-    mineral: m?.name ?? null,
-    base: m?.base ?? null,
-    band: valid?.band ?? null,
-    estimated: valid?.estimated ?? false,
-    bonus: valid && m ? valid.points - m.base : null,
-    percent: null,
-    total: score(next),
-    lives: next.pickaxes,
-    nextClue: clueAt(puzzle, next),
-    ended,
-  };
+  return ended;
 }
 
 api.get('/result', async (c) => {

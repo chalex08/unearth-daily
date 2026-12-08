@@ -825,6 +825,8 @@ function resultLine(r: AnswerResult): string {
       return IGNORED[r.reason ?? ''] ?? 'Try another answer.';
     case 'unchecked':
       return r.reason ?? 'Couldn’t check that, try again';
+    case 'timeout': // the old client never starts the clock; Final C1 prompt 2 shows it
+      return 'Time’s up.';
   }
 }
 

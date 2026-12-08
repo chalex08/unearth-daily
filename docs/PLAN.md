@@ -99,3 +99,14 @@ Pure TypeScript in `src/shared/`, no Devvit imports.
 - [ ] Enough reviewed puzzles (written with `/write-puzzle`, reviewed by hand) queued to cover every day through judging (the judging window isn't in the briefing; aim for 31 Dec).
 - [ ] Canonical app uploaded with `npm run deploy:prod` (upload only, **never publish**); public demo post live in r/UnearthDaily; demo video if required. _Uploaded and installed 23 Nov; post, video and survey still to confirm by hand ([SUBMISSION.md](SUBMISSION.md))._
 - **Done when:** a stranger can open the demo post on mobile, play, share and come back tomorrow, and every item in SPEC §1 is satisfied.
+
+### 12. Final C1 redesign — Wed 9 Dec
+
+Design source: [redesign/final-c1/](redesign/final-c1/README.md); one prompt per branch, in order ([PROMPTS.md](redesign/final-c1/PROMPTS.md)), each merged before the next.
+
+- [x] 1. `feat/c1-rules-clock`: SPEC delta for the whole redesign, and the server-owned 30 s clock (`POST /api/clock`, timeouts on `/api/answer`).
+- [ ] 2. `feat/c1-play-screen`: new type, header, hanging sign, fuse, answer panel, inline wrong-answer feedback; the client drives the clock.
+- [ ] 3. `feat/c1-reveal`: correct-answer reveal (full gauge, glowing band, field-book card, Continue).
+- [ ] 4. `feat/c1-danger-cave-in`: rockfall, shake, haze and lamp flicker by pickaxes left; the cave-in.
+- [ ] 5. `feat/c1-end-screen`: field-book end screen, restyled community sections, final full-run QA.
+- **Done when:** every frame in `frames/` is matched in the real game, the clock rules in SPEC §2 hold on Reddit, and typecheck, lint and test are green.

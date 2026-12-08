@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Final · C1 with flickering lamp</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Schibsted+Grotesk:wght@400;700&amp;family=Graduate&amp;family=Gochi+Hand&amp;family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.fd{font-family:'Instrument Serif',serif;font-style:italic}.fb{font-family:'Schibsted Grotesk',sans-serif}.fl{font-family:'Graduate',serif}.fn{font-family:'Sometype Mono',monospace;font-weight:700}.fh{font-family:'Gochi Hand',cursive}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes glow{from{opacity:0}}
+@keyframes zoom{0%{transform:translateY(300px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes slam{0%{transform:scale(2.1);opacity:0}55%{transform:scale(.95);opacity:1}100%{transform:none;opacity:1}}
+@keyframes snap{0%{transform:none}40%{transform:rotate(-28deg) translateY(-4px)}100%{transform:rotate(12deg) translateY(4px);opacity:.6}}
+@keyframes judder{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+@keyframes sweepTo{0%{transform:rotate(-84deg)}45%{transform:rotate(calc(var(--t) + 38deg))}65%{transform:rotate(calc(var(--t) - 12deg))}82%{transform:rotate(calc(var(--t) + 5deg))}100%{transform:rotate(var(--t))}}
+@keyframes zglow{to{opacity:1;filter:drop-shadow(0 0 14px var(--c)) brightness(1.2)}}
+@keyframes toss{from{opacity:0;transform:translateY(70px) rotate(-7deg)}}
+@keyframes flyup{0%{transform:none;opacity:0}15%{opacity:1}75%{transform:translate(150px,-500px) scale(.55);opacity:1}100%{transform:translate(154px,-514px) scale(.4);opacity:0}}
+@keyframes pulse{50%{opacity:.4}}
+@keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes press{50%{transform:translateY(4px) scale(.94)}}
+@keyframes drop{0%{transform:translateY(0) rotate(0);opacity:0}2%{opacity:1}16%{transform:translateY(var(--y)) rotate(var(--r));opacity:1}18%,100%{transform:translateY(var(--y)) rotate(var(--r));opacity:0}}
+@keyframes pile{from{transform:translateY(0) rotate(0)}to{transform:translateY(var(--y)) rotate(var(--r))}}
+@keyframes puff{0%,100%{opacity:0;transform:scale(.4)}3%{opacity:.75}22%{opacity:0;transform:scale(2.6) translateY(26px)}}
+@keyframes quakeS{0%,100%{transform:none}2%{transform:translate(-2px,1px)}4%{transform:translate(2px,-1px)}6%{transform:translate(-1px,1px)}8%{transform:none}}
+@keyframes quakeM{0%,100%{transform:none}3%{transform:translate(-4px,2px)}6%{transform:translate(4px,-2px)}9%{transform:translate(-3px,1px)}12%{transform:translate(2px,0)}14%{transform:none}}
+@keyframes quakeL{0%,100%{transform:translate(-8px,4px)}25%{transform:translate(7px,-5px)}50%{transform:translate(-6px,-3px)}75%{transform:translate(8px,4px)}}
+@keyframes bury{0%,30%{opacity:0}100%{opacity:1}}
+@keyframes redA{0%{opacity:0}12%{opacity:1}100%{opacity:0}}@keyframes redB{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes toastA{0%{opacity:0;transform:translateY(12px)}7%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}@keyframes toastB{0%{opacity:0;transform:translateY(12px)}7%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+@keyframes jitA{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}@keyframes jitB{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes gutter{0%,100%{opacity:0}38%{opacity:0}40%{opacity:.35}42%{opacity:.05}45%{opacity:.4}48%{opacity:0}}
+@keyframes gutterOut{0%{opacity:0}20%{opacity:.6}24%{opacity:.1}40%{opacity:.8}44%{opacity:.3}70%{opacity:.95}100%{opacity:1}}
+.gf-field:focus-within{box-shadow:0 0 0 3px rgba(240,198,74,.55),inset 0 2px 6px rgba(0,0,0,.7)!important}
+.gf-in::placeholder{color:#8f8272}.gf-in:focus{outline:none}
+.gf-btn:focus-visible{outline:3px solid #f0c64a;outline-offset:3px}
+</style>
+</helmet>
+<div class="fb" style="width:390px;height:844px;position:relative;overflow:hidden;background:#0e0c0a;color:#efe6d2">
+ <div style="position:absolute;inset:0;animation:{{quake}}">
+  <div style="position:absolute;inset:0;animation:{{shake}}">
+    <img src="/_blob/ff9197793a337883821b55a714ad4061" alt="" style="position:absolute;left:0;top:0;width:390px;height:620px;object-fit:cover">
+    <div style="position:absolute;left:0;right:0;top:520px;height:100px;background:linear-gradient(transparent,#0e0c0a)"></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(14,12,10,.75),transparent);pointer-events:none"></div>
+  <div style="position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:10px;z-index:5;padding:4px 8px;border-radius:12px;background:rgba(0,0,0,.22);box-shadow:0 0 18px 8px rgba(0,0,0,.22)">
+    <span class="fn" style="font-size:42px;line-height:1;color:rgba(239,230,210,.92);text-shadow:0 2px 6px #000">{{lvNum}}</span>
+    <span style="font-size:14px;line-height:1.25;color:#d6ccba;text-shadow:0 1px 3px #000">of 10<br><span class="fd" style="font-size:19px;color:{{lvOre}}">{{lvName}}</span></span>
+  </div>
+  <div style="position:absolute;right:6px;top:6px;display:flex;align-items:flex-start;gap:6px;z-index:5;padding:4px 4px 4px 8px;border-radius:12px;background:rgba(0,0,0,.22);box-shadow:0 0 18px 8px rgba(0,0,0,.22)">
+    <div style="text-align:right">
+      <div style="display:flex;gap:1px;justify-content:flex-end">
+        <sc-for list="{{picks}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" style="width:21px;height:24px;opacity:{{p.op}}"></sc-for>
+      </div>
+      <div class="fn" style="font-size:26px;line-height:1.1;color:rgba(239,230,210,.94);text-shadow:0 2px 6px #000">{{score}} <span style="font-size:15px">pts</span></div>
+    </div>
+    <button class="gf-btn" type="button" aria-label="{{soundLabel}}" onClick="{{toggleSound}}" style="width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#efe6d2" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" opacity="{{onOp}}"/><path d="M16 9l6 6M22 9l-6 6" opacity="{{offOp}}"/></svg>
+    </button>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;top:66px;display:flex;justify-content:center;transform:translateY({{signY}}px);transition:transform .45s cubic-bezier(.5,0,.75,0)">
+    <div style="position:absolute;top:-66px;left:120px;width:3px;height:132px;background:repeating-linear-gradient(#6d6156 0 6px,#3b332c 6px 9px)"></div><div style="position:absolute;top:-66px;left:111px;width:21px;height:7px;border-radius:0 0 3px 3px;background:linear-gradient(#b08a56,#5a3f22);box-shadow:0 2px 4px rgba(0,0,0,.6)"></div>
+    <div style="position:absolute;top:-66px;right:120px;width:3px;height:132px;background:repeating-linear-gradient(#6d6156 0 6px,#3b332c 6px 9px)"></div><div style="position:absolute;top:-66px;right:111px;width:21px;height:7px;border-radius:0 0 3px 3px;background:linear-gradient(#b08a56,#5a3f22);box-shadow:0 2px 4px rgba(0,0,0,.6)"></div>
+    <div style="position:absolute;top:62px;width:298px;transform-origin:50% -128px;animation:sway 5s ease-in-out infinite">
+      <div style="position:relative;background:#1d1815;border:3px solid #8c6a3f;border-radius:6px;padding:18px 20px 20px;box-shadow:inset 0 0 0 2px #2c241e,0 12px 26px rgba(0,0,0,.7)">
+        <span style="position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#8c6a3f"></span><span style="position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#8c6a3f"></span>
+        <div class="fl" style="font-size:16px;color:{{lvOre}}">{{lvNum}} · {{lvSeam}}</div>
+        <div style="font-size:25px;font-weight:700;line-height:1.2;margin-top:8px">{{clue}}</div>
+        <div style="font-size:14px;color:#b5a892;margin-top:10px">Every clue above still applies.</div>
+
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;top:680px;bottom:0;background:#26201d;border-top:2px solid #8c6a3f;box-shadow:0 -10px 24px rgba(0,0,0,.6);transform:translateY({{panelY}}%);transition:transform .4s cubic-bezier(.5,0,.75,0)">
+    <div role="timer" aria-label="{{timeAria}}" style="position:absolute;left:16px;right:16px;top:14px;height:24px;display:flex;align-items:center;gap:10px">
+      <span class="fl" style="font-size:14px;color:#b08a56">FUSE</span>
+      <span style="position:relative;flex:1;height:6px;border-radius:3px;background:#1a1512">
+        <span style="position:absolute;left:0;top:0;bottom:0;width:{{timePct}}%;border-radius:3px;background:repeating-linear-gradient(115deg,#a8875a 0 4px,#6d5638 4px 7px);transition:width 1s linear">
+          <span style="position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#f0c64a 35%,rgba(255,106,77,.8) 60%,transparent 72%);opacity:{{sparkOp}};animation:{{sparkAnim}}"></span>
+        </span>
+      </span>
+      <span class="fn" style="font-size:21px;min-width:46px;text-align:right;color:{{timeColor}};animation:{{timeAnim}}">{{timeLabel}}</span>
+    </div>
+    <form onSubmit="{{submit}}" style="position:absolute;left:12px;right:12px;top:52px;height:64px">
+      <label class="gf-field" style="position:absolute;left:0;right:88px;top:0;height:64px;display:block;box-sizing:border-box;border-radius:10px;background:#1a1512;border:2px solid {{fieldBorder}};transition:border-color .3s;animation:{{jitAnim}};box-shadow:inset 0 2px 6px rgba(0,0,0,.7)">
+        <input class="gf-in" placeholder="One answer" value="{{text}}" onChange="{{onType}}" onFocus="{{start}}" autocomplete="off" spellcheck="false" aria-label="Your answer" style="width:100%;height:100%;box-sizing:border-box;border:0;border-radius:8px;background:transparent;color:#efe6d2;caret-color:#f0c64a;font-family:inherit;font-size:20px;padding:0 16px">
+      </label>
+      <button class="gf-btn fl" type="submit" style="position:absolute;right:0;top:0;width:76px;height:64px;border:0;border-radius:14px;background:radial-gradient(circle at 35% 25%,#ff7d66,#b3291b 55%,#6d160d);box-shadow:0 5px 0 #4d0f08,0 8px 16px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25);color:#fff6ee;font-size:20px;cursor:pointer;animation:{{knob}}" aria-label="Dig">{{digLabel}}<sc-if value="{{checking}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,246,238,.35);border-top-color:#fff6ee;animation:spin .7s linear infinite"></span></sc-if></button>
+    </form>
+    <div style="position:absolute;left:16px;right:16px;top:126px;font-size:14px;color:#cfc4b2">{{hint}}</div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(rgba(150,128,100,.55),transparent);opacity:{{dustOp}};transition:opacity 1.5s;pointer-events:none"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,transparent 26%,#050403 82%);opacity:{{lampOp}};transition:opacity 1.5s;pointer-events:none"></div>
+  <div style="position:absolute;inset:0;background:#050403;opacity:0;animation:{{lampAnim}};pointer-events:none"></div>
+  <div style="position:absolute;inset:0;pointer-events:none">
+    <sc-for list="{{puffs}}" as="p" hint-placeholder-count="0"><span style="position:absolute;left:{{p.x}}px;top:-10px;width:{{p.w}}px;height:{{p.w}}px;border-radius:50%;background:radial-gradient(circle,rgba(190,170,140,.7),rgba(190,170,140,0) 70%);opacity:0;animation:{{p.anim}}"></span></sc-for>
+    <sc-for list="{{specks}}" as="s" hint-placeholder-count="0"><span style="position:absolute;left:{{s.x}}px;top:-6px;width:3px;height:3px;border-radius:50%;background:#bfae94;opacity:0;--y:{{s.y}};--r:0deg;animation:{{s.anim}}"></span></sc-for>
+    <sc-for list="{{rocks}}" as="r" hint-placeholder-count="0"><img src="{{r.src}}" alt="" style="position:absolute;left:{{r.x}}px;top:-80px;width:{{r.s}}px;height:{{r.s}}px;object-fit:contain;filter:brightness(.8) drop-shadow(0 4px 4px rgba(0,0,0,.6));--y:{{r.y}};--r:{{r.r}};animation:{{r.anim}}"></sc-for>
+  </div>
+  <div style="position:absolute;inset:0;box-shadow:inset 0 0 0 3px rgba(255,90,60,.85),inset 0 0 90px rgba(224,64,40,.75);opacity:0;animation:{{redAnim}};pointer-events:none"></div>
+  <sc-if value="{{fbOn}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:absolute;left:14px;right:14px;top:584px;animation:{{toastAnim}};pointer-events:none">
+      <div style="position:relative;background:#c9a874;color:#2b1e10;border-radius:4px;padding:10px 12px 10px 62px;min-height:44px;transform:rotate(-1deg);box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 0 2px #e0533f,0 0 20px rgba(224,64,40,.6)">
+        <span style="position:absolute;left:8px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a2f28,#140f0c);box-shadow:0 0 0 2px #e0533f,0 0 10px rgba(224,64,40,.7);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" role="img" aria-label="Broken pickaxe" style="filter:drop-shadow(0 0 3px rgba(255,190,150,.55))"><path d="M11.6 6.6L14.4 12.4" stroke="#c9a277" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M14.4 12.4l.9-.2-.3 1.3" stroke="#c9a277" stroke-width="1.6" stroke-linejoin="round" fill="none"/><path d="M17 15.2L20.6 21.4" stroke="#c9a277" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M16.4 14.2l1.2.4-.2 1" stroke="#c9a277" stroke-width="1.6" stroke-linejoin="round" fill="none"/><path d="M2.8 9.6C6.4 4.6 12.6 3 19.6 4.8L21 7.4C15.6 6 10.4 6.6 5.6 10.6Z" fill="#efe6d2" stroke="#6d5a44" stroke-width=".8" stroke-linejoin="round"/><path d="M14.2 14.6l-1.6.6M18.6 13.4l1.6-.8M16 12.6l.4-1.6" stroke="#ff8a76" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+        <div class="fh" style="font-size:20px;line-height:1.1"><span style="color:#8a1f12">{{fbTitle}}</span> <span style="font-size:17px">{{fbLine}}</span></div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{showResult}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:300px;height:150px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(10,8,7,.7),transparent 80%);animation:glow .5s .3s both;pointer-events:none"></div>
+    <div style="position:absolute;left:0;right:0;top:76px;display:flex;justify-content:center;gap:10px;align-items:center;animation:rise .3s .15s ease-out both">
+      <span class="fl" style="font-size:16px;color:{{lvOre}};text-shadow:0 1px 4px #000">{{lvNum}} · {{lvName}}</span>
+      <span class="fl" style="background:#b3291b;padding:4px 10px;font-size:18px;color:#fff6ee;box-shadow:0 3px 10px rgba(0,0,0,.6)">{{upper}}</span>
+    </div>
+
+    <div style="position:absolute;left:25px;top:116px;width:340px;height:196px;animation:zoom .45s .05s cubic-bezier(.2,1,.3,1) both">
+      <div style="position:absolute;inset:0;background:#1a1512;border:5px solid #8c6a3f;box-sizing:border-box;border-radius:170px 170px 18px 18px;box-shadow:inset 0 0 0 2px #c9a26a,inset 0 8px 18px rgba(0,0,0,.85),0 16px 40px rgba(0,0,0,.75)"></div>
+      <sc-for list="{{zones}}" as="z" hint-placeholder-count="5">
+        <div style="position:absolute;left:20px;top:20px;width:300px;height:150px;border-radius:150px 150px 0 0;background:conic-gradient(from -90deg at 50% 100%,transparent 0 {{z.a0}}deg,{{z.c}} {{z.a0}}deg {{z.a1}}deg,transparent {{z.a1}}deg);opacity:{{z.opD}};--c:{{z.c}};animation:{{z.animD}}"></div>
+      </sc-for>
+      <div style="position:absolute;left:52px;top:52px;width:236px;height:118px;border-radius:118px 118px 0 0;background:#1a1512"></div>
+      <sc-for list="{{ticks}}" as="t" hint-placeholder-count="21"><span style="position:absolute;left:169px;top:20px;width:2px;height:{{t.h}}px;background:#1a1512;transform-origin:1px 150px;transform:rotate({{t.a}}deg)"></span></sc-for>
+      <span class="fl" style="position:absolute;left:0;right:0;top:118px;text-align:center;font-size:13px;color:#8f8272">RARITY</span>
+      <sc-for list="{{dialLabels}}" as="l" hint-placeholder-count="5"><span class="fd" style="position:absolute;left:{{l.x}}px;top:{{l.y}}px;width:84px;margin-left:-42px;text-align:center;font-size:15px;color:{{l.c}};opacity:{{l.op}}">{{l.name}}</span></sc-for>
+      <div style="position:absolute;left:168px;top:36px;width:4px;height:136px;transform-origin:2px 134px;--t:{{target}}deg;transform:rotate({{target}}deg);animation:{{needleA}}">
+        <span style="position:absolute;left:0;top:0;width:4px;height:128px;background:linear-gradient(#fff6ee,#b3291b);border-radius:2px 2px 0 0;box-shadow:0 0 6px rgba(0,0,0,.6)"></span>
+      </div>
+      <span style="position:absolute;left:154px;top:156px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d59a,#8c6a3f 60%,#5a3f22);box-shadow:0 2px 6px rgba(0,0,0,.6)"></span>
+    </div>
+
+    <sc-if value="{{good}}" hint-placeholder-val="{{ true }}">
+      <div class="fd" style="position:absolute;left:0;right:0;top:326px;text-align:center;font-size:76px;line-height:1;color:{{bandColor}};text-shadow:0 0 14px {{bandColor}},0 0 40px {{rGlow}},0 3px 10px #000;animation:slam .5s 1.2s cubic-bezier(.2,1.2,.4,1) both">{{band}}</div>
+      <div style="position:absolute;left:0;right:0;top:404px;text-align:center;font-size:16px;color:#efe6d2;text-shadow:0 1px 4px #000;animation:rise .3s 1.45s ease-out both">{{rarity}} · {{pct}} of diggers found it</div>
+      <div style="position:absolute;left:22px;right:22px;top:444px;animation:toss .5s 1.6s cubic-bezier(.2,1.3,.4,1) both">
+<div style="transform:rotate(-1.2deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))"><div style="position:relative;background:#c9a874;background-image:repeating-linear-gradient(transparent 0 25px,rgba(255,255,255,.25) 25px 26px);padding:28px 16px 14px;color:#2b1e10;border-radius:4px"><span style="position:absolute;left:12px;right:12px;top:6px;height:12px;background:radial-gradient(circle,#1a1512 4px,transparent 5px) 0 0/22px 12px"></span>
+  <div style="display:flex;gap:14px"><div style="position:relative;flex:none;width:96px;background:#fbf8f0;padding:6px 6px 24px;box-sizing:border-box;transform:rotate(-4deg);box-shadow:0 4px 10px rgba(0,0,0,.35)"><div style="height:78px;background:#241b17;display:flex;align-items:center;justify-content:center"><img src="{{find}}" alt="{{findAlt}}" style="width:70px"></div><span class="fh" style="position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:14px;color:#3a2f28">{{findAlt}}</span></div>
+    <div style="flex:1;min-width:0"><span class="fl" style="display:inline-block;background:#f4efe4;font-size:13px;padding:2px 8px;border-radius:3px">FIND {{lvNum}}</span><div class="fh" style="font-size:24px;line-height:1.1;margin-top:4px">{{answer}}</div><div class="fd" style="font-size:30px;line-height:1;color:{{bandInkDark}}">{{band}}</div><div style="font-size:14px">{{rarity}} · {{pct}} of diggers</div></div></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:10px;border-top:1.5px dashed rgba(43,30,16,.5);padding-top:8px"><span class="fh" style="flex:1;min-width:0;font-size:17px;line-height:1.15">{{flavour}}<br><span class="fn" style="font-size:14px">{{base}} + {{bonus}} {{band}}</span></span>
+    <span class="fn" style="flex:none;font-size:26px;background:#2b1e10;color:#f0c64a;padding:2px 10px;border-radius:4px">+{{pts}}</span></div>
+</div></div>
+      </div>
+      <span class="fn" style="position:absolute;left:170px;top:560px;font-size:30px;color:#fff6ee;text-shadow:0 2px 8px #000;opacity:0;animation:flyup 1.2s 2.3s ease-in both">+{{pts}}</span>
+    </sc-if>
+    <button class="gf-btn fl" type="button" onClick="{{proceed}}" style="position:absolute;left:20px;right:20px;bottom:28px;height:64px;border:0;border-radius:14px;background:radial-gradient(circle at 35% 25%,#ff7d66,#b3291b 55%,#6d160d);box-shadow:0 5px 0 #4d0f08,0 8px 16px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25);color:#fff6ee;font-size:20px;cursor:pointer;animation:rise .3s {{ctaDelay}} ease-out both">{{cta}}</button>
+    <div style="position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;color:#cfc4b2;animation:rise .3s {{ctaDelay}} ease-out both">or press Enter</div>
+  </sc-if>
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#2a211b,#0b0908 75%);opacity:0;animation:{{dustAnim}};pointer-events:none"></div>
+  <sc-if value="{{caving}}" hint-placeholder-val="{{ false }}">
+    <div class="fl" style="position:absolute;left:0;right:0;top:290px;text-align:center;font-size:56px;color:#f4efe4;text-shadow:0 4px 0 #2b1e10,0 0 30px rgba(0,0,0,.9);animation:slam .5s 1.5s cubic-bezier(.2,1.2,.4,1) both">CAVE-IN!</div>
+    <div class="fh" style="position:absolute;left:0;right:0;top:362px;text-align:center;font-size:24px;color:#e8dcc4;text-shadow:0 2px 6px #000;animation:rise .4s 2.1s both">Get out, digger!</div>
+  </sc-if>
+ </div>
+  <sc-if value="{{over}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#2a211b,#0b0908 80%);animation:glow .6s both"></div>
+    <div style="position:absolute;left:18px;right:18px;top:40px;animation:toss .6s .2s cubic-bezier(.2,1.3,.4,1) both"><div style="transform:rotate(-1deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))"><div style="position:relative;background:#c9a874;background-image:repeating-linear-gradient(transparent 0 25px,rgba(255,255,255,.25) 25px 26px);padding:28px 16px 14px;color:#2b1e10;border-radius:4px;padding-top:30px"><span style="position:absolute;left:12px;right:12px;top:6px;height:12px;background:radial-gradient(circle,#1a1512 4px,transparent 5px) 0 0/22px 12px"></span>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="fl" style="display:inline-block;background:#f4efe4;font-size:13px;padding:2px 8px;border-radius:3px">SHIFT LOG · #28</span><span class="fn" style="font-size:14px">8 DEC 2026</span></div>
+      <div class="fd" style="font-size:38px;line-height:1;margin-top:10px">The shaft caved in.</div>
+      <div class="fh" style="font-size:18px;margin-top:4px">Made it to level {{depth}} · {{depthName}} with {{finds}} finds.</div>
+      <div style="margin-top:10px;border-top:1.5px dashed rgba(43,30,16,.5)">
+        <sc-for list="{{chain}}" as="c" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid rgba(43,30,16,.18)">
+          <span class="fn" style="font-size:14px;width:24px">{{c.n}}</span><img src="{{c.rock}}" alt="" style="width:22px;height:22px;object-fit:contain">
+          <span class="fh" style="flex:1;min-width:0;font-size:19px">{{c.answer}}</span><span class="fd" style="font-size:20px;color:{{c.dark}}">{{c.band}}</span><span class="fn" style="font-size:15px;width:46px;text-align:right">+{{c.pts}}</span></div></sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px"><span class="fh" style="font-size:18px;line-height:1.1">A new shaft opens tomorrow.</span><span class="fn" style="flex:none;font-size:26px;background:#2b1e10;color:#f0c64a;padding:2px 12px;border-radius:4px">{{score}} pts</span></div>
+    </div></div></div>
+    <button class="gf-btn fl" type="button" onClick="{{proceed}}" style="position:absolute;left:20px;right:20px;bottom:28px;height:64px;border:0;border-radius:14px;background:radial-gradient(circle at 35% 25%,#ff7d66,#b3291b 55%,#6d160d);box-shadow:0 5px 0 #4d0f08,0 8px 16px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25);color:#fff6ee;font-size:20px;cursor:pointer;animation:rise .3s 1s ease-out both">{{endCta}}</button>
+    <div style="position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;color:#cfc4b2;animation:rise .3s 1s ease-out both">or press Enter</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.fresh = () => ({ text: '', phase: 'idle', lv: 0, lives: 3, results: [], last: null, secs: 30, running: false, fb: null, fbN: 0 });
+    this.state = Object.assign({ sound: true }, this.fresh());
+    this.lose = (fb) => {
+      const lives = this.state.lives - 1;
+      if (lives <= 0) {
+        this.setState({ lives: 0, phase: 'cave', running: false, fb, fbN: this.state.fbN + 1, text: '' });
+        setTimeout(() => { if (this.state.phase === 'cave') this.setState({ phase: 'over' }); }, 3800);
+      } else this.setState(Object.assign({ lives, phase: 'idle', fb, fbN: this.state.fbN + 1, text: '' }, fb.kind === 'time' ? { secs: 30 } : {}));
+    };
+    this.next = () => {
+      const s = this.state;
+      if (s.phase === 'over' || (s.phase === 'result' && s.lv === 2)) { this.setState(this.fresh()); return; }
+      if (s.phase === 'result') this.setState({ phase: 'idle', text: '', last: null, secs: 30, lv: s.lv + 1, running: true, fb: null });
+    };
+    this.clock = setInterval(() => {
+      const s = this.state;
+      if (!s.running || (s.phase !== 'idle' && s.phase !== 'check')) return;
+      if (s.secs <= 1) this.lose({ kind: 'time', answer: '', why: '' });
+      else this.setState({ secs: s.secs - 1 });
+    }, 1000);
+  }
+  renderVals() {
+    const { text, phase, lv, lives, sound, results, last, secs, running, fb, fbN } = this.state;
+    const LV = [
+      { n: '06', name: 'Iron', seam: 'IRON SEAM', ore: '#e07a5c', clue: '…that has horns', band: 'Pocket', rarity: 'Scarce', base: 100, bonus: 50, pct: '7.2%', find: '/_blob/9e35b59a77cbc300fcda6479f3d8cec9', findAlt: 'Iron geode', rock: '/_blob/5b79558f230341be0c91324c12e03461', flavour: 'A tidy pocket. Few dug here.', wrong: { giraffe: 'those are ossicones, not horns', hyena: 'hyenas have no horns', lion: 'lions have no horns', zebra: 'zebras have no horns' } },
+      { n: '07', name: 'Silver', seam: 'SILVER SEAM', ore: '#e3e8ee', clue: '…that is an antelope', band: 'Vein', rarity: 'Hidden', base: 150, bonus: 150, pct: '3.1%', find: '/_blob/30d8b32d43ebbbc0b4c114336bd083cf', findAlt: 'Silver vein', rock: '/_blob/e382b35343cacf24430bac24f1f71936', flavour: 'Almost nobody dug here.', wrong: { giraffe: 'giraffes are not antelope', 'african buffalo': 'buffalo are cattle, not antelope', rhino: 'rhinos are not antelope' } },
+      { n: '08', name: 'Gold', seam: 'GOLD SEAM', ore: '#f0c64a', clue: '…that lives in southern Africa', band: 'Pocket', rarity: 'Scarce', base: 200, bonus: 100, pct: '8.4%', find: '/_blob/67e427cd3b0ca5217b137c58720783be', findAlt: 'Gold geode', rock: '/_blob/924685306b704cd910ea912a7ae0a319', flavour: 'Good ground. Keep going.', wrong: { gazelle: 'gazelles live further north', dikdik: 'dik-diks live in east Africa' } },
+    ];
+    const L = LV[lv];
+    const NAMES = ['Rubble', 'Nugget', 'Pocket', 'Vein', 'Mother Lode'];
+    const BAND = { Rubble: ['#b9b0a3', -72], Nugget: ['#f39a4a', -36], Pocket: ['#6fa8ff', 0], Vein: ['#c88bff', 36], 'Mother Lode': ['#ffd54f', 72] };
+    const DARK = { Rubble: '#3a3530', Nugget: '#7a3a0e', Pocket: '#1d3f73', Vein: '#4b1f7a', 'Mother Lode': '#6b4a00' };
+    const GLOW = { Rubble: 'rgba(185,176,163,.3)', Nugget: 'rgba(243,154,74,.4)', Pocket: 'rgba(111,168,255,.45)', Vein: 'rgba(200,139,255,.48)', 'Mother Lode': 'rgba(255,213,79,.5)' };
+    const W = '/_blob/ef5b974b77dea115940914f19a4b21f0', B = '/_blob/43ac5f6a2717aeb501ac10dfd7cf46c2';
+    const par = fbN % 2 ? 'A' : 'B';
+    const picks = [0, 1, 2].map((i) => ({ src: i < lives ? W : B, alt: i < lives ? 'Pickaxe' : 'Broken pickaxe', op: i < lives ? 1 : 0.45 }));
+    const R0 = ['/_blob/0960745cc3b142aff8d341b46b522850', '/_blob/b704beeebd1fbe7d322adb5689cc9c0e', '/_blob/fb9d3ccd402c9299b325ae3a168f82c6', '/_blob/003ded3fe3a413588062eaf439056e20', '/_blob/219ff3002d9b1e228e2188bd67441dee'];
+    const ores = ['#c08a5c', '#e09a58', '#c4c0b6', '#a497ea', '#ec9a7c', '#e07a5c', '#e3e8ee', '#f0c64a', '#cfe3ea', '#3fd08f'];
+    const first = [['Name an animal', 'octopus', 13, 'Nugget'], ['…that has a backbone', 'penguin', 20, 'Rubble'], ['…that is a mammal', 'lion', 30, 'Rubble'], ['…that eats mostly plants', 'hippo', 63, 'Nugget'], ['…that lives in Africa', 'zebra', 75, 'Rubble']];
+    const chain = first.map((r, i) => ({ n: '0' + (i + 1), clue: r[0], answer: r[1], pts: r[2], band: r[3], ink: BAND[r[3]][0], dark: DARK[r[3]], rock: R0[i], ore: ores[i] }))
+      .concat(results.map((r, i) => ({ n: LV[i].n, clue: LV[i].clue, answer: r.answer, pts: r.pts, band: r.band, ink: BAND[r.band][0], dark: DARK[r.band], rock: LV[i].rock, ore: LV[i].ore })));
+    chain.forEach((c, i) => { c.rot = ((i % 3) - 1) * 3 + (i % 2); });
+    const score = 201 + results.reduce((s, r) => s + r.pts, 0);
+    const showResult = phase === 'result', good = showResult && !!last;
+    const band = good ? last.band : 'Rubble';
+    const deg = (a) => a * Math.PI / 180;
+    const zones = NAMES.map((b, i) => { const hitZ = good && b === band; return { c: BAND[b][0], a0: i * 36 + 1, a1: i * 36 + 35, opD: 0.3, animD: hitZ ? 'zglow .45s 1.3s ease-out forwards' : 'none' }; });
+    const dialLabels = NAMES.map((b, i) => ({ name: b, c: BAND[b][0], op: good && b === band ? 1 : 0.55, x: Math.round(170 + Math.sin(deg(-72 + i * 36)) * 92), y: Math.round(162 - Math.cos(deg(-72 + i * 36)) * 92) }));
+    const ticks = Array.from({ length: 21 }, (_, i) => ({ a: -90 + i * 9, h: i % 2 ? 7 : 13 }));
+    // urgency: 0 calm, 1 two pickaxes, 2 one pickaxe, 3 cave-in
+    const tier = phase === 'cave' || phase === 'over' ? 3 : (showResult ? 0 : 3 - lives);
+    const T = phase === 'over' ? null : [null, { n: 3, cyc: 7, s: [10, 16], quake: 'quakeS 7s ease-in-out infinite' }, { n: 6, cyc: 4, s: [18, 30], quake: 'quakeM 4s ease-in-out infinite' }, { n: 20, cyc: 0, s: [34, 72], quake: 'quakeL .2s linear infinite' }][tier];
+    const rocks = !T ? [] : Array.from({ length: T.n }, (_, i) => {
+      const s = T.s[0] + (i * 7) % (T.s[1] - T.s[0] + 1), x = 12 + (i * 83) % 350;
+      if (tier === 3) return { src: R0[i % 3], x, s, y: (560 + (i * 41) % 260) + 'px', r: ((i * 67) % 300) + 'deg', anim: 'pile .7s cubic-bezier(.5,0,1,.7) ' + (i * 0.13).toFixed(2) + 's both' };
+      return { src: R0[i % 3], x, s, y: (640 + (i * 37) % 160) + 'px', r: ((i * 67) % 300) + 'deg', anim: 'drop ' + T.cyc + 's linear ' + (i * T.cyc / T.n + 0.4).toFixed(2) + 's infinite' };
+    });
+    const puffs = !T || tier === 3 ? [] : rocks.map((r) => ({ x: r.x - 14, w: 40 + r.s, anim: 'puff ' + T.cyc + 's ease-out ' + r.anim.split(' ')[3] + ' infinite' }));
+    const specks = !T ? [] : Array.from({ length: tier * 6 }, (_, i) => ({ x: (i * 59) % 380, y: (500 + (i * 53) % 300) + 'px', anim: tier === 3 ? 'drop 1.6s linear ' + (i * 0.11).toFixed(2) + 's infinite' : 'drop ' + T.cyc + 's linear ' + ((i * 0.37) % T.cyc).toFixed(2) + 's infinite' }));
+    const key = Object.keys(L.wrong)[0];
+    const fbOn = !!fb && fbN > 0 && phase !== 'result';
+    return {
+      text, picks, chain, zones, dialLabels, ticks, rocks, puffs, specks, good, tier,
+      calm: tier === 0, uneasy: tier === 1, shaky: tier === 2, caving: phase === 'cave', over: phase === 'over',
+      quake: T ? T.quake : 'none',
+      crackA: tier >= 1 ? 1 : 0, crackB: tier >= 2 ? 1 : 0, crackC: tier >= 3 ? 1 : 0,
+      lampOp: [0, 0.22, 0.42, 0.95][tier], lampAnim: ['none', 'gutter 5s ease-in-out infinite', 'gutter 2.6s ease-in-out infinite', 'gutterOut 2.4s ease-in both'][tier], dustOp: [0, 0.15, 0.3, 1][tier], dustAnim: tier === 3 ? 'bury 3.4s ease-in both' : 'none',
+      lvNum: L.n, lvName: L.name, lvSeam: L.seam, lvOre: L.ore, clue: L.clue, score, scoreAfter: score,
+      onOp: sound ? 1 : 0, offOp: sound ? 0 : 1, soundLabel: sound ? 'Sound on' : 'Sound off',
+      secs, timeLabel: '0:' + String(secs).padStart(2, '0'), timePct: Math.round(secs / 30 * 100),
+      timeColor: secs <= 10 ? '#ff6a4d' : '#f0c64a', timeAria: secs + ' seconds left',
+      timeAnim: running && secs <= 10 ? 'pulse 1s ease-in-out infinite' : 'none',
+      sparkAnim: running ? 'flicker .22s ease-in-out infinite' : 'none', sparkOp: running ? 1 : 0.35,
+      hint: running ? 'Mock: “' + key + '” is a miss.' : 'The 30-second clock starts when you tap the box.',
+      checking: phase === 'check', digLabel: phase === 'check' ? '' : 'DIG',
+      knob: phase === 'check' ? 'press .3s ease-in-out' : 'none',
+      fbOn, fbLate: fbOn && fb.kind === 'time', fbWrong: fbOn && fb.kind !== 'time',
+      fbAnswer: fb ? fb.answer : '', fbWhy: fb ? fb.why : '',
+      fbTitle: fb && fb.kind === 'time' ? 'Time’s up.' : 'Not quite.',
+      fbLine: fb ? (fb.kind === 'time' ? 'The clock ran out on this clue.' : '“' + fb.answer + '”: ' + fb.why + '.') : '',
+      fbLives: lives === 0 ? 'Last pickaxe gone.' : (lives === 1 ? 'Pickaxe lost · 1 left' : 'Pickaxe lost · ' + lives + ' left') + (fb && fb.kind === 'time' ? ' · clock reset' : ' · clock still running'),
+      redAnim: fbN ? 'red' + par + ' 1.6s ease-out both' : 'none', toastAnim: fbN ? 'toast' + par + ' 4.5s ease-out both' : 'none',
+      jitAnim: fbN ? 'jit' + par + ' .45s ease-out' : 'none', fieldBorder: fbOn && phase === 'idle' ? '#e0533f' : '#8c6a3f',
+      panelY: showResult || phase === 'over' ? 115 : 0, signY: showResult || phase === 'over' ? -380 : 0,
+      shake: showResult ? 'judder .45s .5s ease-out' : 'none',
+      showResult, upper: last ? last.answer.toUpperCase() : '', answer: last ? last.answer : '',
+      band, bandColor: BAND[band][0], bandInkDark: DARK[band], rGlow: good ? GLOW[band] : 'rgba(179,41,27,.35)',
+      target: good ? BAND[band][1] : -84, needleA: good ? 'sweepTo 1.1s cubic-bezier(.3,.9,.4,1) .45s both' : 'none',
+      rarity: L.rarity, pct: L.pct, base: L.base, bonus: L.bonus, pts: L.base + L.bonus, find: L.find, findAlt: L.findAlt, flavour: L.flavour,
+      cta: lv < 2 ? 'ON TO ' + LV[lv + 1].n + ' ↓' : 'DIG AGAIN', ctaDelay: '2s',
+      depth: L.n, depthName: L.name, finds: chain.length, endCta: 'BACK TO THE SURFACE',
+      toggleSound: () => this.setState({ sound: !this.state.sound }),
+      start: () => { if (this.state.phase === 'idle' && !this.state.running) this.setState({ running: true }); },
+      onType: (e) => { if (this.state.phase === 'idle') this.setState({ text: e.target.value.slice(0, 24), running: true }); },
+      submit: (e) => {
+        e.preventDefault();
+        const s = this.state;
+        if (s.phase === 'result' || s.phase === 'over') { this.next(); return; }
+        const t = s.text.trim().toLowerCase();
+        if (!t || s.phase !== 'idle') return;
+        this.setState({ phase: 'check', running: true });
+        setTimeout(() => {
+          if (this.state.phase !== 'check') return;
+          const why = L.wrong[t];
+          if (why) this.lose({ kind: 'wrong', answer: t, why });
+          else this.setState({ phase: 'result', running: false, fb: null, results: this.state.results.concat([{ answer: t, pts: L.base + L.bonus, band: L.band }]), last: { answer: t, band: L.band } });
+        }, 650);
+      },
+      proceed: () => this.next(),
+    };
+  }
+}
+</script>
+</body>
+</html>
