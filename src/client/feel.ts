@@ -67,3 +67,10 @@ export const PULL_BACK = {
   tagGap: 60,
   rise: 28,
 } as const;
+
+/** Final C1 (docs/redesign/final-c1/Final-C1.dc.html): a miss or a timeout flashes the screen edges
+ *  red, shakes the answer box and shows the kraft popup; the clock keeps running. */
+export const MISS = { edge: 1600, shake: 450, popup: 4500 } as const;
+
+/** The hanging sign lifts away before a descent and drops in on its chains on the new layer. */
+export const SIGN = { lift: 450, drop: 650 } as const;

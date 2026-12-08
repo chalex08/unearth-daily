@@ -1,13 +1,14 @@
-/* Hallmark · shape: app screen · genre: playful · theme: locked (docs/DESIGN.md + the approved Figma frames in docs/redesign/figma) · idea: "a hand-tinted survey plate read by headlamp, ore the only colour" · vibe: "lamplit geology, dry, quiet until you strike"
- * paper: oklch(17% 0.012 60) chrome · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
- * nav: HUD instruments, pickaxes, ten pips · signature: the clue plate in the shaft, engraved with the answer on a strike · states: loading, error, playing, checking, strike, wrong, neutral, caved in, ended
- * axes: dark/roman-serif/warm · posture: restrained (ore colours are data, not accent) · contrast: pass, 4.89:1 lowest (bone on survey red) · v2.0.0 */
-/* Hallmark · critique: the phone play screen is built to frames 01–19, 23–32, 37–38, positions from pdf/02 at 1×; desktop to its 30 frames at 1280×800, the phone HUD and form in the 26rem column · weakest: frames 06 and 32 draw the open chain two ways; both are kept, chosen by whether the links fit with the world at half the height */
-/* waive 63 (middle dots): data labels use "·" as a separator as the approved frames do (DESIGN §2) */
-/* waive 24b: spacing is measured off the approved frames, not the 4px scale; the frames win */
-/* answered 3: the 3px survey-red rule on a wrong answer is the frames' error state (SPEC delta 4); the ore bars are core-sample data */
-/* answered 39b: the input and Dig button are 50px, a phone game control, not app density */
-/* answered 34: at 375 the canvas is 800 wide for 100ms after a live resize (world.ts debounces scale.resize so a keyboard animation doesn't reallocate it every frame); fresh loads and settled resizes measure 375, and html/body clip, so nothing scrolls */
+/* Hallmark · shape: app screen · genre: playful · theme: locked (docs/DESIGN.md + docs/redesign/final-c1, which wins for play) · idea: "a mine sign on chains over the shaft, a burning fuse, a field book for misses" · vibe: "lamplit mine, brass and kraft, dry, quiet until you strike"
+ * paper: #26201d panel, #1d1815 sign · accent: #b3291b DIG knob, #e0533f alarm · display: Instrument Serif italic · body: Schibsted Grotesk · labels: Graduate · hand: Gochi Hand · numbers: Sometype Mono
+ * nav: header with level, pickaxes, score and speaker · signature: the hanging sign over the world, the fuse burning to 0:00 · states: loading, error, hints, playing, checking, strike, wrong, timeout, neutral, caved in, ended
+ * axes: dark/sans+italic-serif/warm · posture: restrained (ore colours are data, the knob is the one action) · contrast: pass, 4.6:1 lowest (#8f8272 placeholder on #1a1512 is the placeholder only) · v2.0.0 */
+/* Hallmark · critique: built to Final C1 frames 01–05, 10a, 10b at 390×844, styles and timings from Final-C1.dc.html; compared with tools/preview/compare.mjs · weakest: the world's specimen tags (SPEC §6.3) sit under the header and the left chain from layer 6, where the frames show plain rock */
+/* waive 54/67 (tracked or upper-case labels): Graduate stencil caps (seam label, FUSE, DIG, Got it) are the locked design's label face; the seam label is upper-cased in CSS so screen readers read words */
+/* waive 63 (middle dots): "06 · IRON SEAM" and the end screen's data labels use "·" as the locked frames do */
+/* waive 24b: spacing is measured off the locked frames, not the 4px scale; the frames win */
+/* waive 38ii: Instrument Serif italic is the locked display role (band and mineral names, headlines), bundled in italic only */
+/* answered 29: the red inset glow on #edge is the wrong-answer signal from the locked frames (04, 10b), not depth */
+/* answered 39b: the answer box and DIG are 64px, a phone game control, not app density */
 /* waive 3: #join keeps the 5px ore bar on its left, the core-sample segment of DESIGN §12, not a decorative side stripe */
 @import url('./tokens.css');
 @import url('./base.css');
@@ -59,58 +60,133 @@ body {
   pointer-events: auto;
 }
 
-/* ---- Phone play screen, built to docs/redesign/figma/frames/phone (measured off pdf/02 at 1×).
-   HUD 88px, the world window, then a 230px panel under it: the world keeps at least half the
-   height (636px and up; shorter screens drop to the keyboard and minimum layouts below). ---- */
+/* ---- Play screen, Final C1 (docs/redesign/final-c1, frames 01–05, 10a, 10b at 390×844). Over the
+   world, top to bottom: the header (always in front), the hanging sign, and the 164px answer panel
+   at the foot. Nothing else above the fuse. ---- */
 
-/* HUD: layer plate, score plate, speaker; pickaxes and ten pips under them. */
-#hud {
-  position: relative;
-  flex: none;
-  height: 88px;
-  background: var(--color-chrome);
+/* The shaft's own dark, under the world and either side of the desktop column. */
+body {
+  background: var(--c1-mine);
 }
 
-#level,
-#score {
+/* The top of the shaft darkens, so the header reads over any art. */
+#play::before {
+  content: '';
   position: absolute;
-  top: 10px;
-  padding-inline: var(--space-xs);
-  white-space: nowrap;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 120px;
+  background: linear-gradient(var(--c1-top-shade), transparent);
+  pointer-events: none;
+}
+
+/* ---- Header: the level on the left; pickaxes, score and the speaker on the right. Each group sits
+   on a very light black haze, in front of the sign's chains, the world and (later) the rockfall. ---- */
+#hud {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  height: 0;
+  pointer-events: none;
+}
+
+.haze {
+  position: absolute;
+  display: flex;
+  border-radius: 12px;
+  background: var(--haze);
+  box-shadow: 0 0 18px 8px var(--haze);
+  pointer-events: auto;
+}
+
+#level-box {
+  top: 8px;
+  left: 8px;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-2xs) var(--space-xs);
 }
 
 #level {
-  left: 12px;
-  width: 118px;
-  font-size: 14px;
+  color: var(--c1-bone-92);
+  font: 700 42px/1 var(--font-num);
+  text-shadow: 0 2px 6px var(--c1-black);
+}
+
+#level-of {
+  color: var(--c1-bone-2);
+  font: 400 14px/1.25 var(--font-body);
+  text-shadow: 0 1px 3px var(--c1-black);
+}
+
+#level-name {
+  display: block;
+  color: var(--ore);
+  font: italic 400 19px/1.25 var(--font-display);
+}
+
+#tally {
+  top: 6px;
+  right: 6px;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-xs);
+}
+
+#tally-text {
+  text-align: right;
+}
+
+#pickaxes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1px;
+}
+
+#pickaxes img {
+  display: block;
+  width: 21px;
+  height: 24px;
+}
+
+#pickaxes img.broken {
+  opacity: 0.45;
 }
 
 #score {
-  right: 46px;
-  width: 102px;
-  font-size: 16px;
+  margin: 0;
+  color: var(--c1-bone-94);
+  font: 700 26px/1.1 var(--font-num);
+  text-shadow: 0 2px 6px var(--c1-black);
+  white-space: nowrap;
 }
 
-/* The 44px target is the button; the speaker inside is 24px. */
+#score span {
+  font-size: 15px;
+}
+
+/* The 44px target is the button; the speaker inside is 22px. */
 #mute {
-  position: absolute;
-  top: 6px;
-  right: 0;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 8px;
   background: none;
   color: var(--color-bone);
   cursor: pointer;
 }
 
+#mute:focus-visible {
+  outline: 3px solid var(--clock-gold);
+  outline-offset: 3px;
+}
+
 #mute svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
 #mute .off,
@@ -122,21 +198,8 @@ body {
   display: inline;
 }
 
-#pickaxes {
-  position: absolute;
-  top: 51px;
-  left: 12px;
-  display: flex;
-  gap: var(--space-3xs);
-}
-
-#pips {
-  position: absolute;
-  top: 60px;
-  left: 116px;
-}
-
 #play {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -144,608 +207,685 @@ body {
   pointer-events: none;
 }
 
-/* The frames wrap greedily, line by line, not base.css's balanced "pretty" wrap. */
 #play p {
   text-wrap: wrap;
 }
 
-/* The world window: transparent over the canvas; only the plates take taps. */
+/* The world window, from the top edge down to the panel: transparent over the canvas. Its foot
+   fades into the dark of the shaft over 100px, then 60px of dark above the panel. */
 #stage {
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
 }
 
-#stage > * {
-  pointer-events: auto;
-}
-
-/* Depth ruler (frames 01–19): a dark rail on the world's right edge with ten ticks, one per layer;
-   YOU and its tick, in the stratum's ore colour, sit on the current layer (--you, set by world.ts). */
-#ruler {
-  --tick: 37px;
+#stage::after {
+  content: '';
   position: absolute;
-  top: 44px;
-  right: 0;
-  width: 42px;
-  height: 430px;
-  background: var(--color-ruler);
+  inset: auto 0 0;
+  height: 160px;
+  background: linear-gradient(transparent, var(--c1-mine) 62.5%);
   pointer-events: none;
 }
 
-#ruler::before,
-#ruler-you::after {
+/* ---- The hanging sign: two chains from the very top edge with brass brackets, the sign 128px down,
+   swaying ±1° over 5s around the brackets. game.ts drops it in on a new layer. ---- */
+#sign {
+  --sign-top: 128px;
+  position: absolute;
+  top: 0;
+  left: calc(50% - min(149px, 50% - 12px));
+  z-index: 3;
+  width: min(298px, calc(100% - 24px));
+  pointer-events: none;
+}
+
+.chain,
+.bracket {
+  position: absolute;
+  top: 0;
+}
+
+.chain {
+  width: 3px;
+  height: calc(var(--sign-top) + 4px);
+  background: repeating-linear-gradient(var(--c1-chain) 0 6px, var(--c1-chain-gap) 6px 9px);
+}
+
+.chain.l {
+  left: 74px;
+}
+
+.chain.r {
+  right: 74px;
+}
+
+.bracket {
+  width: 21px;
+  height: 7px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(var(--c1-brass-hi), var(--c1-brass-lo));
+  box-shadow: 0 2px 4px var(--c1-shadow-60);
+}
+
+.bracket.l {
+  left: 65px;
+}
+
+.bracket.r {
+  right: 65px;
+}
+
+#plate {
+  position: absolute;
+  top: var(--sign-top);
+  left: 0;
+  right: 0;
+  padding: 18px 20px 20px;
+  border: 3px solid var(--c1-brass);
+  border-radius: 6px;
+  background: var(--c1-sign);
+  box-shadow:
+    inset 0 0 0 2px var(--c1-sign-inset),
+    0 12px 26px var(--c1-shadow-70);
+  color: var(--color-bone);
+  transform-origin: 50% calc(-1 * var(--sign-top));
+  animation: sway 5s ease-in-out infinite;
+  pointer-events: auto;
+}
+
+/* The two rivets. */
+#plate::before,
+#plate::after {
   content: '';
   position: absolute;
-  right: 0;
-  width: 15px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c1-brass);
 }
 
-#ruler::before {
-  top: 37px;
-  height: calc(var(--tick) * 9 + 2px);
-  background: repeating-linear-gradient(
-    var(--color-ruler-tick) 0 2px,
-    transparent 2px var(--tick)
-  );
+#plate::before {
+  left: 6px;
 }
 
-#ruler-you {
-  position: absolute;
-  top: 20px;
-  left: 1px;
-  right: 0;
-  height: 19px;
-  color: var(--color-bone);
-  font: 700 13px/1 var(--font-body);
-  transform: translateY(calc(var(--you, 0) * var(--tick)));
-  transition: transform 600ms ease-in-out;
+#plate::after {
+  right: 6px;
 }
 
-#ruler-you::after {
-  bottom: 0;
-  height: 2px;
-  background: var(--ore, var(--color-bone));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #ruler-you {
-    transition: none;
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
   }
 }
 
-/* Clue plate (kit .clue-plate), centred in the shaft a little above the middle of the world. */
-#plate {
-  position: absolute;
-  top: calc(50% - 89px);
-  left: calc(50% - 143px);
-  padding: var(--space-sm) 17px 17px;
-}
-
+/* Stencil caps, as the sign is painted; the text stays sentence case for screen readers. */
 #stratum {
   margin: 0;
   color: var(--ore);
-  font: italic 400 23px/31px var(--font-display);
+  font: 400 16px/18px var(--font-label);
+  text-transform: uppercase;
 }
 
 #clue {
-  margin: 9px 0 0;
-  font: 700 23px/30px var(--font-body);
+  margin: var(--space-xs) 0 0;
+  font: 700 25px/1.2 var(--font-body);
   overflow-wrap: break-word;
 }
 
-/* The engraved answer plate: the clue plate after a strike, under the lockup. */
-#plate.engraved {
-  top: max(calc(50% + 57px), calc(max(8px, 50% - 208px) + 265px));
-  min-height: 112px;
-  padding-bottom: 14px;
+#helper {
+  margin-top: 10px;
+  color: var(--c1-sub);
+  font: 400 14px/1.3 var(--font-body);
 }
 
+/* The engraved answer on a strike (until the Final C1 reveal replaces it). */
 #plate.engraved #clue {
-  margin-top: 9px;
-  font: 400 35px/46px var(--font-display);
+  font: italic 400 35px/1.2 var(--font-display);
 }
 
 #plate.engraved.long #clue {
-  margin-top: var(--space-2xs);
   font-size: 28px;
 }
 
-/* The strike's pickaxe (the HUD icon, exported from Figma): game.ts swings it at the plate. */
+#plate.engraved #helper,
+#plate.caved #clue,
+#plate.caved #helper {
+  display: none;
+}
+
+/* The strike's pickaxe: game.ts swings it at the sign. */
 #swing {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 4;
   width: 72px;
   height: auto;
-  z-index: 1;
   pointer-events: none;
   transform-origin: 30% 20%;
 }
 
-/* Caved in: the plate keeps only its italic line. */
-#plate.caved #clue {
-  display: none;
-}
-
-/* The reveal lockup above the plate: the mineral, the band in its ink, the answer, rarity and
-   points, one dry line. Tap to skip. */
+/* The strike lockup, under the sign, until the Final C1 reveal replaces it. */
 #reveal {
   position: absolute;
-  top: max(8px, calc(50% - 208px));
-  left: calc(50% - 143px);
-  width: 270px;
-  height: 250px;
-  border: 1px solid color-mix(in srgb, var(--band) 35%, var(--color-chrome));
+  top: calc(var(--sign-top, 128px) + 170px);
+  left: calc(50% - min(149px, 50% - 12px));
+  z-index: 3;
+  width: min(298px, calc(100% - 24px));
+  box-sizing: border-box;
+  padding: var(--space-xs) var(--space-sm) var(--space-sm);
+  border: 1px solid color-mix(in srgb, var(--band) 35%, var(--c1-sign));
   border-radius: 6px;
-  background: var(--color-chrome);
+  background: var(--c1-sign);
   color: var(--color-bone);
   text-align: center;
   cursor: pointer;
 }
 
-#reveal[data-band='rubble'] {
-  height: 164px;
-}
-
-/* The frames size the mineral by its drawing (32px across the shape, not its outline). */
 #reveal-icon {
   display: block;
   width: 33px;
   height: auto;
-  margin: 7px auto 0;
+  margin: 0 auto;
 }
 
 #reveal-band {
-  margin-top: 0;
   color: var(--band);
-  font: italic 400 50px/67px var(--font-display);
+  font: italic 400 50px/1.15 var(--font-display);
   white-space: nowrap;
 }
 
 #reveal[data-band='rubble'] #reveal-band {
-  margin-top: 0;
   font-size: 30px;
-  line-height: 41px;
-}
-
-#reveal[data-band='mother-lode'] #reveal-band {
-  margin-top: 1px;
-  font-size: 43px;
-  line-height: 58px;
 }
 
 #reveal-answer {
-  font: 400 21px/29px var(--font-display);
+  font: 400 21px/1.3 var(--font-hand);
   overflow-wrap: break-word;
 }
 
 #reveal-sub {
-  font: 700 17px/24px var(--font-body);
+  font: 700 17px/1.4 var(--font-num);
   white-space: pre;
 }
 
 #reveal-flavour {
-  padding-inline: var(--space-2xs);
-  font: 400 14px/18px var(--font-body);
+  font: 400 14px/1.3 var(--font-body);
 }
 
-/* The panel under the world: a 2px rule in the stratum's ore, then what this moment needs. */
+/* ---- The red edge glow of a wrong answer or a timeout (1.6s), over the world and the panel, under
+   the popup and the header. ---- */
+#edge {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  box-shadow:
+    inset 0 0 0 3px var(--alarm-edge),
+    inset 0 0 90px var(--alarm-glow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Answer panel: the fuse, the answer box and DIG, one hint line. ---- */
+/* No z-index of its own, so the popup inside it can sit over the edge glow. */
 #panel {
   position: relative;
   flex: none;
-  display: flex;
-  flex-direction: column;
-  height: 230px;
-  padding: 0 var(--space-md) var(--space-md);
-  border-top: 2px solid var(--ore);
-  background: var(--color-chrome);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  grid-template-rows: 24px 64px auto;
+  column-gap: var(--space-sm);
+  row-gap: 14px;
+  min-height: 164px;
+  box-sizing: border-box;
+  padding: 14px var(--space-sm) max(10px, env(safe-area-inset-bottom));
+  border-top: 2px solid var(--c1-brass);
+  background: var(--c1-panel);
+  box-shadow: 0 -10px 24px var(--c1-shadow-60);
   color: var(--color-bone);
-  font: 400 14px/18px var(--font-body);
   pointer-events: auto;
 }
 
-#hints p {
-  margin-top: 14px;
-  font: italic 400 17px/22px var(--font-display);
-}
-
-#hints-ok {
-  width: 90px;
-  margin-top: 20px;
-  padding: 0;
-  font-size: 17px;
-}
-
-#chain-box {
-  margin-top: 14px;
-}
-
-/* The collapsed chain: "N / 10 · answer +pts Band ⌄" and one ore dash per cleared layer. */
-#chain-toggle,
-#chain-one,
-#strip {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 52px;
-  margin: 0;
-  padding: 6px var(--space-sm) 11px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--color-plate);
-  color: var(--color-bone);
-  font: 700 14px/18px var(--font-body);
-  text-align: left;
-}
-
-/* Data lines keep the frames' spacing ("2 / 10  ·  penguin   +20 Rubble"). */
-#chain-summary,
-#strip,
-#reveal-sub {
-  white-space: pre;
-}
-
-#chain-toggle {
-  padding-top: var(--space-xs);
-  cursor: pointer;
-}
-
-#chain-toggle:hover {
-  background: var(--color-plate-2);
-}
-
-#chain-toggle:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}
-
-#chain-summary {
-  display: block;
-}
-
-#chain-dashes,
-#strip .dashes {
+#fuse {
+  grid-column: 1 / -1;
   display: flex;
-  gap: 5px;
-  margin-top: 11px;
+  align-items: center;
+  gap: 10px;
+  padding-inline: var(--space-2xs);
 }
 
-#chain-dashes i,
-#strip .dashes i {
-  width: 27px;
-  height: 4px;
-  background: var(--ore);
+#fuse-label {
+  color: var(--c1-brass-hi);
+  font: 400 14px/1 var(--font-label);
 }
 
-/* One cleared layer: its clue and answer in full (frame 02), nothing to open. */
-#chain-one {
-  margin-top: calc(-1 * var(--space-2xs));
-  padding-top: var(--space-xs);
-  padding-bottom: 5px;
-  white-space: pre-wrap;
+/* The rope stays put; its burnt end (the track colour) slides in from the right, the spark on its
+   edge. Transform only (game.ts drives it over the time left). */
+#rope {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(115deg, var(--c1-rope) 0 4px, var(--c1-rope-lo) 4px 7px);
 }
 
-#chain-one span {
-  display: block;
+#rope-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px;
 }
 
-#chain-one .one-answer {
-  margin-top: var(--space-2xs);
+#burnt,
+#spark-track {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
 }
 
-#chain-one i {
-  display: block;
-  width: 27px;
-  height: 4px;
-  margin-top: 11px;
-  background: var(--ore);
+#burnt {
+  background: var(--c1-field);
 }
 
-#strip {
-  margin-top: 14px;
-  padding-top: var(--space-xs);
+#spark-track {
+  pointer-events: none;
 }
 
-#share-line {
-  margin-top: var(--space-sm);
+#spark {
+  position: absolute;
+  top: -5px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--spark-core),
+    var(--clock-gold) 35%,
+    var(--spark-edge) 60%,
+    transparent 72%
+  );
+  opacity: 0.35;
 }
 
-
-
-#layer {
-  margin-top: var(--space-sm);
+#fuse.running #spark {
+  opacity: 1;
+  animation: flicker 0.22s ease-in-out infinite;
 }
 
-#panel[data-chain='one'] #layer {
-  margin-top: var(--space-xs);
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
 }
 
-#panel[data-chain='none'] #layer {
-  margin-top: 14px;
+#clock {
+  min-width: 46px;
+  color: var(--clock-gold);
+  font: 700 21px/1 var(--font-num);
+  text-align: right;
 }
 
-#result {
-  margin-top: var(--space-xs);
+#fuse.low #clock {
+  color: var(--clock-red);
 }
 
-#result:empty {
-  display: none;
+#fuse.running.low #clock {
+  animation: pulse 1s ease-in-out infinite;
 }
 
-/* A broken pickaxe: bone text with a survey-red rule (red text on chrome is only 3.15:1). */
-#result.wrong {
-  display: block;
-  min-height: 36px;
-  margin-left: -10px;
-  padding-left: 7px;
-  border-left: 3px solid var(--color-survey-red);
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
 }
 
 #answer-form {
-  flex: none;
-  margin-top: auto;
+  display: contents;
 }
 
-#dig {
-  width: 76px;
-  padding: 0;
+/* One brass border, a gold focus ring. */
+#field {
+  position: relative;
+  display: block;
+  height: 64px;
+  box-sizing: border-box;
+  border: 2px solid var(--c1-brass);
+  border-radius: 10px;
+  background: var(--c1-field);
+  box-shadow: inset 0 2px 6px var(--c1-shadow-70);
+  transition: border-color 0.3s;
 }
 
-/* The open chain. Compact (frame 06): every link on one row, a drawer over the lower world, when
-   they all fit with the world still at half the height. Otherwise (frame 32): the link cards in a
-   scroll box in the panel. Either way the world keeps its size. */
-#chain {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+#field:focus-within {
+  box-shadow:
+    0 0 0 3px var(--c1-focus-ring),
+    inset 0 2px 6px var(--c1-shadow-70);
 }
 
-#panel.drawer-compact {
-  padding-bottom: var(--space-xs);
+#field.miss {
+  border-color: var(--alarm);
 }
 
-#panel.drawer-compact #chain-box {
-  color: var(--color-bone);
-  position: absolute;
-  right: 0;
-  bottom: 104px;
-  left: 0;
-  margin: 0;
-  padding: 6px var(--space-md);
-  border-top: 2px solid var(--ore);
-  background: var(--color-chrome);
-}
-
-#panel.drawer-compact #layer {
-  margin-top: auto;
-}
-
-#panel.drawer-compact #answer-form {
-  margin-top: var(--space-xs);
-}
-
-/* A link: kit .chain-row (cards). Compact, the same link on one row: clue, then "answer +pts". */
-#chain .pts {
-  display: none;
-}
-
-#panel.drawer-compact #chain li {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  min-height: 0;
-  height: 42px;
-  padding: var(--space-sm) var(--space-sm) 0;
+#answer {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--space-md);
   border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-bone);
+  caret-color: var(--clock-gold);
+  font: 400 20px/1 var(--font-body);
 }
 
-#panel.drawer-compact #chain p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 18px;
+#answer::placeholder {
+  color: var(--c1-placeholder);
+  opacity: 1;
 }
 
-#panel.drawer-compact #chain .chain-row-answer {
-  font-weight: 700;
+/* The ring is on #field (:focus-within), so it shows for the input at once. */
+#answer:focus,
+#answer:focus-visible {
+  outline: none;
 }
 
-#panel.drawer-compact #chain .pts {
-  display: inline;
+#answer:disabled {
+  color: var(--c1-placeholder);
 }
 
-#panel.drawer-compact #chain .chain-row-points {
+/* The red DIG knob, lit from the upper left. */
+#dig {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 35% 25%, var(--c1-knob-hi), var(--c1-knob) 55%, var(--c1-knob-lo));
+  box-shadow:
+    0 5px 0 var(--c1-knob-base),
+    0 8px 16px var(--c1-shadow-50),
+    inset 0 2px 0 var(--c1-knob-gloss);
+  color: var(--c1-knob-ink);
+  font: 400 20px/1 var(--font-label);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+#dig:hover {
+  filter: brightness(1.06);
+}
+
+#dig:active {
+  transform: translateY(3px);
+}
+
+#dig:focus-visible {
+  outline: 3px solid var(--clock-gold);
+  outline-offset: 3px;
+}
+
+#dig:disabled {
+  filter: saturate(0.4) brightness(0.7);
+  cursor: not-allowed;
+}
+
+#dig .spinner {
+  display: none;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 3px solid var(--c1-knob-ink-35);
+  border-top-color: var(--c1-knob-ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+#answer-form[aria-busy='true'] #dig {
+  animation: press 0.3s ease-in-out;
+}
+
+#answer-form[aria-busy='true'] #dig .dig-label {
   display: none;
 }
 
-#panel.drawer-cards #chain-box {
-  height: 92px;
-  margin-top: 10px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+#answer-form[aria-busy='true'] #dig .spinner {
+  display: block;
 }
 
-#panel.drawer-cards #layer {
-  margin-top: var(--space-xs);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-#panel.drawer-cards #chain {
-  display: grid;
-  gap: var(--space-xs);
+@keyframes press {
+  50% {
+    transform: translateY(4px) scale(0.94);
+  }
 }
 
-/* Open, the toggle is a clear layer over the drawer: a tap anywhere on it closes it, and inside the
-   scroll box it is sticky, so a drag still scrolls the cards. */
-#chain-toggle[aria-expanded='true'] {
+/* The one hint line; the first-run hints and "Got it" live here (SPEC §6.2). */
+#hint {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 18px;
+  margin-top: -6px;
+  padding-inline: var(--space-2xs);
+  color: var(--c1-hint);
+  font: 400 14px/1.3 var(--font-body);
+}
+
+#hint-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Quiet, brass-edged; the 44px target overhangs the line. */
+#hints-ok {
+  flex: none;
+  min-height: 44px;
+  margin-block: -10px calc(-1 * var(--space-sm));
+  padding: 0 14px;
+  border: 1.5px solid var(--c1-brass-hi);
+  border-radius: 10px;
+  background: var(--c1-field);
+  color: var(--color-bone);
+  font: 400 15px/1 var(--font-label);
+  cursor: pointer;
+}
+
+#hints-ok:hover {
+  border-color: var(--clock-gold);
+}
+
+#hints-ok:focus-visible {
+  outline: 3px solid var(--clock-gold);
+  outline-offset: 2px;
+}
+
+/* ---- The kraft popup: a slip 28px above the panel, rotated −1°, red ring and glow, the broken-
+   pickaxe badge, "Not quite." and the reason. Neutral lines use the same slip without the ring,
+   badge or glow. 4.5s, then it fades (game.ts). ---- */
+#popup {
   position: absolute;
-  z-index: 1;
-  inset: 0;
-  min-height: 0;
-  padding: 0;
-  background: none;
+  right: 14px;
+  bottom: calc(100% + 33px);
+  z-index: 5;
+  left: 14px;
+  opacity: 0;
+  pointer-events: none;
 }
 
-#panel.drawer-cards #chain-toggle[aria-expanded='true'] {
-  position: sticky;
-  top: 0;
-  height: 92px;
-  margin-bottom: -92px;
+#popup-slip {
+  position: relative;
+  min-height: 64px;
+  padding: 10px var(--space-sm) 10px 62px;
+  border-radius: 4px;
+  background: var(--kraft);
+  color: var(--kraft-ink);
+  box-shadow:
+    0 8px 18px var(--c1-shadow-60),
+    0 0 0 2px var(--alarm),
+    0 0 20px var(--alarm-glow-60);
+  transform: rotate(-1deg);
 }
 
-#chain-toggle[aria-expanded='true'] > * {
-  visibility: hidden;
+#popup-badge {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--c1-badge-hi), var(--c1-badge-lo));
+  box-shadow:
+    0 0 0 2px var(--alarm),
+    0 0 10px var(--alarm-glow-70);
 }
 
-/* Typing with the keyboard open (frame 24): only the layer line and the form under the world. */
-@media (max-width: 55.99rem) and (max-height: 635px) {
-  #panel {
-    height: 112px;
-    padding-bottom: 18px;
+#popup-badge img {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 3px var(--c1-badge-glint));
+}
+
+#popup-text {
+  margin: 0;
+  font: 400 20px/1.1 var(--font-hand);
+}
+
+#popup-title {
+  color: var(--miss-ink);
+}
+
+#popup-line {
+  font-size: 17px;
+}
+
+#popup.neutral #popup-slip {
+  min-height: 44px;
+  padding-left: 14px;
+  box-shadow: 0 8px 18px var(--c1-shadow-60);
+}
+
+#popup.neutral #popup-badge,
+#popup.neutral #popup-title {
+  display: none;
+}
+
+/* Short screens (a phone with the keyboard open, 320×640): the sign rises and tightens so the clue
+   stays clear of the popup, and the popup sits right on the panel. */
+@media (max-height: 700px) {
+  #sign {
+    --sign-top: 92px;
   }
 
-  #hints,
-  #chain-box,
-  #strip,
-  #helper {
-    display: none;
+  #plate {
+    padding: 14px var(--space-md) var(--space-md);
   }
 
-  #layer,
-  #panel[data-chain] #layer,
-  #share-line {
-    margin-top: 10px;
+  #clue {
+    font-size: 22px;
+  }
+
+  #popup {
+    bottom: calc(100% + 10px);
   }
 }
 
-/* The minimum, 320×300 with the keyboard open (frames 37, 38): HUD, the plate filling the world,
-   the form. The feedback line sits over the foot of the world. */
-@media (max-width: 55.99rem) and (max-height: 400px) {
-  #hud {
-    height: 64px;
+@media (max-height: 520px) {
+  #level {
+    font-size: 32px;
   }
 
   #score {
-    right: 24px;
-  }
-
-  /* Narrower here so the speaker sits at the edge, as frames 37 and 38 place it; still 44px tall. */
-  #mute {
-    width: 30px;
-  }
-
-  #pickaxes {
-    top: 39px;
-  }
-
-  #pickaxes img {
-    transform: scale(0.7);
-    transform-origin: 0 0;
-  }
-
-  #pips {
-    top: 48px;
-    left: 95px;
-    gap: 5.6px;
-  }
-
-  #pips .pip {
-    width: 10px;
-    height: 10px;
-  }
-
-  #plate,
-  #plate.engraved {
-    inset: 12px;
-    width: auto;
-    min-height: 0;
-    padding: 9px var(--space-md) 0;
-  }
-
-  #stratum {
-    font-size: 20px;
-    line-height: 27px;
-  }
-
-  /* The frames' clue box is narrower than the plate, so a long clue wraps a word early. */
-  #clue {
-    max-width: 228px;
-    margin-top: 13px;
     font-size: 21px;
-    line-height: 27px;
   }
 
-  #reveal,
-  #layer,
-  #share-line {
+  #sign {
+    --sign-top: 62px;
+  }
+
+  #plate {
+    padding: 10px 14px var(--space-sm);
+  }
+
+  #clue {
+    margin-top: var(--space-2xs);
+    font-size: 20px;
+  }
+
+  #helper,
+  #reveal {
     display: none;
   }
 
   #panel {
-    height: 80px;
-    padding-bottom: 14px;
-    border-top: 0;
+    grid-template-rows: 20px 56px auto;
+    row-gap: 10px;
+    min-height: 0;
+    padding-top: 10px;
   }
 
-  #result {
-    position: absolute;
-    right: 16px;
-    bottom: 100%;
-    left: 16px;
-    margin: 0;
-    padding-block: var(--space-2xs);
-    background: var(--color-chrome);
+  #field,
+  #dig {
+    height: 56px;
   }
-}
 
-/* "Checking…": a neutral light sweep over the line, no red, no penalty. */
-#result.shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-#result.shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-shimmer),
-    transparent
-  );
-  animation: shimmer 560ms var(--ease-in-out);
-}
-
-@keyframes shimmer {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
+  /* Only the first-run hints keep the line here; the rest waits for the keyboard to close. */
+  #hint:not(.hints) {
+    display: none;
   }
 }
 
+/* Reduced motion: no sway, flicker or pulse; the same information. */
 @media (prefers-reduced-motion: reduce) {
-  #result.shimmer::after {
-    animation: shimmer-soft 560ms var(--ease-in-out);
+  #plate,
+  #fuse.running #spark,
+  #fuse.running.low #clock,
+  #answer-form[aria-busy='true'] #dig {
+    animation: none;
+  }
+
+  #dig .spinner {
+    animation-duration: 1.6s;
   }
 }
 
-@keyframes shimmer-soft {
-  from {
-    transform: none;
-    opacity: 0;
+/* Wide screens: the same phone composition, world and all, in a 26rem play column in the middle of
+   the dark mine. No desktop-only elements. */
+@media (min-width: 56rem) {
+  #world,
+  #app,
+  #flash,
+  #veil {
+    left: calc(50% - 13rem);
+    right: auto;
+    width: 26rem;
   }
-  50% {
-    transform: none;
-    opacity: 1;
-  }
-  to {
-    transform: none;
-    opacity: 0;
+
+  #app {
+    box-shadow: 0 0 60px var(--c1-black);
   }
 }
-
 
 /* The recess: an opaque panel cut into the rock, lit along its top edge in the stratum's ore.
    Opaque so the clue reads the same on every stratum, Coal and Uranium included. */
@@ -836,16 +976,14 @@ body {
 }
 
 
-/* Other diggers' answers as text: for screen readers only on phones, where the rock shows them. */
-@media (max-width: 55.99rem) {
-  #fossils {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+/* Other diggers' answers as text, for screen readers: the rock shows them. */
+#fossils {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 #fossils h2 {
@@ -863,206 +1001,6 @@ body {
   color: var(--color-ink-2);
 }
 
-
-/* Wide screens (desktop frames, 1280×800): the world fills the left and a 26rem column holds the
-   phone's 390px HUD over an ore rule, the chain (always open), the layer text, the form and "Other
-   diggers' answers". The plates stay in the world, a larger lockup and plate centred in its shaft. */
-@media (min-width: 56rem) {
-  #world {
-    right: 26rem;
-  }
-
-  #app {
-    left: auto;
-    width: 26rem;
-    background: var(--color-chrome);
-    pointer-events: auto;
-  }
-
-  #hud {
-    width: 390px;
-  }
-
-  #stage {
-    position: fixed;
-    inset: 0 26rem 0 0;
-  }
-
-  #ruler {
-    top: 160px;
-  }
-
-  #plate,
-  #plate.engraved {
-    top: calc(50% - 10px);
-    left: calc(50% - 175px);
-    width: 350px;
-  }
-
-  #reveal {
-    top: max(8px, calc(50% - 318px));
-    left: calc(50% - 155px);
-    width: 310px;
-  }
-
-  #play {
-    flex: none;
-  }
-
-  /* One column: the chain, then a 136px slot for the layer text or the share line, the helper and
-     the feedback line (overlapping, never shown together), then the form. */
-  #panel {
-    display: grid;
-    grid-template-rows: auto minmax(136px, auto) auto auto;
-    align-content: start;
-    height: auto;
-    padding: 0 var(--space-md);
-    border-top: 0;
-  }
-
-  /* The ore rule under the HUD, as wide as the HUD. */
-  #panel::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 390px;
-    height: 2px;
-    background: var(--ore);
-  }
-
-  #chain-box {
-    grid-row: 1;
-    min-height: 54px;
-    /* 360px at 800 tall; shorter windows scroll the chain so the form stays on screen. */
-    max-height: clamp(54px, calc(var(--vh, 100dvh) - 440px), 360px);
-    margin-top: var(--space-md);
-    padding: 0 var(--space-sm);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--color-plate);
-  }
-
-  #chain-toggle,
-  #chain-one,
-  #strip {
-    display: none;
-  }
-
-  /* A link on two lines, "answer +pts" in bold, a hairline under every row (58px a row). */
-  #chain li {
-    min-height: 0;
-    padding: var(--space-2xs) 0 var(--space-xs);
-    border-left: 0;
-    border-bottom: var(--rule-hair) solid color-mix(in srgb, var(--color-plate-rule) 80%, var(--color-plate));
-    background: none;
-  }
-
-  #chain .chain-row-clue {
-    line-height: 18px;
-  }
-
-  #chain .chain-row-answer {
-    font-size: 16px;
-    line-height: 20px;
-  }
-
-  /* "octopus  +13": the frames set a double space here. */
-  #chain .pts {
-    display: inline;
-    padding-left: 0.28em;
-  }
-
-  #chain .chain-row-points {
-    display: none;
-  }
-
-  #share-line,
-  #layer,
-  #helper,
-  #result,
-  #panel[data-chain] #layer {
-    grid-area: 2 / 1;
-    align-self: start;
-    margin: var(--space-lg) 0 0;
-  }
-
-  #helper {
-    margin-top: 42px;
-  }
-
-  #result {
-    margin: 76px 0 42px;
-  }
-
-  /* Layer 1 (frames 01, 24): the plate and HUD say where you are; the slot stays empty. */
-  #panel[data-chain='none'] #layer {
-    visibility: hidden;
-  }
-
-  #result:empty {
-    display: block;
-  }
-
-  #result.wrong {
-    min-height: 0;
-  }
-
-  #answer-form {
-    grid-row: 3;
-    width: 358px;
-    margin: 0;
-  }
-
-  /* First-run hints sit under the form (frame 01); during the opening descent, in the slot above it
-     (frames 22, 23). */
-  #hints {
-    grid-row: 4;
-    margin-top: 122px;
-  }
-
-  #hints-ok {
-    margin-top: var(--space-2xs);
-  }
-
-  #stage:has(#plate[hidden]) + #panel #hints {
-    grid-area: 2 / 1;
-    margin-top: 6px;
-  }
-
-  #stage:has(#plate[hidden]) + #panel #hints-ok {
-    margin-top: var(--space-lg);
-  }
-
-  #fossils {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 0 var(--space-md) 10px;
-  }
-
-  #fossils h2 {
-    margin-top: 25px;
-    color: var(--color-bone);
-    font: italic 400 18px/24px var(--font-display);
-  }
-
-  #fossil-list {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    align-content: start;
-    gap: var(--space-sm);
-    margin-top: 9px;
-    padding: var(--space-xs) 10px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--color-plate);
-    color: var(--color-bone);
-    line-height: 18px;
-  }
-}
 
 /* ---- End of run: frames 33–36 (phone, one scroll) and desktop 33 ---- */
 
