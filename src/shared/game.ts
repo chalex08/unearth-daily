@@ -126,6 +126,8 @@ export type RunState = {
   used: string[];
   /** Answers that broke a pickaxe, for the end-screen chain (SPEC §6.6). Absent on older runs. */
   misses?: { layer: number; answer: string; reason: string }[];
+  /** When the current clue's clock started (epoch ms), or null while stopped (SPEC §2). Absent on older runs. */
+  clockStart?: number | null;
 };
 
 export type RunStatus = 'playing' | 'cleared' | 'caved-in';
@@ -135,6 +137,7 @@ export const startRun = (puzzleNumber: number): RunState => ({
   pickaxes: PICKAXES,
   cleared: [],
   used: [],
+  clockStart: null,
 });
 
 export const currentLayer = (run: RunState): number => run.cleared.length + 1;
@@ -218,7 +221,48 @@ export function applyAnswer(
     estimated: band ? verdict.estimated : false,
     points: layerPoints(layer, band),
   };
-  return { run: { ...run, cleared: [...run.cleared, result], used }, result };
+  // A correct answer stops the clock until the next clue is on screen (SPEC §2).
+  return {
+    run: { ...run, cleared: [...run.cleared, result], used, clockStart: null },
+    result,
+  };
+}
+
+/** SPEC §2: seconds per clue, and how late an answer may arrive and still be judged. */
+export const CLOCK_MS = 30_000;
+export const CLOCK_GRACE_MS = 1_500;
+export const TIME_RAN_OUT = 'Time ran out';
+
+export const deadline = (run: RunState): number | null =>
+  run.clockStart == null ? null : run.clockStart + CLOCK_MS;
+
+/** Running out: one pickaxe breaks, logged as a miss with no answer, and the clue's clock restarts. */
+export function timeOut(run: RunState, now: number): RunState {
+  const pickaxes = run.pickaxes - 1;
+  return {
+    ...run,
+    pickaxes,
+    misses: [
+      ...(run.misses ?? []),
+      { layer: currentLayer(run), answer: '', reason: TIME_RAN_OUT },
+    ],
+    clockStart: pickaxes > 0 ? now : null,
+  };
+}
+
+/**
+ * POST /api/clock, idempotent: starts a stopped clock, leaves a running one alone, and applies
+ * exactly one timeout to an expired one however late the call comes. The run must be playing.
+ */
+export function tickClock(
+  run: RunState,
+  now: number
+): { run: RunState; timedOut: boolean } {
+  const end = deadline(run);
+  if (end === null)
+    return { run: { ...run, clockStart: now }, timedOut: false };
+  if (now < end) return { run, timedOut: false };
+  return { run: timeOut(run, now), timedOut: true };
 }
 
 const isRare = (c: ClearedLayer) =>

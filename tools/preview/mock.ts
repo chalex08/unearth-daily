@@ -7,20 +7,25 @@ import type { Connect } from 'vite';
 import {
   applyAnswer,
   checkAnswer,
+  CLOCK_GRACE_MS,
   currentLayer,
+  deadline,
   mineral,
   rarityBand,
   runStatus,
   scoreRun,
   shareText,
   startRun,
+  tickClock,
+  timeOut,
+  TIME_RAN_OUT,
   type RunState,
   type Verdict,
 } from '../../src/shared/game';
 import { matchAnswer, normalise, type Puzzle } from '../../src/shared/puzzle';
 import { fakeCounts } from '../../src/server/core/fakeCounts';
 
-const DATE = process.env.PREVIEW_PUZZLE ?? '2026-12-05';
+const DATE = process.env.PREVIEW_PUZZLE ?? '2026-12-17';
 const puzzle: Puzzle = JSON.parse(
   fs.readFileSync(path.resolve('content/puzzles', `${DATE}.json`), 'utf8')
 );
@@ -38,7 +43,7 @@ export const setShare = (layer: number, canonical: string, pct: number): void =>
   c[canonical] = Math.max(0, Math.round((pct / (100 - pct)) * others) - 1);
 };
 // Matches the Unearth #28 play-through used for the redesign (all five bands appear).
-if (DATE === '2026-12-05') {
+if (puzzle.number === 28) {
   for (const [l, c, p] of [
     [1, 'octopus', 14.1], [2, 'penguin', 34], [3, 'lion', 38], [4, 'hippopotamus', 13.1], [5, 'zebra', 36],
     [6, 'african buffalo', 7.2], [7, 'oribi', 3], [8, 'tsessebe', 9], [9, 'sable antelope', 4], [10, 'bontebok', 1.2],
@@ -80,14 +85,24 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
   if (p === 'onboarded') { onboarding = false; return json(res, { ok: true }); }
   if (p === 'start') {
     const st = runStatus(run); const l = currentLayer(run);
-    return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, status: st, layer: l, clue: st === 'playing' ? puzzle.layers[l - 1]!.clue : null, chain: chainLinks(), lives: run.pickaxes, score: total(), onboarding });
+    return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, status: st, layer: l, clue: st === 'playing' ? puzzle.layers[l - 1]!.clue : null, chain: chainLinks(), lives: run.pickaxes, score: total(), onboarding, deadline: deadline(run), serverNow: Date.now() });
+  }
+  if (p === 'clock') {
+    if (runStatus(run) !== 'playing') return json(res, { error: 'This run is over' }, 409);
+    const now = Date.now(); const t = tickClock(run, now); run = t.run;
+    return json(res, { deadline: deadline(run), serverNow: now, timedOut: t.timedOut, status: runStatus(run), layer: currentLayer(run), lives: run.pickaxes, score: total() });
   }
   if (p === 'answer') {
     const body = await read(req);
+    const now = Date.now(); const end = deadline(run);
     const layer = currentLayer(run);
     const pool = puzzle.layers[layer - 1]!.pool;
     const checked = checkAnswer(run, body.answer ?? '', pool);
-    const base = { answer: normalise(body.answer ?? ''), total: total(), lives: run.pickaxes, canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, nextClue: null, ended: false };
+    const base = { answer: normalise(body.answer ?? ''), total: total(), lives: run.pickaxes, canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, nextClue: null, ended: false, deadline: end, serverNow: now };
+    if (end !== null && now > end + CLOCK_GRACE_MS) {
+      run = timeOut(run, now); const over = runStatus(run) !== 'playing';
+      return json(res, { ...base, outcome: 'timeout', valid: false, reason: TIME_RAN_OUT, total: total(), lives: run.pickaxes, nextClue: over ? null : puzzle.layers[layer - 1]!.clue, ended: over, deadline: deadline(run) });
+    }
     if (checked.kind === 'ignored') return json(res, { ...base, outcome: 'ignored', valid: false, reason: checked.reason });
     if (NEUTRAL.has(checked.answer)) return json(res, { ...base, outcome: 'unchecked', valid: false, reason: 'Couldn’t check that, try again' });
     let verdict: Verdict; let percent: number | null = null;
@@ -109,6 +124,7 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
       canonical: v?.canonical ?? null, mineral: v ? mineral(v.layer).name : null, base: v ? mineral(v.layer).base : null,
       band: v?.band ?? null, estimated: v?.estimated ?? false, bonus: v ? v.points - mineral(v.layer).base : null, percent,
       total: total(), lives: run.pickaxes, nextClue: ended ? null : puzzle.layers[nl - 1]!.clue, ended,
+      deadline: deadline(run), serverNow: Date.now(),
     });
   }
   if (p === 'stats') {

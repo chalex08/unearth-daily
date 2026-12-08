@@ -319,3 +319,13 @@ Branch `feat/redesign-desktop`. The 56rem-and-up layout is matched to the 30 des
 - **Short screens:** the phone keyboard and minimum layouts (`max-height` 635px / 400px) now apply only under 56rem, so a short desktop window keeps the column.
 - **Fix (both layouts):** a cave-in no longer shows the last wrong answer's line 120ms after clearing it (frame 30).
 - **Capture:** desktop 23 is shot 150ms after 22 (its frame still shows the Surface). The depth ruler's two colours moved into tokens.
+
+## Final C1: the server-owned clock (9 Dec 2026)
+
+- **No new Devvit API.** The clock is a `clockStart` field (epoch ms or null) in the existing `run:{day}:{userId}` RunState JSON, written with the same `redis.hSet` as every answer, and `/api/clock` takes the existing submit lock (`incrBy` / `expire` / `del`). Checked against the installed `@devvit/redis` 0.15.4 types; developers.reddit.com could not be reached from this session (fetch and browser both blocked), so nothing here relies on a newly documented behaviour.
+- **Time comes from the server.** Deadlines use the server's `Date.now()`, and every clock-bearing response carries `serverNow`, so the client shows `deadline - serverNow` and its own clock's skew never matters. Assumed: Devvit server instances keep normal synced clocks (no doc says otherwise; a skew of a second or two is covered by the 1.5 s grace).
+- **Lateness is by receipt time.** `/api/answer` reads the time before taking the lock or calling the judge, so a slow AI judgement never times a player out.
+- **`/api/clock` expires at the deadline, `/api/answer` at deadline + 1.5 s.** The client calls `/api/clock` when its countdown reaches 0; if it gets "not expired" (its clock ran ahead) it re-syncs from `deadline`/`serverNow` and calls again at the new 0.
+- **`/api/start` never starts the clock**, so the old client (and a run resumed before Final C1) plays with no deadline at all: an answer with no clock running is judged as before.
+- **A timeout is a miss with no answer** (`{ layer, answer: '', reason: 'Time ran out' }` in `RunState.misses`, so `/api/result` lists it under its layer). It is saved through the same path as a wrong answer, so a timeout on the last pickaxe records the graveyard, streak and the Journeys end event like any cave-in; no event per timeout (SPEC §7).
+- **Preview:** commit 52cae01 renamed the #28 puzzle file to `content/puzzles/2026-12-17.json` (its contents still say `2026-12-05`), which broke `npm run preview:local`; `tools/preview/mock.ts` now defaults to that filename.

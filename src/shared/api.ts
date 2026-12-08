@@ -27,6 +27,10 @@ export type RunResponse = {
   score: number;
   /** True until this player dismisses the first-run hints (SPEC §6.2). */
   onboarding: boolean;
+  /** The current clue's clock end (epoch ms), or null while stopped. Call /api/clock to start it. */
+  deadline: number | null;
+  /** Server time when this was sent, so the client can show the time left whatever its own clock says. */
+  serverNow: number;
 };
 
 /** GET /api/feed: the inline feed view for this post's puzzle (SPEC §6.1). */
@@ -49,8 +53,11 @@ export type AnswerRequest = { answer: string; layer: number };
  * - `invalid`: a pickaxe broke; `reason` says why.
  * - `ignored`: empty, too long or reused; nothing lost.
  * - `unchecked`: "Couldn't check that, try again"; nothing lost (SPEC §4 failure handling).
+ * - `timeout`: received after the deadline plus grace, so not judged; a pickaxe broke and, if the
+ *   run goes on, the clue's clock restarted (SPEC §2).
  */
-export type AnswerOutcome = 'valid' | 'invalid' | 'ignored' | 'unchecked';
+export type AnswerOutcome =
+  'valid' | 'invalid' | 'ignored' | 'unchecked' | 'timeout';
 
 export type AnswerResult = {
   outcome: AnswerOutcome;
@@ -72,6 +79,26 @@ export type AnswerResult = {
   /** Next clue while the run goes on, else null. */
   nextClue: string | null;
   ended: boolean;
+  /** The current clue's clock end (epoch ms), or null while stopped. Call /api/clock to start it. */
+  deadline: number | null;
+  /** Server time when this was sent, so the client can show the time left whatever its own clock says. */
+  serverNow: number;
+};
+
+/** POST /api/clock: call when a clue is on screen and playable, and when the countdown hits 0. */
+export type ClockRequest = { layer: number };
+
+/** Idempotent: starts the clock, returns it unchanged, or applies one timeout (SPEC §2). */
+export type ClockResponse = {
+  /** Null once the run has ended (then call /api/result). */
+  deadline: number | null;
+  serverNow: number;
+  /** This call broke a pickaxe because the clock had run out. */
+  timedOut: boolean;
+  status: RunStatus;
+  layer: number;
+  lives: number;
+  score: number;
 };
 
 /** GET /api/result: only after the run has ended. */
@@ -90,7 +117,7 @@ export type ResultResponse = {
     layer: number;
     clue: string;
     cleared: ChainLink | null;
-    /** This player's answers that broke a pickaxe at this layer. */
+    /** This player's answers that broke a pickaxe at this layer; `answer` is '' when time ran out. */
     missed: { answer: string; reason: string }[];
   }[];
   finalAnswer: string;

@@ -4,15 +4,19 @@ import {
   BAND_RARITY,
   BANDS,
   checkAnswer,
+  CLOCK_MS,
   currentLayer,
   currentStreak,
   dayKey,
+  deadline,
   layerPoints,
   rarityBand,
   runStatus,
   scoreRun,
   shareText,
   startRun,
+  tickClock,
+  TIME_RAN_OUT,
   updateStreak,
 } from './game';
 import type { RarityBand, RunState } from './game';
@@ -197,6 +201,48 @@ describe('run state machine', () => {
     expect(() =>
       applyAnswer(last.run, { valid: false, answer: 'lime', reason: 'x' })
     ).toThrow('run is over');
+  });
+});
+
+describe('clock', () => {
+  const T = 1_000_000;
+
+  it('starts once, then returns the running clock unchanged', () => {
+    const started = tickClock(startRun(14), T);
+    expect(started).toMatchObject({ timedOut: false });
+    expect(deadline(started.run)).toBe(T + CLOCK_MS);
+    const again = tickClock(started.run, T + CLOCK_MS - 1);
+    expect(again.run).toBe(started.run);
+    expect(again.timedOut).toBe(false);
+  });
+
+  it('breaks exactly one pickaxe however late, and restarts the clock on the same clue', () => {
+    const { run } = tickClock(startRun(14), T);
+    const late = T + 60 * 60_000;
+    const out = tickClock(run, late);
+    expect(out.timedOut).toBe(true);
+    expect(out.run.pickaxes).toBe(2);
+    expect(currentLayer(out.run)).toBe(1);
+    expect(deadline(out.run)).toBe(late + CLOCK_MS);
+    expect(out.run.misses).toEqual([
+      { layer: 1, answer: '', reason: TIME_RAN_OUT },
+    ]);
+  });
+
+  it('caves in when the last pickaxe times out, and counts it as broken', () => {
+    let run = tickClock(startRun(14), T).run;
+    for (let i = 1; i <= 3; i++) run = tickClock(run, T + i * CLOCK_MS).run;
+    expect(runStatus(run)).toBe('caved-in');
+    expect(deadline(run)).toBeNull();
+    expect(scoreRun(run).total).toBe(0);
+    expect(shareText(run)).toContain('💥💥💥');
+  });
+
+  it('a wrong answer keeps the clock; a correct one stops it', () => {
+    const { run } = tickClock(startRun(14), T);
+    const wrong = play(run, 'grapefruit', 'invalid').run;
+    expect(deadline(wrong)).toBe(T + CLOCK_MS);
+    expect(deadline(play(wrong, 'Traffic cone', 'Rubble').run)).toBeNull();
   });
 });
 

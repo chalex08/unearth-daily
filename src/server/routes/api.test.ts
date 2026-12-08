@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   AnswerResult,
+  ClockResponse,
   FeedResponse,
   ResultResponse,
   RunResponse,
@@ -530,6 +531,143 @@ describe('a full run', () => {
       clue: LAYER(1),
       cleared: null,
     });
+  });
+});
+
+describe('POST /clock', () => {
+  const NOON = Date.parse('2026-12-11T12:00:00Z');
+  const tick = (layer = 1) =>
+    api.request('/clock', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ layer }),
+    });
+  const clock = async (layer = 1) => await json<ClockResponse>(tick(layer));
+  const at = (ms: number) => vi.setSystemTime(new Date(NOON + ms));
+  const wrongJudge = () => {
+    env.state.key = 'test-key';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => verdict(false, 'x', 'Nope'))
+    );
+  };
+  beforeEach(start);
+
+  it('starts once; a repeat or a reload never resets or extends it', async () => {
+    expect((await start()).deadline).toBeNull();
+    expect(await clock()).toEqual({
+      deadline: NOON + 30_000,
+      serverNow: NOON,
+      timedOut: false,
+      status: 'playing',
+      layer: 1,
+      lives: 3,
+      score: 0,
+    });
+    at(20_000);
+    expect(await clock()).toMatchObject({
+      deadline: NOON + 30_000,
+      serverNow: NOON + 20_000,
+      lives: 3,
+    });
+    expect(await start()).toMatchObject({
+      deadline: NOON + 30_000,
+      serverNow: NOON + 20_000,
+    });
+  });
+
+  it('expiry breaks exactly one pickaxe however late, and restarts the clock', async () => {
+    await clock();
+    at(3_600_000);
+    expect(await clock()).toMatchObject({
+      timedOut: true,
+      lives: 2,
+      layer: 1,
+      deadline: NOON + 3_630_000,
+    });
+    expect(await clock()).toMatchObject({ timedOut: false, lives: 2 });
+    expect(env.journeys.map(([e]) => e)).toEqual(['start']);
+  });
+
+  it('a timeout on the last pickaxe caves in, shown as time ran out', async () => {
+    await clock();
+    for (let i = 1; i <= 3; i++) {
+      at(i * 30_000);
+      await clock();
+    }
+    expect(await start()).toMatchObject({
+      status: 'caved-in',
+      lives: 0,
+      deadline: null,
+    });
+    expect((await tick()).status).toBe(409);
+    const res = await json<ResultResponse>(api.request('/result'));
+    expect(res).toMatchObject({ status: 'caved-in', total: 0 });
+    expect(res.share).toContain('💥💥💥');
+    expect(res.chain[0]!.missed).toEqual(
+      Array(3).fill({ answer: '', reason: 'Time ran out' })
+    );
+    expect(env.hashes.get('ends:2026-12-11')?.get('0')).toBe('1');
+  });
+
+  it('judges an answer inside the grace, and a correct one stops the clock', async () => {
+    await clock();
+    at(31_500);
+    expect(await answer(FIRST.canonical, 1)).toMatchObject({
+      outcome: 'valid',
+      deadline: null,
+    });
+    at(40_000);
+    expect((await start()).deadline).toBeNull();
+    expect((await clock(2)).deadline).toBe(NOON + 70_000);
+  });
+
+  it('an answer after the grace is a timeout and is not judged', async () => {
+    wrongJudge();
+    await clock();
+    at(31_501);
+    expect(await answer(FIRST.canonical, 1)).toMatchObject({
+      outcome: 'timeout',
+      valid: false,
+      lives: 2,
+      ended: false,
+      nextClue: LAYER(1),
+      deadline: NOON + 61_501,
+    });
+    expect(fetch).not.toHaveBeenCalled();
+    expect(env.zsets.get('answers:2026-12-11:1')).toBeUndefined();
+    expect((await start()).layer).toBe(1);
+  });
+
+  it('a wrong answer keeps the deadline; neutral results change nothing', async () => {
+    await clock();
+    at(10_000);
+    for (const text of ['  ', 'x'.repeat(41), 'unknown thing'])
+      expect(await answer(text, 1)).toMatchObject({
+        lives: 3,
+        deadline: NOON + 30_000,
+      }); // empty, too long, unchecked (no key)
+    wrongJudge();
+    expect(await answer('blue whale', 1)).toMatchObject({
+      outcome: 'invalid',
+      lives: 2,
+      deadline: NOON + 30_000,
+    });
+    expect(await answer('blue whale', 1)).toMatchObject({
+      outcome: 'ignored',
+      lives: 2,
+      deadline: NOON + 30_000,
+    });
+    expect((await start()).deadline).toBe(NOON + 30_000);
+  });
+
+  it('shares the submit lock, and rejects a stale layer or a bad body', async () => {
+    const [a, b] = await Promise.all([tick(), submit(FIRST.canonical, 1)]);
+    expect([a.status, b.status].sort()).toEqual([200, 409]);
+    await answer(FIRST.canonical, 1);
+    expect((await tick(1)).status).toBe(409);
+    const bad = await api.request('/clock', { method: 'POST', body: '{}' });
+    expect(bad.status).toBe(400);
   });
 });
 
