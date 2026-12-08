@@ -51,6 +51,28 @@ One minute on Iron at one pickaxe (six rocks on a 4 s loop, the 4 px shake, haze
 - The cost is style recalculation, about 1.6 ms a frame at 4× throttle (the rocks' keyframes use `var()` for their fall and turn). It stays inside the frame budget; if a real phone stutters, give each rock literal keyframes through the Web Animations API.
 - The cave-in's animations stay in step with its timer at 4× throttle (their clocks within about 50 ms of the timer); in the captures the end screen came at 3.87–4.02 s.
 
+### Final C1 end screen and full run (9 Dec 2026)
+
+Local preview (`npm run preview:local`, the mock server) at 390×844, then 320×640, 390×440 and 1440×900; reduced motion in Playwright. Screenshots in `docs/screenshots/final-c1/` (`09-end-screen-shift-log`, `c1-end-*`).
+
+| Check | Result |
+| --- | --- |
+| Frame 09 run (5 cleared, two misses and a timeout on 06) | Shift log matches the frame: tag, date, headline, "Made it to level 06 · Iron with 5 finds.", five rows, misses struck through under 06 with "time ran out", 07–10 faint with their clues, total tag |
+| Live cave-in from 1 pickaxe (resumed run) | Clock resumed at its time left, danger at 1-pickaxe stage, a miss caved in, CAVE-IN! then the log tossed in at about 3.8 s |
+| Cleared 10-layer run, Enter through the last reveal | "SEE YOUR DIG" → "You reached the bottom.", level 10 · Uranium with 10 finds, +1500 fits, example answer hidden when it is the player's own |
+| Already played (reload after the end) | Opens straight onto the end screen with the live countdown |
+| Enter on the end screen | Presses SHARE YOUR DIG; in the automated pane the clipboard is blocked, so it fell back to selecting the share text and said so ("SELECT AND COPY") |
+| 320×640 | **Fixed:** "hippopotamus" split mid-word; hand and band type step down and words no longer break mid-letter |
+| 390×440 | **Fixed:** the knob took a quarter of the screen; it is 52 px with no "or press Enter" on short screens |
+| 1440×900 | The two pages lie side by side; knob centred at the foot |
+| Graveyard | **Fixed:** YOU overlapped the longest bar; it now sits past the track |
+| Join / flair buttons | **Fixed:** Graduate lost the case of r/UnearthDaily; kraft buttons use the body face |
+| Reduced motion | Log, second page and knob fade in place (animation `lift` only) |
+| Screen readers | Headline focused on arrival; rows are an ordered list "Your shift, layer by layer"; the countdown is `role="timer"` named in hours and minutes (the name changes once a minute); graveyard counts read out |
+| Console | No errors (the preview server's favicon 404 only) |
+
+**Not done in this session:** the pass on Reddit itself (feed card → full run → end screen, on desktop and the mobile apps). The browser pane refuses reddit.com; the playtest is uploaded for it (see "By hand").
+
 ### Keyboard overlap
 
 With the visual viewport cut to 390×440 (an open phone keyboard): input and Dig sit at 380–428 px, inside the 440 px screen; the clue falls back to the DOM copy above them; no horizontal scroll (document width 390).

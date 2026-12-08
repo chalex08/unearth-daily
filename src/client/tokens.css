@@ -171,6 +171,9 @@
   --photo-ink: #3a2f28;
   --photo-shadow: rgba(0, 0, 0, 0.35);
   --kraft-ink-50: rgba(43, 30, 16, 0.5);
+  --kraft-ink-18: rgba(43, 30, 16, 0.18);
+  /* Kraft buttons on a kraft page: a lighter sheet. */
+  --kraft-hi: #d8bc8e;
   /* The header's haze: very light black, so the numbers read on any art. */
   --haze: rgba(0, 0, 0, 0.22);
   --c1-top-shade: rgba(14, 12, 10, 0.75);

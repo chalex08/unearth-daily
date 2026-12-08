@@ -116,7 +116,7 @@ _(Adjustment 4; reworked in step 7 from lettering to objects.)_ Other players' a
 
 ## 8. End screen
 
-> **Final C1 (9 Dec 2026) replaces the top of this screen** with the field-book shift log; the community sections below it stay, restyled on kraft. [docs/redesign/final-c1/](redesign/final-c1/README.md) "End screen", frame 09.
+> **Final C1 (9 Dec 2026) replaces this screen.** The shift log (frame 09) tosses in over the dark mine; a second kraft page under it holds best find, rare finds, pickaxes left, streak, the share text, Discuss in comments, the graveyard (ink bars, YOU in miss ink, "You dug deeper than X%" in hand), join and flair, as kraft buttons in the body face. The red SHARE YOUR DIG knob is pinned at the foot; Enter presses it. Desktop lays the two pages side by side. Motion: the mine fades up, the log tosses at 0.2 s, the second page at 0.45 s, the knob rises at 1 s; reduced motion fades them in place. The core-sample plate and chain cards described below are retired. [docs/redesign/final-c1/](redesign/final-c1/README.md) "End screen", frame 09; code in `game.ts` `end()`/`paintLog()` and `game.css` "End of run".
 
 Built to phone frames 33–36 (one scroll) and desktop frame 33. The end screen lies over the whole world, HUD included, and scrolls on its own. Top to bottom:
 
