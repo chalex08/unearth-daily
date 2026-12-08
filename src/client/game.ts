@@ -1,17 +1,19 @@
 // Expanded-mode game: start/resume → answer → strike reveal → descend → end screen → "already played".
-// The server owns every rule; this file only shows what /api/* returns. Look: docs/DESIGN.md.
+// The server owns every rule and the clock; this file only shows what /api/* returns.
+// Look: docs/DESIGN.md and docs/redesign/final-c1 (play screen, inline wrong answers, the fuse).
 import * as Phaser from 'phaser';
 import { navigateTo, showToast } from '@devvit/web/client';
 import type {
   ActionResponse,
   AnswerResult,
   ChainLink,
+  ClockResponse,
   ErrorResponse,
   ResultResponse,
   RunResponse,
   StatsResponse,
 } from '../shared/api';
-import { BAND_RARITY, type RarityBand } from '../shared/game';
+import { BAND_RARITY, CLOCK_MS, type RarityBand } from '../shared/game';
 import { LAYER_COUNT } from '../shared/puzzle';
 import {
   COLD_START_THRESHOLD,
@@ -21,7 +23,7 @@ import {
 } from '../shared/game';
 import { BODY, DISPLAY, FOSSILS_SHOWN, K, World } from './world';
 import { STRATA } from './strata';
-import { DESCENT, PULL_BACK, STRIKE, WRONG } from './feel';
+import { DESCENT, MISS, PULL_BACK, SIGN, STRIKE, WRONG } from './feel';
 import { buzz, isMuted, play, setHum, setMuted } from './sound';
 
 function el<T extends HTMLElement>(id: string, type: { new (): T }): T {
@@ -33,9 +35,10 @@ const $ = (id: string) => el(id, HTMLElement);
 
 const ui = {
   hud: $('hud'),
+  levelBox: $('level-box'),
   level: $('level'),
+  levelName: $('level-name'),
   pickaxes: $('pickaxes'),
-  pips: el('pips', HTMLOListElement),
   score: $('score'),
   mute: el('mute', HTMLButtonElement),
   flash: $('flash'),
@@ -46,22 +49,21 @@ const ui = {
   retry: el('retry', HTMLButtonElement),
   play: $('play'),
   stage: $('stage'),
-  panel: $('panel'),
+  sign: $('sign'),
   plate: $('plate'),
   stratum: $('stratum'),
   clue: $('clue'),
-  chainBox: $('chain-box'),
-  chainToggle: el('chain-toggle', HTMLButtonElement),
-  chainSummary: $('chain-summary'),
-  chainDashes: $('chain-dashes'),
-  chainOne: $('chain-one'),
-  chain: el('chain', HTMLOListElement),
-  strip: $('strip'),
-  shareLine: $('share-line'),
-  layer: $('layer'),
   helper: $('helper'),
-  hints: $('hints'),
-  hintsOk: el('hints-ok', HTMLButtonElement),
+  edge: $('edge'),
+  panel: $('panel'),
+  popup: $('popup'),
+  popupSlip: $('popup-slip'),
+  popupTitle: $('popup-title'),
+  popupLine: $('popup-line'),
+  fuse: $('fuse'),
+  burnt: $('burnt'),
+  sparkTrack: $('spark-track'),
+  clock: $('clock'),
   reveal: $('reveal'),
   revealIcon: el('reveal-icon', HTMLImageElement),
   revealBand: $('reveal-band'),
@@ -69,9 +71,12 @@ const ui = {
   revealSub: $('reveal-sub'),
   revealFlavour: $('reveal-flavour'),
   form: el('answer-form', HTMLFormElement),
+  field: $('field'),
   input: el('answer', HTMLInputElement),
   dig: el('dig', HTMLButtonElement),
-  result: $('result'),
+  hint: $('hint'),
+  hintText: $('hint-text'),
+  hintsOk: el('hints-ok', HTMLButtonElement),
   end: $('end'),
   core: el('core', HTMLOListElement),
   endTitle: $('end-title'),
@@ -97,23 +102,15 @@ const ui = {
 };
 
 const world = new World();
-// Aim the camera at the rock left showing: the world window in play (an open chain drawer lies over
-// it and changes nothing), above the end panel after. Wide screens put the HUD and the panel in a
-// side column, so the whole canvas is rock.
-const sideColumn = window.matchMedia('(min-width: 56rem)');
+// Aim the camera at the rock left showing: from the top edge down to the answer panel in play, the
+// whole world after (the end screen lies over all of it).
 world.gap = () => {
   const box = el('world', HTMLElement).getBoundingClientRect();
-  if (sideColumn.matches) return [0, box.height];
-  if (!ui.play.hidden) {
-    const stage = ui.stage.getBoundingClientRect();
-    return [stage.top, stage.bottom];
-  }
-  // The end screen lies over the whole world, so it changes nothing here.
-  return [ui.hud.hidden ? 0 : ui.hud.getBoundingClientRect().bottom, box.height];
+  if (ui.play.hidden) return [0, box.height];
+  return [0, ui.stage.getBoundingClientRect().bottom - box.top];
 };
 // Phaser letters the rock in the bundled faces, so wait for them (or their failure) first.
 void Promise.allSettled([
-  document.fonts.load(`20px ${DISPLAY}`),
   document.fonts.load(`italic 20px ${DISPLAY}`),
   document.fonts.load(`400 14px ${BODY}`),
   document.fonts.load(`700 20px ${BODY}`),
@@ -137,10 +134,10 @@ void Promise.allSettled([
     render: { antialiasGL: false },
   });
 });
-// The world only re-measures on its own resize; the panels change height on their own too (the
-// keyboard and minimum layouts), which changes how much rock shows.
+// The world only re-measures on its own resize; the panel changes height on its own too (the
+// keyboard layouts, the first-run hints), which changes how much rock shows.
 const panels = new ResizeObserver(() => world.relayout());
-for (const panel of [ui.hud, ui.stage]) panels.observe(panel);
+panels.observe(ui.stage);
 
 const reducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,6 +156,8 @@ const icon = (layer: number) =>
 /** Paints an element (and its children) in a stratum's ore colour, via `--ore`. */
 const setOre = (e: HTMLElement, layer: number) =>
   e.style.setProperty('--ore', STRATA[layer]?.ore ?? STRATA[0]!.ore);
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
 
 class ApiError extends Error {
   constructor(
@@ -194,65 +193,48 @@ let run: {
   chain: ChainLink[];
 } | null = null;
 let busy = false;
+/** True while the first-run hints wait for "Got it" (SPEC §6.2); the clock waits with them. */
+let hintsOpen = false;
 
-/** The layer each broken pickaxe broke at, first break first (0: before this page load). A pickaxe
- *  broken on the layer in view shows snapping; older breaks show broken (frames 26, 27, 30). */
-let brokenAt: number[] = [];
+/** Pickaxes shown whole, so the one that just broke can snap. */
+let shownLives = PICKAXES;
 let shownScore = 0;
 
-function hud(lives: number, score: number, cleared: number, here: number) {
+/** The header: three pickaxes (broken from the right) and the score. */
+function hud(lives: number, score: number) {
   ui.hud.hidden = false;
-  const before = brokenAt.length;
-  while (brokenAt.length < PICKAXES - lives) brokenAt.push(here);
-  ui.pickaxes.setAttribute(
-    'aria-label',
-    `${lives} of ${PICKAXES} pickaxes left`
-  );
-  // Pickaxes break from the right.
+  ui.pickaxes.setAttribute('aria-label', `${lives} of ${PICKAXES} pickaxes left`);
   ui.pickaxes.replaceChildren(
     ...Array.from({ length: PICKAXES }, (_, i) => {
-      const at = brokenAt[PICKAXES - 1 - i];
+      const whole = i < lives;
       const img = document.createElement('img');
-      img.className = 'pickaxe';
       img.alt = '';
-      img.src = `icons/pickaxe-${at === undefined ? 'whole' : at === here ? 'snapping' : 'broken'}.svg`;
-      // The one that just broke snaps (motion row 07, impact to 420ms).
-      if (PICKAXES - 1 - i >= before)
+      img.src = `icons/pickaxe-${whole ? 'whole' : 'broken'}.svg`;
+      if (!whole) img.className = 'broken';
+      // The one that just broke snaps into place.
+      if (!whole && i >= lives && i < shownLives)
         img.animate(
           reducedMotion()
-            ? [{ opacity: 0 }, { opacity: 1 }]
+            ? [{ opacity: 0 }, { opacity: 0.45 }]
             : [
-                { transform: 'rotate(-35deg) scale(1.3)', opacity: 0.4 },
-                { transform: 'none', opacity: 1 },
+                { transform: 'rotate(-35deg) scale(1.3)', opacity: 1 },
+                { transform: 'none', opacity: 0.45 },
               ],
-          { duration: WRONG.bounce, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+          { duration: WRONG.bounce + WRONG.hit, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
         );
       return img;
     })
   );
-  ui.pips.setAttribute(
-    'aria-label',
-    `${cleared} of ${LAYER_COUNT} layers cleared`
-  );
-  ui.pips.replaceChildren(
-    ...Array.from({ length: LAYER_COUNT }, (_, i) => {
-      const li = document.createElement('li');
-      li.className = 'pip';
-      if (i < cleared) {
-        li.dataset.state = 'cleared';
-        setOre(li, i + 1);
-      } else if (i + 1 === here) li.dataset.state = 'current';
-      return li;
-    })
-  );
+  shownLives = lives;
   countTo(score);
 }
 
-/** The score counts up into the HUD (or jumps there with reduced motion). */
+/** The score counts up into the header (or jumps there with reduced motion). */
 function countTo(target: number) {
   const from = shownScore;
   shownScore = target;
-  const show = (n: number) => (ui.score.textContent = `${n} pts`);
+  const unit = Object.assign(document.createElement('span'), { textContent: 'pts' });
+  const show = (n: number) => ui.score.replaceChildren(`${n} `, unit);
   if (from === target || reducedMotion()) return show(target);
   const t0 = performance.now();
   const step = (t: number) => {
@@ -269,10 +251,97 @@ function showStatus(message: string, retry = false) {
   ui.retry.hidden = !retry;
 }
 
+// ---- The clock (SPEC §2). The server owns it: the client counts down from its deadline, corrected
+// for the gap between the two clocks, and asks again when it reaches 0. ----
+
+/** The running clock, or null while stopped. `skew`: server time minus this device's time. */
+let clock: { deadline: number; skew: number } | null = null;
+/** The /api/clock call in flight: an answer waits for it (the server takes one call at a time). */
+let clockCall: Promise<void> | null = null;
+/** No retry before this time after a failed /api/clock call. */
+let clockRetryAt = 0;
+
+const msLeft = () =>
+  clock ? Math.max(0, Math.min(CLOCK_MS, clock.deadline - (Date.now() + clock.skew))) : CLOCK_MS;
+
+function setClock(deadline: number | null, serverNow: number) {
+  clock = deadline === null ? null : { deadline, skew: serverNow - Date.now() };
+  paintFuse(true);
+}
+
+/** The fuse: the clock as 0:SS and a rope burning down to its end. `burn`: restart the rope. */
+function paintFuse(burn: boolean) {
+  const ms = msLeft();
+  const secs = Math.ceil(ms / 1000);
+  const label = `0:${pad2(secs)}`;
+  if (ui.clock.textContent !== label) {
+    ui.clock.textContent = label;
+    ui.fuse.setAttribute('aria-label', `${secs} second${secs === 1 ? '' : 's'} left`);
+  }
+  ui.fuse.classList.toggle('running', clock !== null);
+  ui.fuse.classList.toggle('low', clock !== null && secs <= 10);
+  if (!burn) return;
+  // The burnt end and the spark slide in from the right over the time left (transform only).
+  const from = `translateX(${(ms / CLOCK_MS) * 100}%)`;
+  for (const e of [ui.burnt, ui.sparkTrack]) {
+    e.getAnimations().forEach((a) => a.cancel());
+    e.style.transform = from;
+    if (clock && ms > 0)
+      e.animate([{ transform: from }, { transform: 'translateX(0%)' }], {
+        duration: ms,
+        easing: 'linear',
+        fill: 'forwards',
+      });
+  }
+}
+
+setInterval(() => {
+  if (!clock) return;
+  paintFuse(false);
+  if (msLeft() === 0 && !busy && !clockCall && Date.now() >= clockRetryAt) void startClock();
+}, 250);
+
+/** POST /api/clock: starts this clue's clock, picks up a running one, or takes the timeout. */
+function startClock(): Promise<void> {
+  if (!run || clockCall || (hintsOpen && !clock)) return clockCall ?? Promise.resolve();
+  const layer = run.layer;
+  clockCall = (async () => {
+    try {
+      const r = await api<ClockResponse>('POST', 'clock', { layer });
+      if (!run || run.layer !== layer) return;
+      setClock(r.deadline, r.serverNow);
+      if (r.timedOut) timeUp();
+      hud(r.lives, r.score);
+      if (r.status !== 'playing') {
+        ui.input.disabled = true;
+        ui.dig.disabled = true;
+        await cavedIn();
+        await end();
+      }
+    } catch (e) {
+      // 409: a stale layer or another tab; reload the real state. Anything else: try again shortly.
+      if (e instanceof ApiError && e.status === 409 && !busy) void start();
+      else clockRetryAt = Date.now() + 2000;
+    }
+  })().finally(() => (clockCall = null));
+  return clockCall;
+}
+
+// ---- The hint line under the answer box: the first-run hints with "Got it", or the rule. ----
+
+function paintHint() {
+  ui.hint.classList.toggle('hints', hintsOpen);
+  ui.hintsOk.hidden = !hintsOpen;
+  ui.hintText.textContent = hintsOpen
+    ? 'Every clue builds on the last. Each answer can only be used once.'
+    : '30 seconds a clue. A wrong answer breaks a pickaxe.';
+}
+
 ui.hintsOk.addEventListener('click', () => {
-  ui.hints.hidden = true;
-  showLayer();
+  hintsOpen = false;
+  paintHint();
   ui.input.focus();
+  void startClock();
   // Remembered on the server; if this fails the hints simply show once more next time.
   void api('POST', 'onboarded').catch(() => undefined);
 });
@@ -281,8 +350,8 @@ async function start() {
   showStatus('Loading…');
   try {
     const r = await api<RunResponse>('POST', 'start');
-    brokenAt = Array<number>(PICKAXES - r.lives).fill(0);
-    hud(r.lives, r.score, r.chain.length, r.layer);
+    shownLives = r.lives;
+    hud(r.lives, r.score);
     if (r.status !== 'playing' || r.clue === null) return await end();
     run = {
       puzzleNumber: r.puzzleNumber,
@@ -291,9 +360,10 @@ async function start() {
       chain: r.chain,
     };
     showStatus('');
+    hintsOpen = r.onboarding;
+    // A resumed clock shows its time left at once; /api/clock picks it up once the sign is up.
+    setClock(r.deadline, r.serverNow);
     // A run with nothing cleared and nothing broken opens on the Surface (World.startIntro).
-    // First-run hints (SPEC §6.2), lettered under the clue until dismissed; they replace the helper.
-    ui.hints.hidden = !r.onboarding;
     showLayer(r.chain.length === 0 && r.lives === PICKAXES);
     if (r.chain.length) void loadFossils();
   } catch (e) {
@@ -336,139 +406,62 @@ async function loadFossils(): Promise<StatsResponse | null> {
 /** "+13 Nugget": a cleared layer's points and band, as the chain shows them. */
 const linkPoints = (c: ChainLink) => `+${c.points}${c.band ? ` ${c.band}` : ''}`;
 
-/** One ore dash for a cleared layer. */
-function dash(layer: number) {
-  const i = document.createElement('i');
-  setOre(i, layer);
-  return i;
-}
+/** How far the sign hangs: chains, sign and shadow, lifted clear of the top edge. */
+const signOff = () => ui.plate.getBoundingClientRect().bottom + 40;
 
-/** The chain under the world: the newest link and a dash per layer (collapsed), or every link. */
-function paintChain() {
-  const links = run?.chain ?? [];
-  const last = links.at(-1);
-  ui.panel.dataset.chain =
-    links.length === 0 ? 'none' : links.length === 1 ? 'one' : 'many';
-  // Wide screens keep the chain open in the side column, even empty (desktop frames 01, 11).
-  ui.chainBox.hidden = !sideColumn.matches && (!last || !ui.hints.hidden);
-  ui.chainToggle.hidden = links.length < 2;
-  ui.chainOne.hidden = links.length !== 1;
-  if (!last) return;
-  const chevron = Object.assign(document.createElement('span'), {
-    textContent: '⌄',
-  });
-  chevron.setAttribute('aria-hidden', 'true');
-  ui.chainSummary.replaceChildren(
-    `${links.length} / ${LAYER_COUNT}  ·  ${last.answer}   ${linkPoints(last)}   `,
-    chevron
-  );
-  ui.chainDashes.replaceChildren(...links.map((c) => dash(c.layer)));
-  const line = (cls: string, text: string) =>
-    Object.assign(document.createElement('span'), { className: cls, textContent: text });
-  ui.chainOne.replaceChildren(
-    line('one-clue', last.clue),
-    line('one-answer', `${last.answer}  ${linkPoints(last)}`),
-    dash(last.layer)
-  );
-  ui.chain.replaceChildren(
-    ...links.map((c) => {
-      const li = document.createElement('li');
-      li.className = 'chain-row';
-      setOre(li, c.layer);
-      if (c.band) li.dataset.band = bandKey(c.band);
-      const p = (cls: string, ...text: (string | Node)[]) => {
-        const e = document.createElement('p');
-        e.className = cls;
-        e.append(...text);
-        return e;
-      };
-      li.append(
-        p('chain-row-clue', c.clue),
-        p('chain-row-answer', c.answer, line('pts', ` +${c.points}`)),
-        p('chain-row-points', linkPoints(c))
-      );
-      return li;
-    })
+/** The sign drops in on its chains (a fade with reduced motion). */
+function dropSign() {
+  ui.sign.getAnimations().forEach((a) => a.cancel());
+  ui.sign.animate(
+    reducedMotion()
+      ? [{ opacity: 0 }, { opacity: 1 }]
+      : [
+          { transform: `translateY(${-signOff()}px)` },
+          { transform: 'translateY(6px)', offset: 0.72 },
+          { transform: 'translateY(-2px)', offset: 0.88 },
+          { transform: 'none' },
+        ],
+    { duration: SIGN.drop, easing: 'cubic-bezier(0.33, 0, 0.2, 1)' }
   );
 }
-
-// Compact drawer metrics, as in game.css (#panel.drawer-compact): a row, the drawer's padding and
-// rule, and the space from its foot to the foot of the panel.
-const ROW = 42;
-const DRAWER_EXTRA = 14;
-const DRAWER_FOOT = 104;
-
-/** Opens or closes the chain. Open, the compact rows show when they all fit with the world still at
- *  half the height (frame 06); otherwise the link cards scroll in the panel (frame 32). */
-function openChain(open: boolean) {
-  const n = run?.chain.length ?? 0;
-  ui.chainToggle.setAttribute('aria-expanded', String(open));
-  if (open) ui.chainToggle.setAttribute('aria-label', 'Hide your core sample');
-  else ui.chainToggle.removeAttribute('aria-label');
-  ui.chain.hidden = !open && !sideColumn.matches;
-  ui.panel.classList.remove('drawer-compact', 'drawer-cards');
-  if (!open) return;
-  const top =
-    ui.panel.getBoundingClientRect().bottom - DRAWER_FOOT - DRAWER_EXTRA - ROW * n;
-  const shown = top - ui.stage.getBoundingClientRect().top;
-  const height = window.visualViewport?.height ?? window.innerHeight;
-  ui.panel.classList.add(shown >= height / 2 ? 'drawer-compact' : 'drawer-cards');
-}
-
-// Crossing the breakpoint switches between the side column's open chain and the phone's drawer.
-sideColumn.addEventListener('change', () => {
-  if (ui.play.hidden) return;
-  paintChain();
-  openChain(false);
-});
-
-ui.chainToggle.addEventListener('click', () =>
-  openChain(ui.chainToggle.getAttribute('aria-expanded') !== 'true')
-);
-ui.chainBox.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || ui.chainToggle.getAttribute('aria-expanded') !== 'true') return;
-  openChain(false);
-  ui.chainToggle.focus();
-});
 
 /** Shows the layer in `run`. `moved`: descend() has already taken the camera there. */
 function showLayer(opening = false, moved = false) {
   if (!run) return;
   ui.play.hidden = false;
   setOre(ui.play, run.layer);
+  setOre(ui.hud, run.layer);
   const name = mineral(run.layer).name;
-  ui.level.textContent = `${run.layer} / ${LAYER_COUNT}`;
-  ui.level.setAttribute('aria-label', `Layer ${run.layer} of ${LAYER_COUNT}`);
-  ui.plate.className = 'clue-plate';
-  ui.stratum.textContent = `${run.layer} ${name}`;
+  ui.level.textContent = pad2(run.layer);
+  ui.levelName.textContent = name;
+  ui.levelBox.setAttribute('role', 'img');
+  ui.levelBox.setAttribute('aria-label', `Level ${run.layer} of ${LAYER_COUNT}, ${name}`);
+  ui.plate.className = '';
+  ui.stratum.textContent = `${pad2(run.layer)} · ${name} seam`;
   ui.clue.textContent = run.clue;
-  paintChain();
-  openChain(false);
-  ui.strip.hidden = true;
-  ui.shareLine.hidden = true;
-  ui.layer.textContent = `Layer ${run.layer} of ${LAYER_COUNT}, ${name}`;
-  // First-run hints (SPEC §6.2) take the layer and helper lines' place until dismissed.
-  ui.layer.hidden = !ui.hints.hidden;
-  ui.helper.hidden = run.chain.length === 0 || !ui.hints.hidden;
+  ui.helper.hidden = run.layer === 1;
+  paintHint();
   ui.input.disabled = false;
   ui.dig.disabled = false;
   ui.reveal.hidden = true;
   setHum(run.layer === LAYER_COUNT);
-  // The opening descent comes down from the Surface; the plate waits in the shaft until it lands.
-  for (const e of [ui.reveal, ui.plate, ui.stage, ui.veil]) e.getAnimations().forEach((a) => a.cancel());
+  for (const e of [ui.reveal, ui.sign, ui.stage, ui.veil]) e.getAnimations().forEach((a) => a.cancel());
+  announce(`Level ${run.layer} of ${LAYER_COUNT}, ${name}. ${run.clue}`);
+  // The opening descent comes down from the Surface; the sign waits above the shaft until it lands.
   if (opening) {
-    ui.plate.hidden = true;
+    ui.sign.style.visibility = 'hidden';
     world.onOpened = () => {
       world.onOpened = () => {};
-      ui.plate.hidden = false;
-      ui.plate.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+      ui.sign.style.visibility = '';
+      dropSign();
+      void startClock();
     };
+    world.dig(run.layer, true, true);
+    return;
   }
-  // Reduced motion: the old plate faded out in descend(); the new one fades in over the rest.
-  if (moved && reducedMotion())
-    ui.plate.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DESCENT / 2 });
-  if (!moved) world.dig(run.layer, true, opening);
-  announce(`${ui.layer.textContent}. ${run.clue}`);
+  if (moved) dropSign();
+  else world.dig(run.layer, true, false);
+  void startClock();
 }
 
 /** Says something once to screen readers, through the one always-rendered live region. */
@@ -476,11 +469,70 @@ function announce(text: string) {
   ui.announce.textContent = text;
 }
 
+// ---- Inline feedback (SPEC §6.5): never a screen, never blocks typing, the clock keeps running. ----
+
 const IGNORED: Record<string, string> = {
   empty: 'Type an answer first.',
   'too-long': 'Too long: 40 characters at most.',
-  reused: 'Already used',
+  reused: 'Already used. Try another answer.',
 };
+
+let missTimer: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * The kraft slip above the panel, 4.5s. A miss or a timeout also rings it red with the badge,
+ * flashes the screen edges (1.6s) and shakes the red-bordered answer box (0.45s). A new one restarts
+ * every animation.
+ */
+function slip(kind: 'miss' | 'neutral', title: string, line: string) {
+  const reduce = reducedMotion();
+  ui.popup.classList.toggle('neutral', kind === 'neutral');
+  ui.popupTitle.textContent = title;
+  ui.popupLine.textContent = line;
+  ui.popup.getAnimations().forEach((a) => a.cancel());
+  ui.popup.animate(
+    reduce
+      ? [{ opacity: 0 }, { opacity: 1, offset: 0.07 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }]
+      : [
+          { opacity: 0, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'none', offset: 0.07 },
+          { opacity: 1, transform: 'none', offset: 0.88 },
+          { opacity: 0, transform: 'none' },
+        ],
+    { duration: MISS.popup, easing: 'ease-out', fill: 'both' }
+  );
+  if (kind === 'neutral') return;
+  ui.edge.getAnimations().forEach((a) => a.cancel());
+  ui.edge.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 0 }], {
+    duration: MISS.edge,
+    easing: 'ease-out',
+  });
+  ui.field.classList.add('miss');
+  clearTimeout(missTimer);
+  missTimer = setTimeout(() => ui.field.classList.remove('miss'), MISS.popup);
+  ui.field.getAnimations().forEach((a) => a.cancel());
+  if (!reduce)
+    ui.field.animate(
+      [0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+      { duration: MISS.shake, easing: 'ease-out' }
+    );
+}
+
+/** The clock ran out on this clue: a pickaxe broke and the fuse refills to 0:30. */
+function timeUp() {
+  slip('miss', 'Time’s up.', 'The clock ran out on this clue.');
+  play('clink');
+  buzz([12, 40, 12]);
+}
+
+/** "“giraffe”: those are ossicones, not horns." */
+function missLine(r: AnswerResult) {
+  const why = (r.reason ?? 'not valid here').replace(/[.!]+$/, '');
+  // shortcut: lower-cases the reason's first letter, as the frames do; a reason that opens on a
+  // proper noun would read wrong ("italy …"). Upgrade if the judge's reasons start doing that.
+  const lower = /^[A-Z][a-z]/.test(why) ? why[0]!.toLowerCase() + why.slice(1) : why;
+  return `“${r.answer}”: ${lower}.`;
+}
 
 // The lockup's dry line, as the approved frames set it (none for Rubble and Pocket).
 const FLAVOUR: Record<RarityBand, string> = {
@@ -491,7 +543,7 @@ const FLAVOUR: Record<RarityBand, string> = {
   'Mother Lode': 'Almost nobody dug here.',
 };
 
-/** How long the "Caved in" plate holds before the end screen (SPEC §6.5). */
+/** How long the "Caved in" sign holds before the end screen (until the Final C1 cave-in). */
 const CAVED_MS = 1500;
 
 /** Band name as a CSS key: the band ink in game.css hangs off data-band. */
@@ -554,10 +606,9 @@ function engrave(answer: string, reduce: boolean) {
 }
 
 /**
- * Strike reveal (SPEC §6.4, motion rows 01–05): 0–110ms the pickaxe swings at the plate; at 110 it
- * hits (sound, shake, chips) and the answer is engraved to 290; from 200 the find breaks out of the
- * rock and the lockup lands when it is out; then the hold. Rarer bands linger longer. Reduced
- * motion keeps the timings and fades in place.
+ * Strike reveal (SPEC §6.4, motion rows 01–05; the Final C1 reveal replaces it in prompt 3): 0–110ms
+ * the pickaxe swings at the sign; at 110 it hits (sound, shake, chips) and the answer is engraved to
+ * 290; from 200 the find breaks out of the rock and the lockup lands when it is out; then the hold.
  */
 async function reveal(r: AnswerResult, layer: number) {
   const band = r.band;
@@ -565,47 +616,27 @@ async function reveal(r: AnswerResult, layer: number) {
   // Layer 10 has a band like any layer, but reaching Uranium always gets the full Mother Lode treatment.
   const look = layer === LAYER_COUNT ? 'Mother Lode' : (band ?? 'Mother Lode');
   const points = (r.base ?? 0) + (r.bonus ?? 0);
-  // The lockup above the plate, filled now and shown when the ore is out.
   ui.reveal.dataset.band = bandKey(band);
   ui.revealIcon.src = icon(layer);
   ui.revealBand.textContent = band ?? r.mineral ?? '';
-  ui.revealAnswer.textContent = `“${r.answer}”`;
+  ui.revealAnswer.textContent = r.answer;
   ui.revealSub.textContent = `${band ? BAND_RARITY[band] : 'Final layer'}  +${points} pts`;
   const core = layer === LAYER_COUNT ? 'You hit the core. ' : '';
   ui.revealFlavour.textContent = `${core}${band ? FLAVOUR[band] : ''}`.trim();
-  // The clue plate becomes the engraved answer plate.
-  ui.plate.className = `clue-plate engraved${r.answer.length > 10 ? ' long' : ''}`;
+  ui.plate.className = `engraved${r.answer.length > 10 ? ' long' : ''}`;
   engrave(r.answer, reduce);
-  // Under the world: base and bonus, then the share and the new total. No percent during cold
-  // start, where the band comes from the puzzle's commonness label and a small-sample percent
-  // would contradict it.
+  // No percent during cold start, where the band comes from the puzzle's commonness label and a
+  // small-sample percent would contradict it.
   const pct =
-    r.percent === null || !band || r.estimated
-      ? 'Estimated'
-      : `${r.percent}% of players`;
-  ui.chainBox.hidden = !sideColumn.matches;
-  ui.layer.hidden = true;
-  ui.helper.hidden = true;
-  ui.strip.hidden = false;
-  // The points, then a dash for each layer cleared before this one (frames 12 to 19).
-  const dashes = document.createElement('span');
-  dashes.className = 'dashes';
-  dashes.setAttribute('aria-hidden', 'true');
-  dashes.append(...(run?.chain ?? []).filter((c) => c.layer < layer).map((c) => dash(c.layer)));
-  ui.strip.replaceChildren(
-    `+${r.base} base   +${r.bonus ?? 0}${band ? ` ${band}` : ''}`,
-    dashes
-  );
-  ui.shareLine.hidden = false;
-  ui.shareLine.textContent = `${pct} · ${r.total} total`;
+    r.percent === null || !band || r.estimated ? 'Estimated' : `${r.percent}% of players`;
   announce(
     [
       ui.revealBand.textContent,
       ui.revealAnswer.textContent,
       ui.revealSub.textContent,
       ui.revealFlavour.textContent,
-      ui.strip.textContent,
-      ui.shareLine.textContent,
+      `+${r.base} base, +${r.bonus ?? 0}${band ? ` ${band}` : ''}`,
+      `${pct}, ${r.total} total`,
     ]
       .filter(Boolean)
       .join('. ')
@@ -648,7 +679,7 @@ async function reveal(r: AnswerResult, layer: number) {
     play('strike');
     buzz(look === 'Rubble' ? 15 : [20, 30, 40]);
     if (reduce) return;
-    // The plates shake with the rock.
+    // The sign shakes with the rock.
     const d = STRIKE.shakeBy[look] * window.innerWidth;
     ui.stage.animate(
       [0, -1, 1, -0.6, 0.6, 0].map((k, i) => ({
@@ -681,20 +712,22 @@ async function reveal(r: AnswerResult, layer: number) {
   ui.reveal.hidden = false;
 }
 
-/** Motion row 08: the camera descends a layer while the lockup fades and the engraved plate rides up
- *  with the rock. Reduced motion: the camera cuts and the plate fades where it is. */
+/** The camera descends a layer while the lockup fades and the sign lifts away on its chains.
+ *  Reduced motion: the camera cuts and the sign fades where it is. */
 async function descend(layer: number) {
   const reduce = reducedMotion();
   world.dig(layer);
   const fade = [{ opacity: 1 }, { opacity: 0 }];
   ui.reveal.animate(fade, { duration: DESCENT / 3, fill: 'forwards' });
-  await ui.plate
-    .animate(reduce ? fade : [{ transform: 'none' }, { transform: `translateY(${-world.layerPx}px)` }], {
-      duration: reduce ? DESCENT / 2 : DESCENT,
-      easing: 'ease-in-out',
+  await ui.sign
+    .animate(reduce ? fade : [{ transform: 'none' }, { transform: `translateY(${-signOff()}px)` }], {
+      duration: SIGN.lift,
+      easing: 'cubic-bezier(0.5, 0, 0.75, 0)',
       fill: 'forwards',
     })
     .finished.catch(() => undefined);
+  // The camera takes DESCENT; the new sign drops in as it lands.
+  await new Promise((done) => setTimeout(done, Math.max(0, DESCENT - SIGN.lift)));
 }
 
 // Tapping Dig must not take focus from the input: on a phone that closes the keyboard, the
@@ -713,36 +746,35 @@ async function submit() {
   if (!run || busy) return;
   busy = true;
   ui.form.setAttribute('aria-busy', 'true');
-  ui.result.className = '';
-  ui.result.textContent = 'Checking…';
+  const sent = ui.input.value;
   try {
+    // The server takes one call at a time: let a clock call that is under way finish first.
+    if (clockCall) await clockCall;
+    if (!run) return;
     const r = await api<AnswerResult>('POST', 'answer', {
-      answer: ui.input.value,
+      answer: sent,
       layer: run.layer,
     });
     // The server has answered: Dig is live again (during a reveal it skips ahead).
     ui.form.removeAttribute('aria-busy');
-    ui.result.className =
-      r.outcome === 'invalid'
-        ? 'wrong'
-        : r.outcome === 'unchecked'
-          ? 'shimmer'
-          : '';
-    // A wrong word says why when it hits the rock (motion row 07); the red rule shows from the start.
-    const line = resultLine(r);
-    ui.result.textContent = r.outcome === 'invalid' ? '' : line;
+    setClock(r.deadline, r.serverNow);
+    // A used guess clears, unless the player has already started typing the next one.
+    if ((r.outcome === 'valid' || r.outcome === 'invalid' || r.outcome === 'timeout') && ui.input.value === sent)
+      ui.input.value = '';
     if (r.outcome === 'invalid') {
-      // The word leaves from under the plate (motion row 07).
+      slip('miss', 'Not quite.', missLine(r));
+      // The word flies at the rock from under the sign and the pickaxe snaps when it hits.
       const plate = ui.plate.getBoundingClientRect();
       world.bounce(r.answer, { x: plate.left + plate.width * 0.6, y: plate.bottom });
       setTimeout(() => {
-        // A cave-in has already cleared the line: the plate says "Caved in" instead (frame 30).
-        if (!ui.plate.classList.contains('caved')) ui.result.textContent = line;
         play('clink');
         buzz([12, 40, 12]);
       }, WRONG.hit);
-    }
-    if (r.outcome === 'valid' || r.outcome === 'invalid') ui.input.value = '';
+    } else if (r.outcome === 'timeout') timeUp();
+    else if (r.outcome === 'ignored')
+      slip('neutral', '', IGNORED[r.reason ?? ''] ?? 'Try another answer.');
+    else if (r.outcome === 'unchecked')
+      slip('neutral', '', r.reason ?? 'Couldn’t check that, try again');
     let struck = false;
     if (r.valid && r.canonical && r.base !== null) {
       struck = true;
@@ -757,11 +789,10 @@ async function submit() {
       });
       run.layer += 1;
     }
-    // The score, pips and pickaxes change when the pickaxe (or the word) hits the rock.
-    const shown = [r.lives, r.total, run.chain.length, run.layer] as const;
+    // The score and pickaxes change when the pickaxe (or the word) hits the rock.
     const lag = struck ? STRIKE.impact : r.outcome === 'invalid' ? WRONG.hit : 0;
-    if (lag) setTimeout(() => hud(...shown), lag);
-    else hud(...shown);
+    if (lag) setTimeout(() => hud(r.lives, r.total), lag);
+    else hud(r.lives, r.total);
     if (r.ended) {
       // The run is over: no more answers, but a tap on the reveal still skips it.
       ui.input.disabled = true;
@@ -772,11 +803,10 @@ async function submit() {
       setOre(ui.play, run.layer - 1);
       await reveal(r, run.layer - 1);
     }
-    // The last pickaxe broke: the plate says so in the shaft (frame 30) before the end screen.
+    // The last pickaxe broke: the sign says so in the shaft before the end screen.
     if (r.ended && !struck) await cavedIn();
     if (r.ended) return await end();
-    // Only a strike moves on. Every answer carries nextClue, and re-showing the same layer would
-    // clear the wrong word off the rock as it flies.
+    // Only a strike moves on; the next clue's clock starts once its sign is up.
     if (struck && r.nextClue) {
       run.clue = r.nextClue;
       play('descend');
@@ -786,8 +816,7 @@ async function submit() {
   } catch (e) {
     // 409: another tab or a stale layer; reload the real state.
     if (e instanceof ApiError && e.status === 409) return void (await start());
-    ui.result.className = 'shimmer';
-    ui.result.textContent = 'Couldn’t check that, try again';
+    slip('neutral', '', 'Couldn’t check that, try again');
   } finally {
     busy = false;
     ui.form.removeAttribute('aria-busy');
@@ -795,39 +824,20 @@ async function submit() {
   }
 }
 
-/** Caved in: the plate keeps only "Caved in", input and Dig stay disabled, then the end screen. */
+/** Caved in: the sign keeps only "Caved in", input and Dig stay disabled, then the end screen. */
 async function cavedIn() {
+  clock = null;
+  paintFuse(true);
   ui.stratum.textContent = 'Caved in';
   ui.plate.classList.add('caved');
-  ui.result.className = '';
-  ui.result.textContent = '';
   announce('Caved in.');
-  // Motion row 11: the lamp gutters while the plate holds, over the rock and the plates in the
-  // shaft alike; reduced motion keeps the light.
+  // The lamp gutters while the sign holds; reduced motion keeps the light.
   if (!reducedMotion()) {
     const dim = { duration: CAVED_MS, fill: 'forwards' } as const;
     ui.veil.animate([{ opacity: 0 }, { opacity: 0.6 }], dim);
     ui.stage.animate([{ opacity: 1 }, { opacity: 0.4 }], dim);
   }
   await new Promise((done) => setTimeout(done, CAVED_MS));
-}
-
-function resultLine(r: AnswerResult): string {
-  switch (r.outcome) {
-    case 'valid':
-      return ''; // the reveal says it
-    case 'invalid': {
-      const why = (r.reason ?? 'not valid here').replace(/[.!]+$/, '');
-      const left = `${r.lives} pickaxe${r.lives === 1 ? '' : 's'} left`;
-      return `“${r.answer}”: ${why}. ${left}.`;
-    }
-    case 'ignored':
-      return IGNORED[r.reason ?? ''] ?? 'Try another answer.';
-    case 'unchecked':
-      return r.reason ?? 'Couldn’t check that, try again';
-    case 'timeout': // the old client never starts the clock; Final C1 prompt 2 shows it
-      return 'Time’s up.';
-  }
 }
 
 async function end() {
@@ -841,6 +851,7 @@ async function end() {
       duration: PULL_BACK.zoom + PULL_BACK.lift,
     });
   run = null;
+  clock = null;
   setHum(false);
   ui.play.hidden = true;
   let r: ResultResponse;
@@ -851,9 +862,8 @@ async function end() {
   }
   showStatus('');
   const cleared = r.chain.flatMap((l) => (l.cleared ? [l.cleared] : []));
-  hud(r.lives, r.total, cleared.length, 0);
-  ui.level.textContent = `${cleared.length} / ${LAYER_COUNT}`;
-  ui.level.setAttribute('aria-label', `${cleared.length} of ${LAYER_COUNT} layers cleared`);
+  // The end screen lies over the header; keep it in step for the screen reader's sake.
+  hud(r.lives, r.total);
   void loadFossils().then((stats) => paintGraveyard(stats, cleared.length));
   setOre(ui.end, cleared.length);
   ui.end.hidden = false;

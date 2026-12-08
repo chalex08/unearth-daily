@@ -190,7 +190,7 @@
 }
 .lockup-answer {
   margin: 0;
-  font: 400 21px/20px var(--font-display);
+  font: italic 400 21px/20px var(--font-display);
 }
 .lockup-points {
   display: flex;

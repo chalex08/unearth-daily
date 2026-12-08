@@ -62,7 +62,7 @@ Every ore colour is at least 6.4:1 on paper, so ore-coloured band names read on 
 
 ## 4. Play screen
 
-> **Final C1 (9 Dec 2026) replaces this section:** header, hanging sign on chains, fuse and clock, answer box and DIG; no summary row, drawer or ore dashes. Layout: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Layout", frames 01, 02, 10a, 12.
+> **Final C1 (9 Dec 2026) replaces this section:** header, hanging sign on chains, fuse and clock, answer box and DIG; no summary row, drawer or ore dashes. Layout: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Layout", frames 01, 02, 10a, 12. Built in `game.html`/`game.css` (prompt 2); captures of every state in [screenshots/final-c1/](screenshots/final-c1/). On desktop the same composition, world included, sits in a 26rem column in the middle of the dark mine. Short screens (under 700px and 520px tall, the keyboard open) raise and tighten the sign and keep the panel above the keyboard.
 
 Built to the approved phone frames (docs/redesign/figma, frames 01 to 19, 23 to 32, 37 and 38). From top to bottom: the HUD, the world window, the panel under it. The world keeps at least half the screen height at every layer.
 
@@ -174,7 +174,7 @@ Code: [`src/client/world.ts`](../src/client/world.ts); pure size maths (tested) 
 - **Walls:** one width at every depth, as in the frames. Window-relative positions are measured on the phone and desktop frames and interpolated (`fit`).
 - **Core sample:** each cleared layer is a dark segment of the stratum, with a 5px ore bar on its left, holding the layer number and name in ore colour, the clue, and the answer in EB Garamond. Segments join into one column. Layers not reached are outlined slots (shown, with their clue, only on the end screen). The current layer has no segment in play: the DOM clue plate (§4) sits in the shaft instead, and the camera aims at the world window between the HUD and the panel. Screen readers hear each new clue, and each strike, through one always-rendered live region (`#announce`).
 - **Light:** the exported lamp pool, anchored in the world. The stratum palettes carry the darkening with depth.
-- **Uranium:** on layer 10 the core chamber prop rises 1.7s after the descent starts, then a green glow pulses behind it between 50% and 85% over 1.8s (reduced motion: fixed at 70%). From layer 6, specimen tags for the first two links hang in the rock; a DOM depth ruler with YOU runs down the right edge.
+- **Uranium:** on layer 10 the core chamber prop rises 1.7s after the descent starts, then a green glow pulses behind it between 50% and 85% over 1.8s (reduced motion: fixed at 70%). From layer 6, specimen tags for the first two links hang in the rock. (Final C1 removed the depth ruler.)
 - **Camera:** one tween (600ms, sine) moves zoom and centre together, so the end-screen pull-back no longer shows bedrock mid-way. A fresh run opens on the Surface in daylight and sinks into layer 1 over 1.6s after a 450ms beat, so the daylight-to-headlamp change is seen once; a resumed run cuts straight to its layer. Reduced motion cuts instantly, skips the opening and has no dust.
 - **Surface:** the exported sky, horizon, rock, roots, headframe and shaft lip over a warm sky fill.
 - **Sharpness:** the canvas is rendered at the device pixel ratio capped at 2 (shown at 1/K), and rock textures are drawn at K×.

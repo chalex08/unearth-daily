@@ -20,33 +20,35 @@
     <div id="veil" aria-hidden="true"></div>
     <div id="app">
       <header id="hud" hidden>
-        <span id="level" class="plate num"></span>
-        <span id="score" class="plate num"></span>
-        <button
-          id="mute"
-          type="button"
-          aria-pressed="false"
-          aria-label="Mute sound"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div id="level-box" class="haze">
+          <span id="level"></span>
+          <span id="level-of">of 10<span id="level-name"></span></span>
+        </div>
+        <div id="tally" class="haze">
+          <div id="tally-text">
+            <span id="pickaxes" role="img"></span>
+            <p id="score"></p>
+          </div>
+          <button
+            id="mute"
+            type="button"
+            aria-pressed="false"
+            aria-label="Mute sound"
           >
-            <path d="M4 9v6h4l5 4V5L8 9z" />
-            <path
-              class="on"
-              d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"
-            />
-            <path class="off" d="M17 9l5 6M22 9l-5 6" />
-          </svg>
-        </button>
-        <span id="pickaxes" role="img"></span>
-        <ol id="pips" class="pips" role="img"></ol>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 9h4l5-4v14l-5-4H4z" />
+              <path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+              <path class="off" d="M16 9l6 6M22 9l-6 6" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <div id="status" class="recess" hidden>
@@ -55,65 +57,71 @@
       </div>
 
       <main id="play" hidden>
-        <!-- The world window: the plates sit in the shaft, over the canvas. -->
+        <!-- The world window: the sign hangs in the shaft over the canvas. -->
         <div id="stage">
-          <!-- The depth ruler on the world's right edge; world.ts moves YOU and shows it. -->
-          <div id="ruler" aria-hidden="true" hidden><span id="ruler-you">YOU</span></div>
+          <div id="sign">
+            <span class="chain l" aria-hidden="true"></span>
+            <span class="chain r" aria-hidden="true"></span>
+            <span class="bracket l" aria-hidden="true"></span>
+            <span class="bracket r" aria-hidden="true"></span>
+            <section id="plate" aria-labelledby="stratum">
+              <h2 id="stratum"></h2>
+              <p id="clue"></p>
+              <p id="helper">Every clue above still applies.</p>
+            </section>
+          </div>
           <div id="reveal" hidden>
             <img id="reveal-icon" src="icons/00-surface.svg" alt="" />
             <p id="reveal-band"></p>
             <p id="reveal-answer"></p>
-            <p id="reveal-sub" class="num"></p>
+            <p id="reveal-sub"></p>
             <p id="reveal-flavour"></p>
           </div>
-          <section id="plate" class="clue-plate" aria-labelledby="stratum">
-            <h2 id="stratum"></h2>
-            <p id="clue"></p>
-          </section>
-          <!-- The strike's pickaxe swings over the plate (feel.ts STRIKE). -->
+          <!-- The strike's pickaxe swings at the sign (feel.ts STRIKE). -->
           <img id="swing" src="icons/pickaxe-whole.svg" alt="" width="72" height="83" hidden />
         </div>
+        <div id="edge" aria-hidden="true"></div>
 
         <div id="panel">
-          <div id="hints" hidden>
-            <p>Every clue builds on the last.<br />Each answer can only be used once.</p>
-            <button id="hints-ok" type="button" class="btn quiet">Got it</button>
+          <!-- Wrong answers, timeouts and neutral lines: a kraft slip just above the panel. -->
+          <div id="popup" role="status">
+            <div id="popup-slip">
+              <span id="popup-badge"><img src="icons/pickaxe-broken-badge.svg" alt="" /></span>
+              <p id="popup-text"><span id="popup-title"></span> <span id="popup-line"></span></p>
+            </div>
           </div>
-          <div id="chain-box">
-            <button
-              id="chain-toggle"
-              type="button"
-              aria-expanded="false"
-              aria-controls="chain"
-            >
-              <span id="chain-summary"></span>
-              <span id="chain-dashes" aria-hidden="true"></span>
+          <div id="fuse" role="timer" aria-label="30 seconds left">
+            <span id="fuse-label" aria-hidden="true">FUSE</span>
+            <span id="rope" aria-hidden="true">
+              <span id="rope-clip"><span id="burnt"></span></span>
+              <span id="spark-track"><span id="spark"></span></span>
+            </span>
+            <span id="clock" aria-hidden="true">0:30</span>
+          </div>
+          <form id="answer-form" autocomplete="off">
+            <label id="field">
+              <span class="visually-hidden">Your answer</span>
+              <input
+                id="answer"
+                aria-describedby="stratum clue"
+                name="answer"
+                type="text"
+                maxlength="40"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                enterkeyhint="go"
+                placeholder="One answer"
+              />
+            </label>
+            <button id="dig" type="submit" aria-label="Dig">
+              <span class="dig-label">DIG</span><span class="spinner"></span>
             </button>
-            <div id="chain-one"></div>
-            <ol id="chain" aria-label="Your core sample so far" hidden></ol>
-          </div>
-          <p id="strip" class="num" hidden></p>
-          <p id="share-line" class="num" hidden></p>
-          <p id="layer"></p>
-          <p id="helper">Every clue above still applies.</p>
-          <p id="result" role="status"></p>
-          <form id="answer-form" class="dig-form" autocomplete="off">
-            <label for="answer" class="visually-hidden">Your answer</label>
-            <input
-              id="answer"
-              class="field"
-              aria-describedby="stratum clue"
-              name="answer"
-              type="text"
-              maxlength="40"
-              autocapitalize="none"
-              autocorrect="off"
-              spellcheck="false"
-              enterkeyhint="go"
-              placeholder="One answer"
-            />
-            <button id="dig" class="btn" type="submit">Dig</button>
           </form>
+          <div id="hint">
+            <p id="hint-text"></p>
+            <button id="hints-ok" type="button" hidden>Got it</button>
+          </div>
         </div>
       </main>
 
@@ -152,8 +160,7 @@
         </div>
       </main>
 
-      <!-- The fossils in the rock, as text: shown in the desktop side panel, for screen readers only
-           on phones (the canvas can't be reached by keyboard). -->
+      <!-- The fossils in the rock, as text, for screen readers (the canvas can't be reached by keyboard). -->
       <section id="fossils" aria-labelledby="fossils-title" hidden>
         <h2 id="fossils-title">Other diggers’ answers</h2>
         <ul id="fossil-list" tabindex="0"></ul>

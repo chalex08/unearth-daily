@@ -105,7 +105,7 @@ Pure TypeScript in `src/shared/`, no Devvit imports.
 Design source: [redesign/final-c1/](redesign/final-c1/README.md); one prompt per branch, in order ([PROMPTS.md](redesign/final-c1/PROMPTS.md)), each merged before the next.
 
 - [x] 1. `feat/c1-rules-clock`: SPEC delta for the whole redesign, and the server-owned 30 s clock (`POST /api/clock`, timeouts on `/api/answer`).
-- [ ] 2. `feat/c1-play-screen`: new type, header, hanging sign, fuse, answer panel, inline wrong-answer feedback; the client drives the clock.
+- [x] 2. `feat/c1-play-screen`: new type, header, hanging sign, fuse, answer panel, inline wrong-answer feedback; the client drives the clock.
 - [ ] 3. `feat/c1-reveal`: correct-answer reveal (full gauge, glowing band, field-book card, Continue).
 - [ ] 4. `feat/c1-danger-cave-in`: rockfall, shake, haze and lamp flicker by pickaxes left; the cave-in.
 - [ ] 5. `feat/c1-end-screen`: field-book end screen, restyled community sections, final full-run QA.

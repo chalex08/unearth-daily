@@ -1,9 +1,9 @@
 /* Hallmark · shape: app screen · genre: playful · theme: locked (docs/redesign/figma, phone frames 20 and 21) · idea: "a hand-tinted survey plate read by headlamp, ore the only colour" · vibe: "lamplit geology, dry, quiet until you strike"
- * paper: oklch(17% 0.012 60) chrome · accent: oklch(52% 0.19 28) survey red · display: EB Garamond (italic lettering) · body: Atkinson Hyperlegible Next
+ * paper: oklch(17% 0.012 60) chrome · accent: oklch(52% 0.19 28) survey red · display: Instrument Serif italic · body: Schibsted Grotesk
  * nav: none, the feed card · signature: the surface headframe over the ten strata in cutaway, clue 1 on a chrome plate across them · states: loading (title and tagline), loaded, closed ("See your dig"), fetch failed (tagline, Play still works)
  * axes: dark/roman-serif/warm · posture: restrained · contrast: pass, 4.89:1 lowest (bone on survey red) · v2.0.0 */
 /* Hallmark · critique: built to frames 20 and 21 at 390×512, positions measured off the 2× PNGs · weakest: the cutaway is fixed at the frame's 28px dark band and 200px surface, so taller cards only grow the strata */
-/* Hallmark · waive 38ii · one h1, EB Garamond true italic, font-synthesis none · the Unearth wordmark is lettered like the italic strata names in the game */
+/* Hallmark · waive 38ii · one h1, Instrument Serif true italic, font-synthesis none · the Unearth wordmark is lettered like the italic strata names in the game */
 /* waive 63 (middle dots): the meta and tagline use "·" exactly as frames 20 and 21 set them */
 /* waive 24b: spacing is measured off the approved frames, not the 4px scale; the frames win */
 @import url('./tokens.css');
