@@ -18,7 +18,7 @@ import { LAYER_COUNT } from '../shared/puzzle';
 import {
   COLD_START_THRESHOLD,
   mineral,
-  MINERALS,
+  PICKAXE_BONUS,
   PICKAXES,
 } from '../shared/game';
 import { BODY, DISPLAY, FOSSILS_SHOWN, K, World } from './world';
@@ -91,16 +91,20 @@ const ui = {
   hintText: $('hint-text'),
   hintsOk: el('hints-ok', HTMLButtonElement),
   end: $('end'),
-  core: el('core', HTMLOListElement),
-  endTitle: $('end-title'),
-  endTotal: $('end-total'),
+  logTag: $('log-tag'),
+  logDate: $('log-date'),
+  logTitle: $('log-title'),
+  logMade: $('log-made'),
+  logRows: el('log-rows', HTMLOListElement),
+  logFinal: $('log-final'),
+  logBonusLabel: $('log-bonus-label'),
+  logBonusPoints: $('log-bonus-points'),
+  logNext: $('log-next'),
+  logTotal: $('log-total'),
   endStats: $('end-stats'),
-  endChain: el('end-chain', HTMLOListElement),
   endNote: $('end-note'),
-  finalAnswer: $('final-answer'),
   share: el('share', HTMLTextAreaElement),
   copy: el('copy', HTMLButtonElement),
-  next: $('next'),
   comment: el('comment', HTMLButtonElement),
   commentNote: $('comment-note'),
   join: el('join', HTMLButtonElement),
@@ -453,8 +457,6 @@ async function loadFossils(): Promise<StatsResponse | null> {
   }
 }
 
-/** "+13 Nugget": a cleared layer's points and band, as the chain shows them. */
-const linkPoints = (c: ChainLink) => `+${c.points}${c.band ? ` ${c.band}` : ''}`;
 
 /** How far the sign hangs: chains, sign and shadow, lifted clear of the top edge. */
 const signOff = () => ui.plate.getBoundingClientRect().bottom + 40;
@@ -966,104 +968,105 @@ async function end() {
   // The end screen lies over the header; keep it in step for the screen reader's sake.
   hud(r.lives, r.total);
   void loadFossils().then((stats) => paintGraveyard(stats, cleared.length));
-  setOre(ui.end, cleared.length);
-  ui.end.hidden = false;
-  ui.end.scrollTop = 0;
-  ui.endTitle.textContent =
-    r.status === 'cleared' ? `Struck ${r.hero}` : `Caved in at ${r.hero}`;
-  ui.endTotal.textContent = `${r.total.toLocaleString('en-GB')} points`;
+  paintLog(r, cleared.length);
   ui.endStats.replaceChildren(
     ...[
+      ['Best find', r.hero],
       ['Rare finds', r.rareFinds],
       ['Pickaxes left', r.lives],
-      ['Streak', r.streak],
+      ['Streak', r.streak === 1 ? '1 day' : `${r.streak} days`],
     ].map(([label, value]) => {
       const div = document.createElement('div');
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
       dt.textContent = String(label);
       dd.textContent = String(value);
-      dd.className = 'num';
       div.append(dt, dd);
       return div;
-    })
-  );
-
-  // The core sample (frame 33): each stratum's rock with a specimen tag, 00 Surface to 10, the band
-  // ink on the tag's edge. Layers not reached keep an empty tag. Tags come in 60ms apart (game.css).
-  const caved = r.chain.find((l) => !l.cleared)?.layer;
-  ui.core.replaceChildren(
-    ...[{ layer: 0, cleared: null }, ...r.chain].map((l) => {
-      const li = document.createElement('li');
-      const rock = document.createElement('img');
-      rock.src = `world/${STRATA[l.layer]!.art}-${l.layer ? 'rock' : 'specimen'}.svg`;
-      rock.alt = '';
-      const tag = document.createElement('span');
-      tag.className = 'tag keep-motion';
-      tag.style.setProperty('--i', String(l.layer));
-      const no = document.createElement('span');
-      no.className = 'tag-no num';
-      no.textContent = String(l.layer).padStart(2, '0');
-      const name = document.createElement('span');
-      const c = l.cleared;
-      if (c?.band) tag.dataset.band = bandKey(c.band);
-      if (l.layer === 0) name.textContent = MINERALS[0]!.name;
-      else if (c) name.textContent = c.answer;
-      else {
-        li.className = 'unreached';
-        name.textContent = l.layer === caved ? 'caved in here' : 'not reached';
-      }
-      tag.append(no, name);
-      li.append(rock, tag);
-      return li;
-    })
-  );
-
-  // The full chain (frames 35, 36): a card per layer, its broken pickaxes under it.
-  ui.endChain.replaceChildren(
-    ...r.chain.map((l) => {
-      const li = document.createElement('li');
-      li.className = 'chain-row';
-      setOre(li, l.layer);
-      const clue = document.createElement('p');
-      clue.className = 'chain-row-clue';
-      clue.textContent = l.clue;
-      li.append(clue);
-      const c = l.cleared;
-      const points = document.createElement('p');
-      points.className = 'chain-row-points';
-      if (c) {
-        const answer = document.createElement('p');
-        answer.className = 'chain-row-answer';
-        answer.textContent = c.answer;
-        points.textContent = linkPoints(c);
-        points.dataset.band = bandKey(c.band);
-        li.append(answer, points);
-      } else {
-        li.classList.add('unreached');
-        points.textContent = l.layer === caved ? 'Caved in here' : 'Not reached';
-        li.append(points);
-      }
-      for (const m of l.missed) {
-        const miss = document.createElement('p');
-        miss.className = 'miss';
-        const word = document.createElement('s');
-        word.textContent = m.answer;
-        miss.append('Broke a pickaxe: ', word);
-        const why = document.createElement('p');
-        why.className = 'miss-why';
-        why.textContent = /[.!?]$/.test(m.reason) ? m.reason : `${m.reason}.`;
-        li.append(miss, why);
-      }
-      return li;
     })
   );
   paintActions(r);
   ui.endNote.hidden = !cleared.some((c) => c.estimated && c.band);
   ui.endNote.textContent = `Bands are estimated until ${COLD_START_THRESHOLD} diggers have answered a layer.`;
-  ui.finalAnswer.textContent = `One last answer that worked: “${r.finalAnswer}”.`;
   ui.share.value = r.share;
+  ui.copy.textContent = 'SHARE YOUR DIG';
+  ui.end.hidden = false;
+  ui.end.scrollTop = 0;
+  // Start a screen reader at the page's headline; Enter (below) shares from there.
+  ui.logTitle.focus({ preventScroll: true });
   countdown();
+}
+
+/**
+ * The shift log (frame 09): one row per layer with your answer, band and points; misses struck through
+ * under their layer ("time ran out" for the clock); layers never reached shown faintly with their clue.
+ */
+function paintLog(r: ResultResponse, finds: number) {
+  const depth = r.status === 'cleared' ? LAYER_COUNT : finds + 1;
+  ui.logTag.textContent = `SHIFT LOG · #${r.puzzleNumber}`;
+  ui.logDate.textContent = new Date(`${r.date}T00:00:00Z`)
+    .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .toUpperCase();
+  ui.logTitle.textContent =
+    r.status === 'cleared' ? 'You reached the bottom.' : 'The shaft caved in.';
+  ui.logMade.textContent = `Made it to level ${pad2(depth)} · ${mineral(depth).name} with ${finds} ${finds === 1 ? 'find' : 'finds'}.`;
+  ui.logRows.replaceChildren(
+    ...r.chain.map((l) => {
+      const li = document.createElement('li');
+      const c = l.cleared;
+      li.className = c ? 'cleared' : l.layer === depth ? 'caved' : 'unreached';
+      const no = document.createElement('span');
+      no.className = 'log-no';
+      no.textContent = pad2(l.layer);
+      const rock = document.createElement('img');
+      rock.src = `world/${STRATA[l.layer]!.art}-rock.svg`;
+      rock.alt = '';
+      const what = document.createElement('span');
+      what.className = 'log-what';
+      const band = document.createElement('span');
+      band.className = 'log-band';
+      const points = document.createElement('span');
+      points.className = 'log-points';
+      if (c) {
+        what.textContent = c.answer;
+        band.textContent = c.band ?? '';
+        band.dataset.band = bandKey(c.band);
+        points.textContent = `+${c.points}`;
+      } else {
+        what.textContent = l.clue;
+        if (l.layer === depth) band.textContent = 'caved in';
+      }
+      li.append(no, rock, what, band, points);
+      if (l.missed.length) {
+        const misses = document.createElement('ul');
+        misses.className = 'log-misses';
+        misses.append(
+          ...l.missed.map((m) => {
+            const miss = document.createElement('li');
+            const word = document.createElement('s');
+            word.textContent = m.answer || 'time ran out';
+            miss.append(word);
+            if (m.answer) {
+              const why = document.createElement('span');
+              why.textContent = m.reason.replace(/[.!]+$/, '');
+              miss.append(' ', why);
+            }
+            return miss;
+          })
+        );
+        li.append(misses);
+      }
+      return li;
+    })
+  );
+  // The example final answer (SPEC §6.6), unless it is the one the player found.
+  ui.logFinal.textContent =
+    r.chain[LAYER_COUNT - 1]?.cleared?.canonical === r.finalAnswer
+      ? ''
+      : `One answer that worked at 10: “${r.finalAnswer}”.`;
+  ui.logBonusLabel.textContent = `+${PICKAXE_BONUS} × ${r.lives} unbroken ${r.lives === 1 ? 'pickaxe' : 'pickaxes'}`;
+  ui.logBonusPoints.textContent = `+${PICKAXE_BONUS * r.lives}`;
+  ui.logTotal.textContent = `${r.total.toLocaleString('en-GB')} pts`;
 }
 
 let copyReset: ReturnType<typeof setTimeout> | undefined;
@@ -1077,10 +1080,17 @@ ui.copy.addEventListener('click', async () => {
     said = 'Select and copy the text';
   }
   // The button says it, where the thumb is; no toast for an effect already shown.
-  ui.copy.textContent = said === 'Copied' ? 'Copied' : 'Press and hold to copy';
+  ui.copy.textContent = said === 'Copied' ? 'COPIED' : 'SELECT AND COPY';
   announce(said);
   clearTimeout(copyReset);
-  copyReset = setTimeout(() => (ui.copy.textContent = 'Copy result'), 2500);
+  copyReset = setTimeout(() => (ui.copy.textContent = 'SHARE YOUR DIG'), 2500);
+});
+// Enter on the end screen shares, unless another button has focus (it takes its own Enter).
+document.addEventListener('keydown', (e) => {
+  if (ui.end.hidden || e.key !== 'Enter' || e.repeat) return;
+  if (e.target instanceof HTMLButtonElement) return;
+  e.preventDefault();
+  ui.copy.click();
 });
 
 /**
@@ -1206,7 +1216,13 @@ function countdown() {
     );
     const secs = Math.max(0, Math.ceil((next - now.getTime()) / 1000));
     const pad = (n: number) => String(n).padStart(2, '0');
-    ui.next.textContent = `You’ve played today. Next puzzle in ${Math.floor(secs / 3600)}:${pad(Math.floor(secs / 60) % 60)}:${pad(secs % 60)}, at 00:00 UTC.`;
+    const h = Math.floor(secs / 3600);
+    const m = Math.floor(secs / 60) % 60;
+    const time = document.createElement('b');
+    time.textContent = `${pad(h)}:${pad(m)}:${pad(secs % 60)}`;
+    ui.logNext.replaceChildren('A new shaft opens in ', time);
+    // The digits tick every second; the timer's name changes once a minute, for screen readers.
+    ui.logNext.setAttribute('aria-label', `A new shaft opens in ${h} hours ${m} minutes, at 00:00 UTC`);
   };
   clearInterval(timer);
   tick();

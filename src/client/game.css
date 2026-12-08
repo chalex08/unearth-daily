@@ -2,14 +2,13 @@
  * paper: #26201d panel, #1d1815 sign · accent: #b3291b DIG knob, #e0533f alarm · display: Instrument Serif italic · body: Schibsted Grotesk · labels: Graduate · hand: Gochi Hand · numbers: Sometype Mono
  * nav: header with level, pickaxes, score and speaker · signature: the hanging sign over the world, the fuse burning to 0:00 · states: loading, error, hints, playing, checking, strike, wrong, timeout, neutral, caved in, ended
  * axes: dark/sans+italic-serif/warm · posture: restrained (ore colours are data, the knob is the one action) · contrast: pass, 4.6:1 lowest (#8f8272 placeholder on #1a1512 is the placeholder only) · v2.0.0 */
-/* Hallmark · critique: built to Final C1 frames 01–05, 10a–12 at 390×844, styles and timings from Final-C1.dc.html; compared with tools/preview/compare.mjs · weakest: the world's specimen tags (SPEC §6.3) sit under the header and the left chain from layer 6, where the frames show plain rock */
-/* waive 54/67 (tracked or upper-case labels): Graduate stencil caps (seam label, FUSE, DIG, Got it, the reveal tape, RARITY, FIND NN, Continue) are the locked design's label face; the seam label is upper-cased in CSS so screen readers read words */
+/* Hallmark · critique: built to Final C1 frames 01–12 at 390×844 (end screen: frame 09, the shift log, plus a second kraft page for the community sections), styles and timings from Final-C1.dc.html; compared with tools/preview/compare.mjs · weakest: the world's specimen tags (SPEC §6.3) sit under the header and the left chain from layer 6, where the frames show plain rock */
+/* waive 54/67 (tracked or upper-case labels): Graduate stencil caps (seam label, FUSE, DIG, Got it, the reveal tape, RARITY, FIND NN, Continue, SHIFT LOG, SHARE YOUR DIG) are the locked design's label face; the seam label is upper-cased in CSS so screen readers read words */
 /* waive 63 (middle dots): "06 · IRON SEAM" and the end screen's data labels use "·" as the locked frames do */
 /* waive 24b: spacing is measured off the locked frames, not the 4px scale; the frames win */
 /* waive 38ii: Instrument Serif italic is the locked display role (band and mineral names, headlines), bundled in italic only */
 /* answered 29: the red inset glow on #edge is the wrong-answer signal from the locked frames (04, 10b), not depth */
 /* answered 39b: the answer box and DIG are 64px, a phone game control, not app density */
-/* waive 3: #join keeps the 5px ore bar on its left, the core-sample segment of DESIGN §12, not a decorative side stripe */
 @import url('./tokens.css');
 @import url('./base.css');
 @import url('./kit.css');
@@ -1812,227 +1811,361 @@ body {
 }
 
 
-/* ---- End of run: frames 33–36 (phone, one scroll) and desktop 33 ---- */
+/* ---- End of run: Final C1 frame 09, the shift log; the community page below it ---- */
 
-/* The end screen lies over the whole world, HUD included, and scrolls on its own. */
+/* Over the whole world, header included, on the dark mine; it scrolls on its own, the knob pinned. */
 #end {
   position: fixed;
   inset: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
   height: var(--vh, 100dvh);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-md) var(--space-md) max(32px, env(safe-area-inset-bottom));
-  background: var(--color-chrome);
+  background: radial-gradient(circle at 50% 30%, var(--cave-dust), var(--cave-black) 80%);
+  scrollbar-color: var(--kraft-ink-50) transparent;
+  scrollbar-width: thin;
 }
 
-#end-result {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+#end[hidden] {
+  display: none;
 }
 
-/* The core sample: each stratum's rock in a column, a bone specimen tag pinned to it on a leader,
-   the band ink on the tag's right edge. Desktop is the same drawing at 1.6×. */
-#core {
-  position: relative;
-  overflow: hidden;
-  height: 446px;
-  margin: 0;
-  padding: var(--space-xs) var(--space-sm) 0 105px;
-  list-style: none;
-  background: var(--color-plate);
-}
-
-#core li {
-  position: relative;
-  height: 32px;
-  margin-bottom: 7px;
-}
-
-#core img {
-  position: absolute;
-  top: -9px;
-  left: -90px;
-  width: 86px;
-}
-
-/* The Uranium specimen is the small one, set in at the foot of the column. */
-#core li:last-child img {
-  top: -11px;
-  left: -61px;
-  width: 55px;
-}
-
-/* Unreached rock stays opaque, so the specimens under it don't show through: just unlit. */
-#core li.unreached img {
-  filter: brightness(0.45) saturate(0.5);
-}
-
-/* The leader from rock to tag. */
-#core li::before {
-  content: '';
-  position: absolute;
-  top: 16px;
-  left: -13px;
-  width: 13px;
-  height: 1px;
-  background: var(--color-plate-rule);
-}
-
-#core .tag {
-  position: relative;
+#pages {
   display: grid;
-  grid-template-columns: 29px minmax(0, 1fr);
+  gap: 26px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: var(--space-xl) 18px var(--space-lg);
+}
+
+/* A field-book page: kraft ruled every 26px, spiral holes, tossed in slightly turned. */
+.page {
+  position: relative;
+  min-width: 0;
+  padding: 30px var(--space-md) 14px;
+  border-radius: 4px;
+  background: var(--kraft) repeating-linear-gradient(transparent 0 25px, var(--kraft-rule) 25px 26px);
+  color: var(--kraft-ink);
+  filter: drop-shadow(0 14px 22px var(--c1-shadow-60));
+}
+
+#log {
+  rotate: -1deg;
+}
+
+#more {
+  rotate: 0.6deg;
+}
+
+.page .holes {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: 12px;
+  height: 12px;
+  background: radial-gradient(circle, var(--c1-field) 4px, transparent 5px) 0 0 / 22px 12px;
+}
+
+.log-top {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  height: 100%;
-  padding-left: var(--space-xs);
-  border-radius: 2px;
-  background: var(--color-bone);
-  color: var(--color-tag-ink);
-  font: 700 16px/1 var(--font-body);
-  white-space: nowrap;
+  gap: 10px;
 }
 
-#core .tag[data-band] {
-  border-right: 7px solid var(--band);
+.paper-tag {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: 3px;
+  background: var(--paper-tag);
+  font: 400 13px/1.3 var(--font-label);
 }
 
-#core .tag > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
+#log-date {
+  font: 700 14px/1 var(--font-num);
 }
 
-#core .tag-no {
-  color: var(--color-tag-no);
-  font-size: 15px;
+#log-title {
+  margin-top: 10px;
+  font: italic 400 38px/1 var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
-#core li.unreached .tag {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--color-plate-rule);
-  color: var(--color-muted);
-  font-weight: 400;
+#log-title:focus {
+  outline: none;
 }
 
-#core li.unreached .tag-no {
-  color: var(--color-muted);
+#log-made {
+  margin-top: var(--space-2xs);
+  font: 400 18px/1.2 var(--font-hand);
 }
 
-#end-title {
-  margin-top: 21px;
-  color: var(--ore);
-  font: italic 400 44px/50px var(--font-display);
+/* The rows: number, rock, answer (or the clue, faint), band, points; misses struck under them. */
+#log-rows {
+  margin-top: 10px;
+  border-top: 1.5px dashed var(--kraft-ink-50);
+  list-style: none;
 }
 
-#end-total {
-  font: 700 28px/32px var(--font-body);
+#log-rows > li {
+  display: grid;
+  grid-template-columns: 24px 22px minmax(0, 1fr) auto minmax(46px, auto);
+  align-items: center;
+  column-gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--kraft-ink-18);
 }
 
+#log-rows img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.log-no {
+  font: 700 14px/1 var(--font-num);
+}
+
+.log-what {
+  font: 400 19px/1.15 var(--font-hand);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.log-band {
+  color: var(--band-ink, var(--kraft-ink));
+  font: italic 400 20px/1 var(--font-display);
+}
+
+.log-points {
+  font: 700 15px/1 var(--font-num);
+  text-align: right;
+}
+
+/* The layer it caved in on: its clue, and "caved in" in miss ink. */
+#log-rows > li.caved .log-what,
+#log-rows > li.unreached .log-what {
+  font: 400 14px/1.3 var(--font-body);
+}
+
+#log-rows > li.caved .log-band {
+  color: var(--miss-ink);
+}
+
+/* Never reached: listed faintly with the clue. 0.55 keeps the clue above 3:1 on kraft. */
+#log-rows > li.unreached {
+  opacity: 0.55;
+}
+
+#log-rows > li.unreached img {
+  filter: grayscale(1);
+}
+
+.log-misses {
+  grid-column: 3 / -1;
+  list-style: none;
+  font: 400 13px/1.3 var(--font-body);
+}
+
+.log-misses li + li {
+  margin-top: var(--space-3xs);
+}
+
+.log-misses s {
+  margin-right: 6px;
+  color: var(--miss-ink);
+  font: 400 17px/1.2 var(--font-hand);
+  text-decoration-color: var(--miss-ink);
+  text-decoration-thickness: 2px;
+}
+
+#log-final:empty {
+  display: none;
+}
+
+#log-final {
+  margin-top: var(--space-xs);
+  font: 400 16px/1.25 var(--font-hand);
+}
+
+#log-bonus {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--kraft-ink-18);
+  font: 400 17px/1.2 var(--font-hand);
+}
+
+#log-bonus-points {
+  font: 700 15px/1.3 var(--font-num);
+}
+
+.log-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: var(--space-sm);
+}
+
+#log-next {
+  font: 400 18px/1.1 var(--font-hand);
+}
+
+#log-next b {
+  display: block;
+  font: 700 16px/1.4 var(--font-num);
+}
+
+#log-total {
+  flex: none;
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: 4px;
+  background: var(--kraft-ink);
+  color: var(--clock-gold);
+  font: 700 26px/1.3 var(--font-num);
+}
+
+#end-note {
+  margin-top: 10px;
+  font: 400 13px/1.35 var(--font-body);
+}
+
+/* The community page: best find and counts, the share text, comments, the graveyard, join, flair. */
 #end-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xs);
-  margin-top: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xs) var(--space-sm);
 }
 
 #end-stats div {
-  height: 70px;
-  padding: 7px 10px;
-  background: var(--color-plate-2);
+  padding: var(--space-2xs) 0;
+  border-bottom: 1px solid var(--kraft-ink-18);
 }
 
 #end-stats dt {
-  font-size: 14px;
-  line-height: 20px;
+  font: 400 14px/1.3 var(--font-body);
 }
 
 #end-stats dd {
-  margin-top: var(--space-2xs);
-  font: 700 24px/28px var(--font-body);
-}
-
-#end-actions {
-  display: grid;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
-}
-
-#end-actions .btn {
-  height: 48px;
-  font-size: 16px;
+  font: 400 22px/1.2 var(--font-hand);
 }
 
 #share-label {
-  margin-top: var(--space-xl);
-  font: 700 18px/22px var(--font-body);
+  display: block;
+  margin-top: 18px;
+  font: italic 400 24px/1.1 var(--font-display);
 }
 
 #share {
   display: block;
   width: 100%;
-  height: 134px;
-  margin-top: 13px;
-  padding: var(--space-sm) var(--space-sm);
-  border: 1px solid var(--color-plate-rule);
-  border-radius: 4px;
-  background: var(--color-plate-2);
-  color: var(--color-bone);
-  font-size: 15px;
-  line-height: 21px;
+  margin-top: var(--space-xs);
+  padding: 10px var(--space-sm);
+  border: 0;
+  border-radius: 3px;
+  background: var(--paper-white);
+  box-shadow: 0 2px 6px var(--photo-shadow);
+  color: var(--kraft-ink);
+  font: 400 15px/21px var(--font-body);
   resize: none;
 }
 
-#comment-note {
-  margin-top: 20px;
-  font-size: 13px;
-  line-height: 18px;
+#share:focus-visible {
+  outline: 3px solid var(--kraft-ink);
+  outline-offset: 2px;
 }
 
-#next {
-  margin-top: 32px;
-  font-size: 14px;
-  line-height: 20px;
+/* Secondary actions: kraft buttons with an ink lip; the body face, so r/Names keep their case. */
+.kraft-btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) 14px;
+  border: 1.5px solid var(--kraft-ink);
+  border-radius: 10px;
+  background: var(--kraft-hi);
+  box-shadow: 0 3px 0 var(--kraft-ink);
+  color: var(--kraft-ink);
+  font: 700 16px/1.25 var(--font-body);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
 }
 
-/* The frames break these lines greedily; pretty would pull a second word down. */
-#next,
-#end-note,
-#comment-note {
+.kraft-btn:hover {
+  filter: brightness(1.05);
+}
+
+.kraft-btn:active {
+  transform: translateY(2px);
+}
+
+.kraft-btn:focus-visible {
+  outline: 3px solid var(--kraft-ink);
+  outline-offset: 3px;
+}
+
+.kraft-btn:disabled {
+  border-color: var(--color-disabled);
+  background: var(--kraft);
+  box-shadow: none;
+  color: var(--kraft-ink-50);
+  cursor: default;
+  transform: none;
+}
+
+.kraft-btn[hidden] {
+  display: none;
+}
+
+#comment-note,
+#flair-note {
+  margin-top: var(--space-xs);
+  font: 400 13px/1.35 var(--font-body);
   text-wrap: wrap;
 }
 
-#end h2 {
-  font-style: italic;
-  font-weight: 400;
-}
-
 #grave-title {
-  margin-top: 46px;
-  font-size: 23px;
-  line-height: 30px;
+  margin-top: 22px;
+  font: italic 400 24px/1.1 var(--font-display);
 }
 
-/* The depth chart: a hairline track per mineral, its bar the share of runs that ended there. */
+#deeper {
+  margin-top: var(--space-2xs);
+  font: 400 18px/1.2 var(--font-hand);
+}
+
+#deeper:empty {
+  display: none;
+}
+
+/* The depth chart: a row per mineral, the bar the share of runs that ended there, YOU on yours. */
 #grave-rows {
-  margin-top: var(--space-sm);
-  padding: 3px 10px 11px;
+  margin-top: 6px;
   list-style: none;
-  background: var(--color-plate);
 }
 
 #grave-rows li {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
+  grid-template-columns: 84px minmax(0, 1fr);
   align-items: center;
-  height: 27px;
-  padding-right: var(--space-sm);
-  font-size: 14px;
+  height: 26px;
+  font: 400 14px/1 var(--font-body);
 }
 
 #grave-rows .track {
   position: relative;
-  height: 9px;
-  border-bottom: 1px solid var(--color-plate-rule);
+  height: 10px;
+  margin-right: 38px;
+  border-bottom: 1px solid var(--kraft-ink-18);
 }
 
 #grave-rows .track i {
@@ -2040,126 +2173,105 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 4px;
-  background: var(--ore);
+  height: 6px;
+  background: var(--kraft-ink);
   transform-origin: left;
   transform: scaleX(var(--w));
 }
 
+#grave-rows li.you {
+  color: var(--miss-ink);
+  font-weight: 700;
+}
+
+#grave-rows li.you .track i {
+  background: var(--miss-ink);
+}
+
 #grave-rows b {
   position: absolute;
-  right: 36px;
+  right: -38px;
   bottom: -3px;
-  color: var(--ore);
-  font-size: 14px;
-  line-height: 1;
+  font: 400 13px/1 var(--font-label);
 }
 
-/* Come back to r/…: the join prompt, one press. */
 #join {
-  margin-top: 26px;
-  min-height: 72px;
-  padding: 10px var(--space-md) 10px 13px;
-  border: 0;
-  border-left: 4px solid var(--ore);
-  border-radius: 0;
-  background: var(--color-plate-2);
-  color: var(--color-bone);
-  font: italic 400 25px/32px var(--font-display);
-  text-align: left;
-  cursor: pointer;
-}
-
-#join:hover {
-  background: var(--color-plate);
-}
-
-#join:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-#join:disabled {
-  border-left-color: var(--color-disabled);
-  background: var(--color-plate);
-  color: var(--color-disabled);
-  cursor: default;
-}
-
-#chain-title {
-  margin-top: 50px;
-  font-size: 34px;
-  line-height: 34px;
-}
-
-#end-chain {
-  display: grid;
-  gap: var(--space-xs);
-  margin-top: 9px;
-  list-style: none;
-}
-
-#end-chain .chain-row-points:not([data-band]) {
-  color: var(--color-muted);
-  font-weight: 400;
-}
-
-#end-chain .unreached .chain-row-clue {
-  color: var(--color-muted);
-}
-
-#end-chain .miss {
-  margin-top: 11px;
-}
-
-/* The frames close a card with broken pickaxes 4px tighter than the plain row. */
-#end-chain .miss-why:last-child {
-  margin-bottom: calc(var(--space-2xs) * -1);
-}
-
-#end-chain .miss,
-#end-chain .miss-why {
-  font-size: 14px;
-  line-height: 23px;
-}
-
-#end-note {
-  margin-top: var(--space-md);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-#final-answer {
-  margin-top: 20px;
-  font-size: 16px;
-  line-height: 22px;
+  font: italic 400 23px/1.15 var(--font-display);
 }
 
 #flair-box {
+  margin-top: 6px;
+}
+
+#flair-box[hidden] {
+  display: none;
+}
+
+/* The knob, pinned at the foot of the screen as the pages scroll under it. */
+#end-foot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 14px 20px max(var(--space-xs), env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--cave-black) 30%);
+  text-align: center;
+}
+
+#copy {
   display: grid;
-  gap: var(--space-xs);
-  margin-top: 20px;
+  place-items: center;
+  width: 100%;
+  max-width: 430px;
+  height: 64px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 35% 25%, var(--c1-knob-hi), var(--c1-knob) 55%, var(--c1-knob-lo));
+  box-shadow:
+    0 5px 0 var(--c1-knob-base),
+    0 8px 16px var(--c1-shadow-50),
+    inset 0 2px 0 var(--c1-knob-gloss);
+  color: var(--c1-knob-ink);
+  font: 400 20px/1 var(--font-label);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
 }
 
-#flair-note {
-  font-size: 14px;
-  line-height: 18px;
+#copy:hover {
+  filter: brightness(1.06);
 }
 
-/* Motion row 10 (feel.ts PULL_BACK): after the 600ms fall to dark the end screen comes up as the
-   dark lifts (900ms), the hero rising 28px; the specimen tags slide in 60ms apart. Reduced motion:
-   the same timings, faded in place. */
+#copy:active {
+  transform: translateY(3px);
+}
+
+#copy:focus-visible {
+  outline: 3px solid var(--clock-gold);
+  outline-offset: 3px;
+}
+
+#end-foot p {
+  margin-top: 6px;
+  color: var(--c1-hint);
+  font: 400 14px/1.4 var(--font-body);
+}
+
+/* Motion: the mine fades up, the log tosses in at 0.2s, the second page after it, the knob at 1s.
+   Reduced motion: the same moments, faded in place. */
 #end:not([hidden]) {
-  animation: lift 900ms ease-out 600ms backwards;
+  animation: lift 0.6s ease-out both;
 }
 
-#end:not([hidden]) #end-title,
-#end:not([hidden]) #end-total {
-  animation: rise 900ms ease-out 600ms backwards;
+#end:not([hidden]) #log {
+  animation: toss 0.6s 0.2s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 
-#end:not([hidden]) #core .tag {
-  animation: tag-in 400ms ease-out calc(600ms + var(--i, 0) * 60ms) backwards;
+#end:not([hidden]) #more {
+  animation: toss 0.6s 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+#end:not([hidden]) #end-foot {
+  animation: reveal-rise 0.3s 1s ease-out both;
 }
 
 @keyframes lift {
@@ -2168,107 +2280,60 @@ body {
   }
 }
 
-/* Transform only: #end already fades the hero in. */
-@keyframes rise {
-  from {
-    transform: translateY(28px);
-  }
-}
-
-@keyframes tag-in {
-  from {
-    opacity: 0;
-    transform: translateX(24px) rotate(-2deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  #end:not([hidden]) #end-title,
-  #end:not([hidden]) #end-total {
-    animation: none;
-  }
-
-  #end:not([hidden]) #core .tag {
+  #end:not([hidden]) #log,
+  #end:not([hidden]) #more,
+  #end:not([hidden]) #end-foot {
     animation-name: lift;
   }
 }
 
-/* Desktop 33: the core sample at 1.6× centred over the world, the result in the 26rem column. */
+@media (max-width: 360px) {
+  #pages {
+    padding-inline: var(--space-sm);
+  }
+
+  #log-title {
+    font-size: 32px;
+  }
+
+  #log-rows > li {
+    grid-template-columns: 20px 20px minmax(0, 1fr) auto minmax(40px, auto);
+    column-gap: 7px;
+  }
+
+  .log-what {
+    font-size: 17px;
+  }
+
+  .log-band {
+    font-size: 17px;
+  }
+}
+
+/* Short screens (a landscape phone, a keyboard up): a slimmer knob, so more of the page shows. */
+@media (max-height: 520px) {
+  #end-foot {
+    padding-top: var(--space-xs);
+  }
+
+  #copy {
+    height: 52px;
+  }
+
+  #end-foot p {
+    display: none;
+  }
+}
+
+/* Desktop: the field book lies open, the log on the left page and the rest on the right. */
 @media (min-width: 56rem) {
-  #end {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 26rem;
+  #pages {
+    grid-template-columns: repeat(2, minmax(0, 400px));
+    justify-content: center;
     align-items: start;
-    padding: 0;
-  }
-
-  #core {
-    position: sticky;
-    top: 22px;
-    justify-self: center;
-    width: 358px;
-    margin-top: 22px;
-    zoom: 1.6;
-  }
-
-  #end-result {
-    padding: var(--space-lg) 20px 32px;
-  }
-
-  /* The share text moves up above the buttons; everything after them keeps its order. */
-  #end-result > * {
-    order: 6;
-  }
-
-  #end-result > #end-title {
-    order: 1;
-    margin-top: 0;
-  }
-
-  #end-result > #end-total {
-    order: 2;
-    margin-top: var(--space-md);
-  }
-
-  #end-result > #end-stats {
-    order: 3;
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
-  }
-
-  /* No label over the share text here; it sits above the buttons. */
-  #share-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  #end-result > #share {
-    order: 4;
-    height: 133px;
-    margin-top: 18px;
-  }
-
-  #end-result > #end-actions {
-    order: 5;
-    margin-top: 21px;
-  }
-
-  #end-actions .btn {
-    font-size: 15px;
-  }
-
-  #comment-note {
-    margin-top: var(--space-md);
-  }
-
-  #next {
-    margin-top: var(--space-lg);
-  }
-
-  #grave-title {
-    margin-top: 34px;
+    gap: 32px;
+    max-width: none;
+    padding-top: 48px;
   }
 }

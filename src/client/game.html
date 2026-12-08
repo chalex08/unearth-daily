@@ -176,38 +176,53 @@
         </div>
       </main>
 
-      <!-- Frames 33–36 (phone, one scroll) and desktop 33: the core sample, then the result, sharing,
-           the graveyard and the full chain. -->
-      <main id="end" class="keep-motion" hidden>
-        <ol id="core" aria-label="Your core sample"></ol>
-        <div id="end-result">
-          <h1 id="end-title"></h1>
-          <p id="end-total" class="num"></p>
-          <dl id="end-stats"></dl>
-          <div id="end-actions">
-            <button id="copy" class="btn" type="button">Copy result</button>
-            <button id="comment" class="btn quiet" type="button">
-              Discuss in comments
-            </button>
-          </div>
-          <label id="share-label" for="share">Your result, spoiler-free</label>
-          <textarea id="share" rows="3" readonly></textarea>
-          <p id="comment-note"></p>
-          <p id="next"></p>
-          <section id="graveyard" aria-labelledby="grave-title">
-            <h2 id="grave-title">Where today’s diggers stopped</h2>
-            <p id="deeper" class="visually-hidden"></p>
-            <ol id="grave-rows"></ol>
+      <!-- The end screen (SPEC §6.6, Final C1 frame 09): the shift log tossed in over the dark mine,
+           then the community sections on a second kraft page, and the one red knob. Scrolls on its own. -->
+      <main id="end" class="keep-motion" aria-labelledby="log-title" hidden>
+        <div id="pages">
+          <article id="log" class="page keep-motion">
+            <span class="holes" aria-hidden="true"></span>
+            <div class="log-top">
+              <span id="log-tag" class="paper-tag"></span>
+              <span id="log-date"></span>
+            </div>
+            <h1 id="log-title" tabindex="-1"></h1>
+            <p id="log-made"></p>
+            <ol id="log-rows" aria-label="Your shift, layer by layer"></ol>
+            <p id="log-final"></p>
+            <p id="log-bonus">
+              <span id="log-bonus-label"></span>
+              <span id="log-bonus-points"></span>
+            </p>
+            <div class="log-foot">
+              <p id="log-next" role="timer"></p>
+              <p id="log-total"></p>
+            </div>
+            <p id="end-note" hidden></p>
+          </article>
+
+          <section id="more" class="page keep-motion" aria-label="Your result and today’s diggers">
+            <span class="holes" aria-hidden="true"></span>
+            <dl id="end-stats"></dl>
+            <label id="share-label" for="share">Your result, spoiler-free</label>
+            <textarea id="share" rows="3" readonly></textarea>
+            <button id="comment" class="kraft-btn" type="button">Discuss in comments</button>
+            <p id="comment-note"></p>
+            <section id="graveyard" aria-labelledby="grave-title">
+              <h2 id="grave-title">Where today’s diggers stopped</h2>
+              <p id="deeper"></p>
+              <ol id="grave-rows"></ol>
+            </section>
+            <button id="join" class="kraft-btn" type="button" hidden></button>
+            <div id="flair-box" hidden>
+              <button id="flair" class="kraft-btn" type="button"></button>
+              <p id="flair-note"></p>
+            </div>
           </section>
-          <button id="join" type="button" hidden></button>
-          <h2 id="chain-title">Core sample</h2>
-          <ol id="end-chain" aria-labelledby="chain-title"></ol>
-          <p id="end-note" hidden></p>
-          <p id="final-answer"></p>
-          <div id="flair-box" hidden>
-            <button id="flair" class="btn quiet" type="button"></button>
-            <p id="flair-note"></p>
-          </div>
+        </div>
+        <div id="end-foot" class="keep-motion">
+          <button id="copy" type="button">SHARE YOUR DIG</button>
+          <p>or press Enter</p>
         </div>
       </main>
 
