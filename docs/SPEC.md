@@ -203,9 +203,12 @@ Top to bottom over the world (phone composition; on desktop the same composition
 - The screen leads with a kraft **field-book page** (the shift log) tossed in over the dark mine:
   - A "SHIFT LOG · #28" tag and the date.
   - The headline "The shaft caved in." or "You reached the bottom.", then "Made it to level 06 · Iron with 5 finds."
-  - One row per layer: number, stratum rock icon, your answer, band and points. **Failed attempts are struck through under their layer** ("time ran out" for a timeout); unreached clues are shown faintly.
-  - The total in a dark tag, and "A new shaft opens in …" with the live countdown to 00:00 UTC.
-- Below the page, the existing sections stay, restyled on the same kraft and type: hero mineral, rare finds and pickaxes left, the example final answer, and everything below.
+  - One row per layer: number, stratum rock icon, your answer, band and points. **Failed attempts are struck through under their layer** ("time ran out" for a timeout); unreached clues are shown faintly with their clue text.
+  - The example final answer ("One answer that worked at 10: …", left out when it is the player's own), and the pickaxe bonus row ("+50 × N unbroken pickaxes").
+  - The total in a dark tag, and "A new shaft opens in HH:MM:SS" with the live countdown to 00:00 UTC.
+- Below it, a second kraft page holds the existing sections, restyled on the same kraft and type: best find (hero mineral), rare finds, pickaxes left, streak, the share text, comments, the graveyard, join and flair. The old core-sample illustration and chain cards are gone: the page's rows replace them.
+- One red knob, **SHARE YOUR DIG**, stays pinned at the foot: it copies the share text and says "Copied" (or leaves the text selected where the clipboard is blocked). Enter presses it unless another button has focus. The pages scroll inside the screen.
+- On desktop the two pages lie side by side, an open field book.
 - **Graveyard** ("Where today's diggers stopped"): a depth chart, one row per mineral with a bar for the runs that ended there and **YOU** on the player's row. Runs ended and players reaching each mineral are read out to screen readers rather than shown.
 - Spoiler-free **share text** with a copy button:
 
@@ -219,13 +222,13 @@ Top to bottom over the world (phone composition; on desktop the same composition
   - Line 2: one emoji per layer cleared (Surface 🌱 alone if none cleared).
   - Line 3: rare finds count, then one 💥 per **broken** pickaxe.
 
-- "You dug deeper than X% of today's other diggers" (finished runs that ended shallower ÷ all other finished runs today), read out with the graveyard.
+- "You dug deeper than X% of today's other diggers" (finished runs that ended shallower ÷ all other finished runs today), written under the graveyard's title.
 - "Discuss in comments" (posts the share text as the player under the app's stickied comment, one explicit press) and a subreddit-join prompt shown once, after the player's first finished run: one "Come back to r/…" box that joins on a press.
 - Streak on the end screen; an opt-in button sets streak and best-mineral flair.
 
 ### 6.7 Already played today
 
-Show the end screen plus a **countdown to the next puzzle** (next 00:00 UTC).
+Opens straight onto the end screen (§6.6); the shift log's "A new shaft opens in …" is the **countdown to the next puzzle** (next 00:00 UTC). There is no separate countdown line.
 
 ### 6.8 Type, sound and motion
 
