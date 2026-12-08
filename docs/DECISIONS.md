@@ -339,3 +339,12 @@ Branch `feat/redesign-desktop`. The 56rem-and-up layout is matched to the 30 des
 - **The depth ruler and the HUD pips are removed from play** (SPEC §6.3): the header's level number and "of 10" carry the depth, and the frames show neither.
 - **Neutral results use the popup slip** (no ring, badge or glow), as the Final C1 prompt asks; SPEC §6.5 updated to match.
 - **Preview:** `tools/preview/mock.ts` gains `POST /api/clock-at { secs }` (sets the running clock, preview only), and `node tools/preview/capture.mjs c1` shoots every play-screen state into `docs/screenshots/final-c1/` and `docs/redesign/capture/c1/` for `compare.mjs`.
+
+## Final C1: the reveal (9 Dec 2026)
+
+- **No new Devvit API, `devvit.json` key or package.** The reveal is DOM and CSS over the existing world; Continue calls the existing `POST /api/clock` through `showLayer`, as every new clue does.
+- **Band colours on dark now are the SPEC §3.2 hex values** (`#b9b0a3`, `#f39a4a`, `#6fa8ff`, `#c88bff`, `#ffd54f`) in `--band-*`, replacing the older oklch inks, plus a `--band-glow-*` per band; paper inks are `--band-ink-*`. Lowest contrast on chrome is Vein at about 6.9:1.
+- **CSS `zoom`** shrinks the gauge on short and narrow screens (supported in current Chrome, Safari and Firefox 126+); trig functions (`sin()`, `cos()`) place the gauge's zone names.
+- **Timeline split:** what CSS can run (tape, zoom, needle, glow, slam, rarity, toss, Continue) keeps the design source's delays in `game.css`; the steps that need JS (panel and sign out, judder of the world, chime, scrolling the card in on short screens, the points flying to the score, the score update, "landed") are `feel.ts` `REVEAL`. Enter (or a tap) during the timeline runs the remaining steps and `finish()`es every animation; once landed, Enter continues.
+- **Sound:** the existing `chime.wav` plays as the band name lands, volume 0.3 (Rubble) to 0.7 (Mother Lode); no new files.
+- **Preview:** the mock gains `POST /api/share-at { layer, canonical, pct }` (pct null empties the layer's counts, so the next answer is estimated). `node tools/preview/capture.mjs reveal` shoots frames 11a–11d and 12, a full reveal per band (each on a different stratum), the card for all 50 band × stratum pairs as one sheet, estimated, a 40-character answer, layer 10, 320×640, 390×440, 1440×900 and reduced motion.

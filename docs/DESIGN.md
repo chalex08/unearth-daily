@@ -76,7 +76,7 @@ Built to the approved phone frames (docs/redesign/figma, frames 01 to 19, 23 to 
 
 ## 5. Strike reveal and pacing
 
-> **Final C1 (9 Dec 2026) replaces this section:** the full-gauge takeover with the field-book card, waiting for Continue. Timeline: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Correct answer: the reveal", frames 11a–11d.
+> **Final C1 (9 Dec 2026) replaces this section:** the full-gauge takeover with the field-book card, waiting for Continue. Timeline: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Correct answer: the reveal", frames 11a–11d. Built in prompt 3: `#reveal` in `game.html`/`game.css` (the CSS keyframes and delays of `Final-C1.dc.html`), the timeline steps JS runs in `feel.ts` `REVEAL`, captures in [screenshots/final-c1/](screenshots/final-c1/) (`node tools/preview/capture.mjs reveal`). The world keeps its strike (impact, chips, the band's ore in the rock); the swinging DOM pickaxe, the engraved plate, the lockup and the Vein/Mother Lode wash are gone. The score updates when the flying points reach it. Flavour lines: Rubble "Common ground. Everyone dug here.", Pocket "A tidy pocket. Few dug here." (the reference's), the rest as below. Short screens shrink the gauge (`zoom`) and scroll the reveal under a pinned Continue, bringing the card up when it lands. The text below describes the build before Final C1.
 
 The reveal is a lockup in the world above the plate (in place, never a modal), in Krillion's order (ref 04): the mineral, the band name (italic, in its band ink, 50px; 30px for Rubble, 43px for Mother Lode), the answer as typed in quotes, the rarity and points ("Plenty  +13 pts"), one dry line. The clue plate under it becomes the engraved answer plate (the answer in EB Garamond 35px, 28px for long answers). Under the world the strip reads "+base base   +bonus Band" over the dashes of the layers cleared before, then "N% of players · total" ("Estimated · total" while the band is estimated).
 
@@ -236,7 +236,7 @@ No world effect, no sound, no pickaxe lost. The feedback line (bone, no red rule
 
 ### Sound and haptics
 
-Five files in `public/sounds/`, original and synthesised by `tools/make-sounds.ts`: strike 13 KB, clink 12 KB, descend 24 KB, chime 43 KB, hum 26 KB. Strike at impact, clink at contact, descend as the camera moves, chime for Mother Lode (and the Uranium finish), hum looping on layer 10. The HUD speaker button mutes everything and is remembered locally; sound is also muted while the tab is hidden. Haptics: 15ms on a Rubble strike, 20-30-40ms on a rarer one, 12-40-12ms on a clink, where `navigator.vibrate` exists.
+Five files in `public/sounds/`, original and synthesised by `tools/make-sounds.ts`: strike 13 KB, clink 12 KB, descend 24 KB, chime 43 KB, hum 26 KB. Strike at impact, clink at contact, descend as the camera moves, chime as the reveal's band name lands (every band, louder for rarer ones; Final C1), hum looping on layer 10. The HUD speaker button mutes everything and is remembered locally; sound is also muted while the tab is hidden. Haptics: 15ms on a Rubble strike, 20-30-40ms on a rarer one, 12-40-12ms on a clink, where `navigator.vibrate` exists.
 
 ### Reduced motion
 

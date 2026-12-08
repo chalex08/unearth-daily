@@ -185,7 +185,8 @@ Top to bottom over the world (phone composition; on desktop the same composition
   - The **band name** slams in, in its band colour with a glow, then the rarity in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and "x% of diggers found it" ("Estimated" while the band is estimated).
   - A **field-book card** tosses in: a Polaroid of the find (the current stratum's sprite for the band: gravel, nugget, geode, vein, lode), a "FIND 06" tag, the answer, band, rarity line, one dry flavour line, the split "base + bonus Band" and the layer's points.
   - The layer's points fly up into the header score.
-- The reveal **waits for Continue**: the red "ON TO 07 ↓" button or Enter. An Enter during the animation finishes it at once; a second Enter continues. Continue descends to the next layer, and the next clue's clock starts then.
+- The reveal **waits for Continue**: the red "ON TO 07 ↓" button ("SEE YOUR DIG" after layer 10, which goes to the end screen) or Enter. An Enter (or a tap on the reveal) during the animation finishes it at once; a second Enter continues. The answer box keeps focus throughout, so Enter works without a pointer. Continue descends to the next layer, drops the next sign in, brings the panel back, and the next clue's clock starts then.
+- Screen readers hear it once: "<Band>, <rarity>, +N points, total T". Under reduced motion the gauge appears with the needle already on the band and the rest fades in, at the same moments.
 - Rocks, shake and flicker (§6.5) stop during the reveal.
 
 ### 6.5 Wrong answer
