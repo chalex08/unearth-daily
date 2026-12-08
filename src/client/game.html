@@ -70,6 +70,14 @@
             </section>
           </div>
         </div>
+        <!-- Danger as pickaxes break, and the cave-in's rocks (SPEC §6.5, Final C1 frames 05–08c): over
+             the world and the panel, under the edge glow, the popup and the header. -->
+        <div id="danger" aria-hidden="true">
+          <span id="haze" class="keep-motion"></span>
+          <span id="lamp" class="keep-motion"></span>
+          <span id="gutter"></span>
+          <div id="debris"></div>
+        </div>
         <div id="edge" aria-hidden="true"></div>
 
         <div id="panel">
@@ -160,6 +168,12 @@
             <p>or press Enter</p>
           </div>
         </section>
+
+        <!-- The cave-in: dust thickens to black over everything but the header. game.ts announces it. -->
+        <div id="cave" class="keep-motion" aria-hidden="true" hidden>
+          <p id="cave-title" class="keep-motion">CAVE-IN!</p>
+          <p id="cave-line" class="keep-motion">Get out, digger!</p>
+        </div>
       </main>
 
       <!-- Frames 33–36 (phone, one scroll) and desktop 33: the core sample, then the result, sharing,

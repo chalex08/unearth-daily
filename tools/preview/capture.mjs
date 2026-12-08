@@ -2,7 +2,7 @@
 // (docs/redesign/figma/README.md), each file named after its frame, so compare.mjs can set them
 // side by side with docs/redesign/figma/frames/.
 // Usage: npm run preview:local (in another terminal), then:
-//   node tools/preview/capture.mjs [phone|desktop|small|gallery|all|c1]
+//   node tools/preview/capture.mjs [phone|desktop|small|gallery|all|c1|reveal|danger]
 // Output: docs/redesign/capture/<phone|desktop|gallery>/<frame>.png (git-ignored).
 // `c1`: the Final C1 play-screen states (docs/redesign/final-c1/frames 01–05, 10a, 10b) at 390×844,
 // plus 320×640, 390×440 (keyboard open), 1440×900 and reduced motion, into docs/redesign/capture/c1/
@@ -366,7 +366,145 @@ async function playReveal(browser) {
   await sheet.close();
 }
 
+// ---- Final C1 danger and cave-in (frames 05–09): each stage at every stratum, a resumed run at one
+// pickaxe, a timeout on the last pickaxe, other sizes and reduced motion ----
+// Wrong at every layer of #40 (not animals), and never used on the path (a reused answer costs nothing).
+const MISSES = ['teapot', 'bicycle', 'granite'];
+async function playDanger(browser) {
+  fs.mkdirSync(`${OUT}/c1/danger`, { recursive: true });
+  fs.mkdirSync(C1_SHOTS, { recursive: true });
+  const names = Object.fromEntries(fs.readdirSync(C1_FRAMES).map((f) => [f.split('-')[0], f]));
+  const open = async (opts) => {
+    const ctx = await browser.newContext(opts);
+    const p = await ctx.newPage();
+    const shot = async (file) => {
+      await p.mouse.move(1, 1);
+      await p.screenshot({ path: `${OUT}/c1/${file}` });
+      if (!file.startsWith('danger/'))
+        await p.screenshot({ path: `${C1_SHOTS}/${file.replace('.png', '.jpg')}`, type: 'jpeg', quality: 82 });
+    };
+    return { ctx, p, shot };
+  };
+  /** Freezes every animation `ms` into its run (CSS loops included), so a frame is repeatable. */
+  const freeze = (p, ms) => p.evaluate((t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }), ms);
+  const thaw = (p) => p.evaluate(() => document.getAnimations().forEach((a) => a.playState === 'paused' && a.play()));
+  /** Today's run cleared to layer-1 with `misses` pickaxes broken, then (re)loaded. */
+  const at = async (p, layer, misses) => {
+    await reset(p);
+    for (const a of PATH.slice(0, layer - 1)) await answerViaApi(p, a);
+    for (const a of MISSES.slice(0, misses)) await answerViaApi(p, a);
+    await post(p, 'onboarded');
+    await p.goto(`${BASE}/game.html`);
+    await p.waitForTimeout(layer === 1 && misses === 0 ? 4200 : 2600);
+  };
+  const phone = VIEWPORTS.phone;
+
+  // 05–09 on Iron, missed in play as in the reference: giraffe, hyena, then cheetah (the reference's
+  // lion is already used on this path).
+  {
+    const { ctx, p, shot } = await open(phone);
+    await at(p, 6, 0);
+    await dig(p, 'giraffe');
+    await p.waitForTimeout(5200);
+    await freeze(p, 5067 + 300);
+    await shot(names['05']);
+    await thaw(p);
+    await dig(p, 'hyena');
+    await p.waitForTimeout(1800);
+    await shot(names['06']);
+    // 07: the lamp guttering (40–45% into its 2.6s loop), the dust over the sign.
+    await p.waitForTimeout(3500);
+    await p.evaluate(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = a.animationName === 'gutter' ? 1170 : 700; }));
+    await shot(names['07']);
+    await thaw(p);
+    const said = [];
+    await p.exposeFunction('said', (t) => said.push(t));
+    await p.evaluate(() => new MutationObserver(() => window.said(document.getElementById('announce').textContent)).observe(document.getElementById('announce'), { childList: true, characterData: true, subtree: true }));
+    await dig(p, 'cheetah');
+    const t0 = Date.now();
+    // Every cave-in animation starts with it, so freezing them all at one moment shows that moment
+    // (the end screen still comes on its own timer, after the three shots).
+    for (const [key, ms] of [['08a', 1000], ['08b', 2300], ['08c', 3300]]) {
+      await freeze(p, ms);
+      const disabled = await p.evaluate(() => [document.getElementById('answer').disabled, document.getElementById('dig').disabled]);
+      await shot(names[key]);
+      console.log(`${key} shot by ${Date.now() - t0}ms, input/DIG disabled: ${disabled}`);
+    }
+    await thaw(p);
+    await p.waitForSelector('#end:not([hidden])');
+    console.log(`end screen at ${Date.now() - t0}ms; announced: ${JSON.stringify(said)}`);
+    await p.waitForTimeout(2500);
+    await shot(names['09']);
+    await ctx.close();
+  }
+  // Each stage at every stratum, the rocks being that stratum's sprites; a sheet per stage. Frozen
+  // with a rock in the air (the 3rd at 2 pickaxes, the 1st at 1); the cave-in 1.4s in.
+  {
+    const { ctx, p, shot } = await open({ ...phone, deviceScaleFactor: 1 });
+    for (let layer = 1; layer <= 10; layer++) {
+      await at(p, layer, 1);
+      await freeze(p, 5067 + 300);
+      await shot(`danger/2-${layer}.png`);
+      // A resumed run at one pickaxe shows its stage at once.
+      await at(p, layer, 2);
+      const got = await p.evaluate(() => [document.body.dataset.danger, [...new Set([...document.querySelectorAll('#debris img')].map((i) => i.getAttribute('src')))]]);
+      console.log(`layer ${layer} resumed at 1: stage ${got[0]}, ${got[1].join(' ')}`);
+      await freeze(p, 400 + 300);
+      await shot(`danger/1-${layer}.png`);
+      await thaw(p);
+      await dig(p, MISSES[2]);
+      await p.waitForTimeout(1400);
+      await shot(`danger/0-${layer}.png`);
+      await p.waitForSelector('#end:not([hidden])');
+    }
+    await ctx.close();
+  }
+  // A timeout on the last pickaxe caves in the same way.
+  {
+    const { ctx, p, shot } = await open(phone);
+    await at(p, 4, 2);
+    await post(p, 'clock-at', { secs: 1.5 });
+    await p.reload();
+    await p.waitForFunction(() => document.body.dataset.danger === '0', null, { timeout: 8000 });
+    await p.waitForTimeout(2300);
+    await shot('c1-cave-in-timeout.png');
+    await ctx.close();
+  }
+  // Other sizes and reduced motion: one pickaxe, then the cave-in's title.
+  for (const [name, opts] of [
+    ['320x640', { viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, hasTouch: true }],
+    ['390x440-keyboard', { viewport: { width: 390, height: 440 }, deviceScaleFactor: 2, hasTouch: true }],
+    ['1440x900', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }],
+    ['reduced-motion', { ...phone, reducedMotion: 'reduce' }],
+  ]) {
+    const { ctx, p, shot } = await open(opts);
+    await at(p, 6, 2);
+    await freeze(p, 400 + 300);
+    await shot(`c1-danger-${name}-one-pickaxe.png`);
+    await thaw(p);
+    await dig(p, 'cheetah');
+    await p.waitForTimeout(2400);
+    await shot(`c1-danger-${name}-cave-in.png`);
+    await ctx.close();
+  }
+  // The contact sheet: a row per stage (2, 1, cave-in), a column per stratum.
+  const sheet = await browser.newPage({ viewport: { width: 2000, height: 400 } });
+  const img = (f) => `data:image/png;base64,${fs.readFileSync(`${OUT}/c1/danger/${f}`).toString('base64')}`;
+  await sheet.setContent(`<body style="margin:0;background:#0e0c0a;display:grid;grid-template-columns:repeat(10,195px);gap:8px;padding:8px;width:max-content">${
+    [2, 1, 0].map((s) => Array.from({ length: 10 }, (_, i) => `<img style="width:195px" src="${img(`${s}-${i + 1}.png`)}">`).join('')).join('')
+  }</body>`);
+  await sheet.locator('body').screenshot({ path: `${C1_SHOTS}/c1-danger-every-stage-every-stratum.jpg`, type: 'jpeg', quality: 80 });
+  await sheet.close();
+}
+
 const which = process.argv[2] ?? 'phone';
+if (which === 'danger') {
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  await playDanger(browser);
+  await browser.close();
+  console.log(`captured danger → ${OUT}/c1 and ${C1_SHOTS}`);
+  process.exit(0);
+}
 if (which === 'reveal') {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   await playReveal(browser);

@@ -189,6 +189,15 @@
   --c1-badge-hi: #3a2f28;
   --c1-badge-lo: #140f0c;
   --c1-badge-glint: rgba(255, 190, 150, 0.55);
+  /* Danger as pickaxes break: roof dust, the lamp's dark, dust puffs and specks; the cave-in's curtain. */
+  --danger-haze: rgba(150, 128, 100, 0.55);
+  --danger-dark: #050403;
+  --danger-puff: rgba(190, 170, 140, 0.7);
+  --danger-speck: #bfae94;
+  --cave-dust: #2a211b;
+  --cave-black: #0b0908;
+  --cave-line: #e8dcc4;
+  --cave-shade: rgba(0, 0, 0, 0.9);
 
   --radius: 3px;
   --rule-hair: 1px;

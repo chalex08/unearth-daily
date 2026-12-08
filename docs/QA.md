@@ -37,6 +37,20 @@ Local numbers come from a fast desktop CPU with throttling, served unbundled by 
 
 Headless Chrome isn't capped at 60, so frames/s above 60 just means headroom. One 387 ms frame while idle came from drawing an upcoming stratum texture; it's a single hitch at 4× throttle, not seen during strikes. **Real-phone frame rate is still unmeasured** (PLAN step 7 asked for 60 fps on a mid-range phone).
 
+### Final C1 danger at one pickaxe (9 Dec 2026)
+
+One minute on Iron at one pickaxe (six rocks on a 4 s loop, the 4 px shake, haze, lamp and gutter all running), headless Chrome with Playwright and CDP, 390×780 at DPR 3, touch, **CPU throttled 4×**, the clock held off with the preview's `clock-at`. Compared with the same minute on `main` before this branch (no danger effects). Not Chrome DevTools by hand, and not a phone.
+
+|                        | Frames/s | p95 frame | Worst frame | Frames over 20 ms | Layouts | Style recalc | Main thread busy |
+| ---------------------- | -------: | --------: | ----------: | ----------------: | ------: | -----------: | ---------------: |
+| One pickaxe, danger on |     59.3 |   16.7 ms |      333 ms |                 3 |      60 |        5.6 s |           15.1 s |
+| Same minute on `main`  |     58.3 |   16.7 ms |      467 ms |                 6 |      60 |        1.5 s |            8.7 s |
+
+- Frame rate holds at the 60 fps cap; the worst frames are the same one-off hitches as before (a stratum texture drawn while idle).
+- **No layout thrash:** layouts stay at one a second (the clock's text), with or without the danger.
+- The cost is style recalculation, about 1.6 ms a frame at 4× throttle (the rocks' keyframes use `var()` for their fall and turn). It stays inside the frame budget; if a real phone stutters, give each rock literal keyframes through the Web Animations API.
+- The cave-in's animations stay in step with its timer at 4× throttle (their clocks within about 50 ms of the timer); in the captures the end screen came at 3.87–4.02 s.
+
 ### Keyboard overlap
 
 With the visual viewport cut to 390×440 (an open phone keyboard): input and Dig sit at 380–428 px, inside the 440 px screen; the clue falls back to the DOM copy above them; no horizontal scroll (document width 390).

@@ -92,3 +92,65 @@ export const REVEAL = {
   /** Everything has landed; from here Enter continues. */
   done: 2300 + 1200,
 } as const;
+
+/** Final C1 danger by pickaxes left (Final-C1.dc.html `renderVals`, README "Danger rises"): how many
+ *  rocks fall, their size range in px and their loop. 0 is the cave-in: its rocks fall once, `gap`
+ *  apart, and pile up. Shake, haze and lamp live in game.css `[data-danger]`. */
+export const DANGER = {
+  2: { rocks: 3, size: [10, 16], loop: 7000 },
+  1: { rocks: 6, size: [18, 30], loop: 4000 },
+  0: { rocks: 20, size: [34, 72], loop: 700 },
+} as const;
+export const CAVE_IN = {
+  /** The cave-in's rocks start this far apart. */
+  gap: 130,
+  /** "CAVE-IN!" slams in, then "Get out, digger!". */
+  title: 1500,
+  line: 2100,
+  /** The dust thickens to black. */
+  bury: 3400,
+  /** The end screen. */
+  end: 3800,
+} as const;
+
+/** One falling rock, a dust puff or a speck, in px and ms, from the top edge of a `w` × `h` screen. */
+export type Fall = {
+  kind: 'rock' | 'gravel' | 'puff' | 'speck';
+  x: number;
+  size: number;
+  /** How far it falls, and how far it turns on the way (deg). */
+  y: number;
+  turn: number;
+  delay: number;
+};
+
+/**
+ * What falls with `left` pickaxes left (2, 1, or 0 for the cave-in), laid out as the design source
+ * does on its 390 × 844 frame and scaled to `w` × `h`. Deterministic, so every run looks the same.
+ */
+export function rockfall(left: 0 | 1 | 2, w: number, h: number): Fall[] {
+  const { rocks, size, loop } = DANGER[left];
+  const sx = w / 390;
+  const sy = h / 844;
+  const cave = left === 0;
+  const out: Fall[] = [];
+  for (let i = 0; i < rocks; i++) {
+    const s = size[0] + ((i * 7) % (size[1] - size[0] + 1));
+    const x = Math.round((12 + ((i * 83) % 350)) * sx);
+    const y = Math.round((cave ? 560 + ((i * 41) % 260) : 640 + ((i * 37) % 160)) * sy);
+    const delay = cave ? i * CAVE_IN.gap : Math.round((i * loop) / rocks + 400);
+    out.push({ kind: i % 2 ? 'gravel' : 'rock', x, size: s, y, turn: (i * 67) % 300, delay });
+    // Each loose rock knocks a puff of dust off the roof where it starts.
+    if (!cave) out.push({ kind: 'puff', x: x - 14, size: 40 + s, y: 0, turn: 0, delay });
+  }
+  for (let i = 0; i < (3 - left) * 6; i++)
+    out.push({
+      kind: 'speck',
+      x: Math.round(((i * 59) % 380) * sx),
+      size: 3,
+      y: Math.round((500 + ((i * 53) % 300)) * sy),
+      turn: 0,
+      delay: cave ? i * 110 : Math.round(((i * 0.37) % (loop / 1000)) * 1000),
+    });
+  return out;
+}

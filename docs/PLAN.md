@@ -107,6 +107,6 @@ Design source: [redesign/final-c1/](redesign/final-c1/README.md); one prompt per
 - [x] 1. `feat/c1-rules-clock`: SPEC delta for the whole redesign, and the server-owned 30 s clock (`POST /api/clock`, timeouts on `/api/answer`).
 - [x] 2. `feat/c1-play-screen`: new type, header, hanging sign, fuse, answer panel, inline wrong-answer feedback; the client drives the clock.
 - [x] 3. `feat/c1-reveal`: correct-answer reveal (full gauge, glowing band, field-book card, Continue). _Checked locally against frames 11a–12 at every band and stratum, 320×640, 390×440, desktop and reduced motion; not yet seen on Reddit._
-- [ ] 4. `feat/c1-danger-cave-in`: rockfall, shake, haze and lamp flicker by pickaxes left; the cave-in.
+- [x] 4. `feat/c1-danger-cave-in`: rockfall, shake, haze and lamp flicker by pickaxes left; the cave-in. _Checked locally against frames 05–08c at every stratum, a resumed run at one pickaxe, a timeout on the last pickaxe, 320×640, 390×440, desktop and reduced motion; profiled at 4× throttle (QA.md); not yet seen on Reddit._
 - [ ] 5. `feat/c1-end-screen`: field-book end screen, restyled community sections, final full-run QA.
 - **Done when:** every frame in `frames/` is matched in the real game, the clock rules in SPEC §2 hold on Reddit, and typecheck, lint and test are green.
