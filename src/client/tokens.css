@@ -78,14 +78,20 @@
   --color-accent-text: oklch(68% 0.17 28);
   --color-focus: oklch(68% 0.17 28);
 
-  /* Rarity band inks, a ladder anyone can read: grey, orange, blue, purple, gold, each ≥ 7.13:1 on
-     chrome. UI only, never rock paint: ore colours say which layer you are in, band inks how rare
-     the find was. Rubble Everywhere · Nugget Plenty · Pocket Scarce · Vein Hidden · Mother Lode Fabled. */
-  --band-rubble: oklch(72% 0.012 75);
-  --band-nugget: oklch(76% 0.15 50);
-  --band-pocket: oklch(74% 0.14 245);
-  --band-vein: oklch(72% 0.19 310);
-  --band-mother-lode: oklch(84% 0.17 80);
+  /* Rarity band colours on dark (SPEC §3.2, Final C1), a ladder anyone can read: grey, orange, blue,
+     purple, gold, each ≥ 6.9:1 on chrome, with the glow each band name carries in the reveal. UI only,
+     never rock paint: ore colours say which layer you are in, band colours how rare the find was.
+     Rubble Everywhere · Nugget Plenty · Pocket Scarce · Vein Hidden · Mother Lode Fabled. */
+  --band-rubble: #b9b0a3;
+  --band-nugget: #f39a4a;
+  --band-pocket: #6fa8ff;
+  --band-vein: #c88bff;
+  --band-mother-lode: #ffd54f;
+  --band-glow-rubble: rgba(185, 176, 163, 0.3);
+  --band-glow-nugget: rgba(243, 154, 74, 0.4);
+  --band-glow-pocket: rgba(111, 168, 255, 0.45);
+  --band-glow-vein: rgba(200, 139, 255, 0.48);
+  --band-glow-mother-lode: rgba(255, 213, 79, 0.5);
 
   /* Each stratum's ore, for CSS-only uses (pips, chain rules, plates). Same values as
      STRATA[n].ore in strata.ts; strata.test.ts keeps the two in step. */
@@ -155,6 +161,16 @@
   --band-ink-pocket: #1d3f73;
   --band-ink-vein: #4b1f7a;
   --band-ink-mother-lode: #6b4a00;
+  /* The reveal: the pressure gauge's brass rim and hub, the needle, the Polaroid. */
+  --gauge-rim-hi: #c9a26a;
+  --gauge-hub-hi: #f0d59a;
+  --gauge-shade-85: rgba(0, 0, 0, 0.85);
+  --gauge-shade-75: rgba(0, 0, 0, 0.75);
+  --reveal-shade: rgba(10, 8, 7, 0.7);
+  --photo-dark: #241b17;
+  --photo-ink: #3a2f28;
+  --photo-shadow: rgba(0, 0, 0, 0.35);
+  --kraft-ink-50: rgba(43, 30, 16, 0.5);
   /* The header's haze: very light black, so the numbers read on any art. */
   --haze: rgba(0, 0, 0, 0.22);
   --c1-top-shade: rgba(14, 12, 10, 0.75);

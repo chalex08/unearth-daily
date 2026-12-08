@@ -16,7 +16,6 @@
 
   <body>
     <div id="world" aria-hidden="true"></div>
-    <div id="flash" aria-hidden="true"></div>
     <div id="veil" aria-hidden="true"></div>
     <div id="app">
       <header id="hud" hidden>
@@ -70,15 +69,6 @@
               <p id="helper">Every clue above still applies.</p>
             </section>
           </div>
-          <div id="reveal" hidden>
-            <img id="reveal-icon" src="icons/00-surface.svg" alt="" />
-            <p id="reveal-band"></p>
-            <p id="reveal-answer"></p>
-            <p id="reveal-sub"></p>
-            <p id="reveal-flavour"></p>
-          </div>
-          <!-- The strike's pickaxe swings at the sign (feel.ts STRIKE). -->
-          <img id="swing" src="icons/pickaxe-whole.svg" alt="" width="72" height="83" hidden />
         </div>
         <div id="edge" aria-hidden="true"></div>
 
@@ -123,6 +113,53 @@
             <button id="hints-ok" type="button" hidden>Got it</button>
           </div>
         </div>
+
+        <!-- The correct-answer reveal (SPEC §6.4, Final C1 frames 11a–11d): over the world once the
+             panel and the sign are out of the way; it waits for Continue. -->
+        <section id="reveal" aria-labelledby="reveal-band" hidden>
+          <div id="reveal-body">
+            <p id="tape" class="keep-motion">
+              <span id="tape-layer"></span>
+              <span id="tape-answer"></span>
+            </p>
+            <div id="gauge" class="keep-motion" aria-hidden="true">
+              <span class="gauge-face"></span>
+              <span class="gauge-inner"></span>
+              <span class="gauge-title">Rarity</span>
+              <span id="needle" class="keep-motion"><span></span></span>
+              <span class="gauge-hub"></span>
+            </div>
+            <div id="band-box">
+              <h2 id="reveal-band" class="keep-motion"></h2>
+            </div>
+            <p id="reveal-rarity" class="keep-motion"></p>
+            <div id="card" class="keep-motion">
+              <div id="card-page">
+                <span class="holes" aria-hidden="true"></span>
+                <div class="card-top">
+                  <figure id="polaroid">
+                    <span class="photo"><img id="find" src="world/rock.svg" alt="" /></span>
+                    <figcaption id="find-name"></figcaption>
+                  </figure>
+                  <div class="card-find">
+                    <span id="find-tag"></span>
+                    <p id="card-answer"></p>
+                    <p id="card-band"></p>
+                    <p id="card-rarity"></p>
+                  </div>
+                </div>
+                <div class="card-foot">
+                  <p id="card-note"><span id="card-flavour"></span><span id="card-sum"></span></p>
+                  <span id="card-points"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="reveal-foot" class="keep-motion">
+            <button id="continue" type="button"></button>
+            <p>or press Enter</p>
+          </div>
+        </section>
       </main>
 
       <!-- Frames 33–36 (phone, one scroll) and desktop 33: the core sample, then the result, sharing,
@@ -167,6 +204,8 @@
       </section>
     </div>
     <!-- One live region, always rendered: changes inside hidden elements aren't announced. -->
+    <!-- The layer's points fly from the card into the header score. -->
+    <span id="fly" aria-hidden="true" hidden></span>
     <p id="announce" class="visually-hidden" role="status"></p>
     <script type="module" src="game.ts"></script>
   </body>

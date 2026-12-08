@@ -66,7 +66,7 @@ const json = (res: ServerResponse, body: unknown, status = 200) => {
   res.end(JSON.stringify(body));
 };
 const read = (req: IncomingMessage) =>
-  new Promise<{ answer?: string; secs?: number }>((r) => {
+  new Promise<{ answer?: string; secs?: number; layer?: number; canonical?: string; pct?: number | null }>((r) => {
     let s = '';
     req.on('data', (c: Buffer) => (s += c));
     req.on('end', () => {
@@ -87,6 +87,21 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
   if (p === 'clock-at') {
     const body: { secs?: number } = await read(req);
     run = { ...run, clockStart: Date.now() - CLOCK_MS + (body.secs ?? 30) * 1000 };
+    return json(res, { ok: true });
+  }
+  // Preview only: POST /api/share-at { layer, canonical, pct } forces an answer's share (so any band
+  // shows at any layer); pct null empties the layer's counts, so its next answer is estimated.
+  if (p === 'share-at') {
+    const body: { layer?: number; canonical?: string; pct?: number | null } = await read(req);
+    const layer = body.layer ?? 1;
+    if (body.pct === null || body.pct === undefined) counts.answers[layer - 1] = {};
+    else {
+      // Deep layers have few fake diggers; keep them past the cold start so the forced band shows.
+      const c = counts.answers[layer - 1]!;
+      const others = Object.entries(c).filter(([k]) => k !== body.canonical).reduce((a, [, n]) => a + n, 0);
+      if (others < 200) c['something else'] = (c['something else'] ?? 0) + 200 - others;
+      setShare(layer, body.canonical ?? '', body.pct);
+    }
     return json(res, { ok: true });
   }
   if (p === 'onboarded') { onboarding = false; return json(res, { ok: true }); }

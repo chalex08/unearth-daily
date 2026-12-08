@@ -23,7 +23,7 @@ import {
 } from '../shared/game';
 import { BODY, DISPLAY, FOSSILS_SHOWN, K, World } from './world';
 import { STRATA } from './strata';
-import { DESCENT, MISS, PULL_BACK, SIGN, STRIKE, WRONG } from './feel';
+import { DESCENT, MISS, PULL_BACK, REVEAL, SIGN, STRIKE, WRONG } from './feel';
 import { buzz, isMuted, play, setHum, setMuted } from './sound';
 
 function el<T extends HTMLElement>(id: string, type: { new (): T }): T {
@@ -41,9 +41,7 @@ const ui = {
   pickaxes: $('pickaxes'),
   score: $('score'),
   mute: el('mute', HTMLButtonElement),
-  flash: $('flash'),
   veil: $('veil'),
-  swing: el('swing', HTMLImageElement),
   status: $('status'),
   statusText: $('status-text'),
   retry: el('retry', HTMLButtonElement),
@@ -65,11 +63,24 @@ const ui = {
   sparkTrack: $('spark-track'),
   clock: $('clock'),
   reveal: $('reveal'),
-  revealIcon: el('reveal-icon', HTMLImageElement),
+  revealBody: $('reveal-body'),
+  tapeLayer: $('tape-layer'),
+  tapeAnswer: $('tape-answer'),
+  gauge: $('gauge'),
   revealBand: $('reveal-band'),
-  revealAnswer: $('reveal-answer'),
-  revealSub: $('reveal-sub'),
-  revealFlavour: $('reveal-flavour'),
+  revealRarity: $('reveal-rarity'),
+  card: $('card'),
+  find: el('find', HTMLImageElement),
+  findName: $('find-name'),
+  findTag: $('find-tag'),
+  cardAnswer: $('card-answer'),
+  cardBand: $('card-band'),
+  cardRarity: $('card-rarity'),
+  cardFlavour: $('card-flavour'),
+  cardSum: $('card-sum'),
+  cardPoints: $('card-points'),
+  continue: el('continue', HTMLButtonElement),
+  fly: $('fly'),
   form: el('answer-form', HTMLFormElement),
   field: $('field'),
   input: el('answer', HTMLInputElement),
@@ -148,10 +159,6 @@ ui.mute.addEventListener('click', () => {
   setMuted(!isMuted());
   paintMute();
 });
-
-/** The mineral's icon (public/icons, REFERENCES §7). */
-const icon = (layer: number) =>
-  `icons/${String(layer).padStart(2, '0')}-${(MINERALS[layer] ?? MINERALS[0]!).name.toLowerCase()}.svg`;
 
 /** Paints an element (and its children) in a stratum's ore colour, via `--ore`. */
 const setOre = (e: HTMLElement, layer: number) =>
@@ -445,7 +452,7 @@ function showLayer(opening = false, moved = false) {
   ui.dig.disabled = false;
   ui.reveal.hidden = true;
   setHum(run.layer === LAYER_COUNT);
-  for (const e of [ui.reveal, ui.sign, ui.stage, ui.veil]) e.getAnimations().forEach((a) => a.cancel());
+  for (const e of [ui.reveal, ui.sign, ui.stage, ui.veil, ui.panel]) e.getAnimations().forEach((a) => a.cancel());
   announce(`Level ${run.layer} of ${LAYER_COUNT}, ${name}. ${run.clue}`);
   // The opening descent comes down from the Surface; the sign waits above the shaft until it lands.
   if (opening) {
@@ -534,13 +541,22 @@ function missLine(r: AnswerResult) {
   return `“${r.answer}”: ${lower}.`;
 }
 
-// The lockup's dry line, as the approved frames set it (none for Rubble and Pocket).
+// The card's one dry line.
 const FLAVOUR: Record<RarityBand, string> = {
-  Rubble: '',
+  Rubble: 'Common ground. Everyone dug here.',
   Nugget: 'A solid chunk most diggers walked past.',
-  Pocket: '',
+  Pocket: 'A tidy pocket. Few dug here.',
   Vein: 'Almost nobody dug here.',
   'Mother Lode': 'Almost nobody dug here.',
+};
+
+/** Each band's find, as the strata's sprites name it: public/world/<stratum>-<find>.svg. */
+const FIND: Record<RarityBand, string> = {
+  Rubble: 'gravel',
+  Nugget: 'nugget',
+  Pocket: 'geode',
+  Vein: 'vein',
+  'Mother Lode': 'lode',
 };
 
 /** How long the "Caved in" sign holds before the end screen (until the Final C1 cave-in). */
@@ -550,184 +566,218 @@ const CAVED_MS = 1500;
 const bandKey = (band: RarityBand | null) =>
   band ? band.toLowerCase().replace(' ', '-') : 'core';
 
-// A reveal holds until it times out or the player taps it (or presses Enter in the input).
-let skipReveal: (() => void) | null = null;
-const hold = (ms: number) =>
-  new Promise<void>((resolve) => {
-    const done = () => {
-      clearTimeout(timer);
-      skipReveal = null;
-      resolve();
-    };
-    const timer = setTimeout(done, ms);
-    skipReveal = done;
-  });
-ui.reveal.addEventListener('click', () => skipReveal?.());
-// A tap on the lockup skips it without taking focus (and the keyboard) from the input.
-ui.reveal.addEventListener('pointerdown', (e) => e.preventDefault());
+const BANDS = Object.keys(BAND_RARITY) as RarityBand[];
 
-/** Timers of the reveal in progress: a skip (Dig) runs what is left at once. */
-let revealTimers: ReturnType<typeof setTimeout>[] = [];
-const later = (ms: number, fn: () => void) => revealTimers.push(setTimeout(fn, ms));
+function span(className: string, band: RarityBand | null, vars: Record<string, string>) {
+  const e = Object.assign(document.createElement('span'), { className });
+  if (band) e.dataset.band = bandKey(band);
+  for (const [k, v] of Object.entries(vars)) e.style.setProperty(k, v);
+  return e;
+}
+// The gauge's five zones, 21 ticks and zone names (game.css places them from --i and --a).
+ui.gauge.querySelector('.gauge-face')?.after(
+  ...BANDS.map((b, i) => span('zone keep-motion', b, { '--i': String(i) })),
+  ...Array.from({ length: 21 }, (_, i) => span(i % 2 ? 'tick short' : 'tick', null, { '--i': String(i) }))
+);
+ui.gauge.querySelector('.gauge-title')?.after(
+  ...BANDS.map((b, i) => {
+    const name = span('zone-name', b, { '--a': `${i * 36 - 72}deg` });
+    name.textContent = b;
+    return name;
+  })
+);
 
-/** The ore-colour wash over the world (Vein, Mother Lode): 220ms up to 35%, softer with reduced motion. */
-function wash(layer: number) {
-  setOre(ui.flash, layer);
-  const peak = reducedMotion() ? 0.14 : STRIKE.wash.peak;
-  ui.flash.animate(
-    [{ opacity: 0 }, { opacity: peak, offset: 0.3, easing: 'ease-out' }, { opacity: 0 }],
-    { duration: STRIKE.wash.ms }
-  );
+/** The reveal on screen: `finish` lands everything at once, `go` continues (finishing first). */
+let showing: { playing: boolean; finish: () => void; go: () => void } | null = null;
+
+/** Enter (or a tap on the reveal): the first lands it, the next one continues. */
+function onward() {
+  if (showing?.playing) showing.finish();
+  else showing?.go();
 }
 
-/** The answer, letter by letter, so the chisel can cut it in (110–290ms); read as one word. */
-function engrave(answer: string, reduce: boolean) {
-  const said = Object.assign(document.createElement('span'), {
-    className: 'visually-hidden',
-    textContent: answer,
-  });
-  const cut = document.createElement('span');
-  cut.setAttribute('aria-hidden', 'true');
-  const letters = [...answer];
-  const step = STRIKE.chisel / letters.length;
-  cut.append(
-    ...letters.map((ch, i) => {
-      const span = Object.assign(document.createElement('span'), { textContent: ch });
-      // Pressed faintly into the plate, then cut as the chisel passes.
-      span.animate([{ opacity: 0.25 }, { opacity: 1 }], {
-        delay: STRIKE.impact + i * step,
-        duration: reduce ? STRIKE.chisel - i * step : step * 2,
-        fill: 'backwards',
-      });
-      return span;
-    })
-  );
-  ui.clue.replaceChildren(said, cut);
-}
+ui.continue.addEventListener('click', () => showing?.go());
+ui.reveal.addEventListener('click', (e) => {
+  if (e.target !== ui.continue && showing?.playing) showing.finish();
+});
+// A tap on the reveal or Continue must not take focus (and the keyboard) from the answer box.
+ui.reveal.addEventListener('pointerdown', (e) => {
+  if (document.activeElement === ui.input) e.preventDefault();
+});
+// Enter with focus anywhere but the answer box (its form handles it) or Continue (which clicks).
+document.addEventListener('keydown', (e) => {
+  if (!showing || e.key !== 'Enter' || e.target === ui.input || e.target === ui.continue) return;
+  e.preventDefault();
+  onward();
+});
+
+const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/** "Scarce · 7.2% of diggers", or "Scarce · Estimated" while the band is estimated (SPEC §3.2). */
+const rarityLine = (r: AnswerResult, band: RarityBand, tail: string) =>
+  `${BAND_RARITY[band]} · ${r.percent === null || r.estimated ? 'Estimated' : `${r.percent}% ${tail}`}`;
 
 /**
- * Strike reveal (SPEC §6.4, motion rows 01–05; the Final C1 reveal replaces it in prompt 3): 0–110ms
- * the pickaxe swings at the sign; at 110 it hits (sound, shake, chips) and the answer is engraved to
- * 290; from 200 the find breaks out of the rock and the lockup lands when it is out; then the hold.
+ * The correct-answer reveal (SPEC §6.4, Final C1 frames 11a–11d). The strike hits the rock; then the
+ * panel slides down, the sign lifts away and the reveal runs its timeline (game.css #reveal, feel.ts
+ * REVEAL): tape, gauge, needle, judder, band and chime, rarity, the field-book card, Continue, and the
+ * points flying into the header score. Resolves when the player continues.
  */
-async function reveal(r: AnswerResult, layer: number) {
-  const band = r.band;
+function reveal(r: AnswerResult, layer: number): Promise<void> {
+  // Every layer is banded (SPEC §3.2); a band-less strike would be a server bug, shown as Rubble.
+  const band = r.band ?? 'Rubble';
+  const key = bandKey(band);
   const reduce = reducedMotion();
-  // Layer 10 has a band like any layer, but reaching Uranium always gets the full Mother Lode treatment.
-  const look = layer === LAYER_COUNT ? 'Mother Lode' : (band ?? 'Mother Lode');
   const points = (r.base ?? 0) + (r.bonus ?? 0);
-  ui.reveal.dataset.band = bandKey(band);
-  ui.revealIcon.src = icon(layer);
-  ui.revealBand.textContent = band ?? r.mineral ?? '';
-  ui.revealAnswer.textContent = r.answer;
-  ui.revealSub.textContent = `${band ? BAND_RARITY[band] : 'Final layer'}  +${points} pts`;
-  const core = layer === LAYER_COUNT ? 'You hit the core. ' : '';
-  ui.revealFlavour.textContent = `${core}${band ? FLAVOUR[band] : ''}`.trim();
-  ui.plate.className = `engraved${r.answer.length > 10 ? ' long' : ''}`;
-  engrave(r.answer, reduce);
-  // No percent during cold start, where the band comes from the puzzle's commonness label and a
-  // small-sample percent would contradict it.
-  const pct =
-    r.percent === null || !band || r.estimated ? 'Estimated' : `${r.percent}% of players`;
-  announce(
-    [
-      ui.revealBand.textContent,
-      ui.revealAnswer.textContent,
-      ui.revealSub.textContent,
-      ui.revealFlavour.textContent,
-      `+${r.base} base, +${r.bonus ?? 0}${band ? ` ${band}` : ''}`,
-      `${pct}, ${r.total} total`,
-    ]
-      .filter(Boolean)
-      .join('. ')
-  );
+  const name = mineral(layer).name;
+  ui.reveal.dataset.band = key;
+  setOre(ui.reveal, layer);
+  ui.tapeLayer.textContent = `${pad2(layer)} · ${name}`;
+  ui.tapeAnswer.textContent = r.answer;
+  ui.gauge.style.setProperty('--t', `${(BANDS.indexOf(band) - 2) * 36}deg`);
+  for (const z of ui.gauge.querySelectorAll<HTMLElement>('.zone, .zone-name'))
+    z.classList.toggle('hit', z.dataset.band === key);
+  ui.revealBand.textContent = band;
+  ui.revealRarity.textContent = rarityLine(r, band, 'of diggers found it');
+  ui.find.src = `world/${STRATA[layer]!.art}-${FIND[band]}.svg`;
+  ui.findName.textContent = `${name} ${FIND[band]}`;
+  ui.findTag.textContent = `FIND ${pad2(layer)}`;
+  ui.cardAnswer.textContent = r.answer;
+  ui.cardBand.textContent = band;
+  ui.cardRarity.textContent = rarityLine(r, band, 'of diggers');
+  ui.cardFlavour.textContent = `${layer === LAYER_COUNT ? 'You hit the core. ' : ''}${FLAVOUR[band]}`;
+  ui.cardSum.textContent = `${r.base ?? 0} + ${r.bonus ?? 0} ${band}`;
+  ui.cardPoints.textContent = `+${points}`;
+  const arrow = Object.assign(document.createElement('span'), { textContent: ' ↓' });
+  arrow.setAttribute('aria-hidden', 'true');
+  ui.continue.replaceChildren(...(r.ended ? ['See your dig'] : [`On to ${pad2(layer + 1)}`, arrow]));
 
-  // The pickaxe comes down from the upper right and bites into the word.
-  const stage = ui.stage.getBoundingClientRect();
+  // The strike in the world: impact, sound, shake and the band's ore breaking out of the rock.
+  // Layer 10 has a band like any layer, but reaching Uranium gets the Mother Lode ore.
   const word = ui.clue.getBoundingClientRect();
-  const hit = { x: word.left + Math.min(word.width * 0.75, 150), y: word.top + word.height / 2 };
-  world.strike(layer, look, hit);
-  if (!reduce) {
-    const [x, y] = [hit.x - stage.left - 14, hit.y - stage.top - 72];
-    const swing = 260;
-    ui.swing.hidden = false;
-    ui.swing
-      .animate(
-        // Easing per segment, so the head lands exactly at STRIKE.impact.
-        [
-          {
-            transform: `translate(${x + 70}px, ${y - 130}px) rotate(-75deg)`,
-            opacity: 1,
-            easing: 'cubic-bezier(0.55, 0, 1, 0.45)',
-          },
-          {
-            transform: `translate(${x}px, ${y}px) rotate(12deg)`,
-            opacity: 1,
-            offset: STRIKE.impact / swing,
-            easing: 'ease-out',
-          },
-          { transform: `translate(${x + 6}px, ${y - 8}px) rotate(4deg)`, opacity: 0 },
-        ],
-        { duration: swing }
-      )
-      .finished.then(
-        () => (ui.swing.hidden = true),
-        () => undefined
-      );
-  }
-  later(STRIKE.impact, () => {
+  world.strike(layer, layer === LAYER_COUNT ? 'Mother Lode' : band, {
+    x: word.left + Math.min(word.width * 0.75, 150),
+    y: word.top + word.height / 2,
+  });
+  setTimeout(() => {
     play('strike');
-    buzz(look === 'Rubble' ? 15 : [20, 30, 40]);
-    if (reduce) return;
-    // The sign shakes with the rock.
-    const d = STRIKE.shakeBy[look] * window.innerWidth;
-    ui.stage.animate(
-      [0, -1, 1, -0.6, 0.6, 0].map((k, i) => ({
-        transform: `translate(${k * d}px, ${(i % 2 ? 1 : -1) * k * d}px)`,
-      })),
-      { duration: STRIKE.shake }
-    );
-  });
-  if (look === 'Mother Lode') later(STRIKE.ore, () => play('chime'));
-  later(STRIKE.ore + STRIKE.oreMs[look], () => {
-    ui.reveal.hidden = false;
-    ui.reveal.animate(
-      reduce
-        ? [{ opacity: 0 }, { opacity: 1 }]
-        : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 200, easing: 'ease-out' }
-    );
-    // The Mother Lode name lands from twice its size.
-    if (look === 'Mother Lode' && !reduce)
-      ui.revealBand.animate(
-        [{ transform: `scale(${STRIKE.landFrom})`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-        { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
-      );
-    if (look === 'Vein' || look === 'Mother Lode') wash(layer);
-  });
-  await hold(STRIKE.hold[look]);
-  // Dig skipped it before the lockup landed: show it as it ends.
-  revealTimers.forEach(clearTimeout);
-  revealTimers = [];
-  ui.reveal.hidden = false;
+    buzz(band === 'Rubble' ? 15 : [20, 30, 40]);
+  }, STRIKE.impact);
+
+  let next = 0;
+  let resolveGo = () => {};
+  const s = {
+    playing: true,
+    finish() {
+      timers.forEach(clearTimeout);
+      for (const [, step] of steps.slice(next)) step(true);
+      next = steps.length;
+      for (const e of [ui.reveal, ui.panel, ui.sign, ui.fly])
+        e.getAnimations({ subtree: true }).forEach((a) => a.finish());
+      s.playing = false;
+    },
+    go() {
+      if (s.playing) s.finish();
+      showing = null;
+      resolveGo();
+    },
+  };
+  const fade = [{ opacity: 1 }, { opacity: 0 }];
+  // [ms from the answer, step]; `now` is true when Enter lands the rest at once.
+  const steps: [number, (now: boolean) => void][] = [
+    [
+      REVEAL.start,
+      () => {
+        ui.reveal.hidden = false;
+        ui.revealBody.scrollTop = 0;
+        announce(`${band}, ${BAND_RARITY[band]}, +${points} points, total ${r.total}`);
+        const out = { duration: REVEAL.out, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' } as const;
+        ui.panel.animate(reduce ? fade : [{ transform: 'none' }, { transform: 'translateY(115%)' }], out);
+        ui.sign.animate(
+          reduce ? fade : [{ transform: 'none' }, { transform: `translateY(${-signOff()}px)` }],
+          { ...out, duration: SIGN.lift }
+        );
+      },
+    ],
+    [
+      REVEAL.start + REVEAL.judder,
+      (now) => {
+        if (reduce || now) return;
+        $('world').animate(
+          [[0, 0], [-6, 2], [5, -2], [-3, 1], [2, 0], [0, 0]].map(([x, y]) => ({
+            transform: `translate(${x}px, ${y}px)`,
+          })),
+          { duration: REVEAL.judderMs, easing: 'ease-out' }
+        );
+      },
+    ],
+    // The same chime for every band, louder for rarer ones.
+    [REVEAL.start + REVEAL.slam, () => play('chime', 0.3 + 0.1 * BANDS.indexOf(band))],
+    [
+      REVEAL.start + REVEAL.card + 300,
+      (now) => {
+        // Short screens: bring the card up above Continue. Its laid-out box, not scrollHeight, which
+        // still counts the toss's transform.
+        const b = ui.revealBody;
+        const over = ui.card.offsetTop + ui.card.offsetHeight + 8 - b.clientHeight;
+        if (over > 0) b.scrollTo({ top: over, behavior: reduce || now ? 'auto' : 'smooth' });
+      },
+    ],
+    [REVEAL.start + REVEAL.fly, (now) => void (reduce || now || fly(points))],
+    [REVEAL.start + REVEAL.score, () => hud(r.lives, r.total)],
+    [REVEAL.start + REVEAL.done, () => (s.playing = false)],
+  ];
+  const timers = steps.map(([ms, step], i) =>
+    setTimeout(() => {
+      next = i + 1;
+      step(false);
+    }, ms)
+  );
+  showing = s;
+  return new Promise<void>((resolve) => (resolveGo = resolve));
 }
 
-/** The camera descends a layer while the lockup fades and the sign lifts away on its chains.
- *  Reduced motion: the camera cuts and the sign fades where it is. */
+/** "+150" flies from the card's points tag into the header score. */
+function fly(points: number) {
+  const from = ui.cardPoints.getBoundingClientRect();
+  const to = ui.score.getBoundingClientRect();
+  const [x, y] = [from.left + from.width / 2, from.top + from.height / 2];
+  const [dx, dy] = [to.left + to.width / 2 - x, to.top + to.height / 2 - y];
+  ui.fly.textContent = `+${points}`;
+  ui.fly.style.left = `${x}px`;
+  ui.fly.style.top = `${y}px`;
+  ui.fly.hidden = false;
+  const at = (k: number, scale: number) =>
+    `translate(calc(-50% + ${dx * k}px), calc(-50% + ${dy * k}px)) scale(${scale})`;
+  ui.fly
+    .animate(
+      [
+        { transform: at(0, 1), opacity: 0 },
+        { transform: at(0.2, 0.94), opacity: 1, offset: 0.15 },
+        { transform: at(1, 0.55), opacity: 1, offset: 0.75 },
+        { transform: at(1.03, 0.4), opacity: 0 },
+      ],
+      { duration: REVEAL.flyMs, easing: 'ease-in', fill: 'both' }
+    )
+    .finished.then(
+      () => (ui.fly.hidden = true),
+      () => undefined
+    );
+}
+
+/** Continue: the camera descends a layer while the reveal fades, and the panel comes back up as it
+ *  lands (showLayer then drops the next sign in). Reduced motion: the camera cuts, the rest fades. */
 async function descend(layer: number) {
   const reduce = reducedMotion();
   world.dig(layer);
-  const fade = [{ opacity: 1 }, { opacity: 0 }];
-  ui.reveal.animate(fade, { duration: DESCENT / 3, fill: 'forwards' });
-  await ui.sign
-    .animate(reduce ? fade : [{ transform: 'none' }, { transform: `translateY(${-signOff()}px)` }], {
-      duration: SIGN.lift,
-      easing: 'cubic-bezier(0.5, 0, 0.75, 0)',
-      fill: 'forwards',
-    })
-    .finished.catch(() => undefined);
-  // The camera takes DESCENT; the new sign drops in as it lands.
-  await new Promise((done) => setTimeout(done, Math.max(0, DESCENT - SIGN.lift)));
+  ui.reveal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DESCENT / 3, fill: 'forwards' });
+  await sleep(DESCENT - REVEAL.out);
+  ui.panel.getAnimations().forEach((a) => a.cancel());
+  ui.panel.animate(
+    reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(115%)' }, { transform: 'none' }],
+    { duration: REVEAL.out, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
+  );
+  await sleep(REVEAL.out);
 }
 
 // Tapping Dig must not take focus from the input: on a phone that closes the keyboard, the
@@ -738,7 +788,7 @@ ui.dig.addEventListener('pointerdown', (e) => {
 
 ui.form.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (skipReveal) return skipReveal();
+  if (showing) return onward();
   void submit();
 });
 
@@ -789,24 +839,24 @@ async function submit() {
       });
       run.layer += 1;
     }
-    // The score and pickaxes change when the pickaxe (or the word) hits the rock.
-    const lag = struck ? STRIKE.impact : r.outcome === 'invalid' ? WRONG.hit : 0;
-    if (lag) setTimeout(() => hud(r.lives, r.total), lag);
-    else hud(r.lives, r.total);
-    if (r.ended) {
-      // The run is over: no more answers, but a tap on the reveal still skips it.
+    // The pickaxes change when the word hits the rock; on a strike the score waits for the reveal.
+    if (r.outcome === 'invalid') setTimeout(() => hud(r.lives, r.total), WRONG.hit);
+    else if (!struck) hud(r.lives, r.total);
+    // The run is over: no more answers. After a last strike the box keeps focus, so Enter continues.
+    if (r.ended && !struck) {
       ui.input.disabled = true;
       ui.dig.disabled = true;
     }
     if (struck) {
-      void loadFossils();
       setOre(ui.play, run.layer - 1);
       await reveal(r, run.layer - 1);
+      // After the reveal: new fossils redraw the world's specimen tags, which would sit over it.
+      void loadFossils();
     }
     // The last pickaxe broke: the sign says so in the shaft before the end screen.
     if (r.ended && !struck) await cavedIn();
     if (r.ended) return await end();
-    // Only a strike moves on; the next clue's clock starts once its sign is up.
+    // Continue moves on; the next clue's clock starts once its sign is up.
     if (struck && r.nextClue) {
       run.clue = r.nextClue;
       play('descend');
