@@ -35,7 +35,11 @@ export function setMuted(on: boolean) {
   apply();
 }
 
-export const play = (name: keyof typeof sfx) => void sfx[name].play();
+/** `volume`: this play only (the reveal's chime is louder for rarer bands). */
+export function play(name: keyof typeof sfx, volume?: number) {
+  const id = sfx[name].play();
+  if (volume !== undefined) sfx[name].volume(volume, id);
+}
 
 /** The Uranium hum: loops while the player is on layer 10. Howler queues it until the first tap unlocks audio. */
 let humId: number | undefined;

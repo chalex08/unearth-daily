@@ -2,8 +2,8 @@
  * paper: #26201d panel, #1d1815 sign · accent: #b3291b DIG knob, #e0533f alarm · display: Instrument Serif italic · body: Schibsted Grotesk · labels: Graduate · hand: Gochi Hand · numbers: Sometype Mono
  * nav: header with level, pickaxes, score and speaker · signature: the hanging sign over the world, the fuse burning to 0:00 · states: loading, error, hints, playing, checking, strike, wrong, timeout, neutral, caved in, ended
  * axes: dark/sans+italic-serif/warm · posture: restrained (ore colours are data, the knob is the one action) · contrast: pass, 4.6:1 lowest (#8f8272 placeholder on #1a1512 is the placeholder only) · v2.0.0 */
-/* Hallmark · critique: built to Final C1 frames 01–05, 10a, 10b at 390×844, styles and timings from Final-C1.dc.html; compared with tools/preview/compare.mjs · weakest: the world's specimen tags (SPEC §6.3) sit under the header and the left chain from layer 6, where the frames show plain rock */
-/* waive 54/67 (tracked or upper-case labels): Graduate stencil caps (seam label, FUSE, DIG, Got it) are the locked design's label face; the seam label is upper-cased in CSS so screen readers read words */
+/* Hallmark · critique: built to Final C1 frames 01–05, 10a–12 at 390×844, styles and timings from Final-C1.dc.html; compared with tools/preview/compare.mjs · weakest: the world's specimen tags (SPEC §6.3) sit under the header and the left chain from layer 6, where the frames show plain rock */
+/* waive 54/67 (tracked or upper-case labels): Graduate stencil caps (seam label, FUSE, DIG, Got it, the reveal tape, RARITY, FIND NN, Continue) are the locked design's label face; the seam label is upper-cased in CSS so screen readers read words */
 /* waive 63 (middle dots): "06 · IRON SEAM" and the end screen's data labels use "·" as the locked frames do */
 /* waive 24b: spacing is measured off the locked frames, not the 4px scale; the frames win */
 /* waive 38ii: Instrument Serif italic is the locked display role (band and mineral names, headlines), bundled in italic only */
@@ -22,7 +22,6 @@ body {
 
 #world,
 #app,
-#flash,
 #veil {
   position: fixed;
   top: 0;
@@ -31,22 +30,13 @@ body {
   height: var(--vh, 100dvh);
 }
 
-/* Over the world, under the HUD and panels; only their opacity animates (game.ts, feel.ts).
-   #flash: the ore-colour wash of a Vein or Mother Lode strike. #veil: the dark of a cave-in and of
-   the end-of-run pull-back. */
-#flash,
+/* Over the world, under the HUD and panels; only its opacity animates (game.ts): the dark of a
+   cave-in and of the end-of-run pull-back. */
 #veil {
   z-index: var(--z-raised);
+  background: var(--color-chrome);
   pointer-events: none;
   opacity: 0;
-}
-
-#flash {
-  background: var(--ore);
-}
-
-#veil {
-  background: var(--color-chrome);
 }
 
 #app {
@@ -344,79 +334,548 @@ body {
   font: 400 14px/1.3 var(--font-body);
 }
 
-/* The engraved answer on a strike (until the Final C1 reveal replaces it). */
-#plate.engraved #clue {
-  font: italic 400 35px/1.2 var(--font-display);
-}
-
-#plate.engraved.long #clue {
-  font-size: 28px;
-}
-
-#plate.engraved #helper,
 #plate.caved #clue,
 #plate.caved #helper {
   display: none;
 }
 
-/* The strike's pickaxe: game.ts swings it at the sign. */
-#swing {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  width: 72px;
-  height: auto;
-  pointer-events: none;
-  transform-origin: 30% 20%;
-}
-
-/* The strike lockup, under the sign, until the Final C1 reveal replaces it. */
+/* ---- The correct-answer reveal (SPEC §6.4; Final C1 frames 11a–11d, styles, keyframes and timings
+   from Final-C1.dc.html). Over the world, under the header, once the panel has slid down and the
+   sign lifted away (game.ts). Every delay below is seconds from that moment; game.ts runs the rest
+   of the timeline (feel.ts REVEAL). The body scrolls only on short screens, under a pinned Continue. ---- */
 #reveal {
+  --foot: 100px;
   position: absolute;
-  top: calc(var(--sign-top, 128px) + 170px);
-  left: calc(50% - min(149px, 50% - 12px));
-  z-index: 3;
-  width: min(298px, calc(100% - 24px));
-  box-sizing: border-box;
-  padding: var(--space-xs) var(--space-sm) var(--space-sm);
-  border: 1px solid color-mix(in srgb, var(--band) 35%, var(--c1-sign));
-  border-radius: 6px;
-  background: var(--c1-sign);
+  inset: 0;
+  z-index: 5;
   color: var(--color-bone);
-  text-align: center;
-  cursor: pointer;
+  pointer-events: auto;
 }
 
-#reveal-icon {
-  display: block;
-  width: 33px;
-  height: auto;
-  margin: 0 auto;
+/* The panel's place, once it has gone: the dark of the shaft, as under the stage's foot. */
+#reveal::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 220px;
+  background: linear-gradient(transparent, var(--c1-mine) 56px);
+  animation: fade-in 0.4s both;
+  pointer-events: none;
+}
+
+/* Starts under the header, so on a short screen it scrolls beneath it, fading at its top edge. */
+#reveal-body {
+  --top: 64px;
+  position: absolute;
+  inset: var(--top) 0 var(--foot);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm) 0 var(--space-2xs);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, var(--c1-black) var(--space-sm));
+}
+
+#reveal-body > * {
+  flex: none;
+}
+
+/* The tape: the layer, then the answer on red tape. */
+#tape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  animation: reveal-rise 0.3s 0.15s ease-out both;
+}
+
+#tape-layer {
+  color: var(--ore);
+  font: 400 16px/1.2 var(--font-label);
+  text-shadow: 0 1px 4px var(--c1-black);
+}
+
+#tape-answer {
+  min-width: 0;
+  padding: var(--space-2xs) 10px;
+  background: var(--c1-knob);
+  box-shadow: 0 3px 10px var(--c1-shadow-60);
+  color: var(--c1-knob-ink);
+  font: 400 18px/1.2 var(--font-label);
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* The pressure gauge, 340×196: five zones Rubble to Mother Lode, 21 ticks, the needle on its hub. */
+#gauge {
+  position: relative;
+  width: 340px;
+  height: 196px;
+  margin-top: 10px;
+  animation: zoom 0.45s 0.05s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+#gauge > * {
+  position: absolute;
+}
+
+.gauge-face {
+  inset: 0;
+  box-sizing: border-box;
+  border: 5px solid var(--c1-brass);
+  border-radius: 170px 170px 18px 18px;
+  background: var(--c1-field);
+  box-shadow:
+    inset 0 0 0 2px var(--gauge-rim-hi),
+    inset 0 8px 18px var(--gauge-shade-85),
+    0 16px 40px var(--gauge-shade-75);
+}
+
+.zone {
+  top: 20px;
+  left: 20px;
+  width: 300px;
+  height: 150px;
+  border-radius: 150px 150px 0 0;
+  background: conic-gradient(
+    from -90deg at 50% 100%,
+    transparent 0 calc(var(--i) * 36deg + 1deg),
+    var(--band) 0 calc(var(--i) * 36deg + 35deg),
+    transparent 0
+  );
+  opacity: 0.3;
+}
+
+#reveal .zone.hit {
+  animation: zglow 0.45s 1.3s ease-out forwards;
+}
+
+.gauge-inner {
+  top: 52px;
+  left: 52px;
+  width: 236px;
+  height: 118px;
+  border-radius: 118px 118px 0 0;
+  background: var(--c1-field);
+}
+
+.tick {
+  top: 20px;
+  left: 169px;
+  width: 2px;
+  height: 13px;
+  background: var(--c1-field);
+  transform-origin: 1px 150px;
+  transform: rotate(calc(var(--i) * 9deg - 90deg));
+}
+
+.tick.short {
+  height: 7px;
+}
+
+.gauge-title {
+  top: 118px;
+  left: 0;
+  right: 0;
+  color: var(--c1-placeholder);
+  font: 400 13px/1.2 var(--font-label);
+  text-align: center;
+}
+
+/* Zone names round the dial, 92px out from the hub; the struck one at full strength. */
+.zone-name {
+  top: calc(162px - cos(var(--a)) * 92px);
+  left: calc(170px + sin(var(--a)) * 92px);
+  width: 84px;
+  margin-left: -42px;
+  color: var(--band);
+  font: italic 400 15px/1.2 var(--font-display);
+  text-align: center;
+  opacity: 0.55;
+}
+
+.zone-name.hit {
+  opacity: 1;
+}
+
+#needle {
+  top: 36px;
+  left: 168px;
+  width: 4px;
+  height: 136px;
+  transform-origin: 2px 134px;
+  transform: rotate(var(--t));
+  animation: sweep-to 1.1s 0.45s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+
+#needle span {
+  position: absolute;
+  inset: 0 0 8px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(var(--c1-knob-ink), var(--c1-knob));
+  box-shadow: 0 0 6px var(--c1-shadow-60);
+}
+
+.gauge-hub {
+  top: 156px;
+  left: 154px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gauge-hub-hi), var(--c1-brass) 60%, var(--c1-brass-lo));
+  box-shadow: 0 2px 6px var(--c1-shadow-60);
+}
+
+/* The band name, slammed in in its band colour with a soft glow, over a pool of shade. */
+#band-box {
+  position: relative;
+  margin-top: 14px;
+}
+
+#band-box::before {
+  content: '';
+  position: absolute;
+  inset: -40px -120px -34px;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, var(--reveal-shade), transparent 80%);
+  animation: fade-in 0.5s 0.3s both;
+  pointer-events: none;
 }
 
 #reveal-band {
+  position: relative;
+  margin: 0;
   color: var(--band);
-  font: italic 400 50px/1.15 var(--font-display);
+  font: italic 400 min(76px, 18.5vw) / 1 var(--font-display);
   white-space: nowrap;
+  text-shadow:
+    0 0 14px var(--band),
+    0 0 40px var(--band-glow),
+    0 3px 10px var(--c1-black);
+  animation: slam 0.5s 1.2s cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
 
-#reveal[data-band='rubble'] #reveal-band {
-  font-size: 30px;
+#reveal-rarity {
+  position: relative;
+  max-width: calc(100% - 32px);
+  margin-top: var(--space-3xs);
+  font: 400 16px/1.25 var(--font-body);
+  text-align: center;
+  text-shadow: 0 1px 4px var(--c1-black);
+  animation: reveal-rise 0.3s 1.45s ease-out both;
 }
 
-#reveal-answer {
-  font: 400 21px/1.3 var(--font-hand);
-  overflow-wrap: break-word;
+/* The field-book card: a kraft page, ruled every 26px, spiral holes along the top, tossed in. */
+#card {
+  width: calc(100% - 44px);
+  max-width: 346px;
+  margin-top: 20px;
+  animation: toss 0.5s 1.6s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 
-#reveal-sub {
-  font: 700 17px/1.4 var(--font-num);
-  white-space: pre;
+#card-page {
+  position: relative;
+  padding: 28px var(--space-md) 14px;
+  border-radius: 4px;
+  background: var(--kraft) repeating-linear-gradient(transparent 0 25px, var(--kraft-rule) 25px 26px);
+  color: var(--kraft-ink);
+  transform: rotate(-1.2deg);
+  filter: drop-shadow(0 14px 22px var(--c1-shadow-60));
 }
 
-#reveal-flavour {
+#card-page .holes {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: 12px;
+  height: 12px;
+  background: radial-gradient(circle, var(--c1-field) 4px, transparent 5px) 0 0 / 22px 12px;
+}
+
+.card-top {
+  display: flex;
+  gap: 14px;
+}
+
+#polaroid {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: fit-content;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 6px 6px var(--space-lg);
+  background: var(--paper-white);
+  box-shadow: 0 4px 10px var(--photo-shadow);
+  transform: rotate(-4deg);
+}
+
+#polaroid .photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 78px;
+  background: var(--photo-dark);
+}
+
+#find {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+#find-name {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  white-space: nowrap;
+  bottom: 3px;
+  color: var(--photo-ink);
+  font: 400 14px/1.1 var(--font-hand);
+  text-align: center;
+}
+
+.card-find {
+  flex: 1;
+  min-width: 0;
+}
+
+#find-tag {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: 3px;
+  background: var(--paper-tag);
+  font: 400 13px/1.3 var(--font-label);
+}
+
+#card-answer {
+  margin-top: var(--space-2xs);
+  font: 400 24px/1.1 var(--font-hand);
+  overflow-wrap: anywhere;
+}
+
+#card-band {
+  color: var(--band-ink);
+  font: italic 400 30px/1 var(--font-display);
+}
+
+#card-rarity {
   font: 400 14px/1.3 var(--font-body);
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: var(--space-xs);
+  border-top: 1.5px dashed var(--kraft-ink-50);
+}
+
+#card-note {
+  flex: 1;
+  min-width: 0;
+  font: 400 17px/1.15 var(--font-hand);
+}
+
+#card-flavour:empty {
+  display: none;
+}
+
+#card-sum {
+  display: block;
+  font: 700 14px/1.4 var(--font-num);
+}
+
+#card-points {
+  flex: none;
+  padding: var(--space-3xs) 10px;
+  border-radius: 4px;
+  background: var(--kraft-ink);
+  color: var(--clock-gold);
+  font: 700 26px/1.3 var(--font-num);
+}
+
+/* Continue: the DIG knob, full width, then "or press Enter". */
+#reveal-foot {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: max(6px, env(safe-area-inset-bottom));
+  animation: reveal-rise 0.3s 2s ease-out both;
+}
+
+#reveal #continue {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  white-space: pre;
+  text-transform: uppercase;
+}
+
+#reveal-foot p {
+  margin-top: var(--space-2xs);
+  color: var(--c1-hint);
+  font: 400 14px/1.3 var(--font-body);
+  text-align: center;
+}
+
+/* The points on their way to the header score (game.ts moves it). */
+#fly {
+  position: fixed;
+  z-index: 7;
+  color: var(--c1-knob-ink);
+  font: 700 30px/1 var(--font-num);
+  text-shadow: 0 2px 8px var(--c1-black);
+  pointer-events: none;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: translateY(300px) scale(0.5);
+  }
+}
+
+@keyframes slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toss {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(-7deg);
+  }
+}
+
+@keyframes sweep-to {
+  0% {
+    transform: rotate(-84deg);
+  }
+  45% {
+    transform: rotate(calc(var(--t) + 38deg));
+  }
+  65% {
+    transform: rotate(calc(var(--t) - 12deg));
+  }
+  82% {
+    transform: rotate(calc(var(--t) + 5deg));
+  }
+  100% {
+    transform: rotate(var(--t));
+  }
+}
+
+@keyframes zglow {
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px var(--band)) brightness(1.2);
+  }
+}
+
+/* Reduced motion: no zoom, sweep, judder, slam or toss. The gauge shows with the needle already on
+   the band; everything else fades in at the same moments, and the reveal still waits for Continue. */
+@media (prefers-reduced-motion: reduce) {
+  #tape,
+  #gauge,
+  #reveal-band,
+  #reveal-rarity,
+  #card,
+  #reveal-foot {
+    animation-name: fade-in;
+  }
+
+  #needle {
+    animation: none;
+  }
+}
+
+/* Narrow phones: the gauge shrinks to fit. */
+@media (max-width: 360px) {
+  #gauge {
+    zoom: 0.85;
+  }
+
+  #card-page {
+    padding-inline: var(--space-sm);
+  }
+}
+
+/* Short screens (320×640, the keyboard open): the gauge shrinks and the body scrolls under Continue. */
+@media (max-height: 700px) {
+  #reveal-body {
+    --top: 56px;
+    padding-top: var(--space-xs);
+  }
+
+  #gauge {
+    zoom: 0.7;
+    margin-top: var(--space-xs);
+  }
+
+  #band-box {
+    margin-top: var(--space-xs);
+  }
+
+  #reveal-band {
+    font-size: min(60px, 16vw);
+  }
+
+  #card {
+    margin-top: var(--space-sm);
+  }
+}
+
+@media (max-height: 520px) {
+  #reveal {
+    --foot: 84px;
+  }
+
+  #reveal-body {
+    --top: 48px;
+    padding-top: var(--space-2xs);
+  }
+
+  #gauge {
+    zoom: 0.5;
+  }
+
+  #reveal-band {
+    font-size: 44px;
+  }
+
+  #continue {
+    height: 52px;
+  }
 }
 
 /* ---- The red edge glow of a wrong answer or a timeout (1.6s), over the world and the panel, under
@@ -606,7 +1065,8 @@ body {
 }
 
 /* The red DIG knob, lit from the upper left. */
-#dig {
+#dig,
+#continue {
   display: grid;
   place-items: center;
   height: 64px;
@@ -624,15 +1084,18 @@ body {
   transition: transform var(--dur-micro) var(--ease-out);
 }
 
-#dig:hover {
+#dig:hover,
+#continue:hover {
   filter: brightness(1.06);
 }
 
-#dig:active {
+#dig:active,
+#continue:active {
   transform: translateY(3px);
 }
 
-#dig:focus-visible {
+#dig:focus-visible,
+#continue:focus-visible {
   outline: 3px solid var(--clock-gold);
   outline-offset: 3px;
 }
@@ -833,8 +1296,7 @@ body {
     font-size: 20px;
   }
 
-  #helper,
-  #reveal {
+  #helper {
     display: none;
   }
 
@@ -875,7 +1337,6 @@ body {
 @media (min-width: 56rem) {
   #world,
   #app,
-  #flash,
   #veil {
     left: calc(50% - 13rem);
     right: auto;
@@ -919,22 +1380,32 @@ body {
 
 [data-band='rubble'] {
   --band: var(--band-rubble);
+  --band-glow: var(--band-glow-rubble);
+  --band-ink: var(--band-ink-rubble);
 }
 
 [data-band='nugget'] {
   --band: var(--band-nugget);
+  --band-glow: var(--band-glow-nugget);
+  --band-ink: var(--band-ink-nugget);
 }
 
 [data-band='pocket'] {
   --band: var(--band-pocket);
+  --band-glow: var(--band-glow-pocket);
+  --band-ink: var(--band-ink-pocket);
 }
 
 [data-band='vein'] {
   --band: var(--band-vein);
+  --band-glow: var(--band-glow-vein);
+  --band-ink: var(--band-ink-vein);
 }
 
 [data-band='mother-lode'] {
   --band: var(--band-mother-lode);
+  --band-glow: var(--band-glow-mother-lode);
+  --band-ink: var(--band-ink-mother-lode);
 }
 
 /* No band (a past run): the stratum's ore. */

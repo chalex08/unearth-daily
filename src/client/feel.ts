@@ -32,7 +32,7 @@ export const STRIKE = {
     Vein: 0.006,
     'Mother Lode': 0.008,
   },
-  /** Strike start to the camera descending (or Dig, which skips it). */
+  /** How long the world keeps its frame rate up after a strike (World.strike). */
   hold: {
     Rubble: 1000,
     Nugget: 1400,
@@ -40,10 +40,6 @@ export const STRIKE = {
     Vein: 2100,
     'Mother Lode': 2600,
   },
-  /** Vein and Mother Lode: an ore-colour wash with the lockup, up to 35% and gone in 220ms. */
-  wash: { ms: 220, peak: 0.35 },
-  /** The Mother Lode name lands from twice its size. */
-  landFrom: 2,
 } as const;
 
 /** The camera descends a layer after the hold. */
@@ -74,3 +70,25 @@ export const MISS = { edge: 1600, shake: 450, popup: 4500 } as const;
 
 /** The hanging sign lifts away before a descent and drops in on its chains on the new layer. */
 export const SIGN = { lift: 450, drop: 650 } as const;
+
+/** Final C1 correct-answer reveal (docs/redesign/final-c1/README.md "Correct answer: the reveal"),
+ *  ms from `start`, when the panel slides down and the sign lifts away. The steps CSS runs (tape,
+ *  gauge zoom, needle, zone glow, band slam, rarity, card toss, Continue) keep their delays in
+ *  game.css #reveal; these are the ones game.ts runs. */
+export const REVEAL = {
+  /** After the answer: the pickaxe's impact in the world. */
+  start: STRIKE.impact,
+  /** The panel slides down (and back up on Continue). */
+  out: 400,
+  judder: 500,
+  judderMs: 450,
+  /** The band name lands (the slam's peak, 55% of 500ms from 1.2s): the chime. */
+  slam: 1200 + 275,
+  card: 1600,
+  fly: 2300,
+  flyMs: 1200,
+  /** The points reach the header score, which then counts up. */
+  score: 2300 + 900,
+  /** Everything has landed; from here Enter continues. */
+  done: 2300 + 1200,
+} as const;

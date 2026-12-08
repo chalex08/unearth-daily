@@ -4,6 +4,7 @@ import {
   GLOW,
   OPENING,
   PULL_BACK,
+  REVEAL,
   STRIKE,
   WRONG,
   WRONG_MS,
@@ -30,12 +31,18 @@ describe('feel timings', () => {
       STRIKE.ore,
     ]).toEqual([110, 140, 290, 200]);
     expect(STRIKE.chips).toEqual([10, 30]);
-    expect(STRIKE.wash).toEqual({ ms: 220, peak: 0.35 });
     expect(DESCENT).toBe(600);
     expect([WRONG.hit, WRONG_MS]).toEqual([120, 420]);
     expect(OPENING).toEqual({ surface: 450, drop: 1600 });
     expect([GLOW.from, GLOW.to, GLOW.ms]).toEqual([0.5, 0.85, 1800]);
     expect(PULL_BACK).toEqual({ zoom: 600, lift: 900, tagGap: 60, rise: 28 });
+  });
+
+  it('runs the reveal on the README timeline, and waits only once it has landed', () => {
+    expect([REVEAL.judder, REVEAL.card, REVEAL.fly, REVEAL.flyMs]).toEqual([500, 1600, 2300, 1200]);
+    expect(REVEAL.slam).toBeGreaterThan(1200);
+    expect(REVEAL.score).toBeLessThan(REVEAL.done);
+    expect(Math.max(REVEAL.slam, REVEAL.score, REVEAL.judder + REVEAL.judderMs)).toBeLessThanOrEqual(REVEAL.done);
   });
 
   it('lets you type again in under 600ms after a wrong answer', () => {

@@ -136,6 +136,8 @@ export class World extends Phaser.Scene {
     | Phaser.GameObjects.Text
     | Phaser.GameObjects.Rectangle
   )[] = [];
+  /** Answered: the tags stay aside, even if redrawn (a relayout, late art), until the next dig(). */
+  private tagsAside = false;
   private chamber: Phaser.GameObjects.Image | null = null;
   private chamberOn = false;
   /** What the tags were last drawn for, so a layout that changes nothing keeps them. */
@@ -225,6 +227,7 @@ export class World extends Phaser.Scene {
   /** Moves the camera to `layer` (1 to 10). */
   dig(layer: number, animate = true, opening = false) {
     this.clearTemp();
+    this.tagsAside = false;
     this.layer = layer;
     this.intro?.remove();
     this.intro = null;
@@ -763,6 +766,7 @@ export class World extends Phaser.Scene {
           )
         );
       });
+      if (this.tagsAside) this.hideTags();
       // On Uranium the tags give way to the rising core chamber (frame 31).
       if (layer === STRATA_COUNT - 1)
         this.tweens.add({
@@ -778,6 +782,7 @@ export class World extends Phaser.Scene {
   /** Once the layer is answered (the lockup, a wrong word) the tags step aside until the next layer:
    *  frames 15, 27 and 30 show none where 06 does. */
   private hideTags() {
+    this.tagsAside = true;
     this.tags.forEach((o) => o.setVisible(false));
   }
 
@@ -936,10 +941,10 @@ export class World extends Phaser.Scene {
   }
 
   /**
-   * A correct answer at `layer` (motion rows 01–05). 0–110ms the lamp flares while the pickaxe (a DOM
-   * sprite over the plate, game.ts) swings in; at 110 the rock shakes and chips fly from where it hits
-   * (`hit`, CSS px); from 200 the band's find breaks out of the rock. The camera descends when game.ts
-   * calls dig() after STRIKE.hold. Reduced motion: no flare, shake or chips; the find fades in place.
+   * A correct answer at `layer` (motion rows 01–05). 0–110ms the lamp flares; at 110 the rock shakes
+   * and chips fly from where it hits (`hit`, CSS px); from 200 the band's find breaks out of the rock.
+   * game.ts's reveal then waits for Continue, which calls dig(). Reduced motion: no flare, shake or
+   * chips; the find fades in place.
    */
   strike(layer: number, look: Look, hit: { x: number; y: number }) {
     if (!this.ready) return;

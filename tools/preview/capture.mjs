@@ -253,7 +253,127 @@ async function playC1(browser) {
   }
 }
 
+// ---- Final C1 reveal (frames 11a–11d, 12), every band at every stratum, and the edge cases ----
+// The #40 path through the puzzle (canonical names), one answer per layer.
+const PATH = ['octopus', 'penguin', 'lion', 'hippopotamus', 'zebra', 'african buffalo', 'oribi', 'tsessebe', 'sable antelope', 'bontebok'];
+// A share inside each band (SPEC §3.2).
+const SHARE = { Rubble: 40, Nugget: 20, Pocket: 8, Vein: 3, 'Mother Lode': 1 };
+const LONG = 'southern cape mountain bontebok antelope'; // 40 characters
+
+async function playReveal(browser) {
+  fs.mkdirSync(`${OUT}/c1/reveal`, { recursive: true });
+  fs.mkdirSync(C1_SHOTS, { recursive: true });
+  const names = Object.fromEntries(fs.readdirSync(C1_FRAMES).map((f) => [f.split('-')[0], f]));
+  const open = async (opts) => {
+    const ctx = await browser.newContext(opts);
+    const p = await ctx.newPage();
+    const shot = async (file, el) => {
+      await p.mouse.move(1, 1);
+      const target = el ? p.locator(el) : p;
+      await target.screenshot({ path: `${OUT}/c1/${file}` });
+      if (!file.startsWith('reveal/'))
+        await target.screenshot({ path: `${C1_SHOTS}/${file.replace('.png', '.jpg')}`, type: 'jpeg', quality: 82 });
+    };
+    return { ctx, p, shot };
+  };
+  /** Today's run cleared to layer-1, the layer's answer forced to `pct` (null: estimated). */
+  const at = async (p, layer, pct) => {
+    await reset(p);
+    for (const a of PATH.slice(0, layer - 1)) await answerViaApi(p, a);
+    await post(p, 'onboarded');
+    await post(p, 'share-at', { layer, canonical: PATH[layer - 1], pct });
+    await p.goto(`${BASE}/game.html`);
+    await p.waitForTimeout(layer === 1 ? 4200 : 2600);
+  };
+  /** Digs the layer's answer; `land` presses Enter once more so the reveal lands at once. */
+  const strike = async (p, layer, land) => {
+    await p.fill('#answer', PATH[layer - 1]);
+    const res = p.waitForResponse((r) => r.url().includes('/api/answer'));
+    await p.press('#answer', 'Enter');
+    await res;
+    if (land) { await p.waitForTimeout(250); await p.press('#answer', 'Enter'); await p.waitForTimeout(900); }
+  };
+  const phone = VIEWPORTS.phone;
+
+  // 11a–11d, then Continue and frame 12, on Iron (the frames' run: Pocket at 7.2%).
+  {
+    const { ctx, p, shot } = await open(phone);
+    await at(p, 6, 7.2);
+    await strike(p, 6, false);
+    // Gaps between the frames, ms (11a 360ms after the answer, 11b 1.25s, 11c 2.45s, 11d once landed).
+    // Animations pause while a frame is shot: two 2× screenshots take longer than the gaps.
+    for (const [key, gap] of [['11a', 360], ['11b', 890], ['11c', 1200], ['11d', 3000]]) {
+      await p.waitForTimeout(gap);
+      await p.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
+      await shot(names[key]);
+      await p.evaluate(() => document.getAnimations().forEach((a) => a.playState === 'paused' && a.play()));
+    }
+    const focused = await p.evaluate(() => document.activeElement?.id);
+    const clock = p.waitForRequest((r) => r.url().includes('/api/clock'));
+    await p.press('#answer', 'Enter');
+    await clock;
+    await p.waitForTimeout(1700);
+    await shot(names['12']);
+    console.log(`focus during reveal: #${focused}; after Continue: #${await p.evaluate(() => document.activeElement?.id)}`);
+    await ctx.close();
+  }
+  // Every band at every stratum, landed: the cards into one sheet, a full screen per band.
+  {
+    const { ctx, p, shot } = await open({ ...phone, deviceScaleFactor: 1 });
+    for (let layer = 1; layer <= 10; layer++)
+      for (const [band, pct] of Object.entries(SHARE)) {
+        await at(p, layer, pct);
+        await strike(p, layer, true);
+        const got = await p.locator('#reveal-band').textContent();
+        if (got !== band) console.warn(`layer ${layer}: wanted ${band}, got ${got}`);
+        await shot(`reveal/card-${layer}-${band}.png`, '#card');
+        // One full screen per band, each on a different stratum: Rubble on 2 … Mother Lode on 10.
+        if (layer === Object.keys(SHARE).indexOf(band) * 2 + 2)
+          await shot(`c1-reveal-${layer}-${band.toLowerCase().replace(' ', '-')}.png`);
+      }
+    await ctx.close();
+  }
+  // Estimated (cold start), a 40-character answer, the end of layer 10, other sizes, reduced motion.
+  const cases = [
+    ['c1-reveal-estimated.png', phone, 3, null],
+    ['c1-reveal-long-answer.png', phone, 6, 7.2, LONG],
+    ['c1-reveal-layer-10.png', phone, 10, 1],
+    ['c1-reveal-320x640.png', { viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, hasTouch: true }, 6, 7.2],
+    ['c1-reveal-390x440-keyboard.png', { viewport: { width: 390, height: 440 }, deviceScaleFactor: 2, hasTouch: true }, 6, 7.2],
+    ['c1-reveal-1440x900.png', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, 6, 7.2],
+    ['c1-reveal-reduced-motion.png', { ...phone, reducedMotion: 'reduce' }, 6, 7.2],
+  ];
+  for (const [file, opts, layer, pct, answer] of cases) {
+    const { ctx, p, shot } = await open(opts);
+    if (answer)
+      await p.route('**/api/answer', async (route) => {
+        const response = await route.fetch();
+        route.fulfill({ response, json: { ...(await response.json()), answer } });
+      });
+    await at(p, layer, pct);
+    await strike(p, layer, false);
+    await p.waitForTimeout(3900);
+    await shot(file);
+    await ctx.close();
+  }
+  // The contact sheet: a row per stratum, a column per band.
+  const sheet = await browser.newPage({ viewport: { width: 1800, height: 400 } });
+  const img = (f) => `data:image/png;base64,${fs.readFileSync(`${OUT}/c1/reveal/${f}`).toString('base64')}`;
+  await sheet.setContent(`<body style="margin:0;background:#0e0c0a;display:grid;grid-template-columns:repeat(5,auto);gap:12px;padding:12px;width:max-content">${
+    Array.from({ length: 10 }, (_, i) => Object.keys(SHARE).map((b) => `<img src="${img(`card-${i + 1}-${b}.png`)}">`).join('')).join('')
+  }</body>`);
+  await sheet.locator('body').screenshot({ path: `${C1_SHOTS}/c1-reveal-every-band-every-stratum.jpg`, type: 'jpeg', quality: 80 });
+  await sheet.close();
+}
+
 const which = process.argv[2] ?? 'phone';
+if (which === 'reveal') {
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  await playReveal(browser);
+  await browser.close();
+  console.log(`captured reveal → ${OUT}/c1 and ${C1_SHOTS}`);
+  process.exit(0);
+}
 if (which === 'c1') {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   await playC1(browser);
