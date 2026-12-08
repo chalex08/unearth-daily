@@ -23,7 +23,7 @@ import {
 } from '../shared/game';
 import { BODY, DISPLAY, FOSSILS_SHOWN, K, World } from './world';
 import { STRATA } from './strata';
-import { DESCENT, MISS, PULL_BACK, REVEAL, SIGN, STRIKE, WRONG } from './feel';
+import { CAVE_IN, DESCENT, MISS, PULL_BACK, REVEAL, SIGN, STRIKE, WRONG, rockfall } from './feel';
 import { buzz, isMuted, play, setHum, setMuted } from './sound';
 
 function el<T extends HTMLElement>(id: string, type: { new (): T }): T {
@@ -53,6 +53,8 @@ const ui = {
   clue: $('clue'),
   helper: $('helper'),
   edge: $('edge'),
+  debris: $('debris'),
+  cave: $('cave'),
   panel: $('panel'),
   popup: $('popup'),
   popupSlip: $('popup-slip'),
@@ -234,6 +236,47 @@ function hud(lives: number, score: number) {
   );
   shownLives = lives;
   countTo(score);
+  // The danger follows the server's lives, except while the reveal holds the screen.
+  if (run && ui.reveal.hidden) setDanger(lives, run.layer);
+}
+
+/** The danger on screen ("pickaxes left:layer"), so it is only rebuilt when either changes. */
+let danger = '';
+
+/**
+ * Danger as pickaxes break (SPEC §6.5, Final C1 frames 05–08c): `left` 3 is calm, 2 and 1 loop
+ * rockfall, shake, haze and a guttering lamp (game.css `[data-danger]`), 0 is the cave-in. The rocks
+ * are the layer's own sprites. Nothing here is announced: the pickaxe count already is.
+ */
+function setDanger(left: number, layer: number) {
+  const key = `${left}:${layer}`;
+  if (key === danger) return;
+  danger = key;
+  document.body.dataset.danger = String(left);
+  const art = STRATA[layer]?.art ?? STRATA[1]!.art;
+  // shortcut: laid out for the screen size when the stage starts; a resize mid-stage keeps the old
+  // spread until the next one (the rocks are decoration).
+  const { width, height } = ui.play.getBoundingClientRect();
+  ui.debris.replaceChildren(
+    ...(left === 0 || left === 1 || left === 2 ? rockfall(left, width, height) : []).map((f) => {
+      const e = document.createElement(f.kind === 'rock' || f.kind === 'gravel' ? 'img' : 'span');
+      if (e instanceof HTMLImageElement) {
+        e.src = `world/${art}-${f.kind}.svg`;
+        e.alt = '';
+      }
+      e.className = f.kind === 'gravel' ? 'rock' : f.kind;
+      e.style.cssText = `left:${f.x}px;width:${f.size}px;height:${f.size}px;--y:${f.y}px;--r:${f.turn}deg;animation-delay:${f.delay}ms`;
+      return e;
+    })
+  );
+}
+
+/** The run is over: no danger on the end screen. */
+function clearDanger() {
+  danger = '';
+  delete document.body.dataset.danger;
+  ui.debris.replaceChildren();
+  ui.cave.hidden = true;
 }
 
 /** The score counts up into the header (or jumps there with reduced motion). */
@@ -451,6 +494,7 @@ function showLayer(opening = false, moved = false) {
   ui.input.disabled = false;
   ui.dig.disabled = false;
   ui.reveal.hidden = true;
+  setDanger(shownLives, run.layer);
   setHum(run.layer === LAYER_COUNT);
   for (const e of [ui.reveal, ui.sign, ui.stage, ui.veil, ui.panel]) e.getAnimations().forEach((a) => a.cancel());
   announce(`Level ${run.layer} of ${LAYER_COUNT}, ${name}. ${run.clue}`);
@@ -559,9 +603,6 @@ const FIND: Record<RarityBand, string> = {
   'Mother Lode': 'lode',
 };
 
-/** How long the "Caved in" sign holds before the end screen (until the Final C1 cave-in). */
-const CAVED_MS = 1500;
-
 /** Band name as a CSS key: the band ink in game.css hangs off data-band. */
 const bandKey = (band: RarityBand | null) =>
   band ? band.toLowerCase().replace(' ', '-') : 'core';
@@ -632,6 +673,8 @@ function reveal(r: AnswerResult, layer: number): Promise<void> {
   const name = mineral(layer).name;
   ui.reveal.dataset.band = key;
   setOre(ui.reveal, layer);
+  // The rockfall, shake and lamp stop for the reveal and come back with the next clue (showLayer).
+  setDanger(PICKAXES, layer);
   ui.tapeLayer.textContent = `${pad2(layer)} · ${name}`;
   ui.tapeAnswer.textContent = r.answer;
   ui.gauge.style.setProperty('--t', `${(BANDS.indexOf(band) - 2) * 36}deg`);
@@ -874,20 +917,27 @@ async function submit() {
   }
 }
 
-/** Caved in: the sign keeps only "Caved in", input and Dig stay disabled, then the end screen. */
+/**
+ * The cave-in (SPEC §6.5, Final C1 frames 08a–08c): large rocks fall and pile, the screen shakes hard,
+ * the lamp sputters out and dust thickens to black under "CAVE-IN!" and "Get out, digger!" (game.css
+ * #cave, `[data-danger='0']`); the last miss's popup reads through the first second. Input and Dig
+ * are already disabled. Reduced motion: a fade to dark with the same lines at the same moments.
+ */
 async function cavedIn() {
   clock = null;
   paintFuse(true);
-  ui.stratum.textContent = 'Caved in';
-  ui.plate.classList.add('caved');
-  announce('Caved in.');
-  // The lamp gutters while the sign holds; reduced motion keeps the light.
-  if (!reducedMotion()) {
-    const dim = { duration: CAVED_MS, fill: 'forwards' } as const;
-    ui.veil.animate([{ opacity: 0 }, { opacity: 0.6 }], dim);
-    ui.stage.animate([{ opacity: 1 }, { opacity: 0.4 }], dim);
-  }
-  await new Promise((done) => setTimeout(done, CAVED_MS));
+  setHum(false);
+  setDanger(0, run?.layer ?? 1);
+  ui.cave.hidden = false;
+  announce('The shaft caved in.');
+  // The rumble: the strike and the descent together, and another strike as the title lands.
+  play('strike');
+  play('descend');
+  setTimeout(() => play('strike', 0.6), CAVE_IN.title);
+  buzz([40, 60, 80]);
+  // The world behind goes dark too, so nothing lights up when the play screen gives way to the end.
+  ui.veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CAVE_IN.bury, easing: 'ease-in', fill: 'forwards' });
+  await sleep(CAVE_IN.end);
 }
 
 async function end() {
@@ -903,6 +953,7 @@ async function end() {
   run = null;
   clock = null;
   setHum(false);
+  clearDanger();
   ui.play.hidden = true;
   let r: ResultResponse;
   try {

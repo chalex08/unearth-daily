@@ -334,11 +334,6 @@ body {
   font: 400 14px/1.3 var(--font-body);
 }
 
-#plate.caved #clue,
-#plate.caved #helper {
-  display: none;
-}
-
 /* ---- The correct-answer reveal (SPEC §6.4; Final C1 frames 11a–11d, styles, keyframes and timings
    from Final-C1.dc.html). Over the world, under the header, once the panel has slid down and the
    sign lifted away (game.ts). Every delay below is seconds from that moment; game.ts runs the rest
@@ -889,6 +884,350 @@ body {
     inset 0 0 90px var(--alarm-glow);
   opacity: 0;
   pointer-events: none;
+}
+
+/* ---- Danger as pickaxes break (SPEC §6.5; Final C1 frames 05–07, values and keyframes from
+   Final-C1.dc.html). game.ts sets body[data-danger] to the pickaxes left (3 calm, 0 the cave-in) and
+   lays out #debris (feel.ts rockfall). The shake moves the world and the play screen, never the
+   header. Only transform and opacity animate. ---- */
+#danger,
+#danger > *,
+#cave,
+#cave::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Over the world, the sign and the panel; under the edge glow, the popup and the header. */
+#danger {
+  z-index: 4;
+  overflow: hidden;
+}
+
+#haze {
+  bottom: auto;
+  height: 260px;
+  background: linear-gradient(var(--danger-haze), transparent);
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+/* The lamp dims at the edges... */
+#lamp {
+  background: radial-gradient(circle at 50% 28%, transparent 26%, var(--danger-dark) 82%);
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+/* ...and gutters, flickering dark now and then. */
+#gutter {
+  background: var(--danger-dark);
+  opacity: 0;
+}
+
+#debris > * {
+  position: absolute;
+  opacity: 0;
+}
+
+#debris .rock {
+  top: -80px;
+  object-fit: contain;
+  filter: brightness(0.8) drop-shadow(0 4px 4px var(--c1-shadow-60));
+}
+
+#debris .puff {
+  top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--danger-puff), transparent 70%);
+}
+
+#debris .speck {
+  --r: 0deg;
+  top: -6px;
+  border-radius: 50%;
+  background: var(--danger-speck);
+}
+
+[data-danger='2'] #haze {
+  opacity: 0.15;
+}
+
+[data-danger='2'] #lamp {
+  opacity: 0.22;
+}
+
+[data-danger='2'] #gutter {
+  animation: gutter 5s ease-in-out infinite;
+}
+
+[data-danger='2'] :is(#world, #play) {
+  animation: quake-s 7s ease-in-out infinite;
+}
+
+[data-danger='2'] #debris :is(.rock, .speck) {
+  animation: rock-drop 7s linear infinite;
+}
+
+[data-danger='2'] #debris .puff {
+  animation: rock-puff 7s ease-out infinite;
+}
+
+[data-danger='1'] #haze {
+  opacity: 0.3;
+}
+
+[data-danger='1'] #lamp {
+  opacity: 0.42;
+}
+
+[data-danger='1'] #gutter {
+  animation: gutter 2.6s ease-in-out infinite;
+}
+
+[data-danger='1'] :is(#world, #play) {
+  animation: quake-m 4s ease-in-out infinite;
+}
+
+[data-danger='1'] #debris :is(.rock, .speck) {
+  animation: rock-drop 4s linear infinite;
+}
+
+[data-danger='1'] #debris .puff {
+  animation: rock-puff 4s ease-out infinite;
+}
+
+/* The cave-in: large rocks pile at the bottom, a hard continuous shake, the lamp sputters out. */
+[data-danger='0'] #haze {
+  opacity: 1;
+}
+
+[data-danger='0'] #lamp {
+  opacity: 0.95;
+}
+
+[data-danger='0'] #gutter {
+  animation: gutter-out 2.4s ease-in both;
+}
+
+[data-danger='0'] :is(#world, #play) {
+  animation: quake-l 0.2s linear infinite;
+}
+
+[data-danger='0'] #debris .rock {
+  animation: rock-pile 0.7s cubic-bezier(0.5, 0, 1, 0.7) both;
+}
+
+[data-danger='0'] #debris .speck {
+  animation: rock-drop 1.6s linear infinite;
+}
+
+@keyframes rock-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0);
+  }
+  2% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(var(--y)) rotate(var(--r));
+  }
+  18%,
+  100% {
+    opacity: 0;
+    transform: translateY(var(--y)) rotate(var(--r));
+  }
+}
+
+@keyframes rock-pile {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(var(--y)) rotate(var(--r));
+  }
+}
+
+@keyframes rock-puff {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  3% {
+    opacity: 0.75;
+  }
+  22% {
+    opacity: 0;
+    transform: scale(2.6) translateY(26px);
+  }
+}
+
+@keyframes quake-s {
+  0%,
+  8%,
+  100% {
+    transform: none;
+  }
+  2% {
+    transform: translate(-2px, 1px);
+  }
+  4% {
+    transform: translate(2px, -1px);
+  }
+  6% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+@keyframes quake-m {
+  0%,
+  14%,
+  100% {
+    transform: none;
+  }
+  3% {
+    transform: translate(-4px, 2px);
+  }
+  6% {
+    transform: translate(4px, -2px);
+  }
+  9% {
+    transform: translate(-3px, 1px);
+  }
+  12% {
+    transform: translate(2px, 0);
+  }
+}
+
+@keyframes quake-l {
+  0%,
+  100% {
+    transform: translate(-8px, 4px);
+  }
+  25% {
+    transform: translate(7px, -5px);
+  }
+  50% {
+    transform: translate(-6px, -3px);
+  }
+  75% {
+    transform: translate(8px, 4px);
+  }
+}
+
+@keyframes gutter {
+  0%,
+  38%,
+  48%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.35;
+  }
+  42% {
+    opacity: 0.05;
+  }
+  45% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes gutter-out {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  24% {
+    opacity: 0.1;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  44% {
+    opacity: 0.3;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* The dust curtain thickens to black over everything but the header (the popup too, after its first
+   second), and the two lines land on it. */
+#cave {
+  z-index: 5;
+  overflow: hidden;
+  text-align: center;
+}
+
+#cave::before {
+  content: '';
+  background: radial-gradient(circle at 50% 40%, var(--cave-dust), var(--cave-black) 75%);
+  animation: bury 3.4s ease-in both;
+}
+
+#cave-title,
+#cave-line {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0;
+}
+
+#cave-title {
+  top: 34%;
+  font: 400 56px/1 var(--font-label);
+  color: var(--paper-tag);
+  text-shadow:
+    0 4px 0 var(--kraft-ink),
+    0 0 30px var(--cave-shade);
+  animation: slam 0.5s 1.5s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+#cave-line {
+  top: calc(34% + 72px);
+  font: 400 24px/1.2 var(--font-hand);
+  color: var(--cave-line);
+  text-shadow: 0 2px 6px var(--c1-black);
+  animation: reveal-rise 0.4s 2.1s both;
+}
+
+@keyframes bury {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: no rocks, shake or flicker. The haze and the lamp still step up (fades), and the
+   cave-in is a fade to dark with the same two lines at the same moments. */
+@media (prefers-reduced-motion: reduce) {
+  #debris {
+    display: none;
+  }
+
+  [data-danger] :is(#world, #play),
+  [data-danger] #gutter {
+    animation: none;
+  }
+
+  #cave-title,
+  #cave-line {
+    animation-name: fade-in;
+  }
 }
 
 /* ---- Answer panel: the fuse, the answer box and DIG, one hint line. ---- */

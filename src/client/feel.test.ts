@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CAVE_IN,
   DESCENT,
   GLOW,
   OPENING,
@@ -8,6 +9,7 @@ import {
   STRIKE,
   WRONG,
   WRONG_MS,
+  rockfall,
   type Look,
 } from './feel';
 
@@ -62,6 +64,33 @@ describe('feel timings', () => {
         expect(STRIKE.oreMs[next]).toBeGreaterThan(STRIKE.oreMs[band]);
         expect(STRIKE.shakeBy[next]).toBeGreaterThan(STRIKE.shakeBy[band]);
       }
+    }
+  });
+});
+
+describe('rockfall', () => {
+  const rocks = (left: 0 | 1 | 2) => rockfall(left, 390, 844).filter((f) => f.kind === 'rock' || f.kind === 'gravel');
+
+  it('drops 3 small, 6 medium and 20 large rocks inside their size ranges', () => {
+    for (const [left, n, lo, hi] of [[2, 3, 10, 16], [1, 6, 18, 30], [0, 20, 34, 72]] as const) {
+      const r = rocks(left);
+      expect(r).toHaveLength(n);
+      for (const f of r) expect(f.size >= lo && f.size <= hi).toBe(true);
+    }
+  });
+
+  it('spaces loose rocks over their loop, each with a puff, and the cave-in 130ms apart with none', () => {
+    expect(rocks(2).map((f) => f.delay)).toEqual([400, 2733, 5067]);
+    expect(rockfall(2, 390, 844).filter((f) => f.kind === 'puff')).toHaveLength(3);
+    expect(rocks(0).map((f) => f.delay).slice(0, 3)).toEqual([0, 130, 260]);
+    expect(rockfall(0, 390, 844).some((f) => f.kind === 'puff')).toBe(false);
+    expect(rocks(0).at(-1)!.delay + 700).toBeLessThan(CAVE_IN.end);
+  });
+
+  it('scales the frame to the screen and keeps every rock on it', () => {
+    for (const f of rockfall(1, 320, 640)) {
+      expect(f.x).toBeLessThan(320);
+      expect(f.y).toBeLessThan(640);
     }
   });
 });
