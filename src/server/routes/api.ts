@@ -41,9 +41,8 @@ import {
   matchAnswer,
   normalise,
 } from '../../shared/puzzle';
-import { COMMONNESS_LEVELS } from '../../shared/puzzle';
 import type { Commonness, Puzzle } from '../../shared/puzzle';
-import { judgeFor } from '../core/judge';
+import { JUDGE_VERSION, judgeFor } from '../core/judge';
 import type { JudgeVerdict } from '../core/judge';
 import { keys, TTL_SECONDS } from '../core/keys';
 import { isId, stickyId } from '../core/post';
@@ -324,18 +323,20 @@ async function judged(
   const cacheKey = keys.verdicts(day, layer);
   const cached = await redis.hGet(cacheKey, answer);
   if (cached) {
-    const v: JudgeVerdict = JSON.parse(cached);
-    // Verdicts cached before the judge rated rarity have no level: treat them as rare.
-    return COMMONNESS_LEVELS.some((level) => level === v.commonness)
-      ? v
-      : { ...v, commonness: 'rare' };
+    const { v, ...verdict } = JSON.parse(cached) as JudgeVerdict & {
+      v?: number;
+    };
+    // A verdict from an older judge (another prompt or schema) is not trusted: ask again (SPEC §4 step 5).
+    if (v === JUDGE_VERSION) return verdict;
   }
   const clues = puzzle.layers.slice(0, layer).map((l) => l.clue);
   // The key is only ever the geminiApiKey secret setting (paid tier, SPEC §5.3); no key = no AI.
   const judge = judgeFor(await settings.get<string>('geminiApiKey'));
   const verdict = await judge.judge(clues, answer, droppedAt(puzzle, layer));
   if (verdict) {
-    await redis.hSet(cacheKey, { [answer]: JSON.stringify(verdict) });
+    await redis.hSet(cacheKey, {
+      [answer]: JSON.stringify({ ...verdict, v: JUDGE_VERSION }),
+    });
     await redis.expire(cacheKey, TTL_SECONDS);
   }
   return verdict;

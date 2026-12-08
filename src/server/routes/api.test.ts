@@ -9,6 +9,7 @@ import type {
 import { BANDS, puzzleNumber } from '../../shared/game';
 import { COMMONNESS_LEVELS, LAYER_COUNT } from '../../shared/puzzle';
 import type { Commonness } from '../../shared/puzzle';
+import { JUDGE_VERSION } from '../core/judge';
 import { puzzles } from '../core/puzzles';
 
 // In-memory stand-in for the few Devvit Redis calls the routes use.
@@ -183,7 +184,18 @@ const verdict = (
   commonness: Commonness = 'rare'
 ) =>
   gemini(
-    JSON.stringify({ valid, canonical, offensive: false, commonness, reason })
+    JSON.stringify({
+      // One check per clue (extras past the layer are ignored): all fit, or none do.
+      checks: Array.from({ length: LAYER_COUNT }, (_, i) => ({
+        clue: i + 1,
+        why: 'because',
+        fits: valid,
+      })),
+      canonical,
+      offensive: false,
+      commonness,
+      reason,
+    })
   );
 
 // The tests play whatever puzzle #34 (content/puzzles/2026-12-11.json) holds, so rewriting that
@@ -419,24 +431,59 @@ describe('POST /answer', () => {
     expect(r.band).toBe('Rubble'); // FIRST is labelled common in the puzzle
   });
 
-  it('a verdict cached before the judge rated rarity counts as rare', async () => {
-    env.state.key = 'test-key';
-    vi.stubGlobal('fetch', vi.fn());
-    env.hashes.set(
-      'verdicts:2026-12-11:1',
-      new Map([
-        [
-          'orange kazoo',
-          JSON.stringify({
-            valid: true,
-            canonical: 'orange kazoo',
-            offensive: false,
-            reason: '',
-          }),
-        ],
-      ])
-    );
-    expect(await answer('orange kazoo', 1)).toMatchObject({ band: 'Pocket' });
+  describe('the verdict cache is tied to the judge that made it', () => {
+    const cache = (verdict: object) =>
+      env.hashes.set(
+        'verdicts:2026-12-11:1',
+        new Map([['orange kazoo', JSON.stringify(verdict)]])
+      );
+    const old = {
+      valid: true,
+      canonical: 'orange kazoo',
+      offensive: false,
+      commonness: 'rare',
+      reason: '',
+    };
+
+    it('ignores a verdict cached by an older judge and asks again', async () => {
+      env.state.key = 'test-key';
+      cache(old); // e.g. a wrong "valid" the earlier prompt let through
+      const fetchSpy = vi.fn(async () =>
+        verdict(false, 'orange kazoo', 'Not a fit')
+      );
+      vi.stubGlobal('fetch', fetchSpy);
+      expect(await answer('orange kazoo', 1)).toMatchObject({
+        outcome: 'invalid',
+        reason: 'Not a fit',
+      });
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('replaces the stale entry with one stamped by the current judge, then reuses it', async () => {
+      env.state.key = 'test-key';
+      cache(old);
+      const fetchSpy = vi.fn(async () => verdict(true, 'orange kazoo'));
+      vi.stubGlobal('fetch', fetchSpy);
+      await answer('orange kazoo', 1);
+      const saved = JSON.parse(
+        env.hashes.get('verdicts:2026-12-11:1')!.get('orange kazoo')!
+      );
+      expect(saved.v).toBe(JUDGE_VERSION);
+
+      env.state.userId = 't2_bob';
+      await start();
+      await answer('orange kazoo', 1);
+      expect(fetchSpy).toHaveBeenCalledTimes(1); // the second player came from the cache
+    });
+
+    it('trusts a verdict cached by the current judge without asking', async () => {
+      env.state.key = 'test-key';
+      cache({ ...old, v: JUDGE_VERSION });
+      const fetchSpy = vi.fn();
+      vi.stubGlobal('fetch', fetchSpy);
+      expect(await answer('orange kazoo', 1)).toMatchObject({ band: 'Pocket' });
+      expect(fetchSpy).not.toHaveBeenCalled();
+    });
   });
 
   it('an AI rejection breaks a pickaxe and is cached', async () => {
