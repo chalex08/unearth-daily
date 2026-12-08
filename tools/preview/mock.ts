@@ -8,6 +8,7 @@ import {
   applyAnswer,
   checkAnswer,
   CLOCK_GRACE_MS,
+  CLOCK_MS,
   currentLayer,
   deadline,
   mineral,
@@ -65,7 +66,7 @@ const json = (res: ServerResponse, body: unknown, status = 200) => {
   res.end(JSON.stringify(body));
 };
 const read = (req: IncomingMessage) =>
-  new Promise<{ answer?: string }>((r) => {
+  new Promise<{ answer?: string; secs?: number }>((r) => {
     let s = '';
     req.on('data', (c: Buffer) => (s += c));
     req.on('end', () => {
@@ -82,6 +83,12 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
   const p = url.slice(5).split('?')[0];
   if (p === 'reset') { run = startRun(puzzle.number); onboarding = true; return json(res, { ok: true }); }
   if (p === 'feed') return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, clue: puzzle.layers[0]!.clue, players: 1240, closed: false });
+  // Preview only: POST /api/clock-at { secs } sets the running clock to that many seconds left.
+  if (p === 'clock-at') {
+    const body: { secs?: number } = await read(req);
+    run = { ...run, clockStart: Date.now() - CLOCK_MS + (body.secs ?? 30) * 1000 };
+    return json(res, { ok: true });
+  }
   if (p === 'onboarded') { onboarding = false; return json(res, { ok: true }); }
   if (p === 'start') {
     const st = runStatus(run); const l = currentLayer(run);

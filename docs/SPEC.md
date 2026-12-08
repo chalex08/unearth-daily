@@ -162,7 +162,7 @@ Two in-world hints (not modals):
 - "Every clue builds on the last"
 - "Each answer can only be used once"
 
-Shown in the panel under the world, in place of the layer line, until the player dismisses them ("Got it"), then never again for that player.
+Shown in the answer panel's hint line, with a "Got it" button, until the player dismisses them, then never again for that player. The clue's clock starts when they are dismissed.
 
 ### 6.3 Play
 
@@ -172,7 +172,7 @@ Top to bottom over the world (phone composition; on desktop the same composition
 - **Hanging sign** on two chains from the top edge, swaying gently: the seam label ("06 · IRON SEAM"), the current clue (real text over the canvas), and "Every clue above still applies." from layer 2.
 - **Answer panel** at the bottom: the **fuse** (a burning rope that shortens with the clock, and the clock as `0:SS`, red and pulsing at 10 s and under), the **answer box** and a red **DIG** button, and one hint line. Nothing else: no layer count, no ore strip.
 - The phone **core-sample summary row and drawer** and the **ore dashes** are removed from play; the chain of earlier answers is shown on the end screen (§6.6).
-- The shaft walls keep one width; each stratum has its own rock colours and finds, lit by a lamp pool. A **depth ruler** on the world's right edge marks YOU.
+- The shaft walls keep one width; each stratum has its own rock colours and finds, lit by a lamp pool. (The depth ruler is gone: the header's level number carries the depth.)
 - From layer 6, the first cleared layers show as **specimen tags** pinned in the rock. At layer 10 a **core chamber** with a green **Uranium glow** rises at the bottom.
 - Other players' answers for cleared layers appear as **fossils** in the rock (tap for %). While the run is still going, any fossil that is also valid at the current layer shows as "something else": pools nest, so naming it would give away an answer for the current or a deeper layer. Once the run ends, all pool fossils are named.
 - The answer input is a **real DOM input over the canvas** (mobile keyboards, accessibility).
@@ -192,7 +192,7 @@ Top to bottom over the world (phone composition; on desktop the same composition
 
 - **Inline, no interruption:** the screen edges glow red, the answer box border turns red and shakes, one header pickaxe switches to broken, and the box clears and keeps focus. A kraft **popup** just above the panel (the broken-pickaxe badge, "Not quite." and the short reason) shows for a few seconds and fades. Typing never blocks, and the clock keeps running.
 - **Running out of time** works the same way, with the popup "Time's up. The clock ran out on this clue." and the clock reset to 0:30 on the same clue.
-- Neutral results ("Already used", "Couldn't check that, try again", empty, too long) show as the hint line and cost nothing.
+- Neutral results ("Already used", "Couldn't check that, try again", empty, too long) show in the same kraft slip without the red ring, badge or glow, cost nothing and leave the clock alone.
 - Playful, not punishing.
 - **Danger rises** as pickaxes break: at 2 left, a few small rocks fall from the current stratum, a light shake now and then, a light haze and a lamp that dims at the edges and gutters; at 1 left, more and larger rocks, a stronger shake, a thicker haze and a lamp that gutters more often. All of it stops during the reveal.
 - **Cave-in:** when the last pickaxe breaks (by a miss or by the clock), large rocks fall and pile up, the screen shakes hard, the lamp sputters out and dust thickens to black; "CAVE-IN!" and "Get out, digger!" appear, and the end screen follows after **about 3.8 seconds**. Input and DIG are disabled throughout.

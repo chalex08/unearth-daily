@@ -10,6 +10,7 @@ const PAIRS = [
   ['phone', 'docs/redesign/figma/frames/phone'],
   ['desktop', 'docs/redesign/figma/frames/desktop'],
   ['gallery', 'docs/redesign/figma/boards'],
+  ['c1', 'docs/redesign/final-c1/frames'],
 ];
 const GAP = 16;
 
