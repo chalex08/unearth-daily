@@ -22,9 +22,8 @@ import { fit, mix, STRATA_COUNT, STRATUM as S, WIDTH as W } from './geometry';
 import { STRATA } from './strata';
 import { DESCENT, GLOW, OPENING, STRIKE, WRONG, type Look } from './feel';
 
-export const DISPLAY = '"EB Garamond Variable", Georgia, serif';
-export const BODY =
-  '"Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif';
+export const DISPLAY = '"Instrument Serif", Georgia, serif';
+export const BODY = '"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif';
 
 /** Canvas pixels per CSS pixel. Capped at 2: sharp rock on phones without a 9x fill cost at DPR 3. */
 export const K = Math.min(window.devicePixelRatio || 1, 2);
