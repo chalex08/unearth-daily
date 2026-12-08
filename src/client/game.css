@@ -493,6 +493,46 @@ body {
   padding: 0;
 }
 
+/* Keep digging (SPEC §6.4): the form's place, once a strike has landed. */
+#keep {
+  flex: none;
+  width: 100%;
+  margin-top: auto;
+}
+
+#panel.keeping #answer-form {
+  display: none;
+}
+
+/* The fuse (SPEC §6.3): the time left on the clue as a line along the plate's foot, in the stratum's
+   ore, burning down from the right; survey red for the last 10 seconds. No rail behind it: any visible
+   one takes the red below 3:1 against it. Only transform animates. */
+#fuse {
+  position: absolute;
+  right: 16px;
+  bottom: 9px;
+  left: 16px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#fuse i {
+  display: block;
+  height: 100%;
+  background: var(--ore);
+  transform-origin: 0 50%;
+}
+
+#fuse.low i {
+  background: var(--color-survey-red);
+}
+
+#plate.engraved #fuse,
+#plate.caved #fuse {
+  display: none;
+}
+
 /* The open chain. Compact (frame 06): every link on one row, a drawer over the lower world, when
    they all fit with the world still at half the height. Otherwise (frame 32): the link cards in a
    scroll box in the panel. Either way the world keeps its size. */
@@ -522,7 +562,8 @@ body {
   margin-top: auto;
 }
 
-#panel.drawer-compact #answer-form {
+#panel.drawer-compact #answer-form,
+#panel.drawer-compact #keep {
   margin-top: var(--space-xs);
 }
 
@@ -1017,7 +1058,8 @@ body {
     min-height: 0;
   }
 
-  #answer-form {
+  #answer-form,
+  #keep {
     grid-row: 3;
     width: 358px;
     margin: 0;

@@ -6,7 +6,13 @@ import type {
   RunResponse,
   StatsResponse,
 } from '../../shared/api';
-import { BANDS, puzzleNumber } from '../../shared/game';
+import {
+  ANSWER_MS,
+  BANDS,
+  CLOCK_GRACE_MS,
+  puzzleNumber,
+} from '../../shared/game';
+import type { NextResponse } from '../../shared/api';
 import { COMMONNESS_LEVELS, LAYER_COUNT } from '../../shared/puzzle';
 import type { Commonness } from '../../shared/puzzle';
 import { JUDGE_VERSION } from '../core/judge';
@@ -160,16 +166,28 @@ const { dailyPost } = await import('../core/post');
 const json = async <T>(res: Response | Promise<Response>): Promise<T> =>
   (await res).json();
 
-const start = async () =>
-  await json<RunResponse>(api.request('/start', { method: 'POST' }));
+const post = (path: string) => api.request(path, { method: 'POST' });
+const startRaw = async () => await json<RunResponse>(post('/start'));
+/** Starts or resumes, then presses Keep digging so the clue's clock runs, as the client does. */
+const start = async () => {
+  const run = await startRaw();
+  await post('/next');
+  return run;
+};
 const submit = (answer: string, layer: number) =>
   api.request('/answer', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ answer, layer }),
   });
-const answer = async (text: string, layer: number) =>
+const answerRaw = async (text: string, layer: number) =>
   await json<AnswerResult>(submit(text, layer));
+/** Answers, and after a cleared layer presses Keep digging for the next. */
+const answer = async (text: string, layer: number) => {
+  const r = await answerRaw(text, layer);
+  if (r.outcome === 'valid' && !r.ended) await post('/next');
+  return r;
+};
 
 /** Gemini REST response wrapping the given verdict text. */
 const gemini = (text: string) =>
@@ -298,7 +316,7 @@ describe('POST /answer', () => {
       percent: 100,
       total: 10,
       lives: 3,
-      nextClue: LAYER(2),
+      msLeft: null, // a cleared layer stops the clock; Keep digging fetches the next clue
       ended: false,
     });
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -551,6 +569,184 @@ describe('POST /answer', () => {
   });
 });
 
+describe('the clock (SPEC §2)', () => {
+  const T0 = Date.parse('2026-12-11T12:00:00Z');
+  const at = (ms: number) => vi.setSystemTime(new Date(T0 + ms));
+  const next = () => json<NextResponse>(post('/next'));
+  const timeout = () => json<AnswerResult>(post('/timeout'));
+
+  it('holds back every clue after the first until Keep digging', async () => {
+    const run = await startRaw();
+    expect(run).toMatchObject({
+      waiting: true,
+      msLeft: null,
+      timedOut: false,
+      clue: LAYER(1), // public in the feed
+    });
+    expect((await submit(FIRST.canonical, 1)).status).toBe(409);
+
+    expect(await next()).toEqual({
+      layer: 1,
+      clue: LAYER(1),
+      msLeft: ANSWER_MS,
+    });
+    expect(await answerRaw(FIRST.canonical, 1)).toMatchObject({
+      outcome: 'valid',
+      msLeft: null,
+    });
+    const again = await startRaw();
+    expect(again).toMatchObject({
+      layer: 2,
+      waiting: true,
+      clue: null,
+      msLeft: null,
+    });
+    expect(JSON.stringify(again)).not.toContain(LAYER(2));
+    expect((await submit(WIN[1]!, 2)).status).toBe(409);
+    expect(await next()).toEqual({
+      layer: 2,
+      clue: LAYER(2),
+      msLeft: ANSWER_MS,
+    });
+  });
+
+  it('Keep digging is idempotent while a clock runs', async () => {
+    await startRaw();
+    await next();
+    at(8_000);
+    expect(await next()).toMatchObject({ msLeft: ANSWER_MS - 8_000 });
+  });
+
+  it('keeps the clock running through a wrong answer', async () => {
+    env.state.key = 'test-key';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => verdict(false, 'x', 'Nope'))
+    );
+    await start();
+    at(10_000);
+    await answer('blue whale', 1);
+    expect(await startRaw()).toMatchObject({
+      msLeft: ANSWER_MS - 10_000,
+      lives: 2,
+    });
+  });
+
+  it('answers within the slack are still judged; later ones break a pickaxe unjudged', async () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal('fetch', fetchSpy);
+    await start();
+    at(ANSWER_MS + CLOCK_GRACE_MS - 1);
+    expect(await answerRaw(FIRST.canonical, 1)).toMatchObject({
+      outcome: 'valid',
+    });
+
+    await post('/next');
+    at(ANSWER_MS + CLOCK_GRACE_MS - 1 + ANSWER_MS + CLOCK_GRACE_MS + 1);
+    const late = await answerRaw(WIN[1]!, 2);
+    expect(late).toMatchObject({
+      outcome: 'timeout',
+      valid: false,
+      lives: 2,
+      reason: 'Out of time',
+      msLeft: ANSWER_MS,
+      ended: false,
+    });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    // The late answer was never judged or used, so it still works on the fresh clock.
+    expect(await answerRaw(WIN[1]!, 2)).toMatchObject({
+      outcome: 'valid',
+      lives: 2,
+    });
+  });
+
+  it('/timeout too early changes nothing and says how long is left', async () => {
+    await start();
+    at(12_000);
+    expect(await timeout()).toMatchObject({
+      outcome: 'ignored',
+      reason: 'early',
+      lives: 3,
+      msLeft: ANSWER_MS - 12_000,
+    });
+  });
+
+  it('/timeout once the deadline passes breaks a pickaxe and starts a fresh clock', async () => {
+    await start();
+    at(ANSWER_MS);
+    expect(await timeout()).toMatchObject({
+      outcome: 'timeout',
+      lives: 2,
+      reason: 'Out of time',
+      msLeft: ANSWER_MS,
+      ended: false,
+    });
+    expect(await startRaw()).toMatchObject({
+      lives: 2,
+      layer: 1,
+      msLeft: ANSWER_MS,
+    });
+  });
+
+  it('three timeouts cave in, are recorded, and show in the chain', async () => {
+    await start();
+    let r: AnswerResult | undefined;
+    for (let i = 1; i <= 3; i++) {
+      at(i * ANSWER_MS);
+      r = await timeout();
+    }
+    expect(r).toMatchObject({
+      outcome: 'timeout',
+      lives: 0,
+      ended: true,
+      msLeft: null,
+    });
+    expect(env.hashes.get('ends:2026-12-11')?.get('0')).toBe('1');
+    expect((await post('/timeout')).status).toBe(409);
+    expect((await post('/next')).status).toBe(409);
+    const res = await json<ResultResponse>(api.request('/result'));
+    expect(res.status).toBe('caved-in');
+    expect(res.chain[0]!.missed).toEqual([
+      { answer: '', reason: 'Out of time' },
+      { answer: '', reason: 'Out of time' },
+      { answer: '', reason: 'Out of time' },
+    ]);
+  });
+
+  it('coming back after a long absence costs one pickaxe, not one per missed window', async () => {
+    await start();
+    at(20 * 60_000);
+    expect(await startRaw()).toMatchObject({
+      timedOut: true,
+      lives: 2,
+      waiting: false,
+      msLeft: ANSWER_MS,
+    });
+    // Not charged twice for the same absence.
+    expect(await startRaw()).toMatchObject({ timedOut: false, lives: 2 });
+  });
+
+  it('a run saved before the clock existed resumes waiting for Keep digging', async () => {
+    await startRaw();
+    const key = 'run:2026-12-11:t2_alice';
+    const old = JSON.parse(env.hashes.get(key)!.get('state')!);
+    delete old.deadline;
+    env.hashes.get(key)!.set('state', JSON.stringify(old));
+    expect(await startRaw()).toMatchObject({ waiting: true, lives: 3 });
+  });
+
+  it('the clock stops with the run: no timeouts after clearing layer 10', async () => {
+    await start();
+    for (const [i, text] of WIN.entries()) await answer(text, i + 1);
+    expect((await post('/timeout')).status).toBe(409);
+    expect(await startRaw()).toMatchObject({
+      status: 'cleared',
+      msLeft: null,
+      waiting: false,
+    });
+  });
+});
+
 describe('a full run', () => {
   it('reaches Uranium, then reveals the result and stats', async () => {
     await start();
@@ -595,7 +791,7 @@ describe('a full run', () => {
       outcome: 'invalid',
       lives: 0,
       ended: true,
-      nextClue: null,
+      msLeft: null,
       total: 0,
     });
     const res = await json<ResultResponse>(api.request('/result'));

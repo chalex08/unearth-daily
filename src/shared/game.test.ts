@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ANSWER_MS,
   applyAnswer,
+  applyTimeout,
   BAND_RARITY,
   BANDS,
   checkAnswer,
   currentLayer,
   currentStreak,
+  CLOCK_GRACE_MS,
   dayKey,
+  isLate,
   layerPoints,
+  msLeft,
   rarityBand,
+  releaseClue,
   runStatus,
   scoreRun,
   shareText,
@@ -286,5 +292,84 @@ describe('days and streaks', () => {
     expect(currentStreak(s, '2026-11-22')).toBe(4);
     expect(currentStreak(s, '2026-11-23')).toBe(0);
     expect(currentStreak(null, '2026-11-23')).toBe(0);
+  });
+});
+
+describe('the clue clock (SPEC §2)', () => {
+  const NOW = 1_000_000;
+  const running = () => releaseClue(startRun(1), NOW);
+
+  it('waits for Keep digging: a new run has no deadline and no time left', () => {
+    const run = startRun(1);
+    expect(run.deadline).toBeUndefined();
+    expect(msLeft(run, NOW)).toBeNull();
+    expect(isLate(run, NOW + 10 * ANSWER_MS)).toBe(false);
+  });
+
+  it('releasing a clue starts 30 seconds, and releasing again changes nothing', () => {
+    const run = running();
+    expect(run.deadline).toBe(NOW + ANSWER_MS);
+    expect(msLeft(run, NOW + 5_000)).toBe(ANSWER_MS - 5_000);
+    expect(releaseClue(run, NOW + 20_000)).toBe(run);
+  });
+
+  it('is late only past the deadline and the slack', () => {
+    const run = running();
+    expect(isLate(run, NOW + ANSWER_MS)).toBe(false);
+    expect(isLate(run, NOW + ANSWER_MS + CLOCK_GRACE_MS)).toBe(false);
+    expect(isLate(run, NOW + ANSWER_MS + CLOCK_GRACE_MS + 1)).toBe(true);
+  });
+
+  it('a wrong answer leaves the deadline where it was', () => {
+    const run = running();
+    const { run: next } = applyAnswer(run, {
+      valid: false,
+      answer: 'x',
+      reason: 'No',
+    });
+    expect(next.deadline).toBe(run.deadline);
+    expect(next.pickaxes).toBe(2);
+  });
+
+  it('a cleared layer stops the clock until the next release', () => {
+    const run = running();
+    const { run: next } = play(run, 'cheddar', 'Nugget');
+    expect(next.cleared).toHaveLength(1);
+    expect(next.deadline).toBeUndefined();
+    expect(msLeft(next, NOW)).toBeNull();
+    expect(releaseClue(next, NOW + 99).deadline).toBe(NOW + 99 + ANSWER_MS);
+  });
+
+  it('a timeout breaks a pickaxe, records it without an answer, and starts a fresh clock', () => {
+    const run = running();
+    const later = NOW + ANSWER_MS + 7;
+    const next = applyTimeout(run, later);
+    expect(next.pickaxes).toBe(2);
+    expect(next.deadline).toBe(later + ANSWER_MS);
+    expect(next.misses).toEqual([
+      { layer: 1, answer: '', reason: 'Out of time' },
+    ]);
+    expect(next.used).toEqual(run.used); // nothing was typed, so nothing is used up
+  });
+
+  it('the last pickaxe lost to the clock ends the run with no clock left', () => {
+    let run = running();
+    for (let i = 0; i < 3; i++)
+      run = applyTimeout(run, NOW + (i + 1) * ANSWER_MS);
+    expect(runStatus(run)).toBe('caved-in');
+    expect(run.deadline).toBeUndefined();
+    expect(() => applyTimeout(run, NOW)).toThrow('run is over');
+    expect(msLeft(run, NOW)).toBeNull();
+  });
+
+  it('scoring does not care how a pickaxe broke', () => {
+    const timed = applyTimeout(running(), NOW + ANSWER_MS);
+    const { run: guessed } = applyAnswer(running(), {
+      valid: false,
+      answer: 'x',
+      reason: 'No',
+    });
+    expect(scoreRun(timed).total).toBe(scoreRun(guessed).total);
+    expect(shareText(timed)).toBe(shareText(guessed));
   });
 });

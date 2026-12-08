@@ -20,13 +20,27 @@ export type RunResponse = {
   status: RunStatus;
   /** 1–10; the layer being dug. 11 once all ten are cleared. */
   layer: number;
-  /** The current clue, or null once the run has ended (then call /api/result). */
+  /** The current clue. Null once the run has ended (then call /api/result), and while `waiting` after
+   *  layer 1: the next clue is only sent by /api/next (SPEC §2). */
   clue: string | null;
   chain: ChainLink[];
   lives: number;
   score: number;
   /** True until this player dismisses the first-run hints (SPEC §6.2). */
   onboarding: boolean;
+  /** No clock is running: the player has yet to press Keep digging (always true on a fresh run). */
+  waiting: boolean;
+  /** Milliseconds left on the running clock; null while waiting or over. */
+  msLeft: number | null;
+  /** A clock ran out while the player was away: a pickaxe broke and a fresh clock started. */
+  timedOut: boolean;
+};
+
+/** POST /api/next (Keep digging): releases the current clue and starts its clock (SPEC §2). */
+export type NextResponse = {
+  layer: number;
+  clue: string;
+  msLeft: number;
 };
 
 /** GET /api/feed: the inline feed view for this post's puzzle (SPEC §6.1). */
@@ -47,10 +61,16 @@ export type AnswerRequest = { answer: string; layer: number };
 /**
  * - `valid`: layer cleared.
  * - `invalid`: a pickaxe broke; `reason` says why.
- * - `ignored`: empty, too long or reused; nothing lost.
+ * - `ignored`: empty, too long or reused; nothing lost. Also the answer to a /api/timeout sent too early.
  * - `unchecked`: "Couldn't check that, try again"; nothing lost (SPEC §4 failure handling).
+ * - `timeout`: the clock ran out (or the answer came in after it); a pickaxe broke and a fresh clock started.
  */
-export type AnswerOutcome = 'valid' | 'invalid' | 'ignored' | 'unchecked';
+export type AnswerOutcome =
+  | 'valid'
+  | 'invalid'
+  | 'ignored'
+  | 'unchecked'
+  | 'timeout';
 
 export type AnswerResult = {
   outcome: AnswerOutcome;
@@ -69,8 +89,9 @@ export type AnswerResult = {
   /** Running total (pickaxe bonus added once the run ends). */
   total: number;
   lives: number;
-  /** Next clue while the run goes on, else null. */
-  nextClue: string | null;
+  /** Milliseconds left on the clock after this answer: null once a layer is cleared (the next clue
+   *  waits for Keep digging) or the run is over. */
+  msLeft: number | null;
   ended: boolean;
 };
 

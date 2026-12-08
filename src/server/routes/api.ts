@@ -8,24 +8,30 @@ import type {
   FeedResponse,
   ChainLink,
   ErrorResponse,
+  NextResponse,
   ResultResponse,
   RunResponse,
   StatsResponse,
 } from '../../shared/api';
 import {
   applyAnswer,
+  applyTimeout,
   checkAnswer,
   currentLayer,
   currentStreak,
   dayKey,
+  isLate,
   mineral,
   MINERALS,
+  msLeft,
   puzzleNumber,
   rarityBand,
+  releaseClue,
   runStatus,
   scoreRun,
   shareText,
   startRun,
+  TIMEOUT_REASON,
   updateStreak,
 } from '../../shared/game';
 import type {
@@ -115,10 +121,18 @@ const score = (run: RunState) =>
     ? run.cleared.reduce((sum, c) => sum + c.points, 0)
     : scoreRun(run).total;
 
+/** The clue the client may show: layer 1's is public (it is in the feed); later ones wait for Keep digging (SPEC §2). */
 const clueAt = (puzzle: Puzzle, run: RunState) =>
-  runStatus(run) === 'playing'
+  runStatus(run) === 'playing' &&
+  (run.deadline !== undefined || run.cleared.length === 0)
     ? puzzle.layers[currentLayer(run) - 1]!.clue
     : null;
+
+/** Milliseconds left for the client, never negative. */
+const left = (run: RunState, now: number) => {
+  const ms = msLeft(run, now);
+  return ms === null ? null : Math.max(0, ms);
+};
 
 api.post('/start', async (c) => {
   const w = who(c);
@@ -143,14 +157,19 @@ api.post('/start', async (c) => {
     if (started?.journeyId)
       await redis.hSet(runKey, { journey: started.journeyId });
   }
-  const [run, onboarded] = await Promise.all([
+  const [saved, onboarded] = await Promise.all([
     loadRun(day, userId),
     redis.hGet(keys.user(userId), 'onboarded'),
   ]);
-  if (!run)
+  if (!saved)
     return open
       ? fail(c, 409, 'Run not found, try again')
       : fail(c, 410, 'This dig has closed. Today’s puzzle has its own post.');
+  // A clock that ran out while the player was away costs one pickaxe (SPEC §2).
+  const now = Date.now();
+  const timedOut = isLate(saved, now);
+  const run = timedOut ? applyTimeout(saved, now) : saved;
+  if (timedOut) await save(day, userId, run, false);
   return c.json<RunResponse>({
     puzzleNumber: run.puzzleNumber,
     date: day,
@@ -161,6 +180,9 @@ api.post('/start', async (c) => {
     lives: run.pickaxes,
     score: score(run),
     onboarding: !onboarded,
+    waiting: runStatus(run) === 'playing' && run.deadline === undefined,
+    msLeft: left(run, now),
+    timedOut,
   });
 });
 
@@ -215,6 +237,12 @@ api.post('/answer', async (c) => {
     const layer = currentLayer(run);
     // A repeated request for a layer already answered is stale: answer it with no change.
     if (body.layer !== layer) return fail(c, 409, 'That layer is already done');
+    // The clock (SPEC §2): no clue released yet, or too late to judge. The time the AI takes does not
+    // count, so this is checked once, on arrival.
+    if (run.deadline === undefined)
+      return fail(c, 409, 'Press Keep digging first');
+    const now = Date.now();
+    if (isLate(run, now)) return c.json(await timedOut(day, userId, run, now));
 
     const pool = puzzle.layers[layer - 1]!.pool;
     const checked = checkAnswer(run, body.answer, pool);
@@ -240,7 +268,7 @@ api.post('/answer', async (c) => {
       if (isRuledOut(puzzle.layers[0]!.pool, pool, answer)) {
         console.log(`answer: layer ${layer} ruled out without the AI`);
         return c.json(
-          await settle(day, userId, puzzle, run, {
+          await settle(day, userId, run, {
             valid: false,
             answer,
             reason: 'Fits some clues, not them all',
@@ -251,7 +279,7 @@ api.post('/answer', async (c) => {
       if (!v) return c.json(noMove(base, 'unchecked', UNCHECKED));
       if (!v.valid)
         return c.json(
-          await settle(day, userId, puzzle, run, {
+          await settle(day, userId, run, {
             valid: false,
             answer,
             reason: v.reason,
@@ -283,7 +311,7 @@ api.post('/answer', async (c) => {
       canonical,
       ...rarityBand(count, total, commonness),
     };
-    const result = await settle(day, userId, puzzle, run, verdict);
+    const result = await settle(day, userId, run, verdict);
     return c.json<AnswerResult>({
       ...result,
       percent: Math.round((count * 1000) / total) / 10,
@@ -293,10 +321,99 @@ api.post('/answer', async (c) => {
   }
 });
 
+/** Keep digging (SPEC §6.4): releases the clue and starts its clock. Idempotent while a clock runs. */
+api.post('/next', async (c) => {
+  const w = who(c);
+  if ('error' in w) return w.error;
+  const { userId, day, puzzle } = w;
+  const lock = keys.lock(day, userId);
+  if ((await redis.incrBy(lock, 1)) !== 1)
+    return fail(c, 409, 'Still checking your last answer');
+  await redis.expire(lock, LOCK_SECONDS);
+  try {
+    let run = await loadRun(day, userId);
+    if (!run) return fail(c, 409, 'Start a run first');
+    const now = Date.now();
+    // A clock that ran out while the player was away breaks its pickaxe before a new one starts.
+    if (isLate(run, now)) {
+      run = applyTimeout(run, now);
+      await save(day, userId, run, false);
+    }
+    if (runStatus(run) !== 'playing') return fail(c, 409, 'This run is over');
+    const released = releaseClue(run, now);
+    if (released !== run)
+      await redis.hSet(keys.run(day, userId), {
+        state: JSON.stringify(released),
+      });
+    const layer = currentLayer(released);
+    return c.json<NextResponse>({
+      layer,
+      clue: puzzle.layers[layer - 1]!.clue,
+      msLeft: left(released, now) ?? 0,
+    });
+  } finally {
+    await redis.del(lock);
+  }
+});
+
+/** The client's clock reached zero: break a pickaxe if the deadline really has passed, else say how long is left. */
+api.post('/timeout', async (c) => {
+  const w = who(c);
+  if ('error' in w) return w.error;
+  const { userId, day } = w;
+  const lock = keys.lock(day, userId);
+  if ((await redis.incrBy(lock, 1)) !== 1)
+    return fail(c, 409, 'Still checking your last answer');
+  await redis.expire(lock, LOCK_SECONDS);
+  try {
+    const run = await loadRun(day, userId);
+    if (!run) return fail(c, 409, 'Start a run first');
+    if (runStatus(run) !== 'playing') return fail(c, 409, 'This run is over');
+    if (run.deadline === undefined)
+      return fail(c, 409, 'Press Keep digging first');
+    const now = Date.now();
+    const remaining = left(run, now) ?? 0;
+    if (remaining > 0)
+      return c.json(
+        noMove(
+          { answer: '', total: score(run), lives: run.pickaxes },
+          'ignored',
+          'early',
+          remaining
+        )
+      );
+    return c.json(await timedOut(day, userId, run, now));
+  } finally {
+    await redis.del(lock);
+  }
+});
+
+/** A pickaxe lost to the clock: saved, the end of the run recorded if it was the last, a fresh clock started. */
+async function timedOut(
+  day: string,
+  userId: string,
+  run: RunState,
+  now: number
+): Promise<AnswerResult> {
+  const next = applyTimeout(run, now);
+  const ended = await save(day, userId, next, false);
+  return {
+    ...noMove(
+      { answer: '', total: score(next), lives: next.pickaxes },
+      'ignored',
+      TIMEOUT_REASON,
+      left(next, now)
+    ),
+    outcome: 'timeout',
+    ended,
+  };
+}
+
 const noMove = (
   base: { answer: string; total: number; lives: number },
   outcome: 'ignored' | 'unchecked',
-  reason: string
+  reason: string,
+  msLeft: number | null = null
 ): AnswerResult => ({
   ...base,
   outcome,
@@ -309,7 +426,7 @@ const noMove = (
   estimated: false,
   bonus: null,
   percent: null,
-  nextClue: null,
+  msLeft,
   ended: false,
 });
 
@@ -342,15 +459,13 @@ async function judged(
   return verdict;
 }
 
-/** Applies the verdict, saves the run, and records the end of the run (graveyard, streak). */
-async function settle(
+/** Saves the run and, when it has just ended, records that (graveyard, streak, Journeys). Returns whether it ended. */
+async function save(
   day: string,
   userId: string,
-  puzzle: Puzzle,
-  run: RunState,
-  verdict: Verdict
-): Promise<AnswerResult> {
-  const { run: next, result } = applyAnswer(run, verdict);
+  next: RunState,
+  clearedLayer: boolean
+): Promise<boolean> {
   const runKey = keys.run(day, userId);
   await redis.hSet(runKey, { state: JSON.stringify(next) });
   const status = runStatus(next);
@@ -365,7 +480,7 @@ async function settle(
         game: { win: status === 'cleared', score: score(next) },
       })
     );
-  else if (journeyId && result.kind === 'valid')
+  else if (journeyId && clearedLayer)
     await journey('progress', () =>
       telemetry.journeyProgress({
         journeyId,
@@ -386,6 +501,18 @@ async function settle(
     });
     await redis.expire(keys.user(userId), TTL_SECONDS);
   }
+  return ended;
+}
+
+/** Applies the verdict and saves the run. The next clue is not in the result: Keep digging fetches it. */
+async function settle(
+  day: string,
+  userId: string,
+  run: RunState,
+  verdict: Verdict
+): Promise<AnswerResult> {
+  const { run: next, result } = applyAnswer(run, verdict);
+  const ended = await save(day, userId, next, result.kind === 'valid');
   const valid = result.kind === 'valid' ? result : null;
   const m = valid ? mineral(valid.layer) : null;
   return {
@@ -402,7 +529,7 @@ async function settle(
     percent: null,
     total: score(next),
     lives: next.pickaxes,
-    nextClue: clueAt(puzzle, next),
+    msLeft: left(next, Date.now()),
     ended,
   };
 }

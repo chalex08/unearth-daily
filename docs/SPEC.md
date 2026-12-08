@@ -23,7 +23,8 @@ Platform facts referenced here were checked against the Devvit docs on 21 Nov 20
 - **Two tracks run through every ladder.** Clues get more specific with depth, never more obscure: at every layer, including 10, there are everyday answers an average adult can give (the `common` and `uncommon` ones), so a casual player can always keep digging. Alongside them sit niche answers that only enthusiasts know (`rare` to `rarest`), which earn the bigger rarity bonuses (§3.2). Layer 10 is a family of close relatives with one familiar anchor (penne, Vienna, diamond) and specialist members. The last few clues may be about the name itself (one word, fewer than nine letters).
 - Each answer may be used **once per run**.
 - **Puzzle number** = UTC days since the launch day **2026-11-08** + 1 (2026-11-21 is #14). Each puzzle file's `number` must match; a test checks every bundled file.
-- **3 pickaxes** (lives). An invalid answer breaks one. Repeated or empty input does not.
+- **3 pickaxes** (lives). An invalid answer breaks one, and so does running out of time. Repeated or empty input does not.
+- **30 seconds a clue.** The clock starts when a clue is released and runs on the server, so it can't be paused or reset from the client. A wrong answer does not reset it. An answer that arrives after the deadline (plus 4 seconds of slack for the network and the descent) is not judged and breaks a pickaxe, and so does letting the clock run out; the same clue then gets a fresh 30 seconds. Time the AI judge takes to check an answer is not counted: an answer is on time if it reaches the server before the deadline. Coming back to a run whose clock ran out while the player was away costs one pickaxe, not one per missed window. The next clue is not sent until the player presses **Keep digging** (§6.4), so the player can pause between clues but never during one.
 - The run ends when layer 10 is cleared or all pickaxes are broken.
 - **One run per Reddit user per UTC day**, resumable mid-run.
 - Each daily post belongs to its UTC day. A run in progress at 00:00 UTC finishes on its original puzzle; a past day's post never starts a new run.
@@ -166,6 +167,8 @@ Shown in the panel under the world, in place of the layer line, until the player
 - The shaft walls keep one width; each stratum has its own rock colours and finds, lit by a lamp pool. A **depth ruler** on the world's right edge marks YOU.
 - From layer 6, the first cleared layers show as **specimen tags** pinned in the rock. At layer 10 a **core chamber** with a green **Uranium glow** rises at the bottom.
 - Other players' answers for cleared layers appear as **fossils** in the rock (tap for %). While the run is still going, any fossil that is also valid at the current layer shows as "something else": pools nest, so naming it would give away an answer for the current or a deeper layer. Once the run ends, all pool fossils are named.
+- A **fuse** along the foot of the clue plate shows the time left as a line that burns down, with no numbers. It is in the stratum's ore colour and turns survey red for the last 10 seconds. It holds still while an answer is being checked. With reduced motion it steps down once a second instead of sliding. Its end is announced to screen readers at 10 seconds left and when time runs out.
+- The first clue's clock starts once the opening has landed, and on a first run once the hints are dismissed (clue 1 is already public in the feed).
 - The answer input is a **real DOM input over the canvas** (mobile keyboards, accessibility).
 
 ### 6.4 Strike (correct answer)
@@ -179,12 +182,13 @@ Shown in the panel under the world, in place of the layer line, until the player
   - Mother Lode → glowing ore that lights the walls
 - A **reveal lockup** in the world, above the plate, names the mineral and the **band** in its band colour (no glow), then the answer, the **rarity** in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the **points** scored for that layer, and one dry line.
 - Under the world a **strip** splits the points ("+base base  +bonus Band") over the dashes of the layers cleared before, then "% of players · new total" ("Estimated · new total" while the band is estimated).
-- The camera then descends.
+- The reveal stays until the player presses **Keep digging**. The button takes the form's place under the world as soon as the lockup lands (on layer 10 it reads **See your dig** and goes to the end screen). Pressing it releases the next clue, starts that clue's clock, and the camera descends. A run reloaded between a strike and that press waits on the same button, with the next clue still withheld.
 
 ### 6.5 Wrong answer
 
 - The word bounces off with a clink, the rock cracks, a HUD pickaxe snaps, and the short reason appears under the world, in bone text with a red rule (not red text). Neutral lines ("Already used", "Couldn't check that, try again") use the same line without the rule and cost nothing.
 - Input stays focused. Playful, not punishing.
+- **Out of time:** a HUD pickaxe snaps exactly as for a wrong answer, but no word flies. The line under the world reads "Out of time. N pickaxes left." (bone with the red rule), and the same clue gets a fresh 30 seconds. The last pickaxe caves in as below.
 - **Caved in:** when the last pickaxe breaks, the plate reads "Caved in" and the input and Dig are disabled for 1.5 seconds, then the end screen.
 
 ### 6.6 End of run
@@ -208,7 +212,7 @@ Shown in the panel under the world, in place of the layer line, until the player
 - "You dug deeper than X% of today's other diggers" (finished runs that ended shallower ÷ all other finished runs today), read out with the graveyard.
 - "Discuss in comments" (posts the share text as the player under the app's stickied comment, one explicit press) and a subreddit-join prompt shown once, after the player's first finished run: one "Come back to r/…" box that joins on a press.
 - Streak on the end screen; an opt-in button sets streak and best-mineral flair.
-- Each failed attempt is listed under its layer in the chain.
+- Each failed attempt is listed under its layer in the chain; a timeout reads "Broke a pickaxe: ran out of time".
 
 ### 6.7 Already played today
 
@@ -242,10 +246,12 @@ Routes (types in `src/shared/api.ts`; all but `/feed` need a logged-in user, and
 
 | Route                 | Returns                                                                                                                                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue, chain so far, lives, score, onboarding flag (true until the hints are dismissed). |
+| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue (withheld after layer 1 while `waiting` for Keep digging), chain so far, lives, score, onboarding flag (true until the hints are dismissed), `waiting`, `msLeft` on the running clock, and `timedOut` if a clock ran out while the player was away (one pickaxe lost, a fresh clock started). |
+| `POST /api/next`      | Keep digging: releases the current clue and starts its 30s clock. Returns `{ layer, clue, msLeft }`. Idempotent while a clock runs (returns what is left); 409 once the run has ended. |
+| `POST /api/timeout`   | The client's clock reached zero: if the deadline has passed, breaks a pickaxe and starts a fresh clock; otherwise changes nothing and returns `msLeft` so the client can resync. Returns `AnswerResult` (`outcome: 'timeout'`). 409 while waiting for Keep digging or once the run has ended. |
 | `POST /api/onboarded` | Marks the first-run hints dismissed.                                                                                                                                                     |
 | `GET /api/feed`       | Feed view: puzzle number, date, clue 1, player count, closed (a past day's post).                                                                                                        |
-| `POST /api/answer`    | `{ answer, layer }` → `AnswerResult`. A `layer` that isn't the current one, or a second submit while one is being checked, gets 409 and changes nothing.                                 |
+| `POST /api/answer`    | `{ answer, layer }` → `AnswerResult`. A `layer` that isn't the current one, a second submit while one is being checked, or an answer while waiting for Keep digging, gets 409 and changes nothing. An answer past the deadline plus slack is not judged: it breaks a pickaxe (`outcome: 'timeout'`). A valid answer no longer carries the next clue (`/api/next` does).                                 |
 | `GET /api/result`     | End-screen payload with the full chain and an example final answer. 409 until the run has ended.                                                                                         |
 | `GET /api/stats`      | Players, graveyard, players reaching each mineral, and fossils only for layers this player has cleared (§4.1 display rules; mid-run hiding in §6.3).                                     |
 | `POST /api/comment`   | Posts the share text as the player (`runAs: USER`), a reply to the app's stickied comment on the post. Once per run; 409 until the run has ended.                                        |
@@ -256,7 +262,7 @@ Redis keys (`src/server/core/keys.ts`). `{day}` is the UTC day key, `{userId}` t
 
 | Key                      | Type       | Holds                                                                                                                      |
 | ------------------------ | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `run:{day}:{userId}`     | hash       | `state`: the RunState JSON. Created with `HSETNX`, so one run per user per day. `journey`: the Journeys id.                |
+| `run:{day}:{userId}`     | hash       | `state`: the RunState JSON (`deadline`, epoch ms, is set while a clue's clock runs and absent while waiting for Keep digging). Created with `HSETNX`, so one run per user per day. `journey`: the Journeys id.                |
 | `lock:{day}:{userId}`    | counter    | Submit lock, 15s TTL, deleted when the submit finishes.                                                                    |
 | `answers:{day}:{layer}`  | sorted set | Canonical answer → valid answers at that layer (pool and AI-approved).                                                     |
 | `totals:{day}`           | hash       | Layer → all valid answers at that layer (the rarity denominator).                                                          |

@@ -81,8 +81,11 @@ const browser = await chromium.launch({
   ],
 });
 const reset = (p) => p.request.post(`${API}/api/reset`);
-const apiAnswer = (p, a) =>
-  p.request.post(`${API}/api/answer`, { data: { answer: a } });
+// Each layer's clock starts with /api/next (Keep digging); the API refuses an answer before it.
+const apiAnswer = async (p, a) => {
+  await p.request.post(`${API}/api/next`);
+  return p.request.post(`${API}/api/answer`, { data: { answer: a } });
+};
 const SAFE = [
   'octopus',
   'penguin',
@@ -100,16 +103,27 @@ async function openAt(ctx, layer, { hints = false } = {}) {
   const p = await ctx.newPage();
   await reset(p);
   for (const a of SAFE.slice(0, layer - 1)) await apiAnswer(p, a);
+  // Past layer 1 the page opens with that layer's clock running; layer 1's starts after the opening.
+  if (layer > 1) await p.request.post(`${API}/api/next`);
   if (!hints) await p.request.post(`${API}/api/onboarded`);
   await p.goto(`${BASE}/game.html`);
   await p.waitForTimeout(3500);
   return p;
 }
-const dig = async (p, answer) => {
+/** Answers; after a correct one presses Keep digging (unless `keep` is false, to stay on the reveal). */
+const dig = async (p, answer, { keep = true } = {}) => {
   await p.fill('#answer', answer);
   const res = p.waitForResponse((r) => r.url().includes('/api/answer'));
   await p.click('#dig');
-  return (await res).json();
+  const r = await (await res).json();
+  if (keep && r.outcome === 'valid') {
+    await p
+      .waitForSelector('#keep:not([hidden])', { timeout: 8000 })
+      .catch(() => {});
+    await p.click('#keep').catch(() => {});
+    await p.waitForTimeout(900);
+  }
+  return r;
 };
 const say = (...a) => console.log(...a);
 const section = (t) => say(`\n== ${t} ==`);
@@ -317,14 +331,22 @@ async function contrast() {
   // Reveal, feedback and end screens.
   const ctx = await browser.newContext(PHONE);
   let p = await openAt(ctx, 6, {});
-  await dig(p, 'african buffalo');
+  await dig(p, 'african buffalo', { keep: false });
   await p
     .waitForFunction(
-      () => getComputedStyle(document.getElementById('reveal')).opacity === '1',
+      () => (() => { const r = document.getElementById('reveal'); return !r.hidden && r.getAnimations({ subtree: true }).length === 0; })(),
       null,
       { timeout: 5000 }
     )
-    .catch(() => {}); // fully in, not mid-fade
+    .catch(() => {}); // shown, and done fading in
+  // The answer is engraved letter by letter (a fade each): wait for the last one.
+  await p
+    .waitForFunction(
+      () => [...document.querySelectorAll('#clue span')].every((e) => e.getAnimations().length === 0),
+      null,
+      { timeout: 5000 }
+    )
+    .catch(() => {});
   await check('phone reveal (Pocket)', p, 2);
   await p.close();
   p = await openAt(ctx, 4, {});
@@ -454,42 +476,59 @@ async function motion() {
     const moving = new Set();
     let typed = true,
       focusKept = true;
+    let keepFocused = true;
+    const sampleMoving = async () => {
+      const sample = await p.evaluate(() =>
+        document
+          .getAnimations()
+          // Under reduced motion the global rule makes every transition 0.01ms: a step, not an animation.
+          .filter((an) => (an.effect?.getTiming?.().duration ?? 0) >= 50)
+          .flatMap((an) =>
+            (an.effect?.getKeyframes?.() ?? [])
+              .flatMap((k) => Object.keys(k))
+              .filter(
+                (k) =>
+                  !['offset', 'easing', 'composite', 'computedOffset'].includes(k)
+              )
+          )
+      );
+      sample.forEach((k) => props.has(k) && moving.add(k));
+    };
     for (const a of ['hyena', 'hippo']) {
       await p.fill('#answer', a);
       const res = p.waitForResponse((r) => r.url().includes('/api/answer'));
       await p.click('#dig');
       await res;
+      const valid = a === 'hippo';
       for (let t = 0; t < 14; t++) {
-        const sample = await p.evaluate(() =>
-          document
-            .getAnimations()
-            .flatMap((an) =>
-              (an.effect?.getKeyframes?.() ?? [])
-                .flatMap((k) => Object.keys(k))
-                .filter(
-                  (k) =>
-                    ![
-                      'offset',
-                      'easing',
-                      'composite',
-                      'computedOffset',
-                    ].includes(k)
-                )
-            )
-        );
-        sample.forEach((k) => props.has(k) && moving.add(k));
-        await p.keyboard.type('x'); // typing is never blocked, even mid-reveal
-        const v = await p.inputValue('#answer');
-        if (!v.includes('x')) typed = false;
-        if (!(await p.evaluate(() => document.activeElement?.id === 'answer')))
-          focusKept = false;
-        await p.fill('#answer', '');
+        await sampleMoving();
+        if (!valid) {
+          // After a wrong answer the form stays: typing is never blocked while the word flies.
+          await p.keyboard.type('x');
+          if (!(await p.inputValue('#answer')).includes('x')) typed = false;
+          if (!(await p.evaluate(() => document.activeElement?.id === 'answer')))
+            focusKept = false;
+          await p.fill('#answer', '');
+        }
         await p.waitForTimeout(200);
+      }
+      if (valid) {
+        // A strike waits for Keep digging, which takes the form's place and focus.
+        keepFocused = await p.evaluate(
+          () =>
+            !document.getElementById('keep').hidden &&
+            document.activeElement?.id === 'keep'
+        );
+        await p.click('#keep');
+        for (let t = 0; t < 8; t++) {
+          await sampleMoving();
+          await p.waitForTimeout(200);
+        }
       }
       await p.waitForTimeout(1500);
     }
     say(
-      `${label}: moving properties seen ${moving.size ? [...moving].join(', ') : 'none'}; typing mid-reveal ${typed ? 'always worked' : 'was BLOCKED'}; input kept focus ${focusKept ? 'throughout' : 'NOT throughout'}`
+      `${label}: moving properties seen ${moving.size ? [...moving].join(', ') : 'none'}; typing after a wrong answer ${typed ? 'always worked' : 'was BLOCKED'} and kept focus ${focusKept ? 'throughout' : 'NOT throughout'}; Keep digging ${keepFocused ? 'took focus' : 'did NOT take focus'}`
     );
     await ctx.close();
   }

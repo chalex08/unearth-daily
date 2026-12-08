@@ -5,11 +5,16 @@ import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connect } from 'vite';
 import {
+  ANSWER_MS,
   applyAnswer,
+  applyTimeout,
   checkAnswer,
   currentLayer,
+  isLate,
   mineral,
+  msLeft as clockLeft,
   rarityBand,
+  releaseClue,
   runStatus,
   scoreRun,
   shareText,
@@ -21,9 +26,13 @@ import { matchAnswer, normalise, type Puzzle } from '../../src/shared/puzzle';
 import { fakeCounts } from '../../src/server/core/fakeCounts';
 
 const DATE = process.env.PREVIEW_PUZZLE ?? '2026-12-05';
-const puzzle: Puzzle = JSON.parse(
-  fs.readFileSync(path.resolve('content/puzzles', `${DATE}.json`), 'utf8')
-);
+// Found by its `date` field, not its file name: the puzzle files get re-dated and re-ordered.
+const puzzle: Puzzle = fs
+  .readdirSync(path.resolve('content/puzzles'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f): Puzzle => JSON.parse(fs.readFileSync(path.resolve('content/puzzles', f), 'utf8')))
+  .find((p) => p.date === DATE)!;
+if (!puzzle) throw new Error(`No puzzle dated ${DATE} in content/puzzles`);
 let seed = 28;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 let counts = fakeCounts(puzzle, 1240, rand);
@@ -85,15 +94,46 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
   if (p === 'feed') return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, clue: puzzle.layers[0]!.clue, players: 1240, closed: false });
   if (p === 'onboarded') { onboarding = false; return json(res, { ok: true }); }
   if (p === 'start') {
+    // As the server does: a clock that ran out while away costs one pickaxe; later clues wait for /next.
+    const now = Date.now();
+    const timedOut = isLate(run, now);
+    if (timedOut) run = applyTimeout(run, now);
     const st = runStatus(run); const l = currentLayer(run);
-    return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, status: st, layer: l, clue: st === 'playing' ? puzzle.layers[l - 1]!.clue : null, chain: chainLinks(), lives: run.pickaxes, score: total(), onboarding });
+    const waiting = st === 'playing' && run.deadline === undefined;
+    const left = clockLeft(run, now);
+    return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, status: st, layer: l, clue: st === 'playing' && (!waiting || l === 1) ? puzzle.layers[l - 1]!.clue : null, chain: chainLinks(), lives: run.pickaxes, score: total(), onboarding, waiting, msLeft: left === null ? null : Math.max(0, left), timedOut });
+  }
+  if (p === 'next') {
+    const now = Date.now();
+    if (isLate(run, now)) run = applyTimeout(run, now);
+    if (runStatus(run) !== 'playing') return json(res, { error: 'This run is over' }, 409);
+    run = releaseClue(run, now);
+    const l = currentLayer(run);
+    return json(res, { layer: l, clue: puzzle.layers[l - 1]!.clue, msLeft: Math.max(0, clockLeft(run, now) ?? 0) });
+  }
+  if (p === 'timeout') {
+    const now = Date.now();
+    if (runStatus(run) !== 'playing') return json(res, { error: 'This run is over' }, 409);
+    if (run.deadline === undefined) return json(res, { error: 'Press Keep digging first' }, 409);
+    const left = Math.max(0, clockLeft(run, now) ?? 0);
+    const out = { answer: '', total: total(), lives: run.pickaxes, canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, valid: false };
+    if (left > 0) return json(res, { ...out, outcome: 'ignored', reason: 'early', msLeft: left, ended: false });
+    run = applyTimeout(run, now);
+    const ended = runStatus(run) !== 'playing';
+    return json(res, { ...out, total: total(), lives: run.pickaxes, outcome: 'timeout', reason: 'Out of time', msLeft: ended ? null : ANSWER_MS, ended });
   }
   if (p === 'answer') {
     const body = await read(req);
     const layer = currentLayer(run);
+    if (run.deadline === undefined) return json(res, { error: 'Press Keep digging first' }, 409);
+    if (isLate(run, Date.now())) {
+      run = applyTimeout(run, Date.now());
+      const gone = runStatus(run) !== 'playing';
+      return json(res, { outcome: 'timeout', valid: false, answer: '', reason: 'Out of time', canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, total: total(), lives: run.pickaxes, msLeft: gone ? null : ANSWER_MS, ended: gone });
+    }
     const pool = puzzle.layers[layer - 1]!.pool;
     const checked = checkAnswer(run, body.answer ?? '', pool);
-    const base = { answer: normalise(body.answer ?? ''), total: total(), lives: run.pickaxes, canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, nextClue: null, ended: false };
+    const base = { answer: normalise(body.answer ?? ''), total: total(), lives: run.pickaxes, canonical: null, mineral: null, base: null, band: null, estimated: false, bonus: null, percent: null, msLeft: clockLeft(run, Date.now()), ended: false };
     if (checked.kind === 'ignored') return json(res, { ...base, outcome: 'ignored', valid: false, reason: checked.reason });
     if (NEUTRAL.has(checked.answer)) return json(res, { ...base, outcome: 'unchecked', valid: false, reason: 'Couldn’t check that, try again' });
     let verdict: Verdict; let percent: number | null = null;
@@ -108,13 +148,13 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
       verdict = { valid: false, answer: checked.answer, reason };
     }
     const r = applyAnswer(run, verdict); run = r.run; const res2 = r.result;
-    const ended = runStatus(run) !== 'playing'; const nl = currentLayer(run);
+    const ended = runStatus(run) !== 'playing';
     const v = res2.kind === 'valid' ? res2 : null;
     return json(res, {
       outcome: res2.kind, valid: !!v, answer: checked.answer, reason: res2.kind === 'invalid' ? res2.reason : null,
       canonical: v?.canonical ?? null, mineral: v ? mineral(v.layer).name : null, base: v ? mineral(v.layer).base : null,
       band: v?.band ?? null, estimated: v?.estimated ?? false, bonus: v ? v.points - mineral(v.layer).base : null, percent,
-      total: total(), lives: run.pickaxes, nextClue: ended ? null : puzzle.layers[nl - 1]!.clue, ended,
+      total: total(), lives: run.pickaxes, msLeft: ended ? null : clockLeft(run, Date.now()), ended,
     });
   }
   if (p === 'stats') {

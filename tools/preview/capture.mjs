@@ -20,7 +20,6 @@ const VIEWPORTS = {
 };
 // Band timings from the README motion table: ore ms, hold ms.
 const ORE = { Rubble: 160, Nugget: 240, Pocket: 320, Vein: 420, 'Mother Lode': 560 };
-const HOLD = { Rubble: 1000, Nugget: 1400, Pocket: 1700, Vein: 2100, 'Mother Lode': 2600 };
 // The #28 run used for the designs: [layer, answer, frame of its reveal or wrong state].
 const RUN = [
   [1, 'octopus', '11'], [2, 'penguin', '12'], [3, 'lion', '13'], [4, 'hyena', '25'], [4, 'hippo', '14'],
@@ -33,7 +32,11 @@ const frameNames = (set) =>
   Object.fromEntries(fs.readdirSync(`${FRAMES}/${set}`).map((f) => [f.slice(0, 2), f]));
 
 const reset = (p) => p.request.post(`${BASE}/api/reset`);
-const answerViaApi = (p, answer) => p.request.post(`${BASE}/api/answer`, { data: { answer } });
+// Each layer's clock starts with /api/next (Keep digging); the API refuses an answer before it.
+const answerViaApi = async (p, answer) => {
+  await p.request.post(`${BASE}/api/next`);
+  return p.request.post(`${BASE}/api/answer`, { data: { answer } });
+};
 // The chain drawer (06, 32): the summary row is its toggle.
 const openDrawer = async (p) => {
   const t = p.locator('#chain-toggle');
@@ -103,11 +106,12 @@ async function playMain(p, shot, set) {
     // The lockup appears once the ore has formed: 200ms + the band's ore time.
     await p.waitForTimeout(200 + ORE[r.band] + 120);
     if (frame) await shot(frame);
-    if (r.ended) break;
-    // Layer 10's clue frame (10) is taken as the descent lands, ~3.6s after the answer: the specimen
-    // tags are still up and the core chamber (frame 31) has not risen yet. Screenshots are slow under
-    // software GL (more so at the phone's 2×), so this wait is shorter than the descent alone.
-    await p.waitForTimeout(HOLD[r.band] + (layer === 9 ? (phone ? -1100 : 0) : 900));
+    if (r.ended) { await p.click('#keep'); break; } // See your dig
+    // The reveal stays until the player presses Keep digging; the descent then takes ~600ms. Layer 10's
+    // clue frame (10) wants the specimen tags still up and the core chamber (rising 1.7s after the
+    // descent starts) not yet there; screenshots are slow under software GL, more so at the phone's 2×.
+    await p.click('#keep');
+    await p.waitForTimeout(layer === 9 && phone ? 500 : 900);
   }
   await p.waitForTimeout(4000);
   if (!phone) return shot('33');
@@ -128,6 +132,7 @@ async function playCaveIn(p, shot) {
   // 30: L1–5 as in #28 (hyena breaks one at Coal), then giraffe and a last wrong answer at Iron.
   await reset(p);
   for (const [, a] of RUN.filter(([l]) => l <= 5)) await answerViaApi(p, a);
+  await p.request.post(`${BASE}/api/next`); // the clock for the layer being shown
   await p.request.post(`${BASE}/api/onboarded`);
   await p.goto(`${BASE}/game.html`); await p.waitForTimeout(3500); await dismissHints(p);
   await dig(p, 'giraffe'); await p.waitForTimeout(700);
@@ -139,6 +144,7 @@ async function playSmall(p, shot) {
   for (const [frame, upTo] of [['37', 0], ['38', 8]]) {
     await reset(p);
     for (const [, a] of RUN.filter(([l]) => l <= upTo)) await answerViaApi(p, a);
+    await p.request.post(`${BASE}/api/next`);
     await p.request.post(`${BASE}/api/onboarded`);
     await p.goto(`${BASE}/game.html`); await p.waitForTimeout(3500); await dismissHints(p);
     await p.focus('#answer'); await p.waitForTimeout(300); await shot(frame);
