@@ -55,6 +55,8 @@ export function setHum(on: boolean) {
 
 /** A short vibration where the device supports it (not iOS). Skipped with reduced motion. */
 export function buzz(pattern: number | number[]) {
+  // Before the first tap (a resumed run's timeout) the browser refuses it and logs an error.
+  if (navigator.userActivation?.hasBeenActive === false) return;
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     navigator.vibrate?.(pattern);
 }
