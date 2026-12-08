@@ -331,3 +331,15 @@ No Devvit API, `devvit.json` key or package changed. SPEC §4 step 5 and §5.2 u
 - **The verdict cache is stamped with `JUDGE_VERSION`.** The first fix changed only the prompt, so a wrong "valid" cached for the day (7 Dec, layer 3, soan papdi) outlived it for everyone; the cache is per day and layer with a 30-day TTL. Any verdict from another version is now ignored and the answer judged again, with no manual Redis step. Bump the version with every prompt or schema change.
 - **A live check exists and is manual:** `GEMINI_API_KEY=<paid-tier key> npx vitest run src/server/core/judge.live.test.ts` plays twelve hand-written cases from puzzle #30 (soan papdi, gulab jamun, fusilli, rigatoni at layer 10, and answers that must stay valid) against the real model. It is skipped without the key, so `npm run test` never calls out. Run it after any prompt change; it is the only way to know this works on the model itself.
 - **Not verified against the real model in this session** (the key is a Devvit secret and `.env` is off limits here). If the live check still fails on a case, raise the thinking level to `low` and run it again, with the logged token counts and times to price it.
+
+## Redesign fidelity pass (branch `fix/redesign-fidelity`)
+
+No Devvit API, `devvit.json` key or package changed.
+
+- **Compare tooling is part of the repo, not a one-off.** `tools/preview/capture.mjs` plays #28 and screenshots every frame state, `compare.mjs` diffs them against `docs/redesign/figma/frames/`, and the new `audit.mjs` measures the quality bars on the built client. Timings in `capture.mjs` are tuned for software GL: layer 10's clue frame is taken 1.1s earlier on phone than the animation alone suggests, because the 2× screenshot lands about that late.
+- **The preview mock resets its fake answer counts with the run.** Every answer added to them and `/api/reset` kept them, so each capture drifted. They are rebuilt from the seed on reset.
+- **A residual of about 3% is the floor, not a to-do.** What is left (animation phase, preview data, platform emoji and type, a 2px frame bleed, one drawing mismatch in the Figma file) is listed with reasons in DESIGN.md §14. The pixel diff is a way to find real differences, not a target: nothing was changed to lower the number without a visible cause.
+- **Plate padding 16px.** From a measured 1px difference in where the frames start the clue text; it makes the Uranium clue wrap as in frame 10.
+- **Flat world at 320×300.** The frames show the minimum size as a wash of the stratum's rock edge, so the world, the ruler and the tags are not drawn there. The edge colour reaches CSS as `--edge`, next to `--ore`.
+- **Lost pickaxes use the exported icons.** The frames draw shards that match none of the exported SVGs; the component sheet matches the exports. Flagged for design, not changed.
+- **Frame rate is judged by main-thread share, not fps.** Headless software GL renders 7 to 8 fps whatever the CPU throttle, so the audit reports how busy the main thread is (34% unthrottled, 72% at 4×) and the worst frame.
