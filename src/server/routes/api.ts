@@ -34,10 +34,15 @@ import type {
   Streak,
   Verdict,
 } from '../../shared/game';
-import { LAYER_COUNT, matchAnswer, normalise } from '../../shared/puzzle';
-import { COMMONNESS_LEVELS } from '../../shared/puzzle';
+import {
+  LAYER_COUNT,
+  droppedAt,
+  isRuledOut,
+  matchAnswer,
+  normalise,
+} from '../../shared/puzzle';
 import type { Commonness, Puzzle } from '../../shared/puzzle';
-import { judgeFor } from '../core/judge';
+import { JUDGE_VERSION, judgeFor } from '../core/judge';
 import type { JudgeVerdict } from '../core/judge';
 import { keys, TTL_SECONDS } from '../core/keys';
 import { isId, stickyId } from '../core/post';
@@ -231,6 +236,17 @@ api.post('/answer', async (c) => {
       const earlier = matchAnswer(puzzle.layers[0]!.pool, answer);
       if (earlier && run.used.includes(normalise(earlier.canonical)))
         return c.json(noMove(base, 'ignored', 'reused'));
+      // Fits the earlier clues but not this one (or a typo of such an answer): no AI needed.
+      if (isRuledOut(puzzle.layers[0]!.pool, pool, answer)) {
+        console.log(`answer: layer ${layer} ruled out without the AI`);
+        return c.json(
+          await settle(day, userId, puzzle, run, {
+            valid: false,
+            answer,
+            reason: 'Fits some clues, not them all',
+          })
+        );
+      }
       const v = await judged(day, layer, puzzle, answer);
       if (!v) return c.json(noMove(base, 'unchecked', UNCHECKED));
       if (!v.valid)
@@ -307,18 +323,20 @@ async function judged(
   const cacheKey = keys.verdicts(day, layer);
   const cached = await redis.hGet(cacheKey, answer);
   if (cached) {
-    const v: JudgeVerdict = JSON.parse(cached);
-    // Verdicts cached before the judge rated rarity have no level: treat them as rare.
-    return COMMONNESS_LEVELS.some((level) => level === v.commonness)
-      ? v
-      : { ...v, commonness: 'rare' };
+    const { v, ...verdict } = JSON.parse(cached) as JudgeVerdict & {
+      v?: number;
+    };
+    // A verdict from an older judge (another prompt or schema) is not trusted: ask again (SPEC §4 step 5).
+    if (v === JUDGE_VERSION) return verdict;
   }
   const clues = puzzle.layers.slice(0, layer).map((l) => l.clue);
   // The key is only ever the geminiApiKey secret setting (paid tier, SPEC §5.3); no key = no AI.
   const judge = judgeFor(await settings.get<string>('geminiApiKey'));
-  const verdict = await judge.judge(clues, answer);
+  const verdict = await judge.judge(clues, answer, droppedAt(puzzle, layer));
   if (verdict) {
-    await redis.hSet(cacheKey, { [answer]: JSON.stringify(verdict) });
+    await redis.hSet(cacheKey, {
+      [answer]: JSON.stringify({ ...verdict, v: JUDGE_VERSION }),
+    });
     await redis.expire(cacheKey, TTL_SECONDS);
   }
   return verdict;

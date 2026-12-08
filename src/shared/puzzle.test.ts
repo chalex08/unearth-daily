@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { puzzle14 } from './fixtures/puzzle-14';
 import {
+  droppedAt,
+  isRuledOut,
   matchAnswer,
   normalise,
   COMMONNESS_LEVELS,
@@ -33,6 +35,47 @@ describe('matchAnswer', () => {
   });
   it('misses answers not in this layer', () => {
     expect(matchAnswer(pool, 'persimmon')).toBeNull();
+  });
+});
+
+describe('isRuledOut', () => {
+  const all = puzzle14.layers[0]!.pool;
+  const at = (layer: number) => puzzle14.layers[layer - 1]!.pool;
+
+  it('refuses an answer the latest clue dropped, and typos of it', () => {
+    // cheddar fits layers 1-2 but not layer 3 (grows on a plant)
+    expect(isRuledOut(all, at(3), 'cheddar')).toBe(true);
+    expect(isRuledOut(all, at(3), 'chedar')).toBe(true);
+    expect(isRuledOut(all, at(3), 'cheddarr')).toBe(true);
+    expect(isRuledOut(all, at(3), 'road cone')).toBe(true); // an alias
+  });
+
+  it('leaves answers that are kept, unknown, or only distantly similar', () => {
+    expect(isRuledOut(all, at(3), 'carrot')).toBe(false); // kept at layer 3
+    expect(isRuledOut(all, at(3), 'carrott')).toBe(false); // near a kept answer
+    expect(isRuledOut(all, at(3), 'orange kazoo')).toBe(false);
+    expect(isRuledOut(all, at(3), 'cheese')).toBe(false); // 3 edits from cheddar
+    expect(isRuledOut(all, at(1), 'cheddar')).toBe(false); // nothing is dropped at layer 1
+  });
+
+  it('forgives no typos in short words', () => {
+    const pool = [
+      { canonical: 'ham', aliases: [], commonness: 'common' as const },
+    ];
+    expect(isRuledOut(pool, [], 'ham')).toBe(true);
+    expect(isRuledOut(pool, [], 'hem')).toBe(false);
+  });
+});
+
+describe('droppedAt', () => {
+  it('lists what the layer dropped from the one before', () => {
+    expect(droppedAt(puzzle14, 1)).toEqual([]);
+    expect(droppedAt(puzzle14, 2)).toEqual([
+      'traffic cone',
+      'basketball',
+      'goldfish',
+    ]);
+    expect(droppedAt(puzzle14, 3)).toEqual(['cheddar']);
   });
 });
 

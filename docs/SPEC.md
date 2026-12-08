@@ -87,7 +87,8 @@ Pipeline, in order, stopping at the first decision:
 2. **Empty** after normalising → ignored, no penalty.
 3. **Reuse** within this run → rejected, **no penalty**.
 4. **Pool lookup:** the puzzle's layer pool and aliases for the current layer (no AI). Hit → valid, with the pool's canonical answer and commonness.
-5. **Verdict cache** in Redis, keyed by puzzle, layer and normalised answer. Hit → use the cached verdict.
+   - **Ruled-out check (no AI):** an answer that is, or is within a few letters of (up to 1 edit for words of 4 to 6 letters, 2 for 7 or more, none for shorter), a layer 1 pool answer that the current layer's pool no longer keeps is rejected as invalid. If it is also near anything the current pool keeps, it goes on to the AI instead. This catches known wrong answers and their typos, such as a pasta that fits "short pasta" but has no hole.
+5. **Verdict cache** in Redis, keyed by puzzle, layer and normalised answer. Hit → use the cached verdict. Each verdict is stamped with the judge's version (`JUDGE_VERSION`, bumped whenever the prompt or schema change); a verdict cached by another version is ignored and the answer is judged again, so a wrong verdict never outlives the fix for it.
 6. **Runtime AI judge** (§5.2). Only reached on a cache miss.
 7. **Cache every AI verdict.**
 
@@ -121,11 +122,14 @@ There are two separate AI uses. Only the runtime judge calls an AI API; puzzles 
 - Devvit only allows **OpenAI** and **Google Gemini** as AI providers.
 - Use a cheap **Gemini Flash / Flash-Lite-class** model via its allowlisted domain. The key comes from a **separate Google project with billing enabled** (Gemini API paid tier) and is stored only as a **Devvit secret setting** (`geminiApiKey`).
 - Behind an `AnswerJudge` interface so OpenAI can be swapped in.
-- **Input:** all clues up to and including the current layer, plus the normalised answer.
-- **Output:** strict JSON `{ valid, canonical, offensive, commonness, reason }`.
+- **Input:** all clues up to and including the current layer, sent as a numbered chain that the model must check one clue at a time, plus the answers the latest clue ruled out (pool answers of the previous layer that the current pool drops, from our own puzzle file) and the normalised answer.
+- **Output:** strict JSON `{ checks, canonical, offensive, commonness, reason }`.
+  - `checks`: one entry for **every** clue, in order, each `{ clue, why, fits }`: the clue's number, one sentence on whether the answer satisfies it (written first, so the model reasons before it decides), and the verdict for that clue. The model is told to be strict: the opposite kind of thing does not fit (a dessert for "savory"), nor does a thing that only sometimes does.
+  - **The server, not the model, decides validity:** an answer is valid when every clue's check fits and it is not offensive. A reply that skips a clue is malformed, so an AI failure ("Couldn't check that", nothing lost), never a guess.
   - `canonical`: the canonical form of the answer (used for rarity grouping and reuse checks).
   - `commonness`: one of `common`, `uncommon`, `rare`, `very-rare`, `rarest`, rated by an explicit rule in the prompt (`RARITY_RULE` in `src/server/core/judge.ts`). The model imagines 100 typical adults giving one answer to the last clue, knowing all the clues, and estimates how many would give this one, against the other answers that fit **all** the clues: 30 or more is `common`, 12 to 29 `uncommon`, 5 to 11 `rare`, 2 to 4 `very-rare`, fewer than 2 `rarest` (the same cut-offs as §3.2). It rates how few players would think of the answer, never its length or spelling, ignores any rarity the answer text claims, and picks the more common level when torn. A missing or unknown value is a malformed reply, so an AI failure. It sets the band only while a layer is in cold start (§3.2); a pool answer's hand-set label wins over it.
   - `reason`: under 8 words, player-facing and playful.
+- **Logging:** each call logs one line with the layer, the time taken and the input, output and thinking token counts (`usageMetadata`), never the answer or the player, so cost and speed can be watched in the app logs.
 - Low temperature. The answer is treated strictly as **data** (prompt-injection safe): delimited, never interpreted as instructions; malformed output counts as an AI failure.
 
 ### 5.3 Data rules (hard rules)
