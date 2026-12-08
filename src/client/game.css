@@ -91,6 +91,34 @@ body {
   font-size: 16px;
 }
 
+/* How to play (SPEC §6.2): a ringed question mark beside the layer plate; the 44px-tall target is the
+   button, the ring inside is 24px. */
+#help {
+  position: absolute;
+  top: 6px;
+  left: 132px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-bone);
+  cursor: pointer;
+}
+
+#help span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font: 700 15px/1 var(--font-body);
+}
+
 /* The 44px target is the button; the speaker inside is 24px. */
 #mute {
   position: absolute;
@@ -344,18 +372,6 @@ body {
   color: var(--color-bone);
   font: 400 14px/18px var(--font-body);
   pointer-events: auto;
-}
-
-#hints p {
-  margin-top: 14px;
-  font: italic 400 17px/22px var(--font-display);
-}
-
-#hints-ok {
-  width: 90px;
-  margin-top: 20px;
-  padding: 0;
-  font-size: 17px;
 }
 
 #chain-box {
@@ -644,7 +660,6 @@ body {
     padding-bottom: 18px;
   }
 
-  #hints,
   #chain-box,
   #strip,
   #helper {
@@ -1063,26 +1078,6 @@ body {
     grid-row: 3;
     width: 358px;
     margin: 0;
-  }
-
-  /* First-run hints sit under the form (frame 01); during the opening descent, in the slot above it
-     (frames 22, 23). */
-  #hints {
-    grid-row: 4;
-    margin-top: 122px;
-  }
-
-  #hints-ok {
-    margin-top: var(--space-2xs);
-  }
-
-  #stage:has(#plate[hidden]) + #panel #hints {
-    grid-area: 2 / 1;
-    margin-top: 6px;
-  }
-
-  #stage:has(#plate[hidden]) + #panel #hints-ok {
-    margin-top: var(--space-lg);
   }
 
   #fossils {
@@ -1573,5 +1568,112 @@ body {
 
   #grave-title {
     margin-top: 34px;
+  }
+}
+
+/* How to play (SPEC §6.2): on a first run, and from the ? button; over everything, so the opening and the first clock wait.
+   The end screen's idiom: chrome, italic Garamond title in the ore, bone text, one red button. */
+#how {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sticky);
+  height: var(--vh, 100dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-chrome);
+  color: var(--color-bone);
+}
+
+#how-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) max(var(--space-lg), env(safe-area-inset-bottom));
+}
+
+#how-title {
+  margin: var(--space-md) 0 0;
+  color: var(--ore);
+  font: italic 400 44px/50px var(--font-display);
+  outline: none;
+}
+
+#how-lede {
+  margin: var(--space-sm) 0 0;
+  font: 400 18px/24px var(--font-body);
+}
+
+/* Opened again mid-dig: the clock does not stop. Bone with the red rule, as the feedback line. */
+#how-note {
+  margin: var(--space-md) 0 0;
+  padding-left: 7px;
+  border-left: 3px solid var(--color-survey-red);
+  font: 400 16px/22px var(--font-body);
+}
+
+#how-rules {
+  margin: var(--space-lg) 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+#how-rules li {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-rule);
+  font: 400 16px/22px var(--font-body);
+}
+
+#how-rules b {
+  display: block;
+  font-weight: 700;
+}
+
+/* The same pieces the game uses, drawn small: the HUD's pickaxes and the clue plate's fuse. */
+.how-art {
+  display: block;
+  margin-top: var(--space-sm);
+}
+
+.how-art img {
+  width: 30px;
+  height: auto;
+  margin-right: var(--space-xs);
+}
+
+.how-fuse {
+  width: 62%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ore);
+}
+
+#how-start {
+  margin-top: auto;
+}
+
+@media (min-width: 56rem) {
+  #how-card {
+    justify-content: center;
+    width: 390px;
+  }
+
+  #how-start {
+    margin-top: 0;
+  }
+}
+
+@media (max-height: 400px) {
+  #how-title {
+    margin-top: 0;
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  #how-rules {
+    margin: var(--space-sm) 0;
   }
 }

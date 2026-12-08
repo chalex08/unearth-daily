@@ -21,6 +21,7 @@
     <div id="app">
       <header id="hud" hidden>
         <span id="level" class="plate num"></span>
+        <button id="help" type="button" aria-label="How to play"><span aria-hidden="true">?</span></button>
         <span id="score" class="plate num"></span>
         <button
           id="mute"
@@ -77,10 +78,6 @@
         </div>
 
         <div id="panel">
-          <div id="hints" hidden>
-            <p>Every clue builds on the last.<br />Each answer can only be used once.</p>
-            <button id="hints-ok" type="button" class="btn quiet">Got it</button>
-          </div>
           <div id="chain-box">
             <button
               id="chain-toggle"
@@ -118,6 +115,41 @@
           </form>
           <!-- Keep digging (SPEC §6.4): takes the form's place once a strike has landed. -->
           <button id="keep" class="btn" type="button" hidden>Keep digging</button>
+        </div>
+      </main>
+
+      <!-- First run only (SPEC §6.2): what to know before the dig begins. Covers the world; the opening and
+           the first clock wait for Start digging. -->
+      <main id="how" aria-labelledby="how-title" hidden>
+        <div id="how-card">
+          <h1 id="how-title" tabindex="-1">How to play</h1>
+          <p id="how-lede">Ten clues take you down through the rock, and each one narrows the last.</p>
+          <p id="how-note" hidden>Your clock keeps running while you read.</p>
+          <ul id="how-rules">
+            <li>
+              <b>Answer anything that fits every clue.</b>
+              Each answer can be used once.
+            </li>
+            <li>
+              <b>Three pickaxes.</b>
+              A wrong answer breaks one, and so does running out of time.
+              <span class="how-art" aria-hidden="true">
+                <img src="icons/pickaxe-whole.svg" alt="" />
+                <img src="icons/pickaxe-whole.svg" alt="" />
+                <img src="icons/pickaxe-whole.svg" alt="" />
+              </span>
+            </li>
+            <li>
+              <b>Thirty seconds a clue.</b>
+              The line on the clue plate burns down.
+              <span class="how-art how-fuse" aria-hidden="true"><i></i></span>
+            </li>
+            <li>
+              <b>Rarer answers score more.</b>
+              Press Keep digging for the next clue.
+            </li>
+          </ul>
+          <button id="how-start" class="btn" type="button">Start digging</button>
         </div>
       </main>
 

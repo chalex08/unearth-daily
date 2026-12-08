@@ -26,7 +26,7 @@ export type RunResponse = {
   chain: ChainLink[];
   lives: number;
   score: number;
-  /** True until this player dismisses the first-run hints (SPEC §6.2). */
+  /** True until this player has seen the How to play screen (SPEC §6.2). */
   onboarding: boolean;
   /** No clock is running: the player has yet to press Keep digging (always true on a fresh run). */
   waiting: boolean;

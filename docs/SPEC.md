@@ -154,12 +154,16 @@ The world is **one continuous vertical cross-section of earth** that the camera 
 
 ### 6.2 First-run onboarding
 
-Two in-world hints (not modals):
+Before a player's first run begins, one **How to play** screen says what they need to play, in four short rules, then a single **Start digging** button:
 
-- "Every clue builds on the last"
-- "Each answer can only be used once"
+- Ten clues take you down through the rock, and each one narrows the last. Answer anything that fits every clue so far; each answer can be used once.
+- Three pickaxes. A wrong answer breaks one, and so does running out of time.
+- Thirty seconds a clue: the fuse on the clue plate burns down.
+- Rarer answers score more. Press Keep digging for the next clue.
 
-Shown in the panel under the world, in place of the layer line, until the player dismisses them ("Got it"), then never again for that player.
+It covers the game (it is not a modal over it): the opening, the world and the first clue's clock all wait until Start digging is pressed, so the clock never runs while the rules are read. It shows once per player, on their first run after pressing Play, whatever they saw of the older hints: pressing the button (or Escape) marks it seen, and a reload before that shows it again.
+
+A small **?** button in the top bar, beside the layer plate, opens the same screen at any time (its button then reads **Got it**). Opening it mid-clue does not pause the clock, and the screen says so.
 
 ### 6.3 Play
 
@@ -168,7 +172,7 @@ Shown in the panel under the world, in place of the layer line, until the player
 - From layer 6, the first cleared layers show as **specimen tags** pinned in the rock. At layer 10 a **core chamber** with a green **Uranium glow** rises at the bottom.
 - Other players' answers for cleared layers appear as **fossils** in the rock (tap for %). While the run is still going, any fossil that is also valid at the current layer shows as "something else": pools nest, so naming it would give away an answer for the current or a deeper layer. Once the run ends, all pool fossils are named.
 - A **fuse** along the foot of the clue plate shows the time left as a line that burns down, with no numbers. It is in the stratum's ore colour and turns survey red for the last 10 seconds. It holds still while an answer is being checked. With reduced motion it steps down once a second instead of sliding. Its end is announced to screen readers at 10 seconds left and when time runs out.
-- The first clue's clock starts once the opening has landed, and on a first run once the hints are dismissed (clue 1 is already public in the feed).
+- The first clue's clock starts once the opening has landed (on a first run, after the How to play screen); clue 1 is already public in the feed.
 - The answer input is a **real DOM input over the canvas** (mobile keyboards, accessibility).
 
 ### 6.4 Strike (correct answer)
@@ -246,10 +250,10 @@ Routes (types in `src/shared/api.ts`; all but `/feed` need a logged-in user, and
 
 | Route                 | Returns                                                                                                                                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue (withheld after layer 1 while `waiting` for Keep digging), chain so far, lives, score, onboarding flag (true until the hints are dismissed), `waiting`, `msLeft` on the running clock, and `timedOut` if a clock ran out while the player was away (one pickaxe lost, a fresh clock started). |
+| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue (withheld after layer 1 while `waiting` for Keep digging), chain so far, lives, score, onboarding flag (true until the How to play screen is seen), `waiting`, `msLeft` on the running clock, and `timedOut` if a clock ran out while the player was away (one pickaxe lost, a fresh clock started). |
 | `POST /api/next`      | Keep digging: releases the current clue and starts its 30s clock. Returns `{ layer, clue, msLeft }`. Idempotent while a clock runs (returns what is left); 409 once the run has ended. |
 | `POST /api/timeout`   | The client's clock reached zero: if the deadline has passed, breaks a pickaxe and starts a fresh clock; otherwise changes nothing and returns `msLeft` so the client can resync. Returns `AnswerResult` (`outcome: 'timeout'`). 409 while waiting for Keep digging or once the run has ended. |
-| `POST /api/onboarded` | Marks the first-run hints dismissed.                                                                                                                                                     |
+| `POST /api/onboarded` | Marks the How to play screen seen.                                                                                                                                                     |
 | `GET /api/feed`       | Feed view: puzzle number, date, clue 1, player count, closed (a past day's post).                                                                                                        |
 | `POST /api/answer`    | `{ answer, layer }` → `AnswerResult`. A `layer` that isn't the current one, a second submit while one is being checked, or an answer while waiting for Keep digging, gets 409 and changes nothing. An answer past the deadline plus slack is not judged: it breaks a pickaxe (`outcome: 'timeout'`). A valid answer no longer carries the next clue (`/api/next` does).                                 |
 | `GET /api/result`     | End-screen payload with the full chain and an example final answer. 409 until the run has ended.                                                                                         |
@@ -269,7 +273,7 @@ Redis keys (`src/server/core/keys.ts`). `{day}` is the UTC day key, `{userId}` t
 | `ends:{day}`             | hash       | Mineral (deepest layer cleared, 0–10) → runs that ended there (graveyard).                                                 |
 | `reached:{day}`          | hash       | Mineral → players who reached it; `0` = runs started (the player count).                                                   |
 | `verdicts:{day}:{layer}` | hash       | Normalised answer → cached judge verdict JSON. Failures are never cached.                                                  |
-| `user:{userId}`          | hash       | `count`, `lastDay`: the streak; `best`: deepest mineral ever; `prompted`: join prompt shown; `onboarded`: hints dismissed. |
+| `user:{userId}`          | hash       | `count`, `lastDay`: the streak; `best`: deepest mineral ever; `prompted`: join prompt shown; `howto`: How to play seen (the older `onboarded`, for the two hints, is ignored). |
 | `daily:{day}`            | hash       | `post`: the day's post id (`creating` for up to 120s while it's made). One post per day.                                   |
 | `sticky:{postId}`        | hash       | `id`: the app's stickied comment that shared results reply to.                                                             |
 

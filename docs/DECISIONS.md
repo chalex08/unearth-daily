@@ -358,3 +358,14 @@ No Devvit API, `devvit.json` key or package changed. SPEC §2, §6.3–6.5 and �
 - **`STRIKE.hold` and the band hold times in `feel.ts` are unused.** They are the Figma timing table (and tested against it), so they stay as data; nothing waits on them now.
 - **Preview tools** (`mock.ts`, `capture.mjs`) follow the same flow: the mock enforces the clock, the capture presses Keep digging, and the compare against the Figma frames now differs on the new button and the fuse (not drawn in the frames).
 - **Not done:** the end-of-run share text does not say how many pickaxes broke for time; a balance call for whether 30s suits the late layers (more thinking per clue) is for playtesting, via `ANSWER_MS`.
+
+## How to play instructions screen
+
+No Devvit API, `devvit.json` key or package changed. SPEC §6.2 updated first.
+
+- **A screen before the run, replacing the two in-world hints.** The hints sat inside the panel and could not carry the clock, the pickaxes and Keep digging as well; two lines would have grown into a crowded panel. One screen with four short rules does the job, and keeping the old hints too would have said the same thing twice. The hints' code, styles and the "Got it" button are gone.
+- **It covers the game rather than sitting over it.** The opening drop and the first clue's clock both wait for Start digging, so the 30 seconds never run while the rules are read. This is why the first clock no longer needs a special case for dismissed hints: it starts when the opening lands, always.
+- **Once per player, on a new `howto` flag** (`POST /api/onboarded` still marks it, on Start digging or Escape). Not the old `onboarded`: players who dismissed the two hints never heard about the timer or Keep digging, so everyone sees the new rules once. A reload before pressing shows it again.
+- **The ? button reopens it any time**, in the top bar beside the layer plate (the middle of the bar is the free space). Reading mid-clue does not pause anything: the clock is the server's, so letting the button pause it would be a free pause for anyone willing to open it. The screen says so instead ("Your clock keeps running while you read").
+- **Built from the game's own pieces:** the end screen's idiom (chrome ground, italic Garamond title in the Dirt ore, bone text, one red button at the thumb), the HUD's pickaxe icon, and the fuse drawn static. No new art. Four rules, each a bold line and one sentence.
+- **Figma frames 01, 22 and 23 predate it** (they show the old hints under the form), so those frames now differ by design. The capture tool clicks Start digging first so the rest of the run is unchanged.

@@ -64,8 +64,11 @@ const ui = {
   shareLine: $('share-line'),
   layer: $('layer'),
   helper: $('helper'),
-  hints: $('hints'),
-  hintsOk: el('hints-ok', HTMLButtonElement),
+  help: el('help', HTMLButtonElement),
+  how: $('how'),
+  howNote: $('how-note'),
+  howTitle: $('how-title'),
+  howStart: el('how-start', HTMLButtonElement),
   reveal: $('reveal'),
   revealIcon: el('reveal-icon', HTMLImageElement),
   revealBand: $('reveal-band'),
@@ -278,14 +281,34 @@ function showStatus(message: string, retry = false) {
   ui.retry.hidden = !retry;
 }
 
-ui.hintsOk.addEventListener('click', () => {
-  ui.hints.hidden = true;
-  showLayer();
-  ui.input.focus();
-  // The first clue's clock starts once the hints are away (SPEC §6.3).
-  if (run?.clue && !clockOn && !busy) void release();
-  // Remembered on the server; if this fails the hints simply show once more next time.
-  void api('POST', 'onboarded').catch(() => undefined);
+/**
+ * How to play (SPEC §6.2), over everything. `first`: the player's first run, before the opening and the
+ * first clock begin; closing it marks it seen. Otherwise the ? button opened it, mid-dig, and the
+ * clock (the server's) keeps running while it is read.
+ */
+function showHow(first: boolean): Promise<void> {
+  setOre(ui.how, 1);
+  ui.howStart.textContent = first ? 'Start digging' : 'Got it';
+  ui.howNote.hidden = first || !clockOn;
+  ui.how.hidden = false;
+  // The title takes focus so a screen reader starts at the top; the button is one Tab away.
+  ui.howTitle.focus();
+  return new Promise((done) => {
+    const close = () => {
+      ui.how.hidden = true;
+      ui.how.removeEventListener('keydown', onKey);
+      // Remembered on the server; if this fails the screen simply shows once more next time.
+      if (first) void api('POST', 'onboarded').catch(() => undefined);
+      done();
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    ui.how.addEventListener('keydown', onKey);
+    ui.howStart.onclick = close;
+  });
+}
+
+ui.help.addEventListener('click', () => {
+  if (ui.how.hidden) void showHow(false).then(() => ui.help.focus());
 });
 
 async function start() {
@@ -304,9 +327,9 @@ async function start() {
       chain: r.chain,
     };
     showStatus('');
+    // First run: the rules come first, and nothing starts until the player says so (SPEC §6.2).
+    if (r.onboarding) await showHow(true);
     // A run with nothing cleared and nothing broken opens on the Surface (World.startIntro).
-    // First-run hints (SPEC §6.2), lettered under the clue until dismissed; they replace the helper.
-    ui.hints.hidden = !r.onboarding;
     const opening = r.chain.length === 0 && r.lives === PICKAXES;
     showLayer(opening);
     if (r.chain.length) void loadFossils();
@@ -318,9 +341,8 @@ async function start() {
     if (r.clue === null) {
       // Cleared a layer and left before pressing Keep digging: the next clue is still withheld.
       void keepDigging('Keep digging', false);
-    } else if (!(r.waiting && r.onboarding)) {
+    } else {
       // The clock runs from the moment the clue can be read: after the opening drop, if there is one.
-      // (On a first run it waits for the hints to be dismissed instead.)
       const clock = () => (r.waiting ? void release() : armFuse(r.msLeft ?? 0));
       if (opening) {
         const shown = world.onOpened;
@@ -384,7 +406,7 @@ function paintChain() {
   ui.panel.dataset.chain =
     links.length === 0 ? 'none' : links.length === 1 ? 'one' : 'many';
   // Wide screens keep the chain open in the side column, even empty (desktop frames 01, 11).
-  ui.chainBox.hidden = !sideColumn.matches && (!last || !ui.hints.hidden);
+  ui.chainBox.hidden = !sideColumn.matches && !last;
   ui.chainToggle.hidden = links.length < 2;
   ui.chainOne.hidden = links.length !== 1;
   if (!last) return;
@@ -586,7 +608,7 @@ async function outOfTime(r: AnswerResult) {
   armFuse(r.msLeft ?? ANSWER_MS);
 }
 
-/** Starts the clue's clock without a descent: the first clue, once the opening has landed and the hints are away. */
+/** Starts the clue's clock without a descent: the first clue, once the opening has landed. */
 async function release() {
   try {
     const next = await api<NextResponse>('POST', 'next');
@@ -665,9 +687,8 @@ function showLayer(opening = false, moved = false) {
   ui.strip.hidden = true;
   ui.shareLine.hidden = true;
   ui.layer.textContent = `Layer ${run.layer} of ${LAYER_COUNT}, ${name}`;
-  // First-run hints (SPEC §6.2) take the layer and helper lines' place until dismissed.
-  ui.layer.hidden = !ui.hints.hidden;
-  ui.helper.hidden = run.chain.length === 0 || !ui.hints.hidden;
+  ui.layer.hidden = false;
+  ui.helper.hidden = run.chain.length === 0;
   ui.input.disabled = run.clue === null;
   ui.dig.disabled = run.clue === null;
   ui.reveal.hidden = true;
@@ -916,7 +937,7 @@ async function submit() {
   ui.result.className = '';
   ui.result.textContent = 'Checking…';
   try {
-    // The clock has to be running: on a first run it starts with the first answer if the hints are still up.
+    // The clock has to be running: if the opening's start was missed, it starts with the first answer.
     if (!clockOn) await release();
     if (!clockOn) return;
     // The fuse holds while the server checks; it catches up with the server's clock afterwards.

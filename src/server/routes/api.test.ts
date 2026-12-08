@@ -1032,6 +1032,13 @@ describe('feed and onboarding', () => {
     await api.request('/onboarded', { method: 'POST' });
     expect((await start()).onboarding).toBe(false);
   });
+
+  it('shows the new rules once to a player who dismissed the old hints', async () => {
+    env.hashes.set('user:t2_alice', new Map([['onboarded', '1']])); // the old two hints
+    expect((await start()).onboarding).toBe(true);
+    await api.request('/onboarded', { method: 'POST' });
+    expect((await start()).onboarding).toBe(false);
+  });
 });
 
 describe('Journeys', () => {

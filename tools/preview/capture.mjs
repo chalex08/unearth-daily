@@ -46,8 +46,10 @@ const closeDrawer = async (p) => {
   const t = p.locator('#chain-toggle[aria-expanded="true"]');
   if (await t.isVisible().catch(() => false)) { await t.click(); await p.waitForTimeout(400); }
 };
+// First run: the How to play screen covers the game until Start digging (SPEC §6.2). The Figma frames
+// predate it (frames 01, 22 and 23 show the old in-world hints), so those differ by design.
 const dismissHints = async (p) => {
-  const ok = p.locator('#hints-ok');
+  const ok = p.locator('#how-start');
   if (await ok.isVisible().catch(() => false)) await ok.click();
 };
 const dig = async (p, answer) => {
@@ -61,6 +63,7 @@ async function playMain(p, shot, set) {
   const phone = set === 'phone';
   await reset(p);
   await p.goto(`${BASE}/game.html`);
+  await p.waitForTimeout(250); await dismissHints(p);
   await p.waitForTimeout(250); await shot('22');
   // 23: desktop's frame still shows the Surface; phone's is part way down the drop.
   const drop = phone ? 1050 : 150;

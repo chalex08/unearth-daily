@@ -98,7 +98,7 @@ const SAFE = [
   'sable antelope',
   'bontebok',
 ];
-/** A page at the given layer, hints dismissed, once the opening drop has landed. */
+/** A page at the given layer, How to play skipped (unless `hints`), once the opening drop has landed. */
 async function openAt(ctx, layer, { hints = false } = {}) {
   const p = await ctx.newPage();
   await reset(p);
@@ -160,7 +160,7 @@ async function errors() {
     await reset(p);
     await p.goto(`${BASE}/game.html`);
     await p.waitForTimeout(3000);
-    await p.click('#hints-ok').catch(() => {});
+    await p.click('#how-start').catch(() => {});
     for (const a of [
       'octopus',
       'hyena',
@@ -197,7 +197,7 @@ async function errors() {
 async function contrast() {
   section('Text contrast (WCAG: 4.5:1, or 3:1 for large text)');
   const states = [
-    ['phone L1 hints', PHONE, 1, { hints: true }],
+    ['phone How to play', PHONE, 1, { hints: true }],
     ['phone L5 clue', PHONE, 5, {}],
     ['phone L10 clue', PHONE, 10, {}],
     ['desktop L3 clue', DESKTOP, 3, {}],
@@ -423,7 +423,7 @@ async function focus() {
     }
   };
   let p = await openAt(ctx, 1, { hints: true });
-  await walk('L1 hints', p);
+  await walk('How to play', p);
   await p.close();
   p = await openAt(ctx, 3, {});
   await p.fill('#answer', 'x');

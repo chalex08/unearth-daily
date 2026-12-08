@@ -159,7 +159,8 @@ api.post('/start', async (c) => {
   }
   const [saved, onboarded] = await Promise.all([
     loadRun(day, userId),
-    redis.hGet(keys.user(userId), 'onboarded'),
+    // `howto`, not the old `onboarded` (the two hints): the rules changed, so everyone sees them once.
+    redis.hGet(keys.user(userId), 'howto'),
   ]);
   if (!saved)
     return open
@@ -190,7 +191,7 @@ api.post('/start', async (c) => {
 api.post('/onboarded', async (c) => {
   const userId = context.userId;
   if (!userId) return fail(c, 401, 'Log in to play');
-  await redis.hSet(keys.user(userId), { onboarded: '1' });
+  await redis.hSet(keys.user(userId), { howto: '1' });
   await redis.expire(keys.user(userId), TTL_SECONDS);
   return c.json<ActionResponse>({ ok: true });
 });
