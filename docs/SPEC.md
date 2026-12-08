@@ -24,6 +24,12 @@ Platform facts referenced here were checked against the Devvit docs on 21 Nov 20
 - Each answer may be used **once per run**.
 - **Puzzle number** = UTC days since the launch day **2026-11-08** + 1 (2026-11-21 is #14). Each puzzle file's `number` must match; a test checks every bundled file.
 - **3 pickaxes** (lives). An invalid answer breaks one. Repeated or empty input does not.
+- **A 30-second clock per clue**, owned by the server (`RunState.clockStart`, §8.1), so a reload or a second tab never resets or extends it. It starts when the clue is on screen and playable (after start or resume, after Continue, after the first-run hints are dismissed).
+  - A **wrong answer** breaks a pickaxe and the clock **keeps running**.
+  - **Running out** breaks a pickaxe and restarts the clock at 30 s on the **same** clue. It is logged as a failed attempt on that layer ("Time ran out", with no answer) and counts as a broken pickaxe everywhere: scoring (§3.3), the share-text 💥 marks and the run state. The last pickaxe running out caves the run in.
+  - **Neutral results** (empty, already used, too long, "Couldn't check that, try again") cost nothing and leave the clock alone.
+  - A **correct answer stops the clock**; it stays stopped while the reveal waits for Continue (§6.4) and starts again on the next clue.
+  - An answer is judged if the server **receives** it by the deadline plus a **1.5 s grace**; later than that it is a timeout and is not judged. Receipt time counts, so a slow AI judgement never times a player out.
 - The run ends when layer 10 is cleared or all pickaxes are broken.
 - **One run per Reddit user per UTC day**, resumable mid-run.
 - Each daily post belongs to its UTC day. A run in progress at 00:00 UTC finishes on its original puzzle; a past day's post never starts a new run.
@@ -72,7 +78,7 @@ Five bands, named for how much of a find it was, each bigger and more joined-up 
 
 ### 3.3 Other scoring
 
-- **+50 per unbroken pickaxe** at the end of a run.
+- **+50 per unbroken pickaxe** at the end of a run (a pickaxe lost to the clock is broken).
 - **Total** = Σ (base + rarity bonus) for each cleared layer + pickaxe bonus.
 - **Streak** = consecutive UTC days with a finished run (cleared or caved in). Missing a UTC day resets it to 0.
 - **Rare finds** = answers in the Pocket, Vein or Mother Lode bands (estimated or not).
@@ -141,6 +147,8 @@ Devvit Rules forbid using Reddit data to train or improve AI models, or letting 
 
 The world is **one continuous vertical cross-section of earth** that the camera descends through. **Not** a form in a card, **not** pill chips, **not** modal popups.
 
+The play, reveal, wrong-answer, cave-in and end screens follow the **Final C1** redesign: [docs/redesign/final-c1/](redesign/final-c1/README.md) (README, `reference/index.html`, `frames/`) is the design source for exact layout, copy, timings and motion, and wins over the older Figma handoff in `docs/redesign/figma/`. This section says what exists and how it behaves.
+
 ### 6.1 Feed / start view
 
 - Surface with the headframe over the strata in cutaway, puzzle number, date, player count (runs started on this puzzle), and the tagline "10 clues · each narrows the last · rarer answers dig deeper".
@@ -158,36 +166,45 @@ Shown in the panel under the world, in place of the layer line, until the player
 
 ### 6.3 Play
 
-- The current clue sits on a **clue plate in the shaft** (real text over the canvas), headed by the layer number and mineral. Earlier clues and answers make the **chained core sample**: on phones it collapses to one summary row under the world (layers cleared, the newest answer and its points and band, one ore dash per cleared layer) that opens into a drawer listing every link. The world keeps at least half the screen height, drawer open or not. With one cleared layer the row shows that link in full.
+Top to bottom over the world (phone composition; on desktop the same composition sits in the play column of the existing desktop layout, with no desktop-only elements):
+
+- **Header**, always in front: the level number, "of 10" and the mineral name on the left; three pickaxe icons (broken ones shown broken), the score and the mute toggle on the right. Each group sits on a light dark haze so it reads on any art.
+- **Hanging sign** on two chains from the top edge, swaying gently: the seam label ("06 · IRON SEAM"), the current clue (real text over the canvas), and "Every clue above still applies." from layer 2.
+- **Answer panel** at the bottom: the **fuse** (a burning rope that shortens with the clock, and the clock as `0:SS`, red and pulsing at 10 s and under), the **answer box** and a red **DIG** button, and one hint line. Nothing else: no layer count, no ore strip.
+- The phone **core-sample summary row and drawer** and the **ore dashes** are removed from play; the chain of earlier answers is shown on the end screen (§6.6).
 - The shaft walls keep one width; each stratum has its own rock colours and finds, lit by a lamp pool. A **depth ruler** on the world's right edge marks YOU.
 - From layer 6, the first cleared layers show as **specimen tags** pinned in the rock. At layer 10 a **core chamber** with a green **Uranium glow** rises at the bottom.
 - Other players' answers for cleared layers appear as **fossils** in the rock (tap for %). While the run is still going, any fossil that is also valid at the current layer shows as "something else": pools nest, so naming it would give away an answer for the current or a deeper layer. Once the run ends, all pool fossils are named.
 - The answer input is a **real DOM input over the canvas** (mobile keyboards, accessibility).
 
-### 6.4 Strike (correct answer)
+### 6.4 Strike (correct answer): the reveal
 
-- Pickaxe impact, screen shake, debris; the clue plate becomes the **engraved answer plate**.
-- Rarity appears as ore in the rock:
-  - Rubble → dull rubble
-  - Nugget → one glinting chunk
-  - Pocket → a small cluster of glinting chunks
-  - Vein → a bright cracked vein
-  - Mother Lode → glowing ore that lights the walls
-- A **reveal lockup** in the world, above the plate, names the mineral and the **band** in its band colour (no glow), then the answer, the **rarity** in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and the **points** scored for that layer, and one dry line.
-- Under the world a **strip** splits the points ("+base base  +bonus Band") over the dashes of the layers cleared before, then "% of players · new total" ("Estimated · new total" while the band is estimated).
-- The camera then descends.
+- DIG shows a spinner while the answer is checked. On a correct answer the clock stops, the panel slides down and the sign lifts away, and the **reveal takes over the screen**:
+  - A red tape with the layer and mineral ("06 · Iron") and the answer.
+  - The full **rarity pressure gauge** (five zones, Rubble to Mother Lode) zooms up; its needle sweeps, overshoots and settles on the band, and that zone glows.
+  - The **band name** slams in, in its band colour with a glow, then the rarity in plain words (Everywhere, Plenty, Scarce, Hidden, Fabled) and "x% of diggers found it" ("Estimated" while the band is estimated).
+  - A **field-book card** tosses in: a Polaroid of the find (the current stratum's sprite for the band: gravel, nugget, geode, vein, lode), a "FIND 06" tag, the answer, band, rarity line, one dry flavour line, the split "base + bonus Band" and the layer's points.
+  - The layer's points fly up into the header score.
+- The reveal **waits for Continue**: the red "ON TO 07 ↓" button or Enter. An Enter during the animation finishes it at once; a second Enter continues. Continue descends to the next layer, and the next clue's clock starts then.
+- Rocks, shake and flicker (§6.5) stop during the reveal.
 
 ### 6.5 Wrong answer
 
-- The word bounces off with a clink, the rock cracks, a HUD pickaxe snaps, and the short reason appears under the world, in bone text with a red rule (not red text). Neutral lines ("Already used", "Couldn't check that, try again") use the same line without the rule and cost nothing.
-- Input stays focused. Playful, not punishing.
-- **Caved in:** when the last pickaxe breaks, the plate reads "Caved in" and the input and Dig are disabled for 1.5 seconds, then the end screen.
+- **Inline, no interruption:** the screen edges glow red, the answer box border turns red and shakes, one header pickaxe switches to broken, and the box clears and keeps focus. A kraft **popup** just above the panel (the broken-pickaxe badge, "Not quite." and the short reason) shows for a few seconds and fades. Typing never blocks, and the clock keeps running.
+- **Running out of time** works the same way, with the popup "Time's up. The clock ran out on this clue." and the clock reset to 0:30 on the same clue.
+- Neutral results ("Already used", "Couldn't check that, try again", empty, too long) show as the hint line and cost nothing.
+- Playful, not punishing.
+- **Danger rises** as pickaxes break: at 2 left, a few small rocks fall from the current stratum, a light shake now and then, a light haze and a lamp that dims at the edges and gutters; at 1 left, more and larger rocks, a stronger shake, a thicker haze and a lamp that gutters more often. All of it stops during the reveal.
+- **Cave-in:** when the last pickaxe breaks (by a miss or by the clock), large rocks fall and pile up, the screen shakes hard, the lamp sputters out and dust thickens to black; "CAVE-IN!" and "Get out, digger!" appear, and the end screen follows after **about 3.8 seconds**. Input and DIG are disabled throughout.
 
 ### 6.6 End of run
 
-- The screen leads with the **whole core sample** as an illustration: each stratum's rock, Surface to the deepest layer, with a specimen tag per layer ("01 octopus") edged in its band colour; layers not reached keep an empty tag.
-- Hero mineral, total points, rare finds, pickaxes left.
-- The **full chain revealed**: your answers and bands, unreached clues, and an example final answer.
+- The screen leads with a kraft **field-book page** (the shift log) tossed in over the dark mine:
+  - A "SHIFT LOG · #28" tag and the date.
+  - The headline "The shaft caved in." or "You reached the bottom.", then "Made it to level 06 · Iron with 5 finds."
+  - One row per layer: number, stratum rock icon, your answer, band and points. **Failed attempts are struck through under their layer** ("time ran out" for a timeout); unreached clues are shown faintly.
+  - The total in a dark tag, and "A new shaft opens in …" with the live countdown to 00:00 UTC.
+- Below the page, the existing sections stay, restyled on the same kraft and type: hero mineral, rare finds and pickaxes left, the example final answer, and everything below.
 - **Graveyard** ("Where today's diggers stopped"): a depth chart, one row per mineral with a bar for the runs that ended there and **YOU** on the player's row. Runs ended and players reaching each mineral are read out to screen readers rather than shown.
 - Spoiler-free **share text** with a copy button:
 
@@ -204,16 +221,17 @@ Shown in the panel under the world, in place of the layer line, until the player
 - "You dug deeper than X% of today's other diggers" (finished runs that ended shallower ÷ all other finished runs today), read out with the graveyard.
 - "Discuss in comments" (posts the share text as the player under the app's stickied comment, one explicit press) and a subreddit-join prompt shown once, after the player's first finished run: one "Come back to r/…" box that joins on a press.
 - Streak on the end screen; an opt-in button sets streak and best-mineral flair.
-- Each failed attempt is listed under its layer in the chain.
 
 ### 6.7 Already played today
 
 Show the end screen plus a **countdown to the next puzzle** (next 00:00 UTC).
 
-### 6.8 Sound and motion
+### 6.8 Type, sound and motion
 
+- **Fonts** (bundled with `@fontsource`, pinned; they replace EB Garamond and Atkinson Hyperlegible Next everywhere, feed card and splash included): **Instrument Serif** italic (band and mineral names, headlines, gauge zones), **Schibsted Grotesk** (clue, body, hints, input), **Graduate** (stencil labels and buttons: seam label, FUSE, DIG, tags, "CAVE-IN!"), **Gochi Hand** (anything written in the field book: answers, flavour lines, popup lines), **Sometype Mono** (level number, score, clock, points, totals).
 - Sounds: strike, clink, descend, Uranium hum. **Mute toggle**.
-- Respect **`prefers-reduced-motion`** (no shake, shorter/no camera moves, same information).
+- The clock is `role="timer"` with an `aria-label` of the seconds left; the wrong-answer popup is `role="status"`; the input keeps focus through misses; targets are at least 44 px.
+- Respect **`prefers-reduced-motion`**: no falling rocks, shake, sway or flicker; haze and lamp dimming still step up with lost pickaxes; the cave-in becomes a fade to dark with the same text; in the reveal the gauge appears with the needle already on the band and the card fades in. Shorter or no camera moves. The information and timings stay the same.
 
 ## 7. Community and daily operations
 
@@ -238,10 +256,11 @@ Routes (types in `src/shared/api.ts`; all but `/feed` need a logged-in user, and
 
 | Route                 | Returns                                                                                                                                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue, chain so far, lives, score, onboarding flag (true until the hints are dismissed). |
+| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue, chain so far, lives, score, onboarding flag (true until the hints are dismissed), the clock's `deadline` (null while stopped) and `serverNow`. Never starts the clock. |
+| `POST /api/clock`     | `{ layer }` → `ClockResponse` (§2). Idempotent: starts a stopped clock, returns a running one unchanged, or applies exactly one timeout to an expired one (however late the call) and starts a fresh clock if the run goes on. Returns `deadline`, `serverNow`, `timedOut`, status, layer, lives, score. Call it when a clue is on screen and playable, and when the countdown reaches 0. A stale layer, an ended run, or a call while an answer is being checked gets 409. |
 | `POST /api/onboarded` | Marks the first-run hints dismissed.                                                                                                                                                     |
 | `GET /api/feed`       | Feed view: puzzle number, date, clue 1, player count, closed (a past day's post).                                                                                                        |
-| `POST /api/answer`    | `{ answer, layer }` → `AnswerResult`. A `layer` that isn't the current one, or a second submit while one is being checked, gets 409 and changes nothing.                                 |
+| `POST /api/answer`    | `{ answer, layer }` → `AnswerResult` (with `deadline` and `serverNow`). Received after the deadline plus 1.5 s grace → outcome `timeout`, not judged. A `layer` that isn't the current one, or a second submit or clock call while one is in progress, gets 409 and changes nothing. |
 | `GET /api/result`     | End-screen payload with the full chain and an example final answer. 409 until the run has ended.                                                                                         |
 | `GET /api/stats`      | Players, graveyard, players reaching each mineral, and fossils only for layers this player has cleared (§4.1 display rules; mid-run hiding in §6.3).                                     |
 | `POST /api/comment`   | Posts the share text as the player (`runAs: USER`), a reply to the app's stickied comment on the post. Once per run; 409 until the run has ended.                                        |
@@ -252,8 +271,8 @@ Redis keys (`src/server/core/keys.ts`). `{day}` is the UTC day key, `{userId}` t
 
 | Key                      | Type       | Holds                                                                                                                      |
 | ------------------------ | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `run:{day}:{userId}`     | hash       | `state`: the RunState JSON. Created with `HSETNX`, so one run per user per day. `journey`: the Journeys id.                |
-| `lock:{day}:{userId}`    | counter    | Submit lock, 15s TTL, deleted when the submit finishes.                                                                    |
+| `run:{day}:{userId}`     | hash       | `state`: the RunState JSON (including `clockStart`, the current clue's clock start in epoch ms or null). Created with `HSETNX`, so one run per user per day. `journey`: the Journeys id.                |
+| `lock:{day}:{userId}`    | counter    | Submit and clock lock, 15s TTL, deleted when the call finishes.                                                            |
 | `answers:{day}:{layer}`  | sorted set | Canonical answer → valid answers at that layer (pool and AI-approved).                                                     |
 | `totals:{day}`           | hash       | Layer → all valid answers at that layer (the rarity denominator).                                                          |
 | `ends:{day}`             | hash       | Mineral (deepest layer cleared, 0–10) → runs that ended there (graveyard).                                                 |

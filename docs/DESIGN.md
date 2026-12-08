@@ -1,5 +1,7 @@
 # UNEARTH: design system
 
+**Final C1 (9 Dec 2026):** the play, reveal, wrong-answer, cave-in and end screens, the type and the motion now come from [docs/redesign/final-c1/](redesign/final-c1/README.md), which wins over the older Figma handoff and over the sections below where they disagree. Each affected section starts with a note.
+
 The look and feel of the game. [SPEC.md](SPEC.md) decides what exists and how it behaves; this file decides how it looks. Sources and what each one is for are in [references/REFERENCES.md](references/REFERENCES.md). Agreed 22 Nov 2026 (PLAN step 6), with the adjustments listed under each section.
 
 **The idea:** a hand-tinted geological survey plate, read by headlamp. The rock is a flat watercolour tint with a darker edge line and a printed lithology pattern. Darkness is the default. Ore is the only saturated colour on screen.
@@ -30,6 +32,8 @@ Each of the 10 layers (plus Surface) has its own tint, edge, ore and pattern, so
 
 ## 2. Type
 
+> **Final C1 (9 Dec 2026) replaces this section.** Instrument Serif italic (display), Schibsted Grotesk (body, clue, input), Graduate (stencil labels, buttons), Gochi Hand (field-book writing), Sometype Mono (numbers), all via `@fontsource`, everywhere including the feed card. Roles and sizes: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Type". The text below describes the build before Final C1.
+
 Both faces are bundled with the app (see DECISIONS: Devvit's CSP blocks external client requests).
 
 - **EB Garamond** (variable, roman and italic): lettering on the rock, band names in the strike reveal, the end-screen title. Italic is for names lettered along layers; roman for chiselled answers.
@@ -39,6 +43,8 @@ Both faces are bundled with the app (see DECISIONS: Devvit's CSP blocks external
 - A middle dot "·", with a space each side, may separate the parts of a data label only: specimen tags, the chain summary row ("3 / 10  ·  lion   +30 Rubble") and the strip under the world ("14.1% of players · 13 total"). Never in sentences, headings, links or buttons, and never as a decorative bullet or status dot.
 
 ## 3. Colour
+
+> **Final C1 (9 Dec 2026):** the tokens below stay; it adds kraft, kraft ink, paper, alarm, miss ink, clock gold/red and band inks on paper. Values and uses: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Colour".
 
 The shaft UI is dark and warm, in OKLCH (tokens.css). Restrained posture: the accent is a signal, and ore colours are data, not decoration.
 
@@ -56,6 +62,8 @@ Every ore colour is at least 6.4:1 on paper, so ore-coloured band names read on 
 
 ## 4. Play screen
 
+> **Final C1 (9 Dec 2026) replaces this section:** header, hanging sign on chains, fuse and clock, answer box and DIG; no summary row, drawer or ore dashes. Layout: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Layout", frames 01, 02, 10a, 12.
+
 Built to the approved phone frames (docs/redesign/figma, frames 01 to 19, 23 to 32, 37 and 38). From top to bottom: the HUD, the world window, the panel under it. The world keeps at least half the screen height at every layer.
 
 - **HUD** (88px, chrome): the layer plate ("3 / 10") and the score plate ("13 pts") with the speaker button; under them three pickaxes (the exported Figma icons: whole, snapping for one broken on the layer in view, broken for older breaks; they break from the right) and ten pips (outlined, the current one bone, cleared ones filled in their ore).
@@ -67,6 +75,8 @@ Built to the approved phone frames (docs/redesign/figma, frames 01 to 19, 23 to 
 - The input keeps focus the whole run, and is disabled (with Dig) once the final answer or the last pickaxe ends it.
 
 ## 5. Strike reveal and pacing
+
+> **Final C1 (9 Dec 2026) replaces this section:** the full-gauge takeover with the field-book card, waiting for Continue. Timeline: [docs/redesign/final-c1/](redesign/final-c1/README.md) "Correct answer: the reveal", frames 11a–11d.
 
 The reveal is a lockup in the world above the plate (in place, never a modal), in Krillion's order (ref 04): the mineral, the band name (italic, in its band ink, 50px; 30px for Rubble, 43px for Mother Lode), the answer as typed in quotes, the rarity and points ("Plenty  +13 pts"), one dry line. The clue plate under it becomes the engraved answer plate (the answer in EB Garamond 35px, 28px for long answers). Under the world the strip reads "+base base   +bonus Band" over the dashes of the layers cleared before, then "N% of players · total" ("Estimated · total" while the band is estimated).
 
@@ -83,6 +93,8 @@ The reveal is a lockup in the world above the plate (in place, never a modal), i
 Eleven SVGs in [`public/icons/`](../public/icons/), 32×32, flat fills with a darker edge line like the strata, recognisable at 20px. Shapes follow REFERENCES §7: Surface a grass tuft on soil, Dirt a speckled clod, Clay a banded slab, Stone a faceted rock, Coal a dark lump with violet, blue and gold sheen strokes, Copper salmon dendrites with green patina spots, Iron botryoidal haematite, Silver curling wires, Gold flat hexagonal plates with dark reflections, Diamond a rough octahedron (not the brilliant cut), Uranium stacked tabular plates in emerald green. Used above the band name in the strike reveal and beside the end-screen title; candidates for the share card and app icon later.
 
 ## 6. Wrong answer
+
+> **Final C1 (9 Dec 2026) replaces this section:** red edge glow, kraft popup, no interruption; danger rising with lost pickaxes; the 3.8 s cave-in. [docs/redesign/final-c1/](redesign/final-c1/README.md) "Wrong answer", "Danger rises", "Cave-in", frames 04–08c, 10b.
 
 One line just above the input, in bone with a 3px survey-red rule on its left (red text on chrome is only 3.15:1), dry in tone (ref 06). The input is cleared (the server has used the guess) and stays focused. The lost pickaxe in the HUD snaps. Neutral feedback (empty, too long, "Already used", "Couldn't check that, try again") uses the same line in bone without the rule and costs nothing.
 
@@ -103,6 +115,8 @@ _(Adjustment 4; reworked in step 7 from lettering to objects.)_ Other players' a
 - If stats fail to load, the rock simply has no fossils. Play never waits on them.
 
 ## 8. End screen
+
+> **Final C1 (9 Dec 2026) replaces the top of this screen** with the field-book shift log; the community sections below it stay, restyled on kraft. [docs/redesign/final-c1/](redesign/final-c1/README.md) "End screen", frame 09.
 
 Built to phone frames 33–36 (one scroll) and desktop frame 33. The end screen lies over the whole world, HUD included, and scrolls on its own. Top to bottom:
 
@@ -125,6 +139,8 @@ Built to frames 20 and 21 at 390×512: the surface panorama with its headframe (
 Two lines in EB Garamond italic 17px at the top of the panel, in place of the layer and helper lines, with an outlined "Got it". Not a modal; dismissing focuses the input, and the hints never return for that player.
 
 ## 9. Motion
+
+> **Final C1 (9 Dec 2026):** motion, keyframes and reduced-motion rules come from [docs/redesign/final-c1/](redesign/final-c1/README.md) ("Behaviour", "Accessibility and reduced motion") and `Final-C1.dc.html`.
 
 - Only `transform` and `opacity`. Durations: 120ms for press and colour, 220ms for the strike tint, 420ms for the pickaxe snap, 600ms for camera pans and the score count.
 - **Reduced motion:** camera moves cut instantly, the score jumps to its total, the snap shows its end state, and the strike tint becomes a soft 600ms fade at 14% instead of a 220ms flash at 35%.
