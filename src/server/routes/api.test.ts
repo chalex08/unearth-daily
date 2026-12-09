@@ -9,6 +9,7 @@ import type {
 } from '../../shared/api';
 import { BANDS, puzzleNumber } from '../../shared/game';
 import { COMMONNESS_LEVELS, LAYER_COUNT } from '../../shared/puzzle';
+import { JUDGE_VERSION } from '../core/judge';
 import type { Commonness } from '../../shared/puzzle';
 import { puzzles } from '../core/puzzles';
 
@@ -184,7 +185,18 @@ const verdict = (
   commonness: Commonness = 'rare'
 ) =>
   gemini(
-    JSON.stringify({ valid, canonical, offensive: false, commonness, reason })
+    JSON.stringify({
+      // One check per clue (extras past the layer are ignored): all fit, or none do.
+      checks: Array.from({ length: LAYER_COUNT }, (_, i) => ({
+        clue: i + 1,
+        why: 'because',
+        fits: valid,
+      })),
+      canonical,
+      offensive: false,
+      commonness,
+      reason,
+    })
   );
 
 // The tests play whatever puzzle #34 (content/puzzles/2026-12-11.json) holds, so rewriting that
@@ -205,6 +217,10 @@ const WIN = (() => {
 const FIRST = P.layers[0]!.pool.find(
   (a) =>
     a.commonness === 'common' && a.aliases.length > 0 && !inPool(2, a.canonical)
+)!;
+/** Another layer-1-only answer: it fits clue 1 but is dropped by clue 2. */
+const DROPPED = P.layers[0]!.pool.find(
+  (a) => a.canonical !== FIRST.canonical && !inPool(2, a.canonical)
 )!;
 /** A common answer valid at layers 1 and 2: a mid-run fossil of it must read "something else". */
 const SHARED = P.layers[0]!.pool.find(
@@ -416,24 +432,59 @@ describe('POST /answer', () => {
     expect(r.band).toBe('Rubble'); // FIRST is labelled common in the puzzle
   });
 
-  it('a verdict cached before the judge rated rarity counts as rare', async () => {
-    env.state.key = 'test-key';
-    vi.stubGlobal('fetch', vi.fn());
-    env.hashes.set(
-      'verdicts:2026-12-11:1',
-      new Map([
-        [
-          'orange kazoo',
-          JSON.stringify({
-            valid: true,
-            canonical: 'orange kazoo',
-            offensive: false,
-            reason: '',
-          }),
-        ],
-      ])
-    );
-    expect(await answer('orange kazoo', 1)).toMatchObject({ band: 'Pocket' });
+  describe('the verdict cache is tied to the judge that made it', () => {
+    const cache = (verdict: object) =>
+      env.hashes.set(
+        'verdicts:2026-12-11:1',
+        new Map([['orange kazoo', JSON.stringify(verdict)]])
+      );
+    const old = {
+      valid: true,
+      canonical: 'orange kazoo',
+      offensive: false,
+      commonness: 'rare',
+      reason: '',
+    };
+
+    it('ignores a verdict cached by an older judge and asks again', async () => {
+      env.state.key = 'test-key';
+      cache(old); // e.g. a wrong "valid" the earlier prompt let through
+      const fetchSpy = vi.fn(async () =>
+        verdict(false, 'orange kazoo', 'Not a fit')
+      );
+      vi.stubGlobal('fetch', fetchSpy);
+      expect(await answer('orange kazoo', 1)).toMatchObject({
+        outcome: 'invalid',
+        reason: 'Not a fit',
+      });
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('replaces the stale entry with one stamped by the current judge, then reuses it', async () => {
+      env.state.key = 'test-key';
+      cache(old);
+      const fetchSpy = vi.fn(async () => verdict(true, 'orange kazoo'));
+      vi.stubGlobal('fetch', fetchSpy);
+      await answer('orange kazoo', 1);
+      const saved = JSON.parse(
+        env.hashes.get('verdicts:2026-12-11:1')!.get('orange kazoo')!
+      );
+      expect(saved.v).toBe(JUDGE_VERSION);
+
+      env.state.userId = 't2_bob';
+      await start();
+      await answer('orange kazoo', 1);
+      expect(fetchSpy).toHaveBeenCalledTimes(1); // the second player came from the cache
+    });
+
+    it('trusts a verdict cached by the current judge without asking', async () => {
+      env.state.key = 'test-key';
+      cache({ ...old, v: JUDGE_VERSION });
+      const fetchSpy = vi.fn();
+      vi.stubGlobal('fetch', fetchSpy);
+      expect(await answer('orange kazoo', 1)).toMatchObject({ band: 'Pocket' });
+      expect(fetchSpy).not.toHaveBeenCalled();
+    });
   });
 
   it('an AI rejection breaks a pickaxe and is cached', async () => {
@@ -452,6 +503,33 @@ describe('POST /answer', () => {
     expect(env.hashes.get('verdicts:2026-12-11:1')?.has('blue whale')).toBe(
       true
     );
+  });
+
+  it('refuses an answer the clue dropped, or a typo of it, without asking the AI', async () => {
+    env.state.key = 'test-key';
+    const fetchSpy = vi.fn(async () => verdict(true, DROPPED.canonical));
+    vi.stubGlobal('fetch', fetchSpy);
+    await answer(FIRST.canonical, 1);
+    const typo = DROPPED.canonical.replace(/.$/, '') + 'q'; // last letter changed
+    for (const [i, text] of [DROPPED.canonical, typo].entries()) {
+      const r = await answer(text, 2);
+      expect(r).toMatchObject({ outcome: 'invalid', lives: 2 - i });
+      expect(r.reason).toBe('Fits some clues, not them all');
+    }
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('tells the judge what the last clue ruled out', async () => {
+    env.state.key = 'test-key';
+    const fetchSpy = vi.fn(async (_url: string, _init: RequestInit) =>
+      verdict(false, 'x', 'no')
+    );
+    vi.stubGlobal('fetch', fetchSpy);
+    await answer(FIRST.canonical, 1);
+    await answer('orange lego', 2);
+    const sent = String(fetchSpy.mock.calls[0]![1].body);
+    expect(sent).toContain('RULED OUT');
+    expect(sent).toContain(DROPPED.canonical);
   });
 
   it('sends the judge only the clues so far and the normalised answer', async () => {

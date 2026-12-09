@@ -154,6 +154,58 @@ export function matchAnswer(
   );
 }
 
+/** Single-letter edits (insert, delete, change) between two strings. */
+function editDistance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(
+        row[j]! + 1,
+        next[j - 1]! + 1,
+        row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    row = next;
+  }
+  return row[b.length]!;
+}
+
+/** Longer words forgive more typos; short ones must match exactly, so real near-words ("ham", "hem") stay apart. */
+const typoAllowance = (word: string) =>
+  word.length >= 7 ? 2 : word.length >= 4 ? 1 : 0;
+
+/**
+ * SPEC §4 step 4: true when `answer` is (a typo of) an answer that fits the earlier clues but was
+ * dropped by this layer's clue, so it can be refused without asking the AI. `all` is layer 1's pool,
+ * which holds every answer. If the answer is near anything the current `pool` keeps, it is not refused.
+ */
+export function isRuledOut(
+  all: AnswerEntry[],
+  pool: AnswerEntry[],
+  answer: string
+): boolean {
+  const near = all.filter((e) =>
+    [e.canonical, ...e.aliases].some((key) => {
+      const word = normalise(key);
+      return (
+        Math.abs(word.length - answer.length) <= typoAllowance(word) &&
+        editDistance(word, answer) <= typoAllowance(word)
+      );
+    })
+  );
+  const kept = new Set(pool.map((e) => e.canonical));
+  return near.length > 0 && near.every((e) => !kept.has(e.canonical));
+}
+
+/** Answers that fit the clues before `layer` but not this one (none at layer 1). Shown to the judge as ruled out. */
+export function droppedAt(puzzle: Puzzle, layer: number): string[] {
+  if (layer < 2) return [];
+  const kept = new Set(puzzle.layers[layer - 1]!.pool.map((e) => e.canonical));
+  return puzzle.layers[layer - 2]!.pool.map((e) => e.canonical).filter(
+    (name) => !kept.has(name)
+  );
+}
+
 /**
  * SPEC §3.2: every rarity must be reachable at every layer. While a layer has few real answers the band
  * comes from the answer's commonness label, so every layer's pool needs at least one answer of each level.
