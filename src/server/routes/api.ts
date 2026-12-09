@@ -151,7 +151,8 @@ api.post('/start', async (c) => {
   }
   const [run, onboarded] = await Promise.all([
     loadRun(day, userId),
-    redis.hGet(keys.user(userId), 'onboarded'),
+    // `howto`, not the old `onboarded` (the two hints): the rules grew, so everyone sees them once.
+    redis.hGet(keys.user(userId), 'howto'),
   ]);
   if (!run)
     return open
@@ -172,11 +173,11 @@ api.post('/start', async (c) => {
   });
 });
 
-// The first-run hints were dismissed: never show them to this player again (SPEC §6.2).
+// How to play was read: never open it on its own for this player again (SPEC §6.2).
 api.post('/onboarded', async (c) => {
   const userId = context.userId;
   if (!userId) return fail(c, 401, 'Log in to play');
-  await redis.hSet(keys.user(userId), { onboarded: '1' });
+  await redis.hSet(keys.user(userId), { howto: '1' });
   await redis.expire(keys.user(userId), TTL_SECONDS);
   return c.json<ActionResponse>({ ok: true });
 });

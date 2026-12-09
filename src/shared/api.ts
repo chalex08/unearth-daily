@@ -25,7 +25,7 @@ export type RunResponse = {
   chain: ChainLink[];
   lives: number;
   score: number;
-  /** True until this player dismisses the first-run hints (SPEC §6.2). */
+  /** True until this player has closed the How to play page (SPEC §6.2). */
   onboarding: boolean;
   /** The current clue's clock end (epoch ms), or null while stopped. Call /api/clock to start it. */
   deadline: number | null;

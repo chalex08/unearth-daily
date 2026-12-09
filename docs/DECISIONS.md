@@ -411,3 +411,13 @@ No Devvit API, `devvit.json` key or package changed. SPEC §6.2 updated first.
 - **The ? button reopens it any time**, in the top bar beside the layer plate (the middle of the bar is the free space). Reading mid-clue does not pause anything: the clock is the server's, so letting the button pause it would be a free pause for anyone willing to open it. The screen says so instead ("Your clock keeps running while you read").
 - **Built from the game's own pieces:** the end screen's idiom (chrome ground, italic Garamond title in the Dirt ore, bone text, one red button at the thumb), the HUD's pickaxe icon, and the fuse drawn static. No new art. Four rules, each a bold line and one sentence.
 - **Figma frames 01, 22 and 23 predate it** (they show the old hints under the form), so those frames now differ by design. The capture tool clicks Start digging first so the rest of the run is unchanged.
+
+## How to play on Final C1
+
+No Devvit API, `devvit.json` key or package changed. SPEC §6.2 updated first.
+
+- **Khushi's How to play screen, ported onto Final C1.** Her screen (commit 19c8046) was built on the pre-C1 play screen (Keep digging, the fuse on the clue plate, the chrome ground), so the merge kept C1's two in-world hints instead. New players need the rules, so it is back: the same flow (first run before the opening, `howto` flag, ? to reopen, the clock never paused), rewritten for C1 (the rope fuse above the answer box, the cave-in, Continue needs no rule, the rarity bands, the pickaxe bonus, one dig a day).
+- **Drawn in the end screen's idiom**, not the old chrome card: a kraft field-book page tossed in over the dark mine, Instrument Serif headings, the hand face for the example, the band inks, the HUD's pickaxes and a still rope fuse, and the red knob (shared CSS with SHARE YOUR DIG).
+- **The ? sits in the header's right haze beside mute**, same 44px target and bone glyph. While the page is up the play screen and header are `inert`.
+- The in-panel hints and Got it are gone; the hint line keeps the clock-and-pickaxe rule.
+

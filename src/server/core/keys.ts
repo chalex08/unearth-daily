@@ -22,6 +22,6 @@ export const keys = {
   sticky: (postId: string) => `sticky:${postId}`,
   /** Hash, field `post`: the day's post id (`creating` while it's being made). One post per day. */
   daily: (day: string) => `daily:${day}`,
-  /** Hash: `count`, `lastDay` (the Streak), `best` (deepest mineral ever), `prompted` (join prompt shown), `onboarded` (hints dismissed). */
+  /** Hash: `count`, `lastDay` (the Streak), `best` (deepest mineral ever), `prompted` (join prompt shown), `howto` (How to play seen; the older `onboarded`, for the two hints, is ignored). */
   user: (userId: string) => `user:${userId}`,
 };

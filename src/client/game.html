@@ -28,6 +28,9 @@
             <span id="pickaxes" role="img"></span>
             <p id="score"></p>
           </div>
+          <button id="help" type="button" aria-label="How to play">
+            <span aria-hidden="true">?</span>
+          </button>
           <button
             id="mute"
             type="button"
@@ -117,8 +120,7 @@
             </button>
           </form>
           <div id="hint">
-            <p id="hint-text"></p>
-            <button id="hints-ok" type="button" hidden>Got it</button>
+            <p id="hint-text">30 seconds a clue. A wrong answer breaks a pickaxe.</p>
           </div>
         </div>
 
@@ -173,6 +175,54 @@
         <div id="cave" class="keep-motion" aria-hidden="true" hidden>
           <p id="cave-title" class="keep-motion">CAVE-IN!</p>
           <p id="cave-line" class="keep-motion">Get out, digger!</p>
+        </div>
+      </main>
+
+      <!-- How to play (SPEC §6.2): a field-book page over the dark mine, before a player's first run and
+           from the ? in the header. On a first run the opening and the first clock wait behind it. -->
+      <main id="how" class="keep-motion" aria-labelledby="how-title" hidden>
+        <div id="how-pages">
+          <article id="how-page" class="page">
+            <span class="holes" aria-hidden="true"></span>
+            <span class="paper-tag">FIELD NOTES</span>
+            <h1 id="how-title" tabindex="-1">How to play</h1>
+            <p id="how-lede">Ten clues take you down one shaft. Each clue narrows the last.</p>
+            <p id="how-note" hidden>Your clock keeps running while you read.</p>
+            <ol id="how-rules">
+              <li>
+                <b>Answer anything that fits every clue so far.</b>
+                Each answer only once.
+                <span class="how-eg">Name a food… that contains flour: <i>pizza</i> fits both, <s>apple</s> doesn’t.</span>
+              </li>
+              <li>
+                <b>30 seconds a clue.</b>
+                The fuse above the answer box burns down.
+                <span class="how-art how-fuse" aria-hidden="true"><span class="how-rope"></span><span class="how-clock">0:30</span></span>
+              </li>
+              <li>
+                <b>Three pickaxes.</b>
+                A wrong answer breaks one, and so does running out of time. Lose all three and the shaft caves in.
+                <span class="how-art how-picks" aria-hidden="true"
+                  ><img src="icons/pickaxe-whole.svg" alt="" /><img src="icons/pickaxe-whole.svg" alt="" /><img
+                    src="icons/pickaxe-broken.svg"
+                    alt=""
+                /></span>
+              </li>
+              <li>
+                <b>Rarer answers score more.</b>
+                The fewer diggers who think of it, the bigger the find. Each unbroken pickaxe adds 50 points at the end.
+                <span class="how-bands"
+                  ><span data-band="rubble">Rubble</span> · <span data-band="nugget">Nugget</span> ·
+                  <span data-band="pocket">Pocket</span> · <span data-band="vein">Vein</span> ·
+                  <span data-band="mother-lode">Mother Lode</span></span
+                >
+              </li>
+            </ol>
+            <p id="how-daily">One dig a day. A new shaft opens at midnight UTC.</p>
+          </article>
+        </div>
+        <div id="how-foot">
+          <button id="how-start" type="button">START DIGGING</button>
         </div>
       </main>
 
