@@ -71,7 +71,33 @@ Local preview (`npm run preview:local`, the mock server) at 390×844, then 320×
 | Screen readers | Headline focused on arrival; rows are an ordered list "Your shift, layer by layer"; the countdown is `role="timer"` named in hours and minutes (the name changes once a minute); graveyard counts read out |
 | Console | No errors (the preview server's favicon 404 only) |
 
-**Not done in this session:** the pass on Reddit itself (feed card → full run → end screen, on desktop and the mobile apps). The browser pane refuses reddit.com; the playtest is uploaded for it (see "By hand").
+### Final C1 on Reddit (8–9 Dec 2026, playtest v0.0.4.20)
+
+`npm run dev` on r/UnearthDaily (the canonical app, so the dev reset and jump tools refuse there), in a signed-in Chromium at 412×900, 320×640 and 1440×900. Played #31 (23:25 UTC, a run already started) and #32 fresh from its 00:00 UTC post. Screenshots: `docs/screenshots/final-c1/c1-reddit-*`.
+
+| Check | Result |
+| --- | --- |
+| Feed card | **Fixed:** every world SVG (surface art, strata rocks) showed a broken image. The webview host sniffs the `<?xml` prolog and serves `application/xml`, which `<img>`/`<image>` refuse; the prolog is removed from all 77 files. After: all images load, "9 December · be the first digger today", clue 1, Play |
+| Resume with an expired clock (#31) | Exactly one pickaxe broke, "Time’s up." popup, clock back at 0:30 on the same clue |
+| Fresh run, no input (#32) | Clock ran out: one pickaxe, popup, clock reset; danger stage 2 |
+| Clock under 10 s | Digits turn `#ff6a4d` |
+| Correct answer | Reveal (gauge, Rubble, "Everywhere · Estimated", card), Enter continued to 02 |
+| Miss, real AI judge | "banana" at 02: Gemini verdict in 1.3 s ("bananas do not contain flour"), pickaxe broke, focus kept, box cleared, danger stage 1 |
+| Reload mid-run | 0:18 before, 0:09 nine seconds later: the clock was not reset; level, pickaxes, score and danger stage 1 came back |
+| Cave-in by a miss (#31) and by the clock on the last pickaxe (#32) | CAVE-IN!, then the shift log; misses and "time ran out" struck under their layer; unreached clues faint |
+| End screen | Headline focused; Enter pressed SHARE YOUR DIG and it said "COPIED" (clipboard allowed in the Reddit webview), back after 2.5 s; graveyard with YOU, "deeper than", comment note, flair button; join prompt hidden (already shown once to this account) |
+| Already played | Play reopened straight onto the shift log with the live countdown |
+| 320×640 | No horizontal overflow; rows fit |
+| Desktop 1440×900 | Reddit opens the expanded view in a 375×596 modal, so desktop players get the phone layout; it fits |
+| Console | **Fixed:** `navigator.vibrate` before the first tap (a resumed run's timeout) logged an error; `buzz()` now waits for user activation. Remaining errors are Reddit's (playtest log socket to localhost, preload warnings) and one "focus-without-user-activation" when the game opens, which only means the input can't take focus before a tap |
+
+Not pressed: Discuss in comments (it posts as the signed-in account) and the flair button (it changes the account's flair).
+
+**Not checked on Reddit:** a cleared 10-layer run (both runs this account had there have ended, and the reset tool refuses on the canonical app; checked locally above), reduced motion, the mobile apps, VoiceOver or TalkBack.
+
+**Found, not changed:** a second app, `unearth-dev-khushi` (v0.0.6.42), is installed on r/UnearthDaily and makes its own daily post, so the public demo sub shows two "#32" posts with different puzzles ("Name a food" from `unearth-daily`, "Name a vehicle" from the dev app). It should be uninstalled from the demo subreddit before judging.
+
+**Test-setup note:** with the browser window in the background Chromium throttled animation frames to about 1.5 fps, which stretched the opening descent (and so the first clock start) to about 23 s; with the window in front it ran at full rate.
 
 ### Keyboard overlap
 
