@@ -71,6 +71,19 @@ function postDay() {
   return typeof day === 'string' ? day : dayKey(new Date());
 }
 
+/** Today's post, for a past day's post to send players on to; the subreddit until it exists. */
+async function todayUrl(): Promise<string> {
+  const id = await redis.hGet(keys.daily(dayKey(new Date())), 'post');
+  if (isId('t3', id)) {
+    try {
+      return `https://www.reddit.com${(await reddit.getPostById(id)).permalink}`;
+    } catch (e) {
+      console.error(`today's post lookup failed: ${e}`);
+    }
+  }
+  return `https://www.reddit.com/r/${context.subredditName}`;
+}
+
 /** The signed-in user and this post's puzzle, or the error to send. */
 function who(c: Context) {
   const userId = context.userId;
@@ -157,7 +170,13 @@ api.post('/start', async (c) => {
   if (!run)
     return open
       ? fail(c, 409, 'Run not found, try again')
-      : fail(c, 410, 'This dig has closed. Today’s puzzle has its own post.');
+      : c.json<ErrorResponse>(
+          {
+            error: 'This dig has closed. Today’s puzzle has its own post.',
+            todayUrl: await todayUrl(),
+          },
+          410
+        );
   return c.json<RunResponse>({
     puzzleNumber: run.puzzleNumber,
     date: day,
@@ -188,12 +207,14 @@ api.get('/feed', async (c) => {
   const puzzle = puzzleFor(day);
   if (!puzzle) return fail(c, 404, 'No puzzle today');
   const players = await redis.hGet(keys.reached(day), '0');
+  const closed = day !== dayKey(new Date());
   return c.json<FeedResponse>({
     puzzleNumber: puzzle.number,
     date: day,
     clue: puzzle.layers[0]!.clue,
     players: Number(players ?? 0),
-    closed: day !== dayKey(new Date()),
+    closed,
+    todayUrl: closed ? await todayUrl() : null,
   });
 });
 

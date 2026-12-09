@@ -158,6 +158,7 @@ The play, reveal, wrong-answer, cave-in and end screens follow the **Final C1** 
 - Surface with the headframe over the strata in cutaway, puzzle number, date, player count (runs started on this puzzle), and the tagline "10 clues · each narrows the last · rarer answers dig deeper".
 - The **first clue is readable before tapping** (it's the hook in the feed).
 - A **Play** button ("See your dig" on a past day's post).
+- On a past day's post, the red knob **"Play today's dig →"** opens today's post (the subreddit until today's post exists), and "See your dig" becomes the quiet button below the clue.
 
 ### 6.2 First-run onboarding
 
@@ -240,6 +241,8 @@ Top to bottom over the world (phone composition; on desktop the same composition
 
 Opens straight onto the end screen (§6.6); the shift log's "A new shaft opens in …" is the **countdown to the next puzzle** (next 00:00 UTC). There is no separate countdown line.
 
+On a past day's post, the end screen's knob is **"Play today's dig →"** in place of SHARE YOUR DIG, and a player who never dug that day gets "This dig has closed" with the same knob.
+
 ### 6.8 Type, sound and motion
 
 - **Fonts** (bundled with `@fontsource`, pinned; they replace EB Garamond and Atkinson Hyperlegible Next everywhere, feed card and splash included): **Instrument Serif** italic (band and mineral names, headlines, gauge zones), **Schibsted Grotesk** (clue, body, hints, input), **Graduate** (stencil labels and buttons: seam label, FUSE, DIG, tags, "CAVE-IN!"), **Gochi Hand** (anything written in the field book: answers, flavour lines, popup lines), **Sometype Mono** (level number, score, clock, points, totals).
@@ -270,10 +273,10 @@ Routes (types in `src/shared/api.ts`; all but `/feed` need a logged-in user, and
 
 | Route                 | Returns                                                                                                                                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue, chain so far, lives, score, onboarding flag (true until How to play is closed), the clock's `deadline` (null while stopped) and `serverNow`. Never starts the clock. |
+| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410 with `todayUrl`): current clue, chain so far, lives, score, onboarding flag (true until How to play is closed), the clock's `deadline` (null while stopped) and `serverNow`. Never starts the clock. |
 | `POST /api/clock`     | `{ layer }` → `ClockResponse` (§2). Idempotent: starts a stopped clock, returns a running one unchanged, or applies exactly one timeout to an expired one (however late the call) and starts a fresh clock if the run goes on. Returns `deadline`, `serverNow`, `timedOut`, status, layer, lives, score. Call it when a clue is on screen and playable, and when the countdown reaches 0. A stale layer, an ended run, or a call while an answer is being checked gets 409. |
 | `POST /api/onboarded` | Marks the How to play page seen (`howto`).                                                                                                                                             |
-| `GET /api/feed`       | Feed view: puzzle number, date, clue 1, player count, closed (a past day's post).                                                                                                        |
+| `GET /api/feed`       | Feed view: puzzle number, date, clue 1, player count, closed (a past day's post), `todayUrl` (on a past post: today's post, else the subreddit; null on today's).                                                                                                        |
 | `POST /api/answer`    | `{ answer, layer }` → `AnswerResult` (with `deadline` and `serverNow`). Received after the deadline plus 1.5 s grace → outcome `timeout`, not judged. A `layer` that isn't the current one, or a second submit or clock call while one is in progress, gets 409 and changes nothing. |
 | `GET /api/result`     | End-screen payload with the full chain and an example final answer. 409 until the run has ended.                                                                                         |
 | `GET /api/stats`      | Players, graveyard, players reaching each mineral, and fossils only for layers this player has cleared (§4.1 display rules; mid-run hiding in §6.3).                                     |

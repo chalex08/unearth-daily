@@ -43,6 +43,8 @@ export type FeedResponse = {
   players: number;
   /** A past day's post: new runs are on today's post. */
   closed: boolean;
+  /** On a past day's post, where to play today: today's post, else the subreddit. Null on today's post. */
+  todayUrl: string | null;
 };
 
 /** POST /api/answer. `layer` is the layer the client thinks it is on; a stale one is rejected. */
@@ -155,4 +157,5 @@ export type StatsResponse = {
   deeperThan: number | null;
 };
 
-export type ErrorResponse = { error: string };
+/** `todayUrl`: only on POST /api/start's 410 (a past day's post), as in FeedResponse. */
+export type ErrorResponse = { error: string; todayUrl?: string };

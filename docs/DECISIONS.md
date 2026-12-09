@@ -421,3 +421,12 @@ No Devvit API, `devvit.json` key or package changed. SPEC §6.2 updated first.
 - **The ? sits in the header's right haze beside mute**, same 44px target and bone glyph. While the page is up the play screen and header are `inert`.
 - The in-panel hints and Got it are gone; the hint line keeps the clock-and-pickaxe rule.
 
+
+## Past posts link to today's post (branch `fix/link-to-todays-post`, 9 Dec 2026)
+
+No `devvit.json` key or package changed. SPEC §6.1, §6.7 and §8.1 updated in the same branch.
+
+- **Navigation: `navigateTo(url: string)` from `@devvit/web/client`**, checked against the installed `@devvit/client/effects/navigate-to.d.ts` (re-exported by `@devvit/web/client`; the game already uses it for "Discuss in comments"). `navigateToPost(postId)` also exists, but the server already has a full URL with the subreddit fallback, so one call covers both cases.
+- **The URL: `reddit.getPostById(id)` then `https://www.reddit.com${post.permalink}`**, checked against `@devvit/reddit/RedditClient.d.ts` (`getPostById(id: T3): Promise<Post>`) and `models/Post.d.ts` (`permalink`: the path relative to `https://www.reddit.com`). Not `post.url`: for a custom post its meaning is the submitted URL, not the comments page. The id comes from `daily:{today}` field `post`; while that is missing, `creating`, or the lookup throws, the link is `https://www.reddit.com/r/<subreddit>`.
+- **Sent only where a past post already asks:** `todayUrl` on `GET /api/feed` (null on today's post) and on `POST /api/start`'s 410. The game's end screen reads `/api/feed` alongside `/api/result`, so a past post's end screen (and a run that finished after midnight) gets it too.
+- **One knob per screen.** On a past post the red knob is "Play today's dig →": on the feed card it takes Play's place and "See your dig" drops to the foot as the quiet button (the tagline goes); in the game it replaces SHARE YOUR DIG and its Enter shortcut (the share text and Discuss in comments stay). The knob is a new `.knob` class in `kit.css`, the same styles as `#copy`.

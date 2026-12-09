@@ -82,7 +82,11 @@ export const mock: Connect.NextHandleFunction = async (req, res, next) => {
   if (!url.startsWith('/api/')) return next();
   const p = url.slice(5).split('?')[0];
   if (p === 'reset') { run = startRun(puzzle.number); onboarding = true; return json(res, { ok: true }); }
-  if (p === 'feed') return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, clue: puzzle.layers[0]!.clue, players: 1240, closed: false });
+  // Preview only: a page opened with ?closed is a past day's post (?closed=played: one you dug).
+  const closed = new URL(req.headers.referer ?? 'http://x/').searchParams.get('closed');
+  const todayUrl = closed === null ? null : 'https://www.reddit.com/r/UnearthDaily/comments/today/';
+  if (p === 'feed') return json(res, { puzzleNumber: puzzle.number, date: puzzle.date, clue: puzzle.layers[0]!.clue, players: 1240, closed: closed !== null, todayUrl });
+  if (p === 'start' && todayUrl && closed !== 'played') return json(res, { error: 'This dig has closed. Today’s puzzle has its own post.', todayUrl }, 410);
   // Preview only: POST /api/clock-at { secs } sets the running clock to that many seconds left.
   if (p === 'clock-at') {
     const body: { secs?: number } = await read(req);

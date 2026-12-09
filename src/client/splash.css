@@ -67,6 +67,25 @@ body {
   border: 1px solid color-mix(in srgb, var(--color-survey-red) 75%, var(--color-bone));
 }
 
+/* A past day's post (states: closed): the knob takes Play's place, "See your dig" the tagline's. */
+#today-button {
+  position: absolute;
+  top: 164px;
+  left: 50%;
+  width: 260px;
+  margin-left: -130px;
+}
+
+body.closed #start-button {
+  top: auto;
+  bottom: var(--space-md);
+  border: 1px solid var(--color-quiet-rule);
+}
+
+body.closed #tagline {
+  display: none;
+}
+
 main {
   position: absolute;
   top: 242px;

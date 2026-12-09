@@ -2207,6 +2207,10 @@ body {
   text-align: center;
 }
 
+#end-today {
+  height: 64px;
+}
+
 #copy,
 #how-start {
   display: grid;
@@ -2226,6 +2230,10 @@ body {
   font: 400 20px/1 var(--font-label);
   cursor: pointer;
   transition: transform var(--dur-micro) var(--ease-out);
+}
+
+#copy[hidden] {
+  display: none;
 }
 
 #copy:hover,
@@ -2313,7 +2321,8 @@ body {
   }
 
   #copy,
-  #how-start {
+  #how-start,
+  #end-today {
     height: 52px;
   }
 
