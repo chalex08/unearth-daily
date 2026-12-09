@@ -24,7 +24,7 @@ Platform facts referenced here were checked against the Devvit docs on 21 Nov 20
 - Each answer may be used **once per run**.
 - **Puzzle number** = UTC days since the launch day **2026-11-08** + 1 (2026-11-21 is #14). Each puzzle file's `number` must match; a test checks every bundled file.
 - **3 pickaxes** (lives). An invalid answer breaks one. Repeated or empty input does not.
-- **A 30-second clock per clue**, owned by the server (`RunState.clockStart`, §8.1), so a reload or a second tab never resets or extends it. It starts when the clue is on screen and playable (after start or resume, after Continue, after the first-run hints are dismissed).
+- **A 30-second clock per clue**, owned by the server (`RunState.clockStart`, §8.1), so a reload or a second tab never resets or extends it. It starts when the clue is on screen and playable (after start or resume, after Continue, after the How to play page on a first run).
   - A **wrong answer** breaks a pickaxe and the clock **keeps running**.
   - **Running out** breaks a pickaxe and restarts the clock at 30 s on the **same** clue. It is logged as a failed attempt on that layer ("Time ran out", with no answer) and counts as a broken pickaxe everywhere: scoring (§3.3), the share-text 💥 marks and the run state. The last pickaxe running out caves the run in.
   - **Neutral results** (empty, already used, too long, "Couldn't check that, try again") cost nothing and leave the clock alone.
@@ -161,12 +161,18 @@ The play, reveal, wrong-answer, cave-in and end screens follow the **Final C1** 
 
 ### 6.2 First-run onboarding
 
-Two in-world hints (not modals):
+Before a player's first run, one **How to play** page (a field-book page over the dark mine, like the end screen) says what they need, then one red **START DIGGING** knob:
 
-- "Every clue builds on the last"
-- "Each answer can only be used once"
+- Ten clues take you down one shaft. Each clue narrows the last.
+- **Answer anything that fits every clue so far.** Each answer only once. (Example: Name a food… that contains flour: pizza fits both, apple doesn't.)
+- **30 seconds a clue.** The fuse above the answer box burns down.
+- **Three pickaxes.** A wrong answer breaks one, and so does running out of time. Lose all three and the shaft caves in.
+- **Rarer answers score more.** Rubble, Nugget, Pocket, Vein, Mother Lode; each unbroken pickaxe adds 50 points at the end.
+- One dig a day. A new shaft opens at midnight UTC.
 
-Shown in the answer panel's hint line, with a "Got it" button, until the player dismisses them, then never again for that player. The clue's clock starts when they are dismissed.
+It covers the game: the opening, the sign and the first clue's clock wait for START DIGGING (or Escape), which marks it seen (`howto`; players who dismissed the older two hints see it once too). A reload before that shows it again. Closing it puts focus in the answer box.
+
+A **?** button in the header, beside the mute toggle, opens the same page any time; its knob then reads **BACK TO THE DIG**. The clock is the server's, so reading does not pause it, and while a clock runs the page says "Your clock keeps running while you read." The hint line under the answer box keeps "30 seconds a clue. A wrong answer breaks a pickaxe."
 
 ### 6.3 Play
 
@@ -264,9 +270,9 @@ Routes (types in `src/shared/api.ts`; all but `/feed` need a logged-in user, and
 
 | Route                 | Returns                                                                                                                                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue, chain so far, lives, score, onboarding flag (true until the hints are dismissed), the clock's `deadline` (null while stopped) and `serverNow`. Never starts the clock. |
+| `POST /api/start`     | Starts or resumes the run for this post's day (new runs only on today's post, else 410): current clue, chain so far, lives, score, onboarding flag (true until How to play is closed), the clock's `deadline` (null while stopped) and `serverNow`. Never starts the clock. |
 | `POST /api/clock`     | `{ layer }` → `ClockResponse` (§2). Idempotent: starts a stopped clock, returns a running one unchanged, or applies exactly one timeout to an expired one (however late the call) and starts a fresh clock if the run goes on. Returns `deadline`, `serverNow`, `timedOut`, status, layer, lives, score. Call it when a clue is on screen and playable, and when the countdown reaches 0. A stale layer, an ended run, or a call while an answer is being checked gets 409. |
-| `POST /api/onboarded` | Marks the first-run hints dismissed.                                                                                                                                                     |
+| `POST /api/onboarded` | Marks the How to play page seen (`howto`).                                                                                                                                             |
 | `GET /api/feed`       | Feed view: puzzle number, date, clue 1, player count, closed (a past day's post).                                                                                                        |
 | `POST /api/answer`    | `{ answer, layer }` → `AnswerResult` (with `deadline` and `serverNow`). Received after the deadline plus 1.5 s grace → outcome `timeout`, not judged. A `layer` that isn't the current one, or a second submit or clock call while one is in progress, gets 409 and changes nothing. |
 | `GET /api/result`     | End-screen payload with the full chain and an example final answer. 409 until the run has ended.                                                                                         |
@@ -286,7 +292,7 @@ Redis keys (`src/server/core/keys.ts`). `{day}` is the UTC day key, `{userId}` t
 | `ends:{day}`             | hash       | Mineral (deepest layer cleared, 0–10) → runs that ended there (graveyard).                                                 |
 | `reached:{day}`          | hash       | Mineral → players who reached it; `0` = runs started (the player count).                                                   |
 | `verdicts:{day}:{layer}` | hash       | Normalised answer → cached judge verdict JSON. Failures are never cached.                                                  |
-| `user:{userId}`          | hash       | `count`, `lastDay`: the streak; `best`: deepest mineral ever; `prompted`: join prompt shown; `onboarded`: hints dismissed. |
+| `user:{userId}`          | hash       | `count`, `lastDay`: the streak; `best`: deepest mineral ever; `prompted`: join prompt shown; `howto`: How to play seen (the older `onboarded` is ignored). |
 | `daily:{day}`            | hash       | `post`: the day's post id (`creating` for up to 120s while it's made). One post per day.                                   |
 | `sticky:{postId}`        | hash       | `id`: the app's stickied comment that shared results reply to.                                                             |
 

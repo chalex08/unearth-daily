@@ -87,9 +87,11 @@ const ui = {
   field: $('field'),
   input: el('answer', HTMLInputElement),
   dig: el('dig', HTMLButtonElement),
-  hint: $('hint'),
-  hintText: $('hint-text'),
-  hintsOk: el('hints-ok', HTMLButtonElement),
+  help: el('help', HTMLButtonElement),
+  how: $('how'),
+  howTitle: $('how-title'),
+  howNote: $('how-note'),
+  howStart: el('how-start', HTMLButtonElement),
   end: $('end'),
   logTag: $('log-tag'),
   logDate: $('log-date'),
@@ -206,8 +208,6 @@ let run: {
   chain: ChainLink[];
 } | null = null;
 let busy = false;
-/** True while the first-run hints wait for "Got it" (SPEC §6.2); the clock waits with them. */
-let hintsOpen = false;
 
 /** Pickaxes shown whole, so the one that just broke can snap. */
 let shownLives = PICKAXES;
@@ -357,7 +357,7 @@ setInterval(() => {
 
 /** POST /api/clock: starts this clue's clock, picks up a running one, or takes the timeout. */
 function startClock(): Promise<void> {
-  if (!run || clockCall || (hintsOpen && !clock)) return clockCall ?? Promise.resolve();
+  if (!run || clockCall) return clockCall ?? Promise.resolve();
   const layer = run.layer;
   clockCall = (async () => {
     try {
@@ -381,23 +381,45 @@ function startClock(): Promise<void> {
   return clockCall;
 }
 
-// ---- The hint line under the answer box: the first-run hints with "Got it", or the rule. ----
+// ---- How to play (SPEC §6.2) ----
 
-function paintHint() {
-  ui.hint.classList.toggle('hints', hintsOpen);
-  ui.hintsOk.hidden = !hintsOpen;
-  ui.hintText.textContent = hintsOpen
-    ? 'Every clue builds on the last. Each answer can only be used once.'
-    : '30 seconds a clue. A wrong answer breaks a pickaxe.';
+/**
+ * The field-book page over everything. `first`: the player's first run, before the opening and the
+ * first clock begin; closing it marks it seen. Otherwise the ? opened it, and the clock (the
+ * server's) keeps running while it is read.
+ */
+function showHow(first: boolean): Promise<void> {
+  ui.howStart.textContent = first ? 'START DIGGING' : 'BACK TO THE DIG';
+  ui.howNote.hidden = !clock;
+  ui.how.hidden = false;
+  ui.how.scrollTop = 0;
+  // Nothing behind it takes focus or reaches a screen reader while it is up.
+  ui.play.inert = ui.hud.inert = true;
+  // The title takes focus so a screen reader starts at the top; the knob is one Tab away.
+  ui.howTitle.focus();
+  return new Promise((done) => {
+    const close = () => {
+      ui.how.hidden = true;
+      ui.play.inert = ui.hud.inert = false;
+      ui.how.removeEventListener('keydown', onKey);
+      // Remembered on the server; if this fails the page simply shows once more next time.
+      if (first) void api('POST', 'onboarded').catch(() => undefined);
+      done();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    ui.how.addEventListener('keydown', onKey);
+    ui.howStart.onclick = close;
+  });
 }
 
-ui.hintsOk.addEventListener('click', () => {
-  hintsOpen = false;
-  paintHint();
-  ui.input.focus();
-  void startClock();
-  // Remembered on the server; if this fails the hints simply show once more next time.
-  void api('POST', 'onboarded').catch(() => undefined);
+ui.help.addEventListener('click', () => {
+  if (!ui.how.hidden) return;
+  void showHow(false).then(() => {
+    if (run && !ui.input.disabled) ui.input.focus();
+    else ui.help.focus();
+  });
 });
 
 async function start() {
@@ -414,11 +436,16 @@ async function start() {
       chain: r.chain,
     };
     showStatus('');
-    hintsOpen = r.onboarding;
     // A resumed clock shows its time left at once; /api/clock picks it up once the sign is up.
     setClock(r.deadline, r.serverNow);
+    // First run: the rules come first; the opening, the sign and a new clock wait for the player
+    // (SPEC §6.2). A clock already running (a resumed run) keeps going, and the page says so.
+    const first = r.onboarding;
+    if (first) await showHow(true);
     // A run with nothing cleared and nothing broken opens on the Surface (World.startIntro).
     showLayer(r.chain.length === 0 && r.lives === PICKAXES);
+    // Focus leaves the closed page for the answer box, as the old Got it did.
+    if (first) ui.input.focus();
     if (r.chain.length) void loadFossils();
   } catch (e) {
     showStatus(
@@ -492,7 +519,6 @@ function showLayer(opening = false, moved = false) {
   ui.stratum.textContent = `${pad2(run.layer)} · ${name} seam`;
   ui.clue.textContent = run.clue;
   ui.helper.hidden = run.layer === 1;
-  paintHint();
   ui.input.disabled = false;
   ui.dig.disabled = false;
   ui.reveal.hidden = true;
