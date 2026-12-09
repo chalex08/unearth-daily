@@ -9,6 +9,7 @@ import type {
   ChainLink,
   ClockResponse,
   ErrorResponse,
+  FeedResponse,
   ResultResponse,
   RunResponse,
   StatsResponse,
@@ -45,6 +46,9 @@ const ui = {
   status: $('status'),
   statusText: $('status-text'),
   retry: el('retry', HTMLButtonElement),
+  today: el('today', HTMLButtonElement),
+  endToday: el('end-today', HTMLButtonElement),
+  copyHint: $('copy-hint'),
   play: $('play'),
   stage: $('stage'),
   sign: $('sign'),
@@ -177,7 +181,9 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 class ApiError extends Error {
   constructor(
     readonly status: number,
-    message: string
+    message: string,
+    /** POST /api/start's 410 on a past day's post: where today's dig is. */
+    readonly todayUrl?: string
   ) {
     super(message);
   }
@@ -196,7 +202,7 @@ async function api<T>(
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const err: Partial<ErrorResponse> | null = data;
-    throw new ApiError(res.status, err?.error ?? 'Something went wrong');
+    throw new ApiError(res.status, err?.error ?? 'Something went wrong', err?.todayUrl);
   }
   return data;
 }
@@ -448,11 +454,20 @@ async function start() {
     if (first) ui.input.focus();
     if (r.chain.length) void loadFossils();
   } catch (e) {
+    // A past day's post this player never dug: nothing to retry, today's dig is the way on.
+    if (e instanceof ApiError && e.todayUrl) return showToday(e.message, e.todayUrl);
     showStatus(
       e instanceof ApiError ? e.message : 'Couldn’t reach the server.',
       true
     );
   }
+}
+
+function showToday(message: string, url: string) {
+  showStatus(message);
+  ui.today.onclick = () => navigateTo(url);
+  ui.today.hidden = false;
+  ui.today.focus();
 }
 
 /** Other players' answers at the layers this player has cleared. Optional, so failures stay quiet. */
@@ -983,6 +998,8 @@ async function end() {
   setHum(false);
   clearDanger();
   ui.play.hidden = true;
+  // A past day's post: the foot's knob sends the player on to today's dig instead of sharing.
+  const feed = api<FeedResponse>('GET', 'feed').catch(() => null);
   let r: ResultResponse;
   try {
     r = await api<ResultResponse>('GET', 'result');
@@ -1016,6 +1033,10 @@ async function end() {
   ui.endNote.textContent = `Bands are estimated until ${COLD_START_THRESHOLD} diggers have answered a layer.`;
   ui.share.value = r.share;
   ui.copy.textContent = 'SHARE YOUR DIG';
+  const todayUrl = (await feed)?.todayUrl;
+  ui.endToday.hidden = !todayUrl;
+  ui.copy.hidden = ui.copyHint.hidden = !!todayUrl;
+  if (todayUrl) ui.endToday.onclick = () => navigateTo(todayUrl);
   ui.end.hidden = false;
   ui.end.scrollTop = 0;
   // Start a screen reader at the page's headline; Enter (below) shares from there.
@@ -1114,7 +1135,7 @@ ui.copy.addEventListener('click', async () => {
 // Enter on the end screen shares, unless another button has focus (it takes its own Enter).
 document.addEventListener('keydown', (e) => {
   if (ui.end.hidden || e.key !== 'Enter' || e.repeat) return;
-  if (e.target instanceof HTMLButtonElement) return;
+  if (e.target instanceof HTMLButtonElement || ui.copy.hidden) return;
   e.preventDefault();
   ui.copy.click();
 });

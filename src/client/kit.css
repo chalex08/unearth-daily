@@ -336,3 +336,39 @@
     transform: none;
   }
 }
+
+/* The Final C1 red knob (game.css #copy, #how-start) as a class, for "Play today's dig" on a past
+   day's post: on the feed card and in the game. */
+.knob {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  height: 56px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 35% 25%, var(--c1-knob-hi), var(--c1-knob) 55%, var(--c1-knob-lo));
+  box-shadow:
+    0 5px 0 var(--c1-knob-base),
+    0 8px 16px var(--c1-shadow-50),
+    inset 0 2px 0 var(--c1-knob-gloss);
+  color: var(--c1-knob-ink);
+  font: 400 18px/1 var(--font-label);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.knob:hover {
+  filter: brightness(1.06);
+}
+.knob:active {
+  transform: translateY(3px);
+}
+.knob:focus-visible {
+  outline: 3px solid var(--clock-gold);
+  outline-offset: 3px;
+}
+.knob[hidden] {
+  display: none;
+}

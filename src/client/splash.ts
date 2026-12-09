@@ -1,4 +1,4 @@
-import { requestExpandedMode } from '@devvit/web/client';
+import { navigateTo, requestExpandedMode } from '@devvit/web/client';
 import type { FeedResponse } from '../shared/api';
 import { STRATA } from './strata';
 
@@ -31,6 +31,15 @@ void fetch('/api/feed')
     text('clue', f.clue);
     const label = document.getElementById('clue-label');
     if (label) label.hidden = false;
+    // A past day's post: today's dig is the one action; your own dig drops to the foot, quiet.
+    const todayUrl = f.todayUrl;
+    const today = document.getElementById('today-button');
+    if (f.closed && todayUrl && today) {
+      document.body.classList.add('closed');
+      document.getElementById('start-button')?.classList.add('quiet');
+      today.addEventListener('click', () => navigateTo(todayUrl));
+      today.hidden = false;
+    }
     if (f.closed) text('start-button', 'See your dig');
   })
   .catch(() => undefined);

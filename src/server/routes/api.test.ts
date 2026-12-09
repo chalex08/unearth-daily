@@ -108,6 +108,9 @@ const env = vi.hoisted(() => {
         distinguish: async () => {},
       };
     },
+    getPostById: async (id: string) => ({
+      permalink: `/r/UnearthDaily/comments/${id.slice(3)}/unearth/`,
+    }),
     subscribeToCurrentSubreddit: vi.fn(async () => {}),
     setUserFlair: vi.fn(async () => {}),
     submitCustomPost: async (o: { title: string; postData: unknown }) => {
@@ -953,6 +956,23 @@ describe('UTC midnight', () => {
     const feed = await json<FeedResponse>(api.request('/feed'));
     expect(feed).toMatchObject({ puzzleNumber: 34, closed: true });
   });
+
+  it("a past day's post links to today's post, or the subreddit until it exists", async () => {
+    env.state.postData = { day: '2026-12-11' };
+    vi.setSystemTime(new Date('2026-12-12T08:00:00Z'));
+    const sub = 'https://www.reddit.com/r/UnearthDaily';
+    const links = async () => [
+      (await json<FeedResponse>(api.request('/feed'))).todayUrl,
+      (await json<{ todayUrl: string }>(api.request('/start', { method: 'POST' })))
+        .todayUrl,
+    ];
+    expect(await links()).toEqual([sub, sub]);
+    env.hashes.set('daily:2026-12-12', new Map([['post', 'creating']]));
+    expect(await links()).toEqual([sub, sub]);
+    env.hashes.set('daily:2026-12-12', new Map([['post', 't3_today']]));
+    const today = `${sub}/comments/today/unearth/`;
+    expect(await links()).toEqual([today, today]);
+  });
 });
 
 describe('feed and onboarding', () => {
@@ -965,6 +985,7 @@ describe('feed and onboarding', () => {
       clue: LAYER(1),
       players: 1,
       closed: false,
+      todayUrl: null,
     });
     expect(body).not.toContain(LAYER(2));
   });
